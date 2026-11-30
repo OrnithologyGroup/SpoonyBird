@@ -18,12 +18,12 @@
   ============================================================
 -->
 </head>
-<body class="wire">
+<body>
 
 <div class="phone" data-screen="cabin">
 
   <header class="topbar">
-    <a class="topbar__back" href="01-home.html" aria-label="返回">←</a>
+    <a class="topbar__back" href="01-home.html" aria-label="返回"><img src="../svg/icons/back.svg" alt=""></a>
     <h1 class="topbar__title" data-copy="cabin.title">小勺的小屋</h1>
     <span class="topbar__right" data-copy="cabin.count">明信片 3/6</span>
   </header>
@@ -37,28 +37,28 @@
 
     <div class="postcards">
       <figure class="postcard">
-        <div class="postcard__art ph">苔原</div>
+        <div class="postcard__art"><img src="../postcards/01-chukotka.jpg" alt=""></div>
         <figcaption class="postcard__name" data-copy="postcard.tundra">苔原花海</figcaption>
       </figure>
       <figure class="postcard">
-        <div class="postcard__art ph">鸟浪</div>
+        <div class="postcard__art"><img src="../postcards/02-yalu.jpg" alt=""></div>
         <figcaption class="postcard__name" data-copy="postcard.birdwave">江口万鸟齐飞</figcaption>
       </figure>
       <figure class="postcard">
-        <div class="postcard__art ph">日落</div>
+        <div class="postcard__art"><img src="../postcards/03-tiaozini.jpg" alt=""></div>
         <figcaption class="postcard__name" data-copy="postcard.sunset">滩涂日落</figcaption>
       </figure>
 
       <figure class="postcard" data-state="locked">
-        <div class="postcard__art ph">剪影</div>
+        <div class="postcard__art"><img class="postcard__lock" src="../svg/icons/lock.svg" alt=""></div>
         <figcaption class="postcard__name" data-copy="cabin.locked">未解锁</figcaption>
       </figure>
       <figure class="postcard" data-state="locked">
-        <div class="postcard__art ph">剪影</div>
+        <div class="postcard__art"><img class="postcard__lock" src="../svg/icons/lock.svg" alt=""></div>
         <figcaption class="postcard__name" data-copy="cabin.locked">未解锁</figcaption>
       </figure>
       <figure class="postcard" data-state="locked">
-        <div class="postcard__art ph">剪影</div>
+        <div class="postcard__art"><img class="postcard__lock" src="../svg/icons/lock.svg" alt=""></div>
         <figcaption class="postcard__name" data-copy="cabin.locked">未解锁</figcaption>
       </figure>
     </div>
@@ -70,19 +70,19 @@
 
     <div class="badges">
       <div class="badge">
-        <div class="badge__disc">图标</div>
+        <div class="badge__disc"><img src="../svg/icons/medal.svg" alt=""></div>
         <span data-copy="badge.8000">八千公里</span>
       </div>
       <div class="badge">
-        <div class="badge__disc">万鸟</div>
+        <div class="badge__disc"><img src="../svg/icons/birding.svg" alt=""></div>
         <span data-copy="badge.birdwave">万鸟齐飞</span>
       </div>
       <div class="badge" data-state="locked">
-        <div class="badge__disc">剪影</div>
+        <div class="badge__disc"><img src="../svg/icons/lock.svg" alt=""></div>
         <span data-copy="cabin.locked">未解锁</span>
       </div>
       <div class="badge" data-state="locked">
-        <div class="badge__disc">剪影</div>
+        <div class="badge__disc"><img src="../svg/icons/lock.svg" alt=""></div>
         <span data-copy="cabin.locked">未解锁</span>
       </div>
     </div>
@@ -96,20 +96,16 @@
   </div>
 
   <nav class="nav">
-    <a class="nav__item" href="02-map.html" data-go="map">
-      <span class="nav__icon" aria-hidden="true"></span>
+    <a class="nav__item" href="02-map.html" data-go="map"><img class="nav__icon" src="../svg/icons/depart.svg" alt="">
       <span data-copy="nav.depart">出发</span>
     </a>
-    <a class="nav__item" href="05-atlas.html" data-go="birding">
-      <span class="nav__icon" aria-hidden="true"></span>
+    <a class="nav__item" href="05-atlas.html" data-go="birding"><img class="nav__icon" src="../svg/icons/birding.svg" alt="">
       <span data-copy="nav.birding">观鸟</span>
     </a>
-    <a class="nav__item" href="04-quiz.html" data-go="quiz">
-      <span class="nav__icon" aria-hidden="true"></span>
+    <a class="nav__item" href="04-quiz.html" data-go="quiz"><img class="nav__icon" src="../svg/icons/quiz.svg" alt="">
       <span data-copy="nav.quiz">小课堂</span>
     </a>
-    <a class="nav__item" href="03-cabin.html" aria-current="true" data-go="cabin">
-      <span class="nav__icon" aria-hidden="true"></span>
+    <a class="nav__item" href="03-cabin.html" aria-current="true" data-go="cabin"><img class="nav__icon" src="../svg/icons/cabin.svg" alt="">
       <span data-copy="nav.cabin">小屋</span>
     </a>
   </nav>

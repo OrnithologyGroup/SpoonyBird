@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  quill-master.svg · 小勺母版 v6（对齐 UI提案/05 主界面）
+  ============================================================
+  v6 是照着提案 05 里那只小勺逐项复刻的：
+    · 描边 2.6（提案里 1080 宽下约 4px，换算回 200 viewBox 就是这个数），
+      不再是 v3-v5 的 5/4 粗黑线
+    · 梨形蛋身：上窄下宽，两侧在 62% 高处各鼓出一小段「翅包」，
+      翅是轮廓的一部分，不是贴上去的浅色片
+    · 大红帽占身高三成，下缘手绘波浪
+    · 黑色勺喙竖垂在脸中央：细柄 + 扁勺端 + 两道鼻孔点
+    · 眼睛两个点，腮红两个椭圆，腿两根细棍
+  构造顺序（层级即顺序）：影 → 腿 → 身 → 帽 → 腮 → 眼 → 喙
+  部件 id：g-shadow g-leg g-body g-cap g-cheek g-eye g-bill
+  比例锁：身宽 108（46 到 154），身头比 0.34，喙长 72 = 0.67，勺端 32 : 柄 18
+  ============================================================
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="小勺（勺嘴鹬）">
+  <title>小勺 · master v6</title>
+  <desc>奶白梨形身 + 锈红大帽 + 黑色竖向勺喙，平涂细描边。</desc>
+
+  <defs>
+    <clipPath id="qm6-body">
+      <path d="M100,30
+               C124,30 136,46 136,70
+               C136,80 134,88 131,94
+               C146,102 158,118 158,140
+               C158,166 133,184 100,184
+               C67,184 42,166 42,140
+               C42,118 54,102 69,94
+               C66,88 64,80 64,70
+               C64,46 76,30 100,30 Z"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .ink   { stroke: var(--line, #2A2622); stroke-width: 2.6;
+             stroke-linejoin: round; stroke-linecap: round; }
+    .paper { fill: var(--bird-body, #FDF6E6); }
+    .dark  { fill: var(--line, #2A2622); }
+    .rust  { fill: var(--accent, #D2553E); }
+    .blush { fill: var(--cheek, #F2A79B); }
+  </style>
+
+  <g id="g-shadow" data-part="shadow">
+    <ellipse cx="100" cy="187" rx="40" ry="5.5" class="dark" opacity=".14"/>
+  </g>
+
+  <!-- 腿：两根细棍 + 小脚 -->
+  <g id="g-leg" data-part="leg">
+    <g class="ink" fill="none" stroke-width="4">
+      <path d="M89,182 L88,193"/>
+      <path d="M111,182 L112,193"/>
+      <path d="M83,194 L88,194 L93,194"/>
+      <path d="M107,194 L112,194 L117,194"/>
+    </g>
+  </g>
+
+
+  <!-- 身：梨形，两侧翅包合在轮廓里 -->
+  <g id="g-body" data-part="body">
+    <path d="M100,30
+             C124,30 136,46 136,70
+             C136,80 134,88 131,94
+             C146,102 158,118 158,140
+             C158,166 133,184 100,184
+             C67,184 42,166 42,140
+             C42,118 54,102 69,94
+             C66,88 64,80 64,70
+             C64,46 76,30 100,30 Z"
+          class="paper ink"/>
+    <g clip-path="url(#qm6-body)">
+      <ellipse cx="78" cy="152" rx="26" ry="17" fill="#FFFFFF" opacity=".5"/>
+      <path d="M140,112 C152,124 158,142 152,158 L172,158 L172,104 Z"
+            fill="var(--bird-shade,#F3E4C4)" opacity=".55"/>
+    </g>
+  </g>
+
+  <!-- 帽：只填色 + 单独描下缘波浪，顶边与身轮廓重合，不另起线 -->
+  <g id="g-cap" data-part="cap">
+    <g clip-path="url(#qm6-body)">
+      <rect x="36" y="20" width="128" height="52" class="rust"/>
+      <path d="M36,70 C44,62 52,74 60,66
+               C68,58 76,72 86,64
+               C96,56 104,72 113,64
+               C122,56 130,72 138,66
+               C146,60 154,72 164,68"
+            fill="none" stroke="var(--line, #2A2622)" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- 腮红 -->
+  <g id="g-cheek" data-part="cheek">
+    <ellipse cx="69" cy="92" rx="8.6" ry="5.6" class="blush"/>
+    <ellipse cx="131" cy="92" rx="8.6" ry="5.6" class="blush"/>
+  </g>
+
+  <!-- 眼：两个黑点 + 高光 -->
+  <g id="g-eye" data-part="eye">
+    <ellipse cx="81" cy="79" rx="5" ry="5.6" class="dark"/>
+    <ellipse cx="119" cy="79" rx="5" ry="5.6" class="dark"/>
+    <circle cx="79.4" cy="76.8" r="1.9" fill="#FFFFFF"/>
+    <circle cx="117.4" cy="76.8" r="1.9" fill="#FFFFFF"/>
+  </g>
+
+  <!-- 勺喙：细柄竖垂 + 扁勺端，带两道鼻孔 -->
+  <g id="g-bill" data-part="bill">
+    <path d="M92,74
+             C92,88 92.6,98 91,106
+             C87,112 84,118 85,125
+             C86,133 93,138 100,138
+             C107,138 114,133 115,125
+             C116,118 113,112 109,106
+             C107.4,102 108,90 108,74 Z"
+          class="dark ink"/>
+    <!-- 上下喙分缝，交代勺端是扁的 -->
+    <path d="M88,121 C93,118 107,118 112,121"
+          stroke="#6B655C" stroke-width="1.8" fill="none"
+          stroke-linecap="round" opacity=".9"/>
+    <!-- 鼻孔 -->
+    <ellipse cx="96" cy="82" rx="1.5" ry="2" fill="#6B655C" opacity=".9"/>
+    <ellipse cx="104" cy="82" rx="1.5" ry="2" fill="#6B655C" opacity=".9"/>
+    <ellipse cx="91.5" cy="130" rx="3.8" ry="1.8" fill="#FFFFFF" opacity=".22"
+             transform="rotate(-18 91.5 130)"/>
+  </g>
+</svg>

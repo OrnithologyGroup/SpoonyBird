@@ -19,47 +19,56 @@
   ============================================================
 -->
 </head>
-<body class="wire">
+<body>
 
-<div class="phone" data-screen="home" data-station="3">
+<div class="phone" data-screen="home" data-station="1">
 
   <header class="hud">
     <div class="hud__food">
-      <span class="ph ph--pill" style="width:38px;height:38px" aria-hidden="true">虾</span>
+      <img class="hud__icon" src="../svg/icons/shrimp.svg" alt="">
       <span class="hud__count" data-copy="home.food">128</span>
     </div>
-    <button class="hud__btn" aria-label="设置" data-copy-aria="ui.setting"></button>
+    <button class="hud__btn" aria-label="设置" data-copy-aria="ui.setting"><img src="../svg/icons/settings.svg" alt=""></button>
   </header>
 
   <main class="scene">
-    <div class="scene__layer" data-layer="sky">天空层 · g-sky</div>
-    <div class="scene__layer" data-layer="far">远景层 · g-far</div>
-    <div class="scene__layer" data-layer="near">近景滩涂 · g-near</div>
+    <!-- 背景：AI 生成的一整张插画，想换站就换 src（scenes/01|02|03-*.jpg） -->
+    <img class="scene__art" src="../scenes/01-chukotka.jpg" alt="楚科奇苔原">
 
-    <div class="scene__actor ph" data-quill="idle" style="border-radius:50%">小勺<br>idle</div>
+    <!-- 角色：SVG，部件可改；换动作只改 src -->
+    <div class="scene__actor" data-quill="idle">
+      <img src="../svg/quill-master.svg" alt="小勺">
+    </div>
 
-    <div class="bubble" style="left:24px;top:88px" data-food="shrimp">虾</div>
-    <div class="bubble" style="right:26px;top:150px" data-food="clam">贝</div>
-    <div class="bubble" style="right:64px;bottom:120px" data-food="shrimp">虾</div>
+    <!-- 食物浮泡：位置由引擎注入，这里只给样式基准 -->
+    <div class="bubble bub-a" data-food="shrimp">
+      <img src="../svg/icons/shrimp.svg" alt="虾">
+    </div>
+    <div class="bubble bub-b" data-food="clam">
+      <img src="../svg/icons/clam.svg" alt="贝">
+    </div>
+    <div class="bubble bub-c" data-food="worm">
+      <img src="../svg/icons/worm.svg" alt="沙蚕">
+    </div>
 
     <div class="scene__hint" data-copy="home.tip">点击滩涂收菜</div>
   </main>
 
   <nav class="nav">
     <a class="nav__item" href="02-map.html" data-go="map">
-      <span class="nav__icon" aria-hidden="true"></span>
+      <img class="nav__icon" src="../svg/icons/depart.svg" alt="">
       <span data-copy="nav.depart">出发</span>
     </a>
     <a class="nav__item" href="05-atlas.html" data-go="birding">
-      <span class="nav__icon" aria-hidden="true"></span>
+      <img class="nav__icon" src="../svg/icons/birding.svg" alt="">
       <span data-copy="nav.birding">观鸟</span>
     </a>
     <a class="nav__item" href="04-quiz.html" data-go="quiz">
-      <span class="nav__icon" aria-hidden="true"></span>
+      <img class="nav__icon" src="../svg/icons/quiz.svg" alt="">
       <span data-copy="nav.quiz">小课堂</span>
     </a>
     <a class="nav__item" href="03-cabin.html" data-go="cabin">
-      <span class="nav__icon" aria-hidden="true"></span>
+      <img class="nav__icon" src="../svg/icons/cabin.svg" alt="">
       <span data-copy="nav.cabin">小屋</span>
     </a>
   </nav>

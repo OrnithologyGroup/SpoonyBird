@@ -5,7 +5,7 @@
   改这一个图标不影响其它图标
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
-     fill="none" stroke="var(--line,#2B2B2B)" stroke-width="2"
+     fill="none" stroke="var(--line,#2A2622)" stroke-width="2"
      stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="postcard">
   <rect x="3.4" y="6" width="17.2" height="12" rx="1.8"/>
   <path d="M14.6 8.6h3.6v3.2h-3.6z"/>

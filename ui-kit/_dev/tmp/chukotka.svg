@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  chukotka.svg · 第一站 楚科奇苔原 · v5
+  ============================================================
+  构图照抄 UI提案/05 的比例（这是它好看的真正原因）：
+    天空 0-38% ／ 雪山 30-46% ／ 海带 44-52% ／ 暖色地面 50-80% ／ 前景水 80-100%
+  地面以暖沙色为主、绿苔为斑，整体偏暖，避免上一版的大绿块。
+  层级：g-sky g-far g-mid g-near g-fore，每个道具带 data-prop
+  viewBox 390x700
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 700" width="390" height="700"
+     preserveAspectRatio="xMidYMid slice" role="img" aria-label="楚科奇苔原">
+  <title>楚科奇苔原</title>
+
+  <defs>
+    <linearGradient id="ck-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#8FD3EE"/>
+      <stop offset=".6"  stop-color="#C6EAF6"/>
+      <stop offset="1"   stop-color="#FFEDC9"/>
+    </linearGradient>
+    <linearGradient id="ck-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7FDCE3"/>
+      <stop offset="1" stop-color="#43BFCE"/>
+    </linearGradient>
+  </defs>
+
+  <g id="g-sky" data-layer="sky">
+    <rect x="0" y="0" width="390" height="700" fill="url(#ck-sky)"/>
+
+    <g data-prop="sun">
+      <circle cx="84" cy="92" r="50" fill="#FFF3C8" opacity=".45"/>
+      <circle cx="84" cy="92" r="38" fill="#FFEFB0" opacity=".5"/>
+      <circle cx="84" cy="92" r="23" fill="var(--sun, #FFD84D)"/>
+    </g>
+
+    <g data-prop="cloud-a" fill="#FFFFFF" opacity=".95">
+      <ellipse cx="268" cy="112" rx="52" ry="18"/>
+      <ellipse cx="238" cy="105" rx="24" ry="14"/>
+      <ellipse cx="298" cy="107" rx="22" ry="12"/>
+      <ellipse cx="256" cy="99" rx="16" ry="11"/>
+    </g>
+    <g data-prop="cloud-b" fill="#FFFFFF" opacity=".8">
+      <ellipse cx="72" cy="196" rx="40" ry="12"/>
+      <ellipse cx="50" cy="190" rx="18" ry="9"/>
+    </g>
+    <g data-prop="cloud-c" fill="#FFFFFF" opacity=".6">
+      <ellipse cx="340" cy="188" rx="34" ry="10"/>
+    </g>
+  </g>
+
+  <g id="g-far" data-layer="far">
+    <!-- 远脊：一条淡蓝起伏线 -->
+    <path d="M-20,332 L40,268 C52,254 70,256 82,270
+             L128,326 L206,252 C218,238 236,240 248,254
+             L312,330 L410,330 L410,360 L-20,360 Z"
+          fill="var(--sc-hill-far, #C9DEEA)"/>
+
+    <!-- 主峰：偏右、稍小，雪帽带手绘缺口 -->
+    <path d="M196,352 L276,196 C282,184 296,184 302,196 L382,352 Z"
+          fill="var(--sc-hill, #A2C2D6)"/>
+    <path d="M276,196 C282,184 296,184 302,196
+             L318,228 C309,222 304,236 294,229
+             C285,241 278,224 268,234
+             C261,241 257,232 253,226 Z"
+          fill="#FFFFFF"/>
+    <path d="M276,196 L296,228 C289,222 285,234 279,226 L276,196 Z"
+          fill="#EEF6FA"/>
+
+    <!-- 左近丘 -->
+    <path d="M-20,352 C26,318 74,322 122,352 L122,372 L-20,372 Z"
+          fill="var(--sc-hill-near, #86AAC2)" opacity=".5"/>
+  </g>
+
+  <g id="g-mid" data-layer="mid">
+    <path d="M0,332 C48,326 86,336 132,331 C178,326 208,336 254,331
+             C302,326 338,336 390,330 L390,372
+             C338,378 302,368 254,373 C208,378 178,368 132,373
+             C86,378 48,368 0,374 Z"
+          fill="url(#ck-sea)"/>
+    <g data-prop="ripple" stroke="#FFFFFF" stroke-width="3" fill="none"
+       opacity=".4" stroke-linecap="round">
+      <path d="M34,352 q12,-5 24,0"/>
+      <path d="M140,360 q13,-5 26,0"/>
+      <path d="M244,350 q12,-5 24,0"/>
+      <path d="M320,362 q11,-4 22,0"/>
+    </g>
+  </g>
+
+  <g id="g-near" data-layer="near">
+    <!-- 暖沙 + 苔原地：上缘手绘曲线 -->
+    <path d="M0,364 C42,356 76,372 118,365 C162,358 190,372 234,366
+             C276,360 310,372 350,366 C368,363 380,366 390,364
+             L390,700 L0,700 Z"
+          fill="var(--sc-sand, #F2DCAE)"/>
+    <!-- 岸线亮边 -->
+    <path d="M0,364 C42,356 76,372 118,365 C162,358 190,372 234,366
+             C276,360 310,372 350,366 C368,363 380,366 390,364
+             L390,382 C380,384 368,380 350,383 C310,388 276,376 234,382
+             C190,388 162,374 118,381 C76,388 42,372 0,380 Z"
+          fill="#FFF0D2" opacity=".85"/>
+
+    <!-- 苔原绿斑：只在沙地上打绿，不整块刷绿 -->
+    <g data-prop="moss-patches">
+      <ellipse cx="96"  cy="452" rx="94" ry="34" fill="#A8C46B" opacity=".55"/>
+      <ellipse cx="286" cy="500" rx="88" ry="30" fill="#A8C46B" opacity=".45"/>
+      <ellipse cx="176" cy="574" rx="104" ry="34" fill="#B7CE7C" opacity=".5"/>
+      <ellipse cx="48"  cy="636" rx="74" ry="26" fill="#A8C46B" opacity=".4"/>
+      <ellipse cx="330" cy="648" rx="70" ry="26" fill="#B7CE7C" opacity=".42"/>
+    </g>
+
+    <!-- 水洼：苔原上的小水面，最像楚科奇 -->
+    <g data-prop="pool-a">
+      <path d="M126,428 C160,420 208,424 226,436 C242,447 226,460 196,462
+               C162,464 130,456 122,444 C118,436 120,431 126,428 Z"
+            fill="#6FD3DA" opacity=".9"/>
+      <path d="M132,432 C162,426 200,430 216,438"
+            stroke="#FFFFFF" stroke-width="3" fill="none" opacity=".5"
+            stroke-linecap="round"/>
+    </g>
+
+    <!-- 羊胡子草 -->
+    <g data-prop="cottongrass-a">
+      <g stroke="#7E9C4E" stroke-width="4.2" fill="none" stroke-linecap="round">
+        <path d="M74,536 C69,512 65,498 52,486"/>
+        <path d="M81,536 C81,510 81,494 79,480"/>
+        <path d="M88,536 C92,512 98,500 111,490"/>
+      </g>
+      <g fill="#FFFFFF">
+        <ellipse cx="50" cy="481" rx="6.6" ry="11" transform="rotate(-24 50 481)"/>
+        <ellipse cx="79" cy="474" rx="5.6" ry="12"/>
+        <ellipse cx="113" cy="485" rx="6.6" ry="11" transform="rotate(22 113 485)"/>
+      </g>
+    </g>
+    <g data-prop="cottongrass-b">
+      <g stroke="#7E9C4E" stroke-width="3.4" fill="none" stroke-linecap="round">
+        <path d="M312,614 C308,594 305,582 296,572"/>
+        <path d="M318,614 C318,592 318,580 316,570"/>
+      </g>
+      <g fill="#FFFFFF" opacity=".95">
+        <ellipse cx="295" cy="568" rx="5.6" ry="9.4" transform="rotate(-20 295 568)"/>
+        <ellipse cx="316" cy="564" rx="5" ry="10"/>
+      </g>
+    </g>
+    <g data-prop="cottongrass-c">
+      <g stroke="#7E9C4E" stroke-width="2.8" fill="none" stroke-linecap="round">
+        <path d="M196,486 C193,474 191,468 185,461"/>
+        <path d="M200,486 C200,472 201,466 200,459"/>
+      </g>
+      <g fill="#FFFFFF" opacity=".9">
+        <ellipse cx="184" cy="458" rx="4.6" ry="7.6" transform="rotate(-18 184 458)"/>
+        <ellipse cx="200" cy="455" rx="4.2" ry="8"/>
+      </g>
+    </g>
+
+    <!-- 草叶 -->
+    <g data-prop="grass" stroke="#7E9C4E" fill="none" stroke-linecap="round" opacity=".85">
+      <g stroke-width="3.2">
+        <path d="M146,540 C142,528 138,522 130,516"/>
+        <path d="M152,540 C152,526 153,520 156,512"/>
+        <path d="M158,540 C162,528 168,524 176,520"/>
+      </g>
+      <g stroke-width="3" opacity=".9">
+        <path d="M266,468 C262,458 259,453 253,448"/>
+        <path d="M271,468 C271,456 272,451 275,444"/>
+        <path d="M276,468 C280,458 285,454 292,451"/>
+      </g>
+      <g stroke-width="3" opacity=".8">
+        <path d="M40,596 C36,584 33,578 26,572"/>
+        <path d="M45,596 C45,582 46,576 49,568"/>
+        <path d="M50,596 C54,584 60,580 68,576"/>
+      </g>
+      <g stroke-width="2.8" opacity=".7">
+        <path d="M334,478 C331,470 329,466 324,462"/>
+        <path d="M338,478 C338,469 339,465 341,460"/>
+      </g>
+    </g>
+
+    <!-- 小黄花 -->
+    <g data-prop="flowers" fill="#FFD84D">
+      <circle cx="120" cy="486" r="3.4"/>
+      <circle cx="300" cy="592" r="3"/>
+      <circle cx="214" cy="546" r="2.8"/>
+      <circle cx="352" cy="466" r="3.2"/>
+      <circle cx="70"  cy="560" r="2.6"/>
+    </g>
+
+    <!-- 卵石 -->
+    <g data-prop="stones">
+      <ellipse cx="286" cy="536" rx="22" ry="11" fill="#DCCBB0"/>
+      <ellipse cx="284" cy="533" rx="16" ry="7" fill="#EFE3CB"/>
+      <ellipse cx="118" cy="606" rx="16" ry="8" fill="#D6C4A8"/>
+      <ellipse cx="234" cy="648" rx="18" ry="9" fill="#DCCBB0"/>
+      <ellipse cx="152" cy="470" rx="11" ry="6" fill="#D6C4A8" opacity=".9"/>
+      <ellipse cx="330" cy="418" rx="12" ry="6" fill="#D6C4A8" opacity=".8"/>
+    </g>
+  </g>
+
+  <g id="g-fore" data-layer="fore">
+    <path d="M0,650 C58,630 128,646 194,638 C258,630 328,644 390,632
+             L390,700 L0,700 Z"
+          fill="var(--water-deep, #3BAFC2)" opacity=".92"/>
+    <path d="M0,650 C58,630 128,646 194,638 C258,630 328,644 390,632
+             L390,656 L0,670 Z"
+          fill="#8FE0E6" opacity=".7"/>
+    <g data-prop="shore-stone">
+      <ellipse cx="316" cy="684" rx="44" ry="13" fill="#4E7A72" opacity=".28"/>
+      <ellipse cx="316" cy="680" rx="30" ry="8" fill="#5E8C80" opacity=".32"/>
+    </g>
+  </g>
+</svg>

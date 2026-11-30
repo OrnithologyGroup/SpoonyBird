@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  quill-eat.svg · 进食 · v3
+  ============================================================
+  母版整体 rotate(16) 前倾，喙插进沙面，前方一枚贝壳 + 三条沙点。
+  部件 id 与母版一致；沙堆与贝壳在 g-ground，可整组删改。
+  viewBox 200x200
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"
+     role="img" aria-label="小勺进食">
+  <title>小勺 · 进食</title>
+  <defs>
+    <clipPath id="eat-body">
+      <path d="M100,30 C124,30 136,46 136,70 C136,80 134,88 131,94
+               C146,102 158,118 158,140 C158,166 133,184 100,184
+               C67,184 42,166 42,140 C42,118 54,102 69,94
+               C66,88 64,80 64,70 C64,46 76,30 100,30 Z"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .ink   { stroke: var(--line, #2A2622); stroke-width: 2.6;
+             stroke-linejoin: round; stroke-linecap: round; }
+    .paper { fill: var(--bird-body, #FDF6E6); }
+    .dark  { fill: var(--line, #2A2622); }
+    .rust  { fill: var(--accent, #D2553E); }
+    .blush { fill: var(--cheek, #F2A79B); }
+  </style>
+
+  <g id="g-ground" data-part="ground">
+    <ellipse cx="100" cy="188" rx="44" ry="6" fill="#2A2622" opacity=".14"/>
+    <!-- 沙堆 -->
+    <path d="M120,176 C136,172 154,176 168,184 C152,190 132,190 116,188 Z"
+          fill="#F0DCB0"/>
+    <path d="M120,176 C136,172 154,176 168,184 C160,186 148,186 138,184 Z"
+          fill="#FFF1CE"/>
+    <!-- 沙点飞溅 -->
+    <g fill="#E3CB98">
+      <circle cx="150" cy="166" r="3.4"/>
+      <circle cx="162" cy="158" r="2.6"/>
+      <circle cx="172" cy="168" r="2.2"/>
+    </g>
+    <!-- 贝壳：这一站的「菜」 -->
+    <g data-prop="clam">
+      <path d="M182,176 C186,164 198,164 200,174 C200,180 190,182 182,176 Z"
+            fill="#F6E3D4" stroke="#2A2622" stroke-width="2"/>
+    </g>
+  </g>
+
+  <g transform="rotate(16 100 150) translate(6 12)">
+    <g id="g-leg" data-part="leg">
+      <g class="ink" fill="none" stroke-width="4">
+        <path d="M89,182 L88,193"/>
+        <path d="M111,182 L112,193"/>
+        <path d="M83,194 L88,194 L93,194"/>
+        <path d="M107,194 L112,194 L117,194"/>
+      </g>
+    </g>
+
+    <g id="g-body" data-part="body">
+      <path d="M100,30 C124,30 136,46 136,70 C136,80 134,88 131,94
+               C146,102 158,118 158,140 C158,166 133,184 100,184
+               C67,184 42,166 42,140 C42,118 54,102 69,94
+               C66,88 64,80 64,70 C64,46 76,30 100,30 Z"
+            class="paper ink"/>
+      <g clip-path="url(#eat-body)">
+        <ellipse cx="78" cy="150" rx="26" ry="17" fill="#FFFFFF" opacity=".55"/>
+        <path d="M140,112 C152,124 158,142 152,158 L172,158 L172,104 Z"
+              fill="var(--bird-shade,#F3E4C4)" opacity=".5"/>
+      </g>
+    </g>
+
+    <g id="g-cap" data-part="cap">
+      <g clip-path="url(#eat-body)">
+        <rect x="36" y="20" width="128" height="52" class="rust"/>
+        <path d="M36,70 C44,62 52,74 60,66 C68,58 76,72 86,64
+                 C96,56 104,72 113,64 C122,56 130,72 138,66
+                 C146,60 154,72 164,68"
+              fill="none" stroke="var(--line, #2A2622)" stroke-width="2.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <g id="g-cheek" data-part="cheek">
+      <ellipse cx="69" cy="94" rx="8.6" ry="5.6" class="blush"/>
+      <ellipse cx="131" cy="94" rx="8.6" ry="5.6" class="blush"/>
+    </g>
+
+    <!-- 眼：低头时压成半圆，读作「专心吃」 -->
+    <g id="g-eye" data-part="eye">
+      <path d="M76,80 C79,75 84,75 87,80" fill="none"
+            stroke="var(--line,#2A2622)" stroke-width="3.6"
+            stroke-linecap="round"/>
+      <path d="M113,80 C116,75 121,75 124,80" fill="none"
+            stroke="var(--line,#2A2622)" stroke-width="3.6"
+            stroke-linecap="round"/>
+    </g>
+
+    <!-- 喙：指向右下，插进食点 -->
+    <g id="g-bill" data-part="bill">
+      <path d="M94,78 C96,92 100,102 106,110
+               C112,112 118,116 122,122
+               C128,128 132,134 130,138
+               C128,142 120,142 114,138
+               C108,134 104,128 102,122
+               C94,116 88,108 86,98
+               C85,90 88,82 94,78 Z"
+            class="dark ink"/>
+      <ellipse cx="98" cy="88" rx="1.5" ry="2" fill="#6B655C" opacity=".9"/>
+      <ellipse cx="105" cy="92" rx="1.5" ry="2" fill="#6B655C" opacity=".9"/>
+    </g>
+  </g>
+</svg>

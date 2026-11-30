@@ -5,7 +5,7 @@
   改这一个图标不影响其它图标
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
-     fill="none" stroke="var(--line,#2B2B2B)" stroke-width="2"
+     fill="none" stroke="var(--line,#2A2622)" stroke-width="2"
      stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="quiz">
   <path d="M12 7.4C10.2 5.9 7.6 5.4 4 5.8v11.4c3.6-.4 6.2.1 8 1.6"/>
   <path d="M12 7.4c1.8-1.5 4.4-2 8-1.6v11.4c-3.6-.4-6.2.1-8 1.6"/>

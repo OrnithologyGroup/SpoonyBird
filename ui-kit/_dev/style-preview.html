@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>提案风格 · 主页样张</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../screens/_shell.css">
+<style>
+  /* 仅样张页用：把五个气泡按提案 05 的布局摆开 */
+  .b1 { left: 26px;  top: 74px;  }
+  .b2 { right: 30px; top: 40px;  }
+  .b3 { right: 22px; bottom: 150px; }
+</style>
+</head>
+<body>
+<div class="phone" data-screen="home" data-station="1">
+
+  <header class="hud">
+    <div class="hud__food">
+      <img src="../svg/icons/shrimp.svg" alt="">
+      <span class="hud__count">128</span>
+    </div>
+    <button class="hud__btn" aria-label="设置">
+      <img src="../svg/icons/settings.svg" alt="">
+    </button>
+  </header>
+
+  <main class="scene">
+    <img class="scene__art" src="../svg/scenes/chukotka.svg" alt="楚科奇苔原">
+
+    <div class="bubble b1"><img src="../svg/icons/shrimp.svg" alt="小虾"></div>
+    <div class="bubble b2"><img src="../svg/icons/clam.svg" alt="小贝"></div>
+    <div class="bubble b3"><img src="../svg/icons/shrimp.svg" alt="小虾"></div>
+
+    <div class="scene__actor"><img src="../svg/quill-master.svg" alt="小勺"></div>
+  </main>
+
+  <nav class="nav">
+    <a class="nav__item" href="#" aria-current="true">
+      <img src="../svg/icons/depart.svg" alt=""><span>出发</span>
+    </a>
+    <a class="nav__item" href="#">
+      <img src="../svg/icons/birding.svg" alt=""><span>观鸟</span>
+    </a>
+    <a class="nav__item" href="#">
+      <img src="../svg/icons/quiz.svg" alt=""><span>小课堂</span>
+    </a>
+    <a class="nav__item" href="#">
+      <img src="../svg/icons/cabin.svg" alt=""><span>小屋</span>
+    </a>
+  </nav>
+</div>
+</body>
+</html>

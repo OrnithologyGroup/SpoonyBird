@@ -6,13 +6,14 @@
    ============================================================ */
 
 :root {
-  /* ---------- 1. 主色板（6 个封顶，禁止新增） ---------- */
-  --c-sand:      #F2D7A8; /* 滩涂沙 */
-  --c-sand-deep: #E0B77F; /* 深滩 / 阴影沙 */
-  --c-sea:       #5EC5C0; /* 海水 */
-  --c-ink:       #2B2B2B; /* 墨描边 / 正文 */
-  --c-paper:     #FFF7E8; /* 米白底 */
-  --c-quill:     #C4553B; /* 小勺锈红 */
+  /* ---------- 1. 主色板（6 个封顶，禁止新增） ----------
+     v0.5 转向提案风格：饱和、平涂、粗描边。整体比 v0.4 提亮约一档、加饱和约 15%。 */
+  --c-sand:      #F6DCA6; /* 滩涂沙 */
+  --c-sand-deep: #E8C078; /* 深滩 / 阴影沙 */
+  --c-sea:       #57C8D6; /* 海水 */
+  --c-ink:       #2A2622; /* 墨描边 / 正文（略偏暖，避免死黑） */
+  --c-paper:     #FFF7E4; /* 奶油底 */
+  --c-quill:     #D2553E; /* 小勺锈红 */
 
   /* ---------- 2. 站点 accent（只用于场景氛围与小面积强调） ---------- */
   --st-1: #DCEBF2; /* ① 楚科奇   冷灰蓝 */
@@ -23,19 +24,19 @@
   --st-6: #D98E6A; /* ⑥ 莫塔马湾 暖褐 */
 
   /* ---------- 2b. 场景辅助色（只允许 svg/scenes/*.svg 使用，禁止进 UI） ---------- */
-  --sc-sky-top:    #8FC2DC;
-  --sc-sky-mid:    #C6E2EA;
-  --sc-sky-bottom: #F3EEDF;
-  --sc-sky-horizon:#F8E9CE;
-  --sc-tundra:     #A8B98C; /* 苔原地面 */
-  --sc-tundra-light:#BFCB99;/* 苔原受光 */
-  --sc-tundra-deep:#8C9C74; /* 苔原阴影 */
-  --sc-hill:       #A2BCC8; /* 中景山脊 */
-  --sc-hill-far:   #C2D6E1; /* 远景山脊（最淡） */
-  --sc-hill-near:  #82A0AC; /* 近岸丘陵（最沉） */
-  --sc-hill-shade: #93AAB4; /* 山体背阴面 */
-  --sc-shore:      #CDBE99; /* 湿泥岸 */
-  --sc-shore-deep: #B9A87F;
+  --sc-sky-top:    #7FCBE8;
+  --sc-sky-mid:    #BFE8F5;
+  --sc-sky-bottom: #FFF3D6;
+  --sc-sky-horizon:#FFE8B8;
+  --sc-tundra:     #8FCC6E; /* 苔原地面 */
+  --sc-tundra-light:#A9DC86;/* 苔原受光 */
+  --sc-tundra-deep:#6FAA50; /* 苔原阴影 */
+  --sc-hill:       #9FC0D4; /* 中景山脊 */
+  --sc-hill-far:   #C9DEEA; /* 远景山脊（最淡） */
+  --sc-hill-near:  #7FA3BC; /* 近岸丘陵（最沉） */
+  --sc-hill-shade: #86A7BE; /* 山体背阴面 */
+  --sc-shore:      #E8CE9E; /* 湿泥岸 */
+  --sc-shore-deep: #D2B47F;
 
   /* ---------- 2b-② 鸭绿江口专属场景色（scenes/yalu.svg） ---------- */
   --sc2-sky-top:   #9FBFD4;
@@ -171,9 +172,17 @@
   --r-lg:   24px;
   --r-pill: 999px;
 
-  /* ---------- 8. 描边 ---------- */
-  --stroke:      3px;
-  --stroke-thin: 2px;
+  /* ---------- 8. 描边（v0.5 加粗：提案风格靠粗描边撑住） ---------- */
+  --stroke:       3px;   /* UI 常规描边 */
+  --stroke-bold:  5px;   /* 卡片 / 按钮 / 气泡主描边 */
+  --stroke-thin:  2px;   /* 分隔线、次要线 */
+  --stroke-char:  5;     /* SVG 角色，viewBox 200 下使用 */
+  --stroke-scene: 3.6;   /* SVG 场景，viewBox 390 下使用 */
+  --stroke-icon:  2.6;   /* SVG 图标，viewBox 24 下使用 */
+
+  /* 贴纸式硬投影：提案风格不用柔和阴影，用实心偏移 */
+  --shadow-sticker: 0 4px 0 var(--c-ink);
+  --shadow-soft:    0 6px 0 rgba(42, 38, 34, 0.12);
 
   /* ---------- 9. 布局 ---------- */
   --w-canvas: 390px;

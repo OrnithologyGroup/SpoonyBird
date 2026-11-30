@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  tiaozini.svg · 第二站 条子泥 · v3
+  ============================================================
+  与 chukotka 同一骨架，只换色板与道具：
+  大晴天、极低的地平线、一望无际的沙洲、放射状潮沟、贝壳与小蟹、稀疏盐蒿。
+  三站里唯一「天占比最大、地最平」的一站，用来做开阔感。
+  viewBox 390x700
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 700" width="390" height="700"
+     preserveAspectRatio="xMidYMid slice" role="img" aria-label="条子泥沙洲">
+  <title>条子泥沙洲</title>
+
+  <defs>
+    <linearGradient id="tz-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#6FC4EA"/>
+      <stop offset=".55" stop-color="#A9DEF2"/>
+      <stop offset="1"   stop-color="#FFEFC8"/>
+    </linearGradient>
+    <linearGradient id="tz-sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E3B8"/>
+      <stop offset="1" stop-color="#EAD2A0"/>
+    </linearGradient>
+  </defs>
+
+  <g id="g-sky" data-layer="sky">
+    <rect x="0" y="0" width="390" height="700" fill="url(#tz-sky)"/>
+
+    <g data-prop="sun">
+      <circle cx="288" cy="86" r="48" fill="#FFF6CE" opacity=".45"/>
+      <circle cx="288" cy="86" r="30" fill="#FFEFB0" opacity=".55"/>
+      <circle cx="288" cy="86" r="19" fill="#FFDC63"/>
+    </g>
+
+    <g data-prop="cloud-a" fill="#FFFFFF" opacity=".95">
+      <ellipse cx="86" cy="120" rx="58" ry="18"/>
+      <ellipse cx="54" cy="113" rx="24" ry="14"/>
+      <ellipse cx="118" cy="114" rx="22" ry="12"/>
+      <ellipse cx="86" cy="106" rx="16" ry="11"/>
+    </g>
+    <g data-prop="cloud-b" fill="#FFFFFF" opacity=".8">
+      <ellipse cx="242" cy="182" rx="46" ry="13"/>
+      <ellipse cx="220" cy="176" rx="19" ry="9"/>
+    </g>
+    <g data-prop="cloud-c" fill="#FFFFFF" opacity=".62">
+      <ellipse cx="344" cy="232" rx="34" ry="10"/>
+    </g>
+
+    <!-- 远处鸟群：条子泥是鸻鹬类的加油站 -->
+    <g data-prop="flock" stroke="#7C7A72" stroke-width="2.2" fill="none"
+       stroke-linecap="round" opacity=".5">
+      <path d="M150,196 q6,-5 12,0 q6,-5 12,0"/>
+      <path d="M186,180 q5,-4 10,0 q5,-4 10,0"/>
+      <path d="M132,218 q5,-4 10,0 q5,-4 10,0"/>
+      <path d="M212,208 q4,-3 8,0 q4,-3 8,0"/>
+    </g>
+  </g>
+
+  <g id="g-far" data-layer="far">
+    <!-- 极低的地平线：一条浅蓝色海带 -->
+    <path d="M0,300 C52,296 92,302 140,299 C190,296 222,302 272,299
+             C318,296 356,301 390,298 L390,318
+             C356,321 318,316 272,319 C222,322 190,316 140,319
+             C92,322 52,316 0,319 Z"
+          fill="#7FD3DE"/>
+    <!-- 更远的沙洲影子 -->
+    <path d="M-20,296 C40,288 90,294 140,291 C192,288 226,294 276,291
+             C320,288 358,293 410,290 L410,300 L-20,300 Z"
+          fill="#D8D6C0" opacity=".8"/>
+  </g>
+
+  <g id="g-mid" data-layer="mid">
+    <!-- 潮间带：从海到沙的过渡，浅色一条 -->
+    <path d="M0,316 C52,312 92,320 140,316 C190,312 222,320 272,316
+             C318,312 356,318 390,315 L390,344
+             C356,348 318,341 272,345 C222,349 190,341 140,345
+             C92,349 52,342 0,346 Z"
+          fill="#BFE2E4" opacity=".85"/>
+  </g>
+
+  <g id="g-near" data-layer="near">
+    <!-- 大沙洲 -->
+    <path d="M0,338 C44,330 78,346 120,339 C164,332 192,346 236,340
+             C278,334 312,346 352,340 C370,337 382,340 390,338
+             L390,700 L0,700 Z"
+          fill="url(#tz-sand)"/>
+    <path d="M0,338 C44,330 78,346 120,339 C164,332 192,346 236,340
+             C278,334 312,346 352,340 C370,337 382,340 390,338
+             L390,356 C382,358 370,354 352,357 C312,362 278,350 236,356
+             C192,362 164,348 120,355 C78,362 44,346 0,354 Z"
+          fill="#FFF3D4" opacity=".9"/>
+
+    <!-- 放射状潮沟：条子泥最标志的纹理，从远处向画面下方张开 -->
+    <g data-prop="creeks" fill="none" stroke="#C9DDE0" stroke-linecap="round">
+      <g stroke-width="8" opacity=".75">
+        <path d="M196,352 C192,400 176,440 148,476"/>
+        <path d="M196,352 C202,404 224,446 258,486"/>
+        <path d="M196,352 C190,412 158,468 112,520"/>
+      </g>
+      <g stroke-width="5" opacity=".6">
+        <path d="M196,352 C206,414 240,470 292,524"/>
+        <path d="M196,352 C184,424 140,486 74,548"/>
+        <path d="M196,352 C210,428 254,492 320,560"/>
+      </g>
+      <g stroke-width="3.2" opacity=".45">
+        <path d="M148,476 C132,502 110,524 82,544"/>
+        <path d="M258,486 C276,512 300,534 332,554"/>
+        <path d="M112,520 C98,548 78,570 52,588"/>
+      </g>
+    </g>
+
+    <!-- 沙面细纹 -->
+    <g data-prop="sand-lines" stroke="#DFC594" stroke-width="3" fill="none"
+       stroke-linecap="round" opacity=".8">
+      <path d="M28,392 q16,-4 32,-1"/>
+      <path d="M300,404 q15,-4 30,0"/>
+      <path d="M60,470 q15,-4 30,-1"/>
+      <path d="M268,452 q14,-4 28,-1"/>
+      <path d="M148,600 q15,-4 30,0"/>
+      <path d="M322,624 q14,-4 28,-1"/>
+    </g>
+
+    <!-- 盐蒿：低矮、带红尖，苏北滩涂的标志 -->
+    <g data-prop="salt-marsh">
+      <g stroke="#8FA35A" stroke-width="3.2" fill="none" stroke-linecap="round">
+        <path d="M66,470 C62,458 59,452 52,446"/>
+        <path d="M72,470 C72,456 73,450 76,442"/>
+        <path d="M78,470 C82,458 88,454 96,450"/>
+      </g>
+      <g fill="#C4715A" opacity=".85">
+        <ellipse cx="51" cy="444" rx="3.4" ry="6" transform="rotate(-16 51 444)"/>
+        <ellipse cx="76" cy="439" rx="3" ry="6.4"/>
+        <ellipse cx="97" cy="448" rx="3.4" ry="6" transform="rotate(16 97 448)"/>
+      </g>
+    </g>
+    <g data-prop="grass-b" stroke="#8FA35A" stroke-width="3" fill="none"
+       stroke-linecap="round" opacity=".85">
+      <path d="M296,500 C292,490 289,485 283,480"/>
+      <path d="M301,500 C301,488 302,483 305,476"/>
+      <path d="M306,500 C310,490 315,486 322,483"/>
+      <path d="M196,644 C192,634 189,629 183,624"/>
+      <path d="M201,644 C201,632 202,627 205,620"/>
+    </g>
+
+    <!-- 贝壳、招潮蟹、小孔 -->
+    <g data-prop="shells">
+      <ellipse cx="118" cy="516" rx="14" ry="8" fill="#F6EBD3"/>
+      <ellipse cx="118" cy="513" rx="9" ry="4.4" fill="#FFFBF0"/>
+      <g stroke="#DDC9A6" stroke-width="1.4" fill="none">
+        <path d="M110,514 C114,510 122,510 126,514"/>
+      </g>
+      <ellipse cx="272" cy="576" rx="11" ry="6.4" fill="#F1E2C6"/>
+      <ellipse cx="272" cy="574" rx="7" ry="3.6" fill="#FFFBF0"/>
+    </g>
+    <g data-prop="crab">
+      <ellipse cx="214" cy="536" rx="9" ry="6.4" fill="#D2593E"/>
+      <g stroke="#D2593E" stroke-width="2.4" fill="none" stroke-linecap="round">
+        <path d="M206,532 C202,528 200,524 201,520"/>
+        <path d="M222,532 C226,528 228,524 227,520"/>
+        <path d="M209,542 C205,546 201,548 197,548"/>
+        <path d="M219,542 C223,546 227,548 231,548"/>
+      </g>
+      <circle cx="211" cy="533" r="1.4" fill="#2A2622"/>
+      <circle cx="217" cy="533" r="1.4" fill="#2A2622"/>
+    </g>
+    <g data-prop="holes" fill="#C0A87C" opacity=".6">
+      <circle cx="86" cy="580" r="3.6"/>
+      <circle cx="104" cy="588" r="2.8"/>
+      <circle cx="240" cy="620" r="3.2"/>
+    </g>
+  </g>
+
+  <g id="g-fore" data-layer="fore">
+    <path d="M0,660 C58,642 128,656 194,648 C258,640 328,654 390,642
+             L390,700 L0,700 Z"
+          fill="#8ED0DA" opacity=".88"/>
+    <path d="M0,660 C58,642 128,656 194,648 C258,640 328,654 390,642
+             L390,668 L0,680 Z"
+          fill="#CFF0F4" opacity=".65"/>
+  </g>
+</svg>
