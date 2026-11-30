@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  quill-eat.svg · 吃食姿态 v2（由 quill-master.svg 派生）
+  派生授权：整体 transform rotate(32)、g-bill 旋转 60、g-leg 位移。轮廓与比例锁未改。
+  食物按设计文档为小虾 / 小贝 / 沙蚕，不使用螃蟹。
+  g-food 与 g-mud 为独立道具组，可整组替换或删掉。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="小勺 吃食">
+  <title>小勺 · eat v2</title>
+
+  <defs>
+    <linearGradient id="qe-body" x1="0.25" y1="0" x2="0.8" y2="1">
+      <stop offset="0"    style="stop-color:var(--bird-light,#FFFDF7)"/>
+      <stop offset="0.55" style="stop-color:var(--surface,#FFF7E8)"/>
+      <stop offset="1"    style="stop-color:var(--bird-shade,#EFE0C6)"/>
+    </linearGradient>
+    <linearGradient id="qe-cap" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0" style="stop-color:var(--accent-deep,#A8412C)"/>
+      <stop offset="1" style="stop-color:var(--accent,#C4553B)"/>
+    </linearGradient>
+    <linearGradient id="qe-wing" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" style="stop-color:var(--wing-light,#F0E3C9)"/>
+      <stop offset="1" style="stop-color:var(--wing-deep,#D9C4A0)"/>
+    </linearGradient>
+    <linearGradient id="qe-bill" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" style="stop-color:var(--bill-light,#4A4640)"/>
+      <stop offset="1" style="stop-color:var(--line,#2B2B2B)"/>
+    </linearGradient>
+    <linearGradient id="qe-mud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--mud-light,#E4D3AC)"/>
+      <stop offset="1" style="stop-color:var(--mud,#CDB88C)"/>
+    </linearGradient>
+    <clipPath id="qe-clip-body">
+      <path d="M100,55 C118,55 131,68 131,86 C131,94 129,100 126,105
+               C137,111 145,122 145,136 C145,158 125,176 100,176
+               C75,176 55,158 55,136 C55,122 63,111 74,105
+               C71,100 69,94 69,86 C69,68 82,55 100,55 Z"/>
+    </clipPath>
+    <clipPath id="qe-clip-head"><circle cx="100" cy="86" r="31"/></clipPath>
+    <clipPath id="qe-clip-mud"><ellipse cx="104" cy="182" rx="94" ry="19"/></clipPath>
+  </defs>
+
+  <style>
+    .ink     { stroke: var(--line,#2B2B2B); }
+    .sw      { stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .sw-thin { stroke-width: 1.6; fill: none; stroke-linecap: round; }
+    .soft-ink{ fill: var(--line,#2B2B2B); }
+    .blush   { fill: var(--accent-soft,rgba(196, 85, 59, 0.35)); }
+    .shade   { fill: var(--bird-shade,#EFE0C6); }
+  </style>
+
+  <!-- 滩涂：独立道具层 -->
+  <g id="g-mud" data-prop="mud">
+    <ellipse cx="104" cy="182" rx="94" ry="19" fill="url(#qe-mud)"/>
+    <g clip-path="url(#qe-clip-mud)">
+      <ellipse cx="60" cy="176" rx="40" ry="8" fill="#FFFFFF" opacity=".22"/>
+      <ellipse cx="150" cy="188" rx="46" ry="9" fill="var(--mud,#CDB88C)" opacity=".5"/>
+      <g fill="var(--mud,#CDB88C)" opacity=".55">
+        <circle cx="34" cy="186" r="2"/>
+        <circle cx="76" cy="192" r="1.6"/>
+        <circle cx="122" cy="176" r="1.8"/>
+        <circle cx="182" cy="184" r="2"/>
+        <circle cx="96" cy="188" r="1.4"/>
+      </g>
+    </g>
+    <!-- 喙插入处的涟漪与泥点 -->
+    <g data-prop="splash">
+      <ellipse cx="147" cy="172" rx="17" ry="6" fill="var(--mud,#CDB88C)" opacity=".8"/>
+      <ellipse cx="147" cy="171" rx="11" ry="3.6" fill="var(--mud-light,#E4D3AC)"/>
+      <g fill="var(--mud,#CDB88C)">
+        <circle cx="130" cy="163" r="2.4"/>
+        <circle cx="164" cy="160" r="2"/>
+        <circle cx="172" cy="167" r="1.6"/>
+        <circle cx="124" cy="170" r="1.5"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 食物：小虾 / 小贝 / 沙蚕 -->
+  <g id="g-food" data-prop="food">
+    <!-- 小虾 -->
+    <g transform="translate(46,178)">
+      <path d="M0,0 C6,-8 18,-9 24,-3 C28,1 26,7 20,8 C12,9 4,6 0,0 Z"
+            fill="var(--shrimp,#E8927C)" class="ink" stroke-width="2"/>
+      <g class="ink" stroke-width="1.4" fill="none" opacity=".55">
+        <path d="M7,-4 C8,0 8,4 7,7"/>
+        <path d="M13,-6 C14,-1 14,4 13,8"/>
+        <path d="M19,-5 C20,-1 20,3 19,7"/>
+      </g>
+      <path d="M24,-3 C29,-7 33,-8 35,-6" class="ink" stroke-width="1.6" fill="none"/>
+      <path d="M0,0 C-4,-3 -7,-3 -9,-1" class="ink" stroke-width="1.6" fill="none"/>
+      <circle cx="21" cy="-2" r="1.2" class="soft-ink"/>
+    </g>
+    <!-- 小贝 -->
+    <g transform="translate(118,191)">
+      <path d="M-11,4 C-11,-6 -5,-11 0,-11 C5,-11 11,-6 11,4 Z"
+            fill="var(--shell,#F6E3D0)" class="ink" stroke-width="2"/>
+      <g class="ink" stroke-width="1.2" fill="none" opacity=".45">
+        <path d="M0,-10 L0,4"/>
+        <path d="M-5,-8 L-6,4"/>
+        <path d="M5,-8 L6,4"/>
+      </g>
+    </g>
+    <!-- 沙蚕 -->
+    <g transform="translate(174,182)">
+      <path d="M-12,2 C-8,-4 -4,4 0,-2 C4,-8 8,0 12,-4"
+            stroke="var(--worm,#D98C6A)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <path d="M-12,2 C-8,-4 -4,4 0,-2 C4,-8 8,0 12,-4"
+            class="ink" stroke-width="1.2" fill="none" opacity=".35" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 地面投影 -->
+  <g id="g-shadow" data-part="shadow">
+    <ellipse cx="94" cy="184" rx="40" ry="8" class="soft-ink" opacity=".12"/>
+  </g>
+
+  <!-- 腿：不随身体倾斜，保持站立 -->
+  <g id="g-leg" data-part="leg">
+    <g class="ink" stroke-width="4.5" stroke-linecap="round" fill="none">
+      <path d="M80,164 C78,172 76,178 76,182"/>
+      <path d="M100,166 C100,174 100,179 100,183"/>
+    </g>
+    <g class="ink" stroke-width="3.2" stroke-linecap="round" fill="none">
+      <path d="M76,183 L69,186 M76,183 L76,187 M76,183 L83,186"/>
+      <path d="M100,184 L93,187 M100,184 L100,188 M100,184 L107,187"/>
+    </g>
+  </g>
+
+  <g transform="rotate(32 100 150)">
+    <g id="g-body" data-part="body">
+      <g id="g-tail" data-part="tail">
+        <path d="M64,134 C50,134 40,140 33,149 C43,153 56,151 65,145 Z"
+              fill="url(#qe-wing)" class="ink sw"/>
+        <g class="ink sw-thin" opacity=".4">
+          <path d="M62,138 C52,140 44,144 37,149"/>
+          <path d="M63,142 C54,145 47,148 41,151"/>
+        </g>
+      </g>
+      <path d="M100,55 C118,55 131,68 131,86 C131,94 129,100 126,105
+               C137,111 145,122 145,136 C145,158 125,176 100,176
+               C75,176 55,158 55,136 C55,122 63,111 74,105
+               C71,100 69,94 69,86 C69,68 82,55 100,55 Z"
+            fill="url(#qe-body)" class="ink sw"/>
+      <g clip-path="url(#qe-clip-body)">
+        <path d="M126,100 C142,112 150,132 146,152 C142,168 128,178 112,178 L150,178 L150,96 Z"
+              class="shade" opacity=".55"/>
+        <ellipse cx="92" cy="150" rx="30" ry="21" fill="#FFFFFF" opacity=".5"/>
+        <ellipse cx="100" cy="112" rx="26" ry="12" fill="#FFFFFF" opacity=".28"/>
+      </g>
+    </g>
+
+    <!-- 翅：觅食时微微抬起；置于面部之下，避免遮住下探的喙 -->
+    <g id="g-wing" data-part="wing">
+      <g data-wing="far">
+        <path d="M79,113 C67,116 60,126 62,137 C64,145 74,147 77,140
+                 C76,130 77,120 82,115 Z"
+              fill="url(#qe-wing)" class="ink sw"/>
+      </g>
+      <g data-wing="near">
+        <path d="M118,108 C133,110 143,121 143,134
+                 C143,143 135,148 129,143
+                 C131,131 127,118 116,111 Z"
+              fill="url(#qe-wing)" class="ink sw"/>
+        <path d="M132,131 C138,132 142,134 143,136 C143,143 135,148 129,143
+                 C130,138 131,134 132,131 Z" fill="var(--wing-deep,#D9C4A0)" opacity=".75"/>
+        <g class="ink sw-thin" opacity=".45">
+          <path d="M128,117 C135,124 139,131 139,140"/>
+          <path d="M124,123 C130,129 133,136 133,145"/>
+        </g>
+        <path d="M122,112 C129,116 135,122 138,128 C134,121 129,116 121,114 Z"
+              fill="#FFFFFF" opacity=".35"/>
+      </g>
+    </g>
+
+    <g id="g-head" data-part="head">
+      <g id="g-cap" data-part="cap">
+        <g clip-path="url(#qe-clip-head)">
+          <path d="M66,88 C67,50 133,50 134,88 C126,83 120,89 112,85
+                   C104,81 98,88 90,84 C82,80 74,89 66,88 Z" fill="url(#qe-cap)"/>
+          <ellipse cx="92" cy="62" rx="18" ry="8" fill="#FFFFFF" opacity=".16"/>
+          <g stroke="#FFFFFF" stroke-width="1.4" fill="none" opacity=".18" stroke-linecap="round">
+            <path d="M84,60 C86,68 86,76 84,82"/>
+            <path d="M100,57 C102,66 102,74 100,81"/>
+            <path d="M116,60 C118,68 118,75 116,82"/>
+          </g>
+        </g>
+      </g>
+      <g id="g-mask" data-part="mask">
+        <path d="M118,98 C123,96.4 128,96.4 131,98.4 C128,101.2 123,101.2 118,100 Z"
+              class="soft-ink" opacity=".7"/>
+      </g>
+      <g id="g-cheek" data-part="cheek">
+        <ellipse cx="82" cy="104" rx="7" ry="5.5" class="blush"/>
+        <ellipse cx="118" cy="105" rx="6" ry="4.5" class="blush" opacity=".7"/>
+      </g>
+      <!-- 眼：低头觅食，满足地眯起 -->
+      <g id="g-eye" data-part="eye">
+        <path d="M84,95 C87,90 93,90 96,95" class="ink" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M108,95 C110.5,90.6 115.5,90.6 118,95" class="ink" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- 喙：下探 60 度，勺端插进泥里 -->
+      <g id="g-bill" data-part="bill" transform="rotate(60 128 97)">
+        <path d="M128,94 C140,95 150,96.5 157,97.5
+                 C160,91.5 172,90.5 177,95.5 C181,100 178,108 169,110.5
+                 C162,112 157,108.5 157,103.5 C150,102.5 140,101.5 128,101 Z"
+              fill="url(#qe-bill)" class="ink sw"/>
+        <ellipse cx="168" cy="97.5" rx="6.5" ry="2.6" fill="#FFFFFF" opacity=".22"
+                 transform="rotate(-12 168 97.5)"/>
+        <path d="M136,97.4 L141,97.8" stroke="#FFFFFF" stroke-width="1.2" opacity=".25" stroke-linecap="round"/>
+      </g>
+    </g>
+
+  </g>
+</svg>

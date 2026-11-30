@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  quill-trapped.svg · 被困姿态 v2（由 quill-master.svg 派生）
+  派生授权：整体 transform、g-eye 表情、g-wing 收紧。轮廓与比例锁未改。
+  g-net 为独立道具组：网有垂坠弧度与投影，边缘径向淡出，可整组替换或删掉。
+  叙事：误入捕鸟网。点击后由 A 触发救助流程，B 只负责渲染与抛事件。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="小勺 被困">
+  <title>小勺 · trapped v2</title>
+
+  <defs>
+    <linearGradient id="qt-body" x1="0.25" y1="0" x2="0.8" y2="1">
+      <stop offset="0"    style="stop-color:var(--bird-light,#FFFDF7)"/>
+      <stop offset="0.55" style="stop-color:var(--surface,#FFF7E8)"/>
+      <stop offset="1"    style="stop-color:var(--bird-shade,#EFE0C6)"/>
+    </linearGradient>
+    <linearGradient id="qt-cap" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0" style="stop-color:var(--accent-deep,#A8412C)"/>
+      <stop offset="1" style="stop-color:var(--accent,#C4553B)"/>
+    </linearGradient>
+    <linearGradient id="qt-wing" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" style="stop-color:var(--wing-light,#F0E3C9)"/>
+      <stop offset="1" style="stop-color:var(--wing-deep,#D9C4A0)"/>
+    </linearGradient>
+    <linearGradient id="qt-bill" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" style="stop-color:var(--bill-light,#4A4640)"/>
+      <stop offset="1" style="stop-color:var(--line,#2B2B2B)"/>
+    </linearGradient>
+    <clipPath id="qt-clip-body">
+      <path d="M100,55 C118,55 131,68 131,86 C131,94 129,100 126,105
+               C137,111 145,122 145,136 C145,158 125,176 100,176
+               C75,176 55,158 55,136 C55,122 63,111 74,105
+               C71,100 69,94 69,86 C69,68 82,55 100,55 Z"/>
+    </clipPath>
+    <clipPath id="qt-clip-head"><circle cx="100" cy="86" r="31"/></clipPath>
+    <radialGradient id="qt-fade" cx="0.5" cy="0.52" r="0.6">
+      <stop offset="0.55" stop-color="#FFFFFF"/>
+      <stop offset="1"    stop-color="#000000"/>
+    </radialGradient>
+    <mask id="qt-netmask">
+      <rect x="26" y="30" width="150" height="164" fill="url(#qt-fade)"/>
+    </mask>
+    <!-- 网线：横向下垂、纵向微弓，模拟真实捕鸟网的张力 -->
+    <g id="qt-netlines" fill="none" stroke-linecap="round">
+      <path d="M30,48  C70,66  130,66  176,48"/>
+      <path d="M28,72  C70,92  130,92  178,72"/>
+      <path d="M28,96  C70,118 130,118 178,96"/>
+      <path d="M30,120 C70,142 130,142 176,120"/>
+      <path d="M32,144 C72,164 128,164 174,144"/>
+      <path d="M36,166 C74,184 126,184 170,166"/>
+      <path d="M40,36  C30,90  30,140  42,186"/>
+      <path d="M62,32  C52,90  52,142  62,190"/>
+      <path d="M84,30  C76,90  76,142  84,192"/>
+      <path d="M106,30 C102,90 102,142 106,192"/>
+      <path d="M128,32 C130,90 130,142 128,190"/>
+      <path d="M150,36 C158,90 158,140 148,186"/>
+      <path d="M170,44 C180,92 180,138 168,180"/>
+    </g>
+  </defs>
+
+  <style>
+    .ink     { stroke: var(--line,#2B2B2B); }
+    .sw      { stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .sw-thin { stroke-width: 1.6; fill: none; stroke-linecap: round; }
+    .soft-ink{ fill: var(--line,#2B2B2B); }
+    .blush   { fill: var(--accent-soft,rgba(196, 85, 59, 0.35)); }
+    .shade   { fill: var(--bird-shade,#EFE0C6); }
+  </style>
+
+  <g id="g-shadow" data-part="shadow">
+    <ellipse cx="100" cy="190" rx="48" ry="9" class="soft-ink" opacity=".12"/>
+  </g>
+
+  <g transform="rotate(-5 100 150)">
+    <g id="g-leg" data-part="leg">
+      <g class="ink" stroke-width="4.5" stroke-linecap="round" fill="none">
+        <path d="M90,168 L86,183"/>
+        <path d="M110,168 L115,183"/>
+      </g>
+      <g class="ink" stroke-width="3.4" stroke-linecap="round" fill="none">
+        <path d="M86,184 L78,187 M86,184 L86,188 M86,184 L93,187"/>
+        <path d="M115,184 L108,187 M115,184 L115,188 M115,184 L123,187"/>
+      </g>
+    </g>
+
+    <g id="g-body" data-part="body">
+      <g id="g-tail" data-part="tail">
+        <path d="M64,136 C50,138 41,145 35,154 C45,157 57,153 65,147 Z"
+              fill="url(#qt-wing)" class="ink sw"/>
+        <g class="ink sw-thin" opacity=".4">
+          <path d="M62,140 C53,143 46,147 39,153"/>
+        </g>
+      </g>
+      <path d="M100,55 C118,55 131,68 131,86 C131,94 129,100 126,105
+               C137,111 145,122 145,136 C145,158 125,176 100,176
+               C75,176 55,158 55,136 C55,122 63,111 74,105
+               C71,100 69,94 69,86 C69,68 82,55 100,55 Z"
+            fill="url(#qt-body)" class="ink sw"/>
+      <g clip-path="url(#qt-clip-body)">
+        <path d="M126,100 C142,112 150,132 146,152 C142,168 128,178 112,178 L150,178 L150,96 Z"
+              class="shade" opacity=".55"/>
+        <ellipse cx="92" cy="150" rx="30" ry="21" fill="#FFFFFF" opacity=".5"/>
+      </g>
+    </g>
+
+    <g id="g-head" data-part="head">
+      <g id="g-cap" data-part="cap">
+        <g clip-path="url(#qt-clip-head)">
+          <path d="M66,88 C67,50 133,50 134,88 C126,83 120,89 112,85
+                   C104,81 98,88 90,84 C82,80 74,89 66,88 Z" fill="url(#qt-cap)"/>
+          <ellipse cx="92" cy="62" rx="18" ry="8" fill="#FFFFFF" opacity=".16"/>
+          <g stroke="#FFFFFF" stroke-width="1.4" fill="none" opacity=".18" stroke-linecap="round">
+            <path d="M84,60 C86,68 86,76 84,82"/>
+            <path d="M100,57 C102,66 102,74 100,81"/>
+            <path d="M116,60 C118,68 118,75 116,82"/>
+          </g>
+        </g>
+      </g>
+      <g id="g-mask" data-part="mask">
+        <path d="M118,98 C123,96.4 128,96.4 131,98.4 C128,101.2 123,101.2 118,100 Z"
+              class="soft-ink" opacity=".7"/>
+      </g>
+      <g id="g-cheek" data-part="cheek">
+        <ellipse cx="80" cy="106" rx="7" ry="5" class="blush" opacity=".8"/>
+        <ellipse cx="118" cy="106" rx="6" ry="4.5" class="blush" opacity=".6"/>
+      </g>
+      <!-- 眼：惊慌，眼白放大、瞳孔缩小并偏上 -->
+      <g id="g-eye" data-part="eye">
+        <circle cx="90"  cy="94" r="7"   fill="#FFFFFF" class="ink" stroke-width="2"/>
+        <circle cx="113" cy="94" r="6.4" fill="#FFFFFF" class="ink" stroke-width="2"/>
+        <circle cx="90.6" cy="92.6" r="3.4" class="soft-ink"/>
+        <circle cx="113.4" cy="92.6" r="3.1" class="soft-ink"/>
+        <circle cx="89" cy="91" r="1.2" fill="#FFFFFF" opacity=".9"/>
+        <circle cx="112" cy="91" r="1.1" fill="#FFFFFF" opacity=".9"/>
+        <!-- 担忧的眉 -->
+        <g class="ink" stroke-width="2" fill="none" stroke-linecap="round" opacity=".65">
+          <path d="M83,84 C86,81.5 92,81.5 95,83.5"/>
+          <path d="M108,83.5 C111,81.5 116,82 118,84.5"/>
+        </g>
+      </g>
+      <g id="g-bill" data-part="bill" transform="rotate(8 128 97)">
+        <path d="M128,94 C140,95 150,96.5 157,97.5
+                 C160,91.5 172,90.5 177,95.5 C181,100 178,108 169,110.5
+                 C162,112 157,108.5 157,103.5 C150,102.5 140,101.5 128,101 Z"
+              fill="url(#qt-bill)" class="ink sw"/>
+        <ellipse cx="168" cy="97.5" rx="6.5" ry="2.6" fill="#FFFFFF" opacity=".22"
+                 transform="rotate(-12 168 97.5)"/>
+      </g>
+    </g>
+
+    <!-- 翅：紧贴身体，挣扎但张不开 -->
+    <g id="g-wing" data-part="wing">
+      <g data-wing="far">
+        <path d="M78,118 C69,124 65,134 67,144 C69,151 76,151 78,144
+                 C77,134 78,125 82,120 Z"
+              fill="url(#qt-wing)" class="ink sw"/>
+      </g>
+      <g data-wing="near">
+        <path d="M121,116 C133,121 139,132 137,143
+                 C136,151 129,153 126,146
+                 C128,135 126,124 119,119 Z"
+              fill="url(#qt-wing)" class="ink sw"/>
+        <g class="ink sw-thin" opacity=".45">
+          <path d="M128,125 C133,132 134,139 133,146"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- 挣扎动势：放在体侧，不占头顶 -->
+  <g id="g-struggle" data-prop="struggle" class="ink" fill="none"
+     stroke-linecap="round" opacity=".4">
+    <path d="M40,104 C33,100 29,95 28,89" stroke-width="2.6"/>
+    <path d="M36,120 C28,118 23,114 21,109" stroke-width="2.2"/>
+    <path d="M164,104 C171,100 175,95 176,89" stroke-width="2.6"/>
+  </g>
+
+  <!-- 捕鸟网：投影 + 白线，双层给立体感；边缘淡出 -->
+  <g id="g-net" data-prop="net" mask="url(#qt-netmask)">
+    <use href="#qt-netlines" transform="translate(1.4,2)"
+         stroke="var(--line,#2B2B2B)" stroke-width="2.6" opacity=".18"/>
+    <use href="#qt-netlines" stroke="var(--net,#FCFAF4)" stroke-width="2.2" opacity=".82"/>
+    <!-- 网结：几个交点上的小结 -->
+    <g fill="var(--net,#FCFAF4)" opacity=".9">
+      <circle cx="62" cy="80" r="2.2"/>
+      <circle cx="106" cy="105" r="2.2"/>
+      <circle cx="128" cy="130" r="2.2"/>
+      <circle cx="84" cy="152" r="2.2"/>
+    </g>
+    <!-- 缠住的几根乱线 -->
+    <g fill="none" stroke="var(--net,#FCFAF4)" stroke-width="2" opacity=".8" stroke-linecap="round">
+      <path d="M70,96 C86,88 104,102 120,92"/>
+      <path d="M78,132 C96,124 112,138 130,128"/>
+    </g>
+  </g>
+</svg>

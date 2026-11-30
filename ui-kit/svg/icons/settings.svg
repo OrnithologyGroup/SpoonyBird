@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  icons/settings.svg · 24×24 · 描边 2 · 无文字
+  用法：<img src="svg/icons/settings.svg"> 或内联后改 stroke 值换色
+  改这一个图标不影响其它图标
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+     fill="none" stroke="var(--line,#2B2B2B)" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="settings">
+  <circle cx="12" cy="12" r="5.2"/>
+  <circle cx="12" cy="12" r="2"/>
+  <path d="M12 4.2v2.6"/>
+  <path d="M12 17.2v2.6"/>
+  <path d="M4.2 12h2.6"/>
+  <path d="M17.2 12h2.6"/>
+  <path d="m6.5 6.5 1.9 1.9"/>
+  <path d="m15.6 15.6 1.9 1.9"/>
+  <path d="m17.5 6.5-1.9 1.9"/>
+  <path d="m8.4 15.6-1.9 1.9"/>>
+</svg>

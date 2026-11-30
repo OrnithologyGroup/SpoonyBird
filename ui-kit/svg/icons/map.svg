@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  icons/map.svg · 24×24 · 描边 2 · 无文字
+  用法：<img src="svg/icons/map.svg"> 或内联后改 stroke 值换色
+  改这一个图标不影响其它图标
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+     fill="none" stroke="var(--line,#2B2B2B)" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="map">
+  <path d="M4 7.4 9 5.4v11.2L4 18.6z"/>
+  <path d="M9 5.4l6 2v11.2l-6-2z"/>
+  <path d="M15 7.4l5-2v11.2l-5 2z"/>>
+</svg>

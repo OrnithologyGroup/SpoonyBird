@@ -1,118 +1,440 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   ============================================================
-  scenes/chukotka.svg · 站点① 楚科奇苔原
+  scenes/chukotka.svg · 站点① 楚科奇苔原 v2
   ============================================================
   结构（三层独立，可单独替换任一层，互不影响）：
-    g-sky   天空 / 极昼的太阳 / 云        ← 换天色只改这层
-    g-far   远处丘陵 + 雪顶 + 海面细线     ← 换地貌只改这层
-    g-near  近景苔原地面 / 草簇 / 野花 / 石与贝壳 ← 站点道具都在这层
-  规矩：
-    · viewBox 390×700，preserveAspectRatio="xMidYMid slice"
-    · 颜色只走 CSS 变量，场景辅助色见 tokens.css 的 sc 一组
-    · 背景层不加描边（描边只给角色与前景区分）
+    g-sky   天空渐变 / 极昼太阳 / 积云        换天色只改这层
+    g-far   三重山脊 + 雪顶 + 泻湖水面        换地貌只改这层
+    g-near  苔原地面 / 材质 / 草簇 / 道具      站点道具都在这层
+
+  v2 相对 v1 的改动：
+    1. 云从圆角矩形改为多瓣积云，带底面阴影
+    2. 远景从两条色带改为三重山脊 + 大气透视 + 锯齿雪线 + 背阴面
+    3. 水面加渐变、岸线、四道波光
+    4. 地面加渐变与起伏材质、羊胡子草白绒、带茎野花、有明暗的石头
+    5. 新增巢址道具 g-prop-nest（三枚蛋），站点①的叙事锚点
+    6. 底部加暗角，保证 HUD 与按钮文字可读
+
+  道具替换：每个道具是独立的 g，带 data-prop 标记，删掉或换掉都不影响其它元素。
+  规矩：viewBox 390×700，slice 裁切；颜色只走 CSS 变量；背景层不加描边。
   ============================================================
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="楚科奇苔原场景">
-  <title>楚科奇苔原</title>
+  <title>楚科奇苔原 v2</title>
 
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0"    style="stop-color:var(--sc-sky-top,#B9D8E6)"/>
-      <stop offset="0.55" style="stop-color:var(--sc-sky-bottom,#F3EEDF); stop-opacity:.75"/>
-      <stop offset="1"    style="stop-color:var(--sc-sky-bottom,#F3EEDF)"/>
+    <linearGradient id="ck-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    style="stop-color:var(--sc-sky-top,#8FC2DC)"/>
+      <stop offset="0.42" style="stop-color:var(--sc-sky-mid,#C6E2EA)"/>
+      <stop offset="0.78" style="stop-color:var(--sc-sky-bottom,#F3EEDF)"/>
+      <stop offset="1"    style="stop-color:var(--sc-sky-horizon,#F8E9CE)"/>
     </linearGradient>
-    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" style="stop-color:var(--water,#5EC5C0); stop-opacity:.55"/>
-      <stop offset="1" style="stop-color:var(--water,#5EC5C0)"/>
+    <radialGradient id="ck-sunglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"   style="stop-color:var(--sun,#F9E6A8); stop-opacity:.55"/>
+      <stop offset="0.5" style="stop-color:var(--sun,#F9E6A8); stop-opacity:.22"/>
+      <stop offset="1"   style="stop-color:var(--sun,#F9E6A8); stop-opacity:0"/>
+    </radialGradient>
+    <linearGradient id="ck-cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#FFFFFF"/>
+      <stop offset="0.7" stop-color="#FFFFFF"/>
+      <stop offset="1"   style="stop-color:var(--cloud-shade,#DCEAF0)"/>
     </linearGradient>
+    <linearGradient id="ck-ridge1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--sc-hill-far,#C2D6E1)"/>
+      <stop offset="1" style="stop-color:var(--sc-hill-far,#C2D6E1); stop-opacity:.85"/>
+    </linearGradient>
+    <linearGradient id="ck-ridge2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--sc-hill,#A2BCC8)"/>
+      <stop offset="1" style="stop-color:var(--sc-hill,#A2BCC8); stop-opacity:.9"/>
+    </linearGradient>
+    <linearGradient id="ck-ridge3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--sc-hill-near,#82A0AC)"/>
+      <stop offset="1" style="stop-color:var(--sc-hill-near,#82A0AC); stop-opacity:.95"/>
+    </linearGradient>
+    <linearGradient id="ck-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   style="stop-color:var(--water-far,#8FD8D2)"/>
+      <stop offset="0.5" style="stop-color:var(--water,#5EC5C0)"/>
+      <stop offset="1"   style="stop-color:var(--water-deep,#3FA9A6)"/>
+    </linearGradient>
+    <linearGradient id="ck-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    style="stop-color:var(--sc-tundra-light,#BFCB99)"/>
+      <stop offset="0.45" style="stop-color:var(--sc-tundra,#A8B98C)"/>
+      <stop offset="1"    style="stop-color:var(--sc-tundra-deep,#8C9C74)"/>
+    </linearGradient>
+    <linearGradient id="ck-vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--sc-tundra-deep,#8C9C74); stop-opacity:0"/>
+      <stop offset="1" style="stop-color:var(--sc-tundra-deep,#8C9C74); stop-opacity:.45"/>
+    </linearGradient>
+    <radialGradient id="ck-rock" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" style="stop-color:var(--rock-light,#FBF4E4)"/>
+      <stop offset="1" style="stop-color:var(--rock-deep,#D8C9AC)"/>
+    </radialGradient>
+    <!-- 地面颗粒：极低透明度，只增加材质不抢视觉 -->
+    <pattern id="ck-grain" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="4"  cy="6"  r="1.1" fill="#FFFFFF" opacity=".16"/>
+      <circle cx="17" cy="13" r="1"   fill="#6E7C58" opacity=".12"/>
+      <circle cx="9"  cy="20" r="1.2" fill="#FFFFFF" opacity=".12"/>
+      <circle cx="22" cy="23" r="0.9" fill="#6E7C58" opacity=".10"/>
+    </pattern>
+    <clipPath id="ck-clip-ridge1">
+      <path d="M0,352 C36,330 62,300 96,296 C124,292 142,318 168,330
+               C196,342 214,318 244,308 C282,296 320,326 356,338
+               C370,343 380,346 390,348 L390,420 L0,420 Z"/>
+    </clipPath>
+    <clipPath id="ck-clip-ridge2">
+      <path d="M0,382 C40,364 76,342 116,346 C150,350 172,372 206,376
+               C244,380 268,356 306,352 C344,348 372,368 390,376 L390,424 L0,424 Z"/>
+    </clipPath>
+    <clipPath id="ck-clip-ground">
+      <path d="M0,486 C74,474 150,494 226,486 C300,478 352,492 390,486 L390,700 L0,700 Z"/>
+    </clipPath>
   </defs>
 
   <style>
-    .sun      { fill: #F7E2A0; }
-    .halo     { fill: #F7E2A0; opacity: .3; }
-    .cloud    { fill: var(--surface, #FFF7E8); opacity: .92; }
-    .hill     { fill: var(--sc-hill, #C4D4DB); }
-    .hill-2   { fill: var(--sc-hill, #C4D4DB); opacity: .7; }
-    .snow     { fill: var(--surface, #FFF7E8); }
-    .ground   { fill: var(--sc-tundra, #A8B98C); }
-    .ground-2 { fill: var(--sc-tundra-deep, #8C9C74); opacity: .45; }
-    .moss     { fill: var(--sc-tundra-deep, #8C9C74); opacity: .28; }
-    .grass    { stroke: var(--sc-tundra-deep, #8C9C74); stroke-width: 4; stroke-linecap: round; fill: none; }
-    .grass-2  { stroke: var(--sc-tundra-deep, #8C9C74); stroke-width: 3; stroke-linecap: round; fill: none; opacity: .7; }
-    .flower   { fill: var(--accent, #C4553B); }
-    .flower-2 { fill: var(--surface, #FFF7E8); }
-    .stone    { fill: var(--surface, #FFF7E8); }
-    .stone-2  { fill: var(--surface-deep, #E0B77F); }
+    .snow      { fill: var(--surface, #FFF7E8); }
+    .moss      { fill: var(--sc-tundra-deep, #8C9C74); }
+    .grass     { stroke: var(--grass-deep, #75865C); stroke-linecap: round; fill: none; }
+    .grass-lit { stroke: var(--grass-light, #C3D19C); stroke-linecap: round; fill: none; }
+    .cotton    { fill: var(--surface, #FFF7E8); }
+    .stem      { stroke: var(--grass-deep, #75865C); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+    .petal-a   { fill: var(--accent, #C4553B); }
+    .petal-b   { fill: var(--flower-b, #E8C86A); }
+    .petal-c   { fill: var(--flower-c, #C9A7D4); }
+    .core      { fill: var(--flower-core, #F7E2A0); }
   </style>
 
   <!-- ================= 天空层 ================= -->
   <g id="g-sky" data-layer="sky">
-    <rect x="0" y="0" width="390" height="700" fill="url(#sky)"/>
-    <circle cx="298" cy="106" r="52" class="halo"/>
-    <circle cx="298" cy="106" r="34" class="sun"/>
-    <g class="cloud">
-      <rect x="48"  y="86"  width="96" height="24" rx="12"/>
-      <rect x="72"  y="72"  width="52" height="22" rx="11"/>
-      <rect x="214" y="152" width="74" height="20" rx="10"/>
-      <rect x="120" y="206" width="56" height="16" rx="8"  opacity=".6"/>
+    <rect x="0" y="0" width="390" height="700" fill="url(#ck-sky)"/>
+
+    <!-- 极昼的太阳：低垂、光晕大 -->
+    <g data-prop="sun">
+      <circle cx="300" cy="112" r="96" fill="url(#ck-sunglow)"/>
+      <circle cx="300" cy="112" r="44" fill="var(--sun,#F9E6A8)" opacity=".35"/>
+      <circle cx="300" cy="112" r="30" fill="var(--sun-core,#FBF0C4)"/>
+      <circle cx="292" cy="104" r="12" fill="#FFFFFF" opacity=".35"/>
+    </g>
+
+    <!-- 积云：多瓣轮廓 + 底面阴影 -->
+    <g data-prop="clouds">
+      <g opacity=".95">
+        <path d="M28,116 C22,104 32,94 44,97 C48,84 66,80 74,90
+                 C86,84 100,92 99,104 C110,106 112,118 102,122
+                 L36,122 C28,122 26,120 28,116 Z" fill="url(#ck-cloud)"/>
+        <path d="M36,120 C52,116 76,116 98,120 L100,122 L36,122 Z"
+              fill="var(--cloud-shade,#DCEAF0)" opacity=".7"/>
+      </g>
+      <g opacity=".8">
+        <path d="M212,176 C208,166 216,158 226,161 C231,151 246,149 252,158
+                 C263,155 272,163 270,172 C278,175 278,183 270,185
+                 L219,185 C212,185 210,181 212,176 Z" fill="url(#ck-cloud)"/>
+      </g>
+      <g opacity=".55">
+        <path d="M120,232 C117,225 123,219 131,221 C136,214 147,214 151,221
+                 C159,220 164,226 162,232 L124,236 C120,236 119,235 120,232 Z"
+              fill="url(#ck-cloud)"/>
+      </g>
+      <g opacity=".45">
+        <path d="M318,258 C315,251 321,246 328,248 C333,242 343,243 346,249
+                 C353,249 356,255 353,259 L322,262 C318,262 317,260 318,258 Z"
+              fill="url(#ck-cloud)"/>
+      </g>
+      <!-- 高空薄云带 -->
+      <path d="M0,64 C70,56 140,70 210,62 C280,54 340,66 390,60"
+            stroke="#FFFFFF" stroke-width="7" fill="none" opacity=".22" stroke-linecap="round"/>
     </g>
   </g>
 
   <!-- ================= 远景层 ================= -->
   <g id="g-far" data-layer="far">
-    <path class="hill" d="M0,372 C52,332 96,318 140,340 C176,358 200,336 236,330 C286,322 330,344 390,360 L390,414 L0,414 Z"/>
-    <path class="hill-2" d="M0,392 C60,372 118,382 170,392 C232,404 300,384 390,394 L390,426 L0,426 Z"/>
-    <path class="snow" d="M106,341 C119,331 131,333 140,340 C130,346 118,346 106,341 Z" opacity=".92"/>
-    <path class="snow" d="M216,335 C229,326 240,328 249,334 C238,340 227,340 216,335 Z" opacity=".8"/>
-    <rect x="0" y="414" width="390" height="24" fill="url(#sea)" opacity=".9"/>
-    <path d="M0,418 C90,414 180,421 260,418 C320,416 360,420 390,418" stroke="#FFFFFF" stroke-width="3" fill="none" opacity=".5"/>
+    <!-- 第一重：最远，最淡 -->
+    <path fill="url(#ck-ridge1)"
+          d="M0,352 C36,330 62,300 96,296 C124,292 142,318 168,330
+             C196,342 214,318 244,308 C282,296 320,326 356,338
+             C370,343 380,346 390,348 L390,420 L0,420 Z"/>
+    <!-- 远山雪线：裁进山体，永远贴着山脊，不会浮空 -->
+    <g clip-path="url(#ck-clip-ridge1)">
+      <path class="snow" opacity=".9"
+            d="M64,300 L78,292 L86,300 L96,290 L106,300 L114,294 L126,306
+               C110,318 84,318 64,300 Z"/>
+      <path class="snow" opacity=".75"
+            d="M218,310 L230,300 L238,308 L246,298 L256,308 L264,302 L276,314
+               C258,326 234,324 218,310 Z"/>
+    </g>
+
+    <!-- 第二重：中山脊，带背阴面 -->
+    <path fill="url(#ck-ridge2)"
+          d="M0,382 C40,364 76,342 116,346 C150,350 172,372 206,376
+             C244,380 268,356 306,352 C344,348 372,368 390,376 L390,424 L0,424 Z"/>
+    <path fill="var(--sc-hill-shade,#93AAB4)" opacity=".45"
+          d="M116,346 C150,350 172,372 206,376 L206,424 L150,424 C142,394 130,364 116,346 Z"/>
+    <g clip-path="url(#ck-clip-ridge2)">
+      <path class="snow" opacity=".92"
+            d="M88,350 L100,340 L108,348 L118,338 L128,348 L136,342 L150,356
+               C130,368 106,366 88,350 Z"/>
+    </g>
+
+    <!-- 第三重：近岸丘陵 -->
+    <path fill="url(#ck-ridge3)"
+          d="M0,404 C48,392 92,398 140,404 C196,411 244,398 300,398
+             C338,398 368,404 390,408 L390,430 L0,430 Z"/>
+
+    <!-- 大气雾：只压山脚，不把整座山洗掉 -->
+    <rect x="0" y="400" width="390" height="22" fill="var(--sc-sky-bottom,#F3EEDF)" opacity=".22"/>
+
+    <!-- 泻湖水面 -->
+    <g data-prop="lagoon">
+      <path fill="url(#ck-sea)"
+            d="M0,424 C90,420 180,428 260,424 C320,421 360,426 390,424 L390,478 L0,478 Z"/>
+      <!-- 对岸细线 -->
+      <path d="M0,425 C90,421 180,429 260,425 C320,422 360,427 390,425"
+            stroke="var(--surface,#FFF7E8)" stroke-width="2" fill="none" opacity=".55"/>
+      <!-- 波光：四道，长短错落 -->
+      <g stroke="#FFFFFF" fill="none" stroke-linecap="round">
+        <path d="M26,436 C44,433 62,437 80,434" stroke-width="3" opacity=".5"/>
+        <path d="M120,444 C142,441 164,445 186,442" stroke-width="2.6" opacity=".42"/>
+        <path d="M232,436 C250,433 266,437 284,434" stroke-width="2.6" opacity=".45"/>
+        <path d="M296,452 C316,449 336,453 356,450" stroke-width="3" opacity=".38"/>
+        <path d="M60,456 C82,453 104,457 126,454" stroke-width="2.4" opacity=".3"/>
+      </g>
+      <!-- 岸边浪花 -->
+      <path d="M0,462 C60,455 120,468 190,462 C258,456 320,468 390,461"
+            stroke="#FFFFFF" stroke-width="5" fill="none" opacity=".7" stroke-linecap="round"/>
+    </g>
   </g>
 
   <!-- ================= 近景层 ================= -->
   <g id="g-near" data-layer="near">
-    <path class="ground" d="M0,436 C74,424 150,444 226,436 C300,428 352,442 390,436 L390,700 L0,700 Z"/>
-    <!-- 苔原起伏与残雪 -->
-    <ellipse class="moss" cx="78"  cy="520" rx="86" ry="20"/>
-    <ellipse class="moss" cx="300" cy="574" rx="96" ry="22"/>
-    <ellipse class="moss" cx="180" cy="642" rx="120" ry="24"/>
-    <path class="ground-2" d="M0,468 C96,456 168,478 250,470 C316,463 360,474 390,468 L390,500 L0,500 Z"/>
-    <path class="snow" d="M232,452 C258,444 286,446 300,454 C282,460 252,460 232,452 Z" opacity=".55"/>
-
-    <!-- 草簇 -->
-    <g class="grass">
-      <path d="M62,486 C60,470 56,462 50,456"/>
-      <path d="M64,486 C66,468 70,458 76,452"/>
-      <path d="M66,486 C72,474 80,468 88,466"/>
-    </g>
-    <g class="grass-2">
-      <path d="M296,506 C294,492 290,484 284,478"/>
-      <path d="M298,506 C300,490 304,482 310,477"/>
-      <path d="M300,506 C306,496 313,490 320,488"/>
-    </g>
-    <g class="grass">
-      <path d="M170,556 C168,542 164,534 158,528"/>
-      <path d="M172,556 C176,540 181,532 188,528"/>
-    </g>
-    <g class="grass-2">
-      <path d="M340,600 C338,588 334,580 329,575"/>
-      <path d="M342,600 C346,588 351,581 358,578"/>
+    <!-- 湿泥岸：水与苔原之间的过渡，避免绿直接压在水上 -->
+    <g data-prop="shore">
+      <path fill="var(--sc-shore,#CDBE99)"
+            d="M0,464 C70,456 150,474 226,466 C300,458 352,472 390,466 L390,500 L0,500 Z"/>
+      <path fill="var(--sc-shore-deep,#B9A87F)" opacity=".5"
+            d="M0,478 C80,472 160,486 240,479 C310,473 356,484 390,479 L390,500 L0,500 Z"/>
+      <path d="M0,466 C70,458 150,476 226,468 C300,460 352,474 390,468"
+            stroke="#FFFFFF" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>
     </g>
 
-    <!-- 野花：极昼苔原的小花丛 -->
-    <circle cx="96"  cy="492" r="5"   class="flower"/>
-    <circle cx="110" cy="500" r="4"   class="flower-2"/>
-    <circle cx="82"  cy="504" r="4"   class="flower-2"/>
-    <circle cx="326" cy="512" r="5"   class="flower"/>
-    <circle cx="340" cy="520" r="4"   class="flower-2"/>
-    <circle cx="200" cy="562" r="5"   class="flower"/>
-    <circle cx="214" cy="570" r="3.5" class="flower-2"/>
-    <circle cx="262" cy="616" r="4.5" class="flower"/>
+    <path fill="url(#ck-ground)"
+          d="M0,486 C74,474 150,494 226,486 C300,478 352,492 390,486 L390,700 L0,700 Z"/>
 
-    <!-- 石与贝壳（站点道具位，可替换成巢址） -->
-    <ellipse cx="250" cy="600" rx="26" ry="12" class="stone"/>
-    <ellipse cx="262" cy="606" rx="14" ry="8"  class="stone-2" opacity=".65"/>
-    <path d="M120,626 C132,616 146,616 152,626 C146,632 128,632 120,626 Z" class="stone"/>
-    <path d="M124,626 C132,622 142,622 148,626" stroke="#C9B48E" stroke-width="2" fill="none"/>
+    <g clip-path="url(#ck-clip-ground)">
+      <!-- 地面起伏：三层苔丘 -->
+      <path class="moss" opacity=".18"
+            d="M0,520 C80,506 150,530 232,520 C304,511 356,526 390,520 L390,554 L0,554 Z"/>
+      <ellipse class="moss" cx="70"  cy="560" rx="92" ry="24" opacity=".16"/>
+      <ellipse class="moss" cx="312" cy="600" rx="98" ry="26" opacity=".16"/>
+      <ellipse class="moss" cx="176" cy="662" rx="130" ry="28" opacity=".14"/>
+      <!-- 受光斑 -->
+      <ellipse cx="120" cy="528" rx="70" ry="16" fill="#FFFFFF" opacity=".14"/>
+      <ellipse cx="286" cy="566" rx="64" ry="15" fill="#FFFFFF" opacity=".12"/>
+      <!-- 残雪 -->
+      <path class="snow" opacity=".6"
+            d="M232,502 C258,494 288,496 302,504 C282,512 250,512 232,502 Z"/>
+      <path class="snow" opacity=".4"
+            d="M40,508 C58,502 78,504 88,510 C72,516 52,515 40,508 Z"/>
+      <!-- 颗粒材质 -->
+      <rect x="0" y="486" width="390" height="214" fill="url(#ck-grain)"/>
+    </g>
+
+    <!-- 羊胡子草：苔原标志植物，白绒球 -->
+    <g data-prop="cottongrass">
+      <g class="stem">
+        <path d="M56,500 C54,486 52,478 48,470"/>
+        <path d="M62,502 C64,488 66,480 70,474"/>
+        <path d="M68,500 C72,490 78,484 84,480"/>
+      </g>
+      <g class="cotton">
+        <circle cx="47" cy="467" r="5.5"/>
+        <circle cx="71" cy="471" r="5"/>
+        <circle cx="86" cy="478" r="4.5"/>
+      </g>
+      <g class="cotton" opacity=".55">
+        <circle cx="45" cy="465" r="2.4" fill="#FFFFFF"/>
+        <circle cx="69" cy="469" r="2.2" fill="#FFFFFF"/>
+      </g>
+    </g>
+
+    <!-- 草簇：左中 -->
+    <g data-prop="grass-a">
+      <g class="grass" stroke-width="3.4">
+        <path d="M150,566 C146,548 140,538 132,530"/>
+        <path d="M154,566 C156,546 160,536 166,528"/>
+        <path d="M158,566 C166,552 176,544 186,540"/>
+        <path d="M146,566 C140,554 132,548 122,545"/>
+      </g>
+      <g class="grass-lit" stroke-width="2">
+        <path d="M152,564 C152,548 154,538 158,530"/>
+        <path d="M156,564 C162,552 170,546 178,543"/>
+      </g>
+    </g>
+
+    <!-- 草簇：右中 -->
+    <g data-prop="grass-b">
+      <g class="grass" stroke-width="3.2">
+        <path d="M300,520 C298,504 294,496 288,490"/>
+        <path d="M304,520 C306,504 310,496 316,490"/>
+        <path d="M308,520 C314,508 322,502 330,500"/>
+      </g>
+      <g class="grass-lit" stroke-width="1.8">
+        <path d="M302,518 C303,504 306,497 310,492"/>
+      </g>
+    </g>
+
+    <!-- 草簇：右下前景，尺度更大 -->
+    <g data-prop="grass-c">
+      <g class="grass" stroke-width="4">
+        <path d="M336,624 C332,604 326,592 316,584"/>
+        <path d="M342,624 C346,602 352,590 362,582"/>
+        <path d="M348,624 C358,608 370,600 382,596"/>
+        <path d="M330,624 C322,610 312,604 300,600"/>
+      </g>
+      <g class="grass-lit" stroke-width="2.2">
+        <path d="M339,622 C339,604 342,592 348,584"/>
+        <path d="M345,622 C353,608 363,601 373,598"/>
+      </g>
+    </g>
+
+    <!-- 野花：带茎、五瓣、有花心 -->
+    <g data-prop="flowers">
+      <g class="stem">
+        <path d="M100,506 L98,494"/>
+        <path d="M112,512 L112,502"/>
+        <path d="M86,516 L84,507"/>
+        <path d="M212,580 L210,568"/>
+        <path d="M226,586 L226,577"/>
+        <path d="M262,632 L260,621"/>
+      </g>
+      <g>
+        <g transform="translate(98,491)">
+          <circle cx="0" cy="-4" r="3.1" class="petal-a"/>
+          <circle cx="3.8" cy="-1.2" r="3.1" class="petal-a"/>
+          <circle cx="2.4" cy="3.4" r="3.1" class="petal-a"/>
+          <circle cx="-2.4" cy="3.4" r="3.1" class="petal-a"/>
+          <circle cx="-3.8" cy="-1.2" r="3.1" class="petal-a"/>
+          <circle cx="0" cy="0" r="2" class="core"/>
+        </g>
+        <g transform="translate(112,499) scale(.8)">
+          <circle cx="0" cy="-4" r="3.1" class="petal-b"/>
+          <circle cx="3.8" cy="-1.2" r="3.1" class="petal-b"/>
+          <circle cx="2.4" cy="3.4" r="3.1" class="petal-b"/>
+          <circle cx="-2.4" cy="3.4" r="3.1" class="petal-b"/>
+          <circle cx="-3.8" cy="-1.2" r="3.1" class="petal-b"/>
+          <circle cx="0" cy="0" r="2" class="core"/>
+        </g>
+        <g transform="translate(84,504) scale(.7)">
+          <circle cx="0" cy="-4" r="3.1" class="petal-c"/>
+          <circle cx="3.8" cy="-1.2" r="3.1" class="petal-c"/>
+          <circle cx="2.4" cy="3.4" r="3.1" class="petal-c"/>
+          <circle cx="-2.4" cy="3.4" r="3.1" class="petal-c"/>
+          <circle cx="-3.8" cy="-1.2" r="3.1" class="petal-c"/>
+          <circle cx="0" cy="0" r="2" class="core"/>
+        </g>
+        <g transform="translate(210,565) scale(.9)">
+          <circle cx="0" cy="-4" r="3.1" class="petal-c"/>
+          <circle cx="3.8" cy="-1.2" r="3.1" class="petal-c"/>
+          <circle cx="2.4" cy="3.4" r="3.1" class="petal-c"/>
+          <circle cx="-2.4" cy="3.4" r="3.1" class="petal-c"/>
+          <circle cx="-3.8" cy="-1.2" r="3.1" class="petal-c"/>
+          <circle cx="0" cy="0" r="2" class="core"/>
+        </g>
+        <g transform="translate(226,574) scale(.7)">
+          <circle cx="0" cy="-4" r="3.1" class="petal-b"/>
+          <circle cx="3.8" cy="-1.2" r="3.1" class="petal-b"/>
+          <circle cx="2.4" cy="3.4" r="3.1" class="petal-b"/>
+          <circle cx="-2.4" cy="3.4" r="3.1" class="petal-b"/>
+          <circle cx="-3.8" cy="-1.2" r="3.1" class="petal-b"/>
+          <circle cx="0" cy="0" r="2" class="core"/>
+        </g>
+        <g transform="translate(260,618) scale(.85)">
+          <circle cx="0" cy="-4" r="3.1" class="petal-a"/>
+          <circle cx="3.8" cy="-1.2" r="3.1" class="petal-a"/>
+          <circle cx="2.4" cy="3.4" r="3.1" class="petal-a"/>
+          <circle cx="-2.4" cy="3.4" r="3.1" class="petal-a"/>
+          <circle cx="-3.8" cy="-1.2" r="3.1" class="petal-a"/>
+          <circle cx="0" cy="0" r="2" class="core"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- 石头：有明暗与投影 -->
+    <g data-prop="rocks">
+      <ellipse cx="252" cy="612" rx="30" ry="9" fill="var(--line,#2B2B2B)" opacity=".1"/>
+      <path d="M226,606 C228,592 240,584 254,585 C268,586 278,595 278,606
+               C270,612 236,612 226,606 Z" fill="url(#ck-rock)"/>
+      <path d="M254,585 C268,586 278,595 278,606 C272,609 264,610 258,610
+               C262,600 260,591 254,585 Z" fill="var(--rock-deep,#D8C9AC)" opacity=".6"/>
+      <ellipse cx="240" cy="593" rx="8" ry="4" fill="#FFFFFF" opacity=".45"/>
+
+      <ellipse cx="128" cy="640" rx="20" ry="6" fill="var(--line,#2B2B2B)" opacity=".08"/>
+      <path d="M112,636 C114,626 122,621 131,622 C140,623 146,629 145,636
+               C138,640 119,640 112,636 Z" fill="url(#ck-rock)"/>
+      <ellipse cx="122" cy="628" rx="5" ry="2.6" fill="#FFFFFF" opacity=".4"/>
+    </g>
+
+    <!-- 巢址：站点①的叙事道具，三枚蛋 -->
+    <g data-prop="nest">
+      <ellipse cx="72" cy="620" rx="34" ry="12" fill="var(--line,#2B2B2B)" opacity=".1"/>
+      <ellipse cx="72" cy="614" rx="32" ry="14" fill="var(--nest-deep,#B99A6B)"/>
+      <ellipse cx="72" cy="611" rx="26" ry="10" fill="var(--nest,#D8BB8C)"/>
+      <g stroke="var(--nest-deep,#B99A6B)" stroke-width="1.6" fill="none" opacity=".7" stroke-linecap="round">
+        <path d="M44,612 C54,606 66,604 78,606"/>
+        <path d="M52,619 C64,623 82,622 94,616"/>
+        <path d="M46,617 C56,621 62,622 70,622"/>
+      </g>
+      <g>
+        <ellipse cx="63" cy="609" rx="7" ry="8.5" fill="var(--egg,#F2E3C4)"/>
+        <ellipse cx="76" cy="611" rx="7" ry="8.5" fill="var(--egg,#F2E3C4)"/>
+        <ellipse cx="70" cy="604" rx="6.5" ry="8" fill="var(--egg-light,#FAF0DA)"/>
+        <g fill="var(--nest-deep,#B99A6B)" opacity=".55">
+          <circle cx="62" cy="606" r="1.3"/>
+          <circle cx="66" cy="612" r="1.1"/>
+          <circle cx="78" cy="608" r="1.2"/>
+          <circle cx="74" cy="614" r="1"/>
+          <circle cx="70" cy="601" r="1.1"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- 小勺脚印：一串，指向画面中心 -->
+    <g data-prop="tracks" stroke="var(--sc-tundra-deep,#8C9C74)" stroke-width="2"
+       fill="none" opacity=".38" stroke-linecap="round">
+      <path d="M164,672 L160,666 M164,672 L164,665 M164,672 L169,666"/>
+      <path d="M182,656 L178,650 M182,656 L182,649 M182,656 L187,650"/>
+      <path d="M198,640 L194,634 M198,640 L198,633 M198,640 L203,634"/>
+      <path d="M214,624 L210,618 M214,624 L214,617 M214,624 L219,618"/>
+    </g>
+
+    <!-- 散落碎石 -->
+    <g data-prop="pebbles" fill="var(--rock-deep,#D8C9AC)" opacity=".55">
+      <ellipse cx="196" cy="524" rx="6" ry="3"/>
+      <ellipse cx="330" cy="556" rx="5" ry="2.6"/>
+      <ellipse cx="106" cy="580" rx="7" ry="3.4"/>
+      <ellipse cx="288" cy="668" rx="8" ry="3.6"/>
+      <ellipse cx="44"  cy="560" rx="5" ry="2.4"/>
+    </g>
+
+    <!-- 前景框景：左下 / 右下两丛叶片，实心带中脉，压深拉开纵深 -->
+    <g data-prop="foreground">
+      <g fill="var(--grass-fore,#5F7048)" opacity=".92">
+        <path d="M-8,702 C0,660 8,630 24,606 C14,636 8,668 6,702 Z"/>
+        <path d="M10,702 C22,668 38,644 60,626 C44,652 30,676 26,702 Z"/>
+        <path d="M28,702 C42,676 62,658 86,648 C66,666 50,682 44,702 Z"/>
+        <path d="M-14,702 C-16,672 -20,650 -28,632 C-18,654 -12,676 -10,702 Z"/>
+        <path d="M398,702 C390,660 382,630 366,606 C376,636 382,668 384,702 Z"/>
+        <path d="M380,702 C368,668 352,644 330,626 C346,652 360,676 364,702 Z"/>
+        <path d="M362,702 C348,676 328,658 304,648 C324,666 340,682 346,702 Z"/>
+      </g>
+      <g stroke="var(--grass-fore-lit,#8B9C6C)" fill="none" stroke-linecap="round" opacity=".5" stroke-width="2">
+        <path d="M2,700 C8,664 14,638 24,614"/>
+        <path d="M20,700 C30,672 42,652 56,634"/>
+        <path d="M388,700 C382,664 376,638 366,614"/>
+        <path d="M370,700 C360,672 348,652 334,634"/>
+      </g>
+    </g>
+
+    <!-- 底部暗角：保证 HUD 与按钮可读 -->
+    <rect x="0" y="580" width="390" height="120" fill="url(#ck-vignette)"/>
   </g>
 </svg>

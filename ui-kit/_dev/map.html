@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>地图卷轴核对台</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body{margin:0;padding:20px;background:#EFE9DC;font:13px/1.5 system-ui,"Microsoft YaHei",sans-serif;color:#3A322B}
+  .wrap{display:flex;gap:20px;align-items:flex-start}
+  .col{background:#FFFDF7;border-radius:16px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .cap{text-align:center;margin-top:8px;color:#7A6E5F}
+  img.map{width:390px;height:700px;display:block;border-radius:12px}
+  .zoom img.map{width:260px;height:467px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="col">
+    <img class="map" src="../svg/map.svg" alt="南迁之路">
+    <div class="cap">map.svg · 390×700（4 当前站 / 5、6 未解锁）</div>
+  </div>
+  <div class="col zoom">
+    <img class="map" src="../svg/map.svg" alt="南迁之路 缩略">
+    <div class="cap">缩略图 260×467<br>检查节点是否仍可辨</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  map.svg · 南迁之路卷轴（P2-T4）
+  ============================================================
+  设计决定：不做写实地图，做「路线示意图」。
+    · 不画任何国界、海岸线、争议地貌，规避地图合规风险，也更贴合绘本风
+    · 只画：纸面 / 纬度带 / 虚线迁飞路线 / 6 个站点节点 / 风与浪的装饰
+  ============================================================
+  三态由引擎切换节点的 class，不要改文件：
+    .st-done    已到达：实心锈红 + 对勾
+    .st-now     当前站：锈红描边 + 光晕 + 略放大
+    .st-locked  未解锁：灰剪影 + 虚线环
+  默认状态写在每个 <g data-station> 的 class 上，改默认值直接改这里。
+  结构：
+    g-paper   纸底与肌理
+    g-deco    纬度带 / 风线 / 浪
+    g-route   虚线路线 + 指示箭头 + 沿途小勺剪影
+    g-stations 6 个节点（唯一需要引擎操作的层）
+  ============================================================
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 700" preserveAspectRatio="xMidYMid meet"
+     role="img" aria-label="南迁之路示意图">
+  <title>南迁之路</title>
+
+  <defs>
+    <linearGradient id="mp-paper" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0"    style="stop-color:var(--map-paper-top,#FBF1DA)"/>
+      <stop offset="0.55" style="stop-color:var(--map-paper,#F6E9CE)"/>
+      <stop offset="1"    style="stop-color:var(--map-paper-deep,#EBD9B6)"/>
+    </linearGradient>
+    <radialGradient id="mp-vignette" cx="0.5" cy="0.45" r="0.72">
+      <stop offset="0.6" style="stop-color:var(--map-paper-deep,#EBD9B6); stop-opacity:0"/>
+      <stop offset="1"   style="stop-color:var(--map-paper-deep,#EBD9B6); stop-opacity:.75"/>
+    </radialGradient>
+    <radialGradient id="mp-halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"   style="stop-color:var(--accent,#C4553B); stop-opacity:.32"/>
+      <stop offset="1"   style="stop-color:var(--accent,#C4553B); stop-opacity:0"/>
+    </radialGradient>
+    <pattern id="mp-grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3"  cy="5"  r="0.8" style="fill:var(--map-ink,#8A7350)" opacity=".08"/>
+      <circle cx="13" cy="11" r="0.7" style="fill:var(--map-ink,#8A7350)" opacity=".06"/>
+      <circle cx="7"  cy="15" r="0.9" style="fill:#FFFFFF" opacity=".3"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .route     { fill: none; stroke: var(--map-ink,#8A7350); stroke-width: 3;
+                 stroke-linecap: round; stroke-dasharray: 2 11; opacity: .75; }
+    .tick      { stroke: var(--map-ink,#8A7350); stroke-width: 1.5; opacity: .22; }
+    .tick-label{ fill: var(--map-ink,#8A7350); opacity: .4; font: 9px/1 system-ui; }
+    .wave      { fill: none; stroke: var(--map-ink,#8A7350); stroke-width: 2;
+                 stroke-linecap: round; opacity: .2; }
+    .wind      { fill: none; stroke: var(--map-ink,#8A7350); stroke-width: 2;
+                 stroke-linecap: round; opacity: .18; }
+    .bird      { fill: var(--map-ink,#8A7350); opacity: .3; }
+
+    /* ---- 节点三态 ---- */
+    .stn-ring   { fill: var(--map-paper,#F6E9CE); stroke: var(--map-ink,#8A7350);
+                  stroke-width: 2.4; }
+    .stn-core   { fill: var(--map-ink,#8A7350); opacity: .55; }
+    .stn-num    { fill: var(--map-paper,#F6E9CE); font: 600 11px/1 system-ui;
+                  text-anchor: middle; }
+    .stn-check  { fill: none; stroke: var(--map-paper,#F6E9CE); stroke-width: 2.4;
+                  stroke-linecap: round; stroke-linejoin: round; }
+    .stn-halo   { fill: url(#mp-halo); opacity: 0; }
+
+    .st-done .stn-ring { fill: var(--accent,#C4553B); stroke: var(--accent-deep,#A8412C); }
+    .st-done .stn-core { opacity: 0; }
+    .st-done .stn-num  { display: none; }
+    .st-done .stn-check{ display: block; }
+
+    .st-now .stn-ring  { fill: var(--map-paper,#F6E9CE); stroke: var(--accent,#C4553B);
+                         stroke-width: 3.4; }
+    .st-now .stn-core  { fill: var(--accent,#C4553B); opacity: 1; }
+    .st-now .stn-halo  { opacity: 1; }
+    .st-now            { transform-box: fill-box; transform-origin: center; }
+
+    .st-locked .stn-ring { fill: var(--map-locked,#DACDB4); stroke: var(--map-ink,#8A7350);
+                           stroke-width: 2; stroke-dasharray: 3 3; }
+    .st-locked .stn-core { opacity: .3; }
+    .st-locked .stn-num  { fill: var(--map-paper,#F6E9CE); opacity: .8; }
+    .st-locked .stn-check{ display: none; }
+
+    .st-done  .stn-check{ display: block; }
+    .st-done  .stn-num  { display: none; }
+    .st-locked .stn-check{ display: none; }
+    .st-now   .stn-check{ display: none; }
+  </style>
+
+  <!-- ============ 纸底 ============ -->
+  <g id="g-paper" data-layer="paper">
+    <rect x="0" y="0" width="390" height="700" fill="url(#mp-paper)"/>
+    <rect x="0" y="0" width="390" height="700" fill="url(#mp-grain)"/>
+    <!-- 卷轴上下压边 -->
+    <rect x="0" y="0" width="390" height="10" fill="var(--map-ink,#8A7350)" opacity=".12"/>
+    <rect x="0" y="690" width="390" height="10" fill="var(--map-ink,#8A7350)" opacity=".12"/>
+  </g>
+
+  <!-- ============ 装饰 ============ -->
+  <g id="g-deco" data-layer="deco">
+    <!-- 纬度带：五条横线，暗示南北跨度 -->
+    <g class="tick">
+      <path d="M18,120 H372"/><path d="M18,236 H372"/><path d="M18,352 H372"/>
+      <path d="M18,468 H372"/><path d="M18,584 H372"/>
+    </g>
+    <g class="tick-label">
+      <text x="20" y="116">66°N</text>
+      <text x="20" y="232">50°N</text>
+      <text x="20" y="348">36°N</text>
+      <text x="20" y="464">22°N</text>
+      <text x="20" y="580">10°N</text>
+    </g>
+
+    <!-- 顶部风线：北风把鸟往南吹 -->
+    <g class="wind">
+      <path d="M300 118c-14 6-30 6-44 0"/>
+      <path d="M320 146c-16 6-36 6-52 0"/>
+      <path d="M292 172c-12 5-26 5-38 0"/>
+    </g>
+
+    <!-- 底部海浪 -->
+    <g class="wave">
+      <path d="M14 630c12-8 24-8 36 0s24 8 36 0"/>
+      <path d="M96 646c12-8 24-8 36 0s24 8 36 0"/>
+      <path d="M232 636c12-8 24-8 36 0s24 8 36 0"/>
+      <path d="M300 664c12-8 24-8 36 0"/>
+      <path d="M60 672c12-8 24-8 36 0s24 8 36 0"/>
+    </g>
+
+    <!-- 指北针 -->
+    <g transform="translate(330,72)" opacity=".5">
+      <circle r="17" fill="none" stroke="var(--map-ink,#8A7350)" stroke-width="1.5"/>
+      <path d="M0,-11 L4,3 L0,1 L-4,3 Z" fill="var(--accent,#C4553B)"/>
+      <path d="M0,11 L4,3 L0,5 L-4,3 Z" fill="var(--map-ink,#8A7350)" opacity=".5"/>
+    </g>
+  </g>
+
+  <!-- ============ 路线 ============ -->
+  <g id="g-route" data-layer="route">
+    <path class="route"
+          d="M262,86 C246,128 236,168 231,206
+             C226,244 214,286 205,322
+             C192,372 178,410 167,446
+             C154,490 140,520 129,556
+             C118,592 106,624 97,660"/>
+    <!-- 指示箭头 -->
+    <g opacity=".75" fill="var(--map-ink,#8A7350)">
+      <path d="M99,650 L93,662 L105,664 Z"/>
+    </g>
+
+    <!-- 沿途小勺剪影：三个，越来越近 -->
+    <g class="bird">
+      <path d="M252,150c5-5 10-5 15 0-5-1.5-10-1.5-15 0z"/>
+      <path d="M219,268c5-5 10-5 15 0-5-1.5-10-1.5-15 0z"/>
+      <path d="M160,498c5-5 10-5 15 0-5-1.5-10-1.5-15 0z"/>
+    </g>
+  </g>
+
+  <!-- ============ 站点（引擎只动这一层） ============ -->
+  <g id="g-stations" data-layer="stations">
+
+    <!-- ① 楚科奇 · 已到达 -->
+    <g class="stn st-done" data-station="1" data-name="chukotka" transform="translate(262,86)">
+      <circle class="stn-halo" r="30"/>
+      <circle class="stn-ring" r="14"/>
+      <circle class="stn-core" r="4.6"/>
+      <text class="stn-num" y="4">1</text>
+      <path class="stn-check" d="M-5.6,0.4 -1.6,4.6 6,-3.6"/>
+    </g>
+
+    <!-- ② 鸭绿江口 · 已到达 -->
+    <g class="stn st-done" data-station="2" data-name="yalu" transform="translate(231,206)">
+      <circle class="stn-halo" r="30"/>
+      <circle class="stn-ring" r="14"/>
+      <circle class="stn-core" r="4.6"/>
+      <text class="stn-num" y="4">2</text>
+      <path class="stn-check" d="M-5.6,0.4 -1.6,4.6 6,-3.6"/>
+    </g>
+
+    <!-- ③ 条子泥 · 已到达 -->
+    <g class="stn st-done" data-station="3" data-name="tiaozini" transform="translate(205,322)">
+      <circle class="stn-halo" r="30"/>
+      <circle class="stn-ring" r="14"/>
+      <circle class="stn-core" r="4.6"/>
+      <text class="stn-num" y="4">3</text>
+      <path class="stn-check" d="M-5.6,0.4 -1.6,4.6 6,-3.6"/>
+    </g>
+
+    <!-- ④ 华南 · 当前站 -->
+    <g class="stn st-now" data-station="4" data-name="huanan" transform="translate(167,446)">
+      <circle class="stn-halo" r="34"/>
+      <circle class="stn-ring" r="17"/>
+      <circle class="stn-core" r="6.4"/>
+      <text class="stn-num" y="4">4</text>
+      <path class="stn-check" d="M-5.6,0.4 -1.6,4.6 6,-3.6"/>
+    </g>
+
+    <!-- ⑤ 泰国湾 · 未解锁 -->
+    <g class="stn st-locked" data-station="5" data-name="thaigulf" transform="translate(129,556)">
+      <circle class="stn-halo" r="30"/>
+      <circle class="stn-ring" r="14"/>
+      <circle class="stn-core" r="4.6"/>
+      <text class="stn-num" y="4">5</text>
+      <path class="stn-check" d="M-5.6,0.4 -1.6,4.6 6,-3.6"/>
+    </g>
+
+    <!-- ⑥ 莫塔马湾 · 未解锁 -->
+    <g class="stn st-locked" data-station="6" data-name="mottama" transform="translate(97,660)">
+      <circle class="stn-halo" r="30"/>
+      <circle class="stn-ring" r="14"/>
+      <circle class="stn-core" r="4.6"/>
+      <text class="stn-num" y="4">6</text>
+      <path class="stn-check" d="M-5.6,0.4 -1.6,4.6 6,-3.6"/>
+    </g>
+  </g>
+
+  <!-- 四角压暗，纸面更沉 -->
+  <rect x="0" y="0" width="390" height="700" fill="url(#mp-vignette)" pointer-events="none"/>
+</svg>

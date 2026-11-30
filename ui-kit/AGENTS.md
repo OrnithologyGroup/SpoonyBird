@@ -152,14 +152,16 @@ OPEN:  <需要人决定的唯一问题；没有就写 none>
 | P1-T2 | 全套 mock 数据（站点/日志/事件/题目/鸟种），字段严格按 A 的 schema，缺字段按 §5 提议而非自造 | `mock/*.json` | C10 |
 | P1-T3 | 点击流联通：home → travel → event → quiz → home（hash 路由，无业务逻辑） | `screens/_flow.html` | C8 C12 |
 
-### P2 · 视觉一版（W3–W4）　状态：T1 进行中（1/3 站：楚科奇 ✅）
+### P2 · 视觉一版（W3–W4）　状态：**全部完成**　T1 ✅（3/3 站）　T2 ✅　T3 ✅　T4 ✅　T5 ✅
 | 卡号 | AI 做什么 | 产出路径 | DoD |
 |---|---|---|---|
 | P2-T1 | 三站分层场景 SVG（`g-sky` `g-far` `g-near` 三层，可独立替换） | `svg/scenes/{chukotka,yalu,tiaozini}.svg` | C4 C6 |
 | P2-T2 | 小勺四个动作，全部由母版派生 | `svg/quill-{fly,eat,trapped}.svg` | C6 |
-| P2-T3 | 15 个图标（24×24，`--stroke-thin`，无文字） | `svg/icons/*.svg` | C2 C4 |
-| P2-T4 | 地图卷轴：6 站热区 + 三态（已解锁 / 当前 / 锁定剪影） | `svg/map.svg` | C4 C6 |
-| P2-T5 | 明信片 6 张：AI 出图 → 统一 4:3 裁切 + 同一描边边框 → 登记台账 | `postcards/*.png` + `ASSETS.md` | C5 C11 |
+| P2-T3 | 15 个图标（24×24，描边 2，无文字） | `svg/icons/*.svg`（注册表 `_dev/make_icons.py`） | C2 C4 |
+| P2-T4 | 地图卷轴：6 站热区 + 三态（`.st-done` / `.st-now` / `.st-locked`） | `svg/map.svg` | C4 C6 |
+| P2-T5 | 明信片 6 张：AI 出图 → 统一 4:5 裁切 + CSS 描边 → 登记台账 | `postcards/*.jpg` + `ASSETS.md` | C5 C11 |
+
+**P2 核对台**（改完随手开一眼）：`_dev/look.html` 母版与场景 · `_dev/poses.html` 四动作 · `_dev/scenes.html` 三站并排 · `_dev/icons.html` 图标 · `_dev/map.html` 地图 · `_dev/postcards.html` 明信片
 
 ### P3 · 动效（W4）
 | 卡号 | AI 做什么 | 产出路径 | DoD |
@@ -262,7 +264,7 @@ ui-kit/
 ├─ AGENTS.md              本文件，AI 唯一入口
 ├─ tokens.css             数值唯一来源（颜色/字号/圆角/描边/时长）
 ├─ CONTRACT.md            ✅ 组件 props 表与事件表（与 A 的接口）
-├─ ASSETS.md              P2-T5 待产：素材台账（来源/模型/授权）
+├─ ASSETS.md              ✅ 素材台账（明信片六张 + 矢量清单 + 风格锁）
 ├─ screens/
 │  ├─ _shell.css          ✅ 五屏共用壳：改组件外形来这里
 │  ├─ _template.html      ✅ 空壳范例（新屏从它复制）
@@ -272,16 +274,31 @@ ui-kit/
 │  ├─ 04-quiz.html        ✅ 答题·老塍的小课堂
 │  └─ 05-atlas.html       ✅ 图鉴·滩涂图鉴
 ├─ svg/
-│  ├─ quill-master.svg    ✅ 小勺母版（比例已锁）
-│  ├─ scenes/             P2-T1 待产：三站分层场景
-│  └─ icons/              P2-T3 待产：15 个图标
-├─ _dev/
-│  └─ theme.html          ✅ 调参台：拖滑块改 token，实时看效果，可导出 CSS
+│  ├─ quill-master.svg    ✅ 小勺母版 v2（比例已锁）
+│  ├─ quill-fly.svg       ✅ 飞行
+│  ├─ quill-eat.svg       ✅ 吃食（含滩涂与食物道具）
+│  ├─ quill-trapped.svg   ✅ 被困（含捕鸟网）
+│  ├─ map.svg             ✅ 地图卷轴：六站三态
+│  ├─ scenes/             ✅ 三站分层场景 chukotka / yalu / tiaozini
+│  └─ icons/              ✅ 15 个图标（24×24）
+├─ postcards/
+│  ├─ 01-chukotka.jpg … 06-mottama.jpg   ✅ 交付版 820×1024
+│  └─ raw/                原图留档，不进代码
+├─ _dev/                  核对台与生成脚本，都是给人和 AI 用的工具
+│  ├─ theme.html          ✅ 调参台：拖滑块改 token，实时看效果，可导出 CSS
+│  ├─ look.html           ✅ 母版 + 场景合成
+│  ├─ poses.html          ✅ 四动作并排
+│  ├─ scenes.html         ✅ 三站并排对照
+│  ├─ icons.html          ✅ 图标总览（含 20px 与深底反白）
+│  ├─ map.html            ✅ 地图卷轴 + 缩略图
+│  ├─ postcards.html      ✅ 明信片六张
+│  ├─ sync_tokens.py      ✅ tokens → SVG 兜底值（改色后必跑）
+│  ├─ make_icons.py       ✅ 图标注册表，改图标改这里
+│  └─ make_postcards.py   ✅ 明信片统一裁切压缩
 ├─ mock/                  P1-T2 待产
 ├─ components/            P1-T1 待产（A 包框架时用）
 ├─ motion/                P3 待产
-├─ layout/                P4 待产
-└─ postcards/             P2-T5 待产，唯一允许的位图目录
+└─ layout/                P4 待产
 ```
 
 ---
@@ -292,16 +309,19 @@ ui-kit/
 
 | 你想改什么 | 只改这里 | 不用碰 |
 |---|---|---|
-| 全局配色 / 字号 / 圆角 / 描边 / 动效时长 | `tokens.css` | 所有页面与组件 |
+| 全局配色 / 字号 / 圆角 / 描边 / 动效时长 | `tokens.css`，改完**必须**跑 `python ui-kit/_dev/sync_tokens.py` | 所有页面与组件 |
 | 先试色、找手感 | 打开 `_dev/theme.html` 拖滑块，满意后复制 CSS 回 `tokens.css` | 代码 |
+| 核对母版与场景 | 打开 `_dev/look.html`（母版 300px + 实际 150px + 场景合成） | 代码 |
+| 核对四个动作 | 打开 `_dev/poses.html`（四张并排 + 比例锁标注） | 代码 |
 | 某一屏的元素顺序、增减区块 | `screens/0X-*.html` | `tokens.css` |
 | 按钮 / 卡片 / 选项 / 导航条的外形 | `screens/_shell.css` 里对应的类 | 页面结构 |
 | 小勺的造型 | `svg/quill-master.svg`（比例锁 §4 不动） | 场景、界面 |
 | 小勺某个动作 | `svg/quill-{fly,eat,trapped}.svg` | 母版 |
 | 某一站背景 | `svg/scenes/*.svg` 里对应的一层（`g-sky` / `g-far` / `g-near`） | 其他层、页面 |
 | 站点顺序或解锁状态 | `02-map.html` 的 `.station` 顺序与 `data-state` | 地图底图 |
-| 明信片画面 | 替换 `postcards/*.png`（4:5） | 小屋布局 |
-| 图标 | 替换 `svg/icons/*.svg`（24×24，描边 2） | 界面 |
+| 明信片画面 | 替换 `postcards/*.jpg`（4:5，同名） | 小屋布局 |
+| 图标 | 改 `_dev/make_icons.py` 后重跑，或直接换 `svg/icons/*.svg`（24×24，描边 2） | 界面 |
+| 地图三态 | 引擎切换节点的 `class`（`st-done` / `st-now` / `st-locked`） | `map.svg` 的几何 |
 | 界面文案 / 题库 | 改 JSON，或按 `data-copy` 键批量替换 | HTML 结构 |
 | 灰盒 ↔ 上色 | 删掉 `body` 的 `class="wire"` | 其他任何东西 |
 
@@ -310,9 +330,23 @@ ui-kit/
 2. 一个视觉元素一个文件，绝不把两张图合成一张。
 3. 颜色、圆角、描边只在 token 里改，组件里写死数值即违规。
 
+**R17 · SVG 兜底值同步（v0.3 新增，必须遵守）**
+SVG 以 `<img src>` 引入时是独立文档，**不继承页面 CSS 变量**，只认 `var(--x, 兜底值)` 里的兜底值。
+因此：改完 `tokens.css` 必须执行 `python ui-kit/_dev/sync_tokens.py`，把新值刷进所有 SVG 的兜底值；
+`--check` 参数只报告差异不写入，可进 CI。脚本只改兜底值，绝不动路径、结构、id。
+自检 C15：`python ui-kit/_dev/sync_tokens.py --check` 输出「一致」才算 PASS。
+
+**R18 · 画面密度下限（v0.3 新增，针对「太平太丑」的返工）**
+场景与角色不允许出现「上了色的线框」。每个场景至少满足：
+天空有渐变与多瓣云（禁止圆角矩形当云）；远景 ≥ 3 重山脊且雪线裁进山体（禁止浮空白块）；
+水陆之间有过渡岸线；地面有渐变 + 颗粒材质 + ≥ 6 组道具；底部有前景框景与暗角。
+角色必须有体积渐变、腹部高光、羽片分隔、眼高光；翅贴身走体侧，禁止做成肚皮上的独立色块。
+
 ---
 
 ## 13. 变更记录
 
 - v0.1 / 2026-11-30 / 首版：锁定 6 项视觉决定、15 条硬规则、母版比例锁、A/B 接口、P0–P5 任务卡、14 条机器自检。依据设计文档第七/八/十章与 6 张 UI 提案图的反例复盘。
 - v0.2 / 2026-11-30 / P0 完成：五屏灰盒 + 共用壳 `_shell.css`、母版定稿、`CONTRACT.md` 组件契约、`_dev/theme.html` 调参台；文案约定由 `{{copy.key}}` 改为 `data-copy` 键（可直接看样本又便于机器替换）；新增 R16 与 §12 改动映射表（可替换性三原则）。
+- v0.3 / 2026-11-30 / 视觉重做（人评「太单调太丑，不如原始提案」后返工）：母版与四动作全部升级到 v2（体积渐变 / 腹部高光 / 羽片分隔 / 眼高光 / 尾羽 / 三趾 / 真实勺形喙）；楚科奇场景 v2（多瓣积云 / 三重山脊 + 裁进山体的雪线 / 湿泥岸 / 地面颗粒 / 巢址等 8 组道具 / 前景框景 / 底部暗角）；tokens 新增角色与道具色 32 项；新增 `_dev/sync_tokens.py` 与 R17（SVG 兜底值同步）、R18（画面密度下限）、`_dev/look.html` 核对台。参考基准：旅行青蛙一类放置游戏的层次与道具密度。
+- v0.4 / 2026-11-30 / **P2 全部完成**：鸭绿江口（河口青 / 芦苇芦穗 / 树枝状潮沟 / 潮池）与条子泥（暖沙金 / 海上风机 / 辐射沙脊 / 退潮波痕 / 碱蓬红滩）两站场景；15 个图标（`_dev/make_icons.py` 为注册表，含虾、贝、沙蚕）；`svg/map.svg` 六站三态卷轴（不画国界与海岸线，只做路线示意图，规避地图合规风险）；六张明信片（seedream 5.5，统一风格锁，820×1024 JPEG，22MB 原图压到 1.1MB）与 `ASSETS.md` 台账；新增五个核对台。tokens 增加三站专属色与地图色。

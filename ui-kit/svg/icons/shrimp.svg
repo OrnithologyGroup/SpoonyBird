@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  icons/shrimp.svg · 24×24 · 描边 2 · 无文字
+  用法：<img src="svg/icons/shrimp.svg"> 或内联后改 stroke 值换色
+  改这一个图标不影响其它图标
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+     fill="none" stroke="var(--line,#2B2B2B)" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="shrimp">
+  <path d="M16.8 6.6C12 6 7.6 9.2 7 13.6c-.4 2.6 1.2 4.4 3.6 4.8"/>
+  <path d="M10.6 18.4 7.6 20.4l.2-3"/>
+  <path d="M16.8 6.6c1.8 0 3.2.9 3.8 2.2"/>
+  <path d="M13.4 8.2l-1.4 2.6"/>
+  <path d="M12.6 12l-1.4 2.6"/>
+  <circle cx="16.4" cy="8.4" r=".8" fill="var(--line,#2B2B2B)" stroke="none"/>>
+</svg>

@@ -23,11 +23,105 @@
   --st-6: #D98E6A; /* ⑥ 莫塔马湾 暖褐 */
 
   /* ---------- 2b. 场景辅助色（只允许 svg/scenes/*.svg 使用，禁止进 UI） ---------- */
-  --sc-sky-top:    #B9D8E6;
+  --sc-sky-top:    #8FC2DC;
+  --sc-sky-mid:    #C6E2EA;
   --sc-sky-bottom: #F3EEDF;
+  --sc-sky-horizon:#F8E9CE;
   --sc-tundra:     #A8B98C; /* 苔原地面 */
+  --sc-tundra-light:#BFCB99;/* 苔原受光 */
   --sc-tundra-deep:#8C9C74; /* 苔原阴影 */
-  --sc-hill:       #C4D4DB; /* 远处丘陵 */
+  --sc-hill:       #A2BCC8; /* 中景山脊 */
+  --sc-hill-far:   #C2D6E1; /* 远景山脊（最淡） */
+  --sc-hill-near:  #82A0AC; /* 近岸丘陵（最沉） */
+  --sc-hill-shade: #93AAB4; /* 山体背阴面 */
+  --sc-shore:      #CDBE99; /* 湿泥岸 */
+  --sc-shore-deep: #B9A87F;
+
+  /* ---------- 2b-② 鸭绿江口专属场景色（scenes/yalu.svg） ---------- */
+  --sc2-sky-top:   #9FBFD4;
+  --sc2-sky-mid:   #CFE0E4;
+  --sc2-sky-bottom:#EDE7D6;
+  --sc2-sky-horizon:#F5E8CB;
+  --sc2-cloud-shade:#D9E4E6;
+  --sc2-hill-far:  #C3D3CE;
+  --sc2-hill:      #A3BAAE;
+  --sc2-hill-near: #84A08C;
+  --sc2-hill-shade:#93A79C;
+  --sc2-water-far: #A7BFB4; /* 河口混浊水，偏灰绿，与泥滩拉开 */
+  --sc2-water:     #8AA79A;
+  --sc2-water-deep:#6E8C7E;
+  --sc2-mud-light: #E2D6B2;
+  --sc2-mud:       #CBBE95;
+  --sc2-mud-deep:  #AB9F76;
+  --sc2-pool-light:#CBD6C0;
+  --sc2-pool:      #9FB094;
+  --sc2-reed:      #8E9C63; /* 芦苇 */
+  --sc2-reed-lit:  #C0CB8E;
+  --sc2-plume:     #D8C79A; /* 芦穗 */
+  --sc2-reed-fore: #5E6B3E;
+  --sc2-reed-fore-lit:#8A9760;
+
+  /* ---------- 2b-③ 条子泥专属场景色（scenes/tiaozini.svg） ---------- */
+  --sc3-sky-top:   #A8CBDD;
+  --sc3-sky-mid:   #DCE7E2;
+  --sc3-sky-bottom:#F7E6C4;
+  --sc3-sky-horizon:#FBDCA6;
+  --sc3-cloud-shade:#EBD9BE;
+  --sc3-sun:       #FBD98E;
+  --sc3-sun-core:  #FFF0C8;
+  --sc3-sea-far:   #9CC6C6;
+  --sc3-sea:       #7FB6B4;
+  --sc3-sea-deep:  #6AA3A0;
+  --sc3-turbine:   #FBF6EA; /* 海上风机 */
+  --sc3-flat-light:#F0D9A8; /* 金色泥滩 */
+  --sc3-flat:      #E3C489;
+  --sc3-flat-deep: #C9A96C;
+  --sc3-ridge-light:#F7E6BE;/* 辐射沙脊 */
+  --sc3-ridge:     #DCBE84;
+  --sc3-film:      #CFE0DA; /* 残留水膜 */
+  --sc3-suaeda:    #B4523F; /* 盐地碱蓬红滩 */
+  --sc3-suaeda-lit:#D0705A;
+  --sc3-suaeda-deep:#8E3E2E;
+  --sc3-fore:      #A8823F;
+
+  /* ---------- 2d. 地图卷轴（svg/map.svg） ---------- */
+  --map-paper-top: #FBF1DA;
+  --map-paper:     #F6E9CE;
+  --map-paper-deep:#EBD9B6;
+  --map-ink:       #8A7350;
+  --map-locked:    #DACDB4;
+
+  /* ---------- 2c. 角色与道具色（只允许 svg/quill-*.svg 与场景道具使用） ---------- */
+  --bird-light:  #FFFDF7; /* 身体受光 */
+  --bird-shade:  #EFE0C6; /* 身体背光 */
+  --wing-light:  #F0E3C9;
+  --wing-deep:   #D9C4A0; /* 初级飞羽 */
+  --bill-light:  #4A4640; /* 喙高光，避免死黑 */
+  --accent-deep: #A8412C; /* 头顶锈红深端 */
+  --sun:         #F9E6A8;
+  --sun-core:    #FBF0C4;
+  --cloud-shade: #DCEAF0;
+  --water-far:   #8FD8D2;
+  --water-deep:  #3FA9A6;
+  --rock-light:  #FBF4E4;
+  --rock-deep:   #D8C9AC;
+  --grass-deep:  #75865C;
+  --grass-light: #C3D19C;
+  --grass-fore:  #5F7048; /* 前景框景叶片 */
+  --grass-fore-lit:#8B9C6C;
+  --flower-b:    #E8C86A;
+  --flower-c:    #C9A7D4;
+  --flower-core: #F7E2A0;
+  --nest:        #D8BB8C;
+  --nest-deep:   #B99A6B;
+  --egg:         #F2E3C4;
+  --egg-light:   #FAF0DA;
+  --mud:         #CDB88C; /* 觅食滩涂 */
+  --mud-light:   #E4D3AC;
+  --shrimp:      #E8927C; /* 食物：小虾 */
+  --shell:       #F6E3D0; /* 食物：小贝 */
+  --worm:        #D98C6A; /* 食物：沙蚕 */
+  --net:         #FCFAF4; /* 捕鸟网 */
 
   /* ---------- 3. 语义别名层（组件只能用这一层） ---------- */
   --bg-page:        var(--c-paper);

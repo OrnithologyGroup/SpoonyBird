@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>图标核对台</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body{margin:0;padding:24px;background:#EFE9DC;font:13px/1.5 system-ui,"Microsoft YaHei",sans-serif;color:#3A322B}
+  h2{font:600 15px/1.4 system-ui;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:14px;max-width:900px}
+  .cell{background:#FFFDF7;border-radius:12px;padding:12px 6px;text-align:center;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+  .cell img{width:32px;height:32px;display:block;margin:0 auto 6px}
+  .cell.small img{width:20px;height:20px}
+  .name{color:#7A6E5F;font-size:11px}
+  .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:#FFFDF7;border-radius:999px;padding:6px 12px 6px 8px}
+  .chip img{width:18px;height:18px}
+  .dark{background:#2B2B2B;padding:16px;border-radius:16px;display:flex;gap:14px;margin-top:18px}
+  .dark img{width:26px;height:26px;filter:invert(1) brightness(1.6)}
+</style>
+</head>
+<body>
+<h2>P2-T3 · 15 个图标（24×24，描边 2）</h2>
+<div class="grid" id="g"></div>
+
+<h2 style="margin-top:28px">实际尺寸 20px 与导航条组合</h2>
+<div class="row" id="s"></div>
+
+<h2 style="margin-top:28px">深色底反白检查</h2>
+<div class="dark" id="d"></div>
+
+<script>
+const icons=["depart","birding","quiz","cabin","shrimp","clam","worm","settings",
+             "map","medal","postcard","lock","check","sound","back"];
+const g=document.getElementById("g");
+icons.forEach(n=>{
+  g.insertAdjacentHTML("beforeend",
+    `<div class="cell"><img src="../svg/icons/${n}.svg" alt=""><div class="name">${n}</div></div>`);
+});
+const s=document.getElementById("s");
+[["depart","出发"],["birding","观鸟"],["quiz","小课堂"],["cabin","小屋"],
+ ["shrimp","128"],["clam","64"]].forEach(([n,t])=>{
+  s.insertAdjacentHTML("beforeend",
+    `<span class="chip"><img src="../svg/icons/${n}.svg" alt="">${t}</span>`);
+});
+const d=document.getElementById("d");
+["depart","birding","quiz","cabin","settings","medal"].forEach(n=>{
+  d.insertAdjacentHTML("beforeend",`<img src="../svg/icons/${n}.svg" alt="">`);
+});
+</script>
+</body>
+</html>

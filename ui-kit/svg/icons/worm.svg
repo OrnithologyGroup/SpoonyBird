@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  icons/worm.svg · 24×24 · 描边 2 · 无文字
+  用法：<img src="svg/icons/worm.svg"> 或内联后改 stroke 值换色
+  改这一个图标不影响其它图标
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+     fill="none" stroke="var(--line,#2B2B2B)" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="worm">
+  <path d="M4 16.4c2.4 0 3-4.2 5.4-4.2s3.2 4.2 5.6 4.2 2.6-3.2 4.6-3.2"/>
+  <path d="M8.2 13.6v2.4"/>
+  <path d="M11.8 13.8v2.4"/>
+  <path d="M15.4 14v2"/>
+  <circle cx="20.4" cy="13" r="1.1" fill="var(--line,#2B2B2B)" stroke="none"/>>
+</svg>
