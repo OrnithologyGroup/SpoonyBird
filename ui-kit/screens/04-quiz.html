@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>04 答题 · 老塍的小课堂</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="_shell.css">
+<!--
+  ============================================================
+  04-quiz · 答题（老塍的小课堂）
+  ------------------------------------------------------------
+  结构：顶栏（含今日进度）/ 导师立绘 / 题干 / 四选项 / 反馈 / 下一题
+  可替换点：
+    · .tutor 换成 svg 导师立绘（斑尾塍鹬），尺寸 148×148 不变
+    · 选项状态由 data-state="right|wrong" 控制，样式自动反馈
+    · 题库来自 JSON，题干与选项文本一律由 data-copy 键注入，不写死
+  ============================================================
+-->
+</head>
+<body class="wire">
+
+<div class="phone" data-screen="quiz">
+
+  <header class="topbar">
+    <a class="topbar__back" href="01-home.html" aria-label="返回">←</a>
+    <h1 class="topbar__title" data-copy="quiz.title">老塍的小课堂</h1>
+    <span class="topbar__right" data-copy="quiz.today">今日 1/3</span>
+  </header>
+
+  <div class="scroll">
+
+    <div class="tutor ph">老塍<br>导师立绘</div>
+
+    <div class="question" data-copy="quiz.q">勺嘴鹬最独一无二的特征是什么？</div>
+
+    <div class="options">
+      <button class="option" data-key="A" data-state="right">
+        <span class="option__key">A</span>
+        <span data-copy="quiz.q.a">勺子形喙</span>
+      </button>
+      <button class="option" data-key="B">
+        <span class="option__key">B</span>
+        <span data-copy="quiz.q.b">红色脚掌</span>
+      </button>
+      <button class="option" data-key="C">
+        <span class="option__key">C</span>
+        <span data-copy="quiz.q.c">超长尾羽</span>
+      </button>
+      <button class="option" data-key="D">
+        <span class="option__key">D</span>
+        <span data-copy="quiz.q.d">会学舌</span>
+      </button>
+    </div>
+
+    <div class="quiz-foot">
+      <span data-copy="quiz.reward">答对 +5 食物 · 答错 +1 安慰</span>
+      <span data-copy="quiz.explain">解析：全球唯一喙尖呈勺形的鸟类</span>
+    </div>
+
+  </div>
+
+  <div class="dock">
+    <a class="btn btn--block" href="04-quiz.html" data-copy="quiz.next">下一题</a>
+  </div>
+
+</div>
+
+</body>
+</html>

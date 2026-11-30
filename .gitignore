@@ -1,0 +1,19 @@
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 构建与依赖
+node_modules/
+dist/
+.output/
+
+# 临时文件
+*.tmp
+*.log
+~$*

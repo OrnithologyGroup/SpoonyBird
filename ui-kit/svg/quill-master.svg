@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  quill-master.svg · 小勺唯一母版（AGENTS.md §4 / R9）
+  ============================================================
+  契约：
+    · viewBox 0 0 200 200，描边 3px，颜色只走 CSS 变量
+    · 部件 id 不可增删改序：
+      g-shadow  g-leg  g-body  g-head  g-cap  g-bill  g-eye  g-cheek  g-wing
+    · 比例锁：喙长:体宽 = 0.60±0.05 ／ 勺端宽:喙柄宽 = 3:1 ／ 头径:体宽 = 0.68±0.04
+      （当前实现：体宽 90，头宽 62 = 0.69，喙长 51 = 0.57，勺端 21 : 柄 7 = 3.0）
+    · 派生只允许改：g-leg 位移、g-wing 展开、g-bill 旋转 0/±15°、整体 transform
+  g-body 是头身合一的单一路径（无颈部接缝）；g-head 保留为「面部层」父组，
+  只承载 cap / eye / cheek / bill 的层叠顺序，不含外轮廓。
+  ============================================================
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="小勺（勺嘴鹬）母版">
+  <title>小勺 · master</title>
+  <desc>白色圆身体 + 锈红头顶 + 黑色勺形喙，三个形状构成。</desc>
+
+  <style>
+    .ink      { stroke: var(--line, #2B2B2B); }
+    .paper    { fill: var(--surface, #FFF7E8); }
+    .rust     { fill: var(--accent, #C4553B); }
+    .sand     { fill: var(--surface-sand, #F2D7A8); }
+    .blush    { fill: var(--accent-soft, rgba(196,85,59,.35)); }
+    .soft-ink { fill: var(--line, #2B2B2B); }
+    .sw       { stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  </style>
+
+  <!-- 地面投影：不参与动作派生 -->
+  <g id="g-shadow" data-part="shadow">
+    <ellipse cx="100" cy="191" rx="46" ry="6" class="soft-ink" opacity=".12"/>
+  </g>
+
+  <!-- 腿：允许位移，吃食姿态可下沉 -->
+  <g id="g-leg" data-part="leg">
+    <g class="ink" stroke-width="5" stroke-linecap="round" fill="none">
+      <line x1="89"  y1="166" x2="87"  y2="184"/>
+      <line x1="111" y1="166" x2="113" y2="184"/>
+    </g>
+    <g class="ink" stroke-width="4" stroke-linecap="round" fill="none">
+      <line x1="82" y1="185" x2="93"  y2="185"/>
+      <line x1="108" y1="185" x2="119" y2="185"/>
+    </g>
+  </g>
+
+  <!-- 头身合一轮廓：一条路径，无接缝。体宽 90（x 55–145） -->
+  <g id="g-body" data-part="body">
+    <path d="M102,57
+             C119,57 133,70 133,88
+             C133,96 132,101 130,106
+             C138,111 145,120 145,133
+             C145,155 125,174 100,174
+             C75,174 55,155 55,133
+             C55,120 62,111 70,106
+             C68,101 67,96 72,88
+             C72,70 85,57 102,57 Z"
+          class="paper ink sw"/>
+  </g>
+
+  <!-- 面部层：只负责层叠顺序，不含外轮廓 -->
+  <g id="g-head" data-part="head">
+    <!-- 锈红头顶：被头部圆形裁切，永远贴合，占头高约 37% -->
+    <g id="g-cap" data-part="cap">
+      <clipPath id="clip-head">
+        <circle cx="102" cy="88" r="31"/>
+      </clipPath>
+      <path d="M69,80 C71,47 133,47 135,80 Z" class="rust" clip-path="url(#clip-head)"/>
+    </g>
+
+    <!-- 腮红 -->
+    <g id="g-cheek" data-part="cheek">
+      <circle cx="86"  cy="106" r="5" class="blush"/>
+      <circle cx="119" cy="106" r="5" class="blush"/>
+    </g>
+
+    <!-- 眼：位于帽沿之下 -->
+    <g id="g-eye" data-part="eye">
+      <circle cx="92"  cy="95" r="4" class="soft-ink"/>
+      <circle cx="114" cy="95" r="4" class="soft-ink"/>
+    </g>
+
+    <!-- 勺形喙：填充路径（柄由 7.5 收窄到 5.5），勺端 20×15，全长 51.5 = 体宽 × 0.57 -->
+    <g id="g-bill" data-part="bill">
+      <path d="M128,95.5
+               C140,96.5 149,98 156,99
+               C163,95 174,94.5 177,99.5
+               C179.5,104.5 173,110 164,109.5
+               C159,109 157,107 157,104.5
+               C150,104 140,103.5 128,103 Z"
+            class="soft-ink ink sw"/>
+    </g>
+  </g>
+
+  <!-- 翅：允许展开（飞行派生项），完全落在身体轮廓内 -->
+  <g id="g-wing" data-part="wing">
+    <path d="M117,113 C136,113 147,127 144,143 C142,156 130,161 120,152 C110,143 107,122 117,113 Z"
+          class="sand ink sw"/>
+    <path d="M126,121 C133,129 135,141 131,151"
+          class="ink" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>
+  </g>
+</svg>

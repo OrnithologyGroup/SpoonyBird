@@ -1,0 +1,172 @@
+/* ============================================================
+   tokens.css — 《小勺，一路向南》唯一数值来源
+   规则：本项目所有颜色 / 字号 / 间距 / 圆角 / 描边 / 时长
+        只能在这里定义。组件文件出现裸数值即违规（见 AGENTS.md R2/R4/R5）。
+   用法：组件只引用第二层的「语义别名」，不直接引用 --c-* / --st-*。
+   ============================================================ */
+
+:root {
+  /* ---------- 1. 主色板（6 个封顶，禁止新增） ---------- */
+  --c-sand:      #F2D7A8; /* 滩涂沙 */
+  --c-sand-deep: #E0B77F; /* 深滩 / 阴影沙 */
+  --c-sea:       #5EC5C0; /* 海水 */
+  --c-ink:       #2B2B2B; /* 墨描边 / 正文 */
+  --c-paper:     #FFF7E8; /* 米白底 */
+  --c-quill:     #C4553B; /* 小勺锈红 */
+
+  /* ---------- 2. 站点 accent（只用于场景氛围与小面积强调） ---------- */
+  --st-1: #DCEBF2; /* ① 楚科奇   冷灰蓝 */
+  --st-2: #B8C9A0; /* ② 鸭绿江口 河口青 */
+  --st-3: #E8B96A; /* ③ 条子泥   暖沙金 */
+  --st-4: #7FB08A; /* ④ 华南     红树林绿 */
+  --st-5: #E9A46A; /* ⑤ 泰国湾   热带橙 */
+  --st-6: #D98E6A; /* ⑥ 莫塔马湾 暖褐 */
+
+  /* ---------- 2b. 场景辅助色（只允许 svg/scenes/*.svg 使用，禁止进 UI） ---------- */
+  --sc-sky-top:    #B9D8E6;
+  --sc-sky-bottom: #F3EEDF;
+  --sc-tundra:     #A8B98C; /* 苔原地面 */
+  --sc-tundra-deep:#8C9C74; /* 苔原阴影 */
+  --sc-hill:       #C4D4DB; /* 远处丘陵 */
+
+  /* ---------- 3. 语义别名层（组件只能用这一层） ---------- */
+  --bg-page:        var(--c-paper);
+  --bg-scene-top:   var(--st-1);
+  --bg-scene-bottom: var(--c-sand);
+  --surface:        var(--c-paper);
+  --surface-sand:   var(--c-sand);
+  --surface-deep:   var(--c-sand-deep);
+  --text-main:      var(--c-ink);
+  --text-sub:       rgba(43, 43, 43, 0.62);
+  --text-on-dark:   var(--c-paper);
+  --line:           var(--c-ink);
+  --line-soft:      rgba(43, 43, 43, 0.28);
+  --accent:         var(--c-quill);
+  --accent-soft:    rgba(196, 85, 59, 0.35);
+  --water:          var(--c-sea);
+  --feedback-ok:    var(--st-4);
+  --feedback-bad:   var(--c-quill);
+  --mask:           rgba(43, 43, 43, 0.55);
+
+  /* ---------- 4. 字体 ---------- */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+               "Noto Sans SC", system-ui, sans-serif;
+  --font-round: var(--font-sans); /* 圆体字库待 D 确认版权后替换此处，组件不动 */
+
+  /* ---------- 5. 字号（5 档封顶） ---------- */
+  --fs-display: 28px;
+  --fs-title:   20px;
+  --fs-body:    15px;
+  --fs-cap:     13px;
+  --fs-num:     22px;
+
+  --lh-tight: 1.2;
+  --lh-body:  1.7;
+
+  /* ---------- 6. 间距 ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* ---------- 7. 圆角 ---------- */
+  --r-sm:   12px;
+  --r-md:   16px;
+  --r-lg:   24px;
+  --r-pill: 999px;
+
+  /* ---------- 8. 描边 ---------- */
+  --stroke:      3px;
+  --stroke-thin: 2px;
+
+  /* ---------- 9. 布局 ---------- */
+  --w-canvas: 390px;
+  --w-max:    480px;
+  --h-hud:    56px;
+  --h-nav:    88px;
+  --pad-x:    16px;
+  --touch:    44px;
+
+  /* ---------- 10. 动效 ---------- */
+  --t-fast:   180ms;
+  --t-base:   300ms;
+  --t-travel: 3400ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.25, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---------- 11. 层级 ---------- */
+  --z-scene: 0;
+  --z-hud:   10;
+  --z-nav:   20;
+  --z-modal: 30;
+  --z-toast: 40;
+
+  /* ---------- 12. 安全区 ---------- */
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+/* ============================================================
+   基础重置（只做必要的，不做整体 normalize）
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, p, figure {
+  margin: 0;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ============================================================
+   降级：系统要求减少动效时，全部动画归零（AGENTS.md R10）
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

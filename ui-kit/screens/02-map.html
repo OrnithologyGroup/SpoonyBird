@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>02 地图 · 南迁之路</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="_shell.css">
+<!--
+  ============================================================
+  02-map · 地图（南迁之路）
+  ------------------------------------------------------------
+  结构：顶栏 / 竖向路线（6 站）/ 当前站卡片 + 出发
+  可替换点：
+    · 站点缩略图 .station__dot 当前用序号；P2 换成 svg/map.svg 的热区图标
+    · 三态由 data-state 控制：done / current / locked（改状态只改这个属性）
+    · P2 若改卷轴底图：把 .route 外面套一层「背景层 + 前景层」即可，节点位置不动
+  ============================================================
+-->
+</head>
+<body class="wire">
+
+<div class="phone" data-screen="map">
+
+  <header class="topbar">
+    <a class="topbar__back" href="01-home.html" aria-label="返回">←</a>
+    <h1 class="topbar__title" data-copy="map.title">南迁之路</h1>
+    <span class="topbar__right" data-copy="map.distance">8000 公里</span>
+  </header>
+
+  <div class="scroll">
+    <div class="route">
+
+      <div class="station" data-state="done">
+        <div class="station__dot">①</div>
+        <div class="station__body">
+          <div class="station__name" data-copy="map.st1">楚科奇苔原</div>
+          <div class="station__meta" data-copy="map.st1.meta">起点 · 已离开</div>
+        </div>
+      </div>
+
+      <div class="station" data-state="done">
+        <div class="station__dot">②</div>
+        <div class="station__body">
+          <div class="station__name" data-copy="map.st2">鸭绿江口</div>
+          <div class="station__meta" data-copy="map.st2.meta">停歇地 · 已停留</div>
+        </div>
+      </div>
+
+      <div class="station" data-state="current">
+        <div class="station__dot">③</div>
+        <div class="station__body">
+          <div class="station__name" data-copy="map.st3">条子泥</div>
+          <div class="station__meta" data-copy="map.st3.meta">当前位置 · 换羽中</div>
+        </div>
+      </div>
+
+      <div class="station" data-state="locked">
+        <div class="station__dot">④</div>
+        <div class="station__body">
+          <div class="station__name" data-copy="map.st4">华南湿地</div>
+          <div class="station__meta" data-copy="map.locked">未解锁</div>
+        </div>
+      </div>
+
+      <div class="station" data-state="locked">
+        <div class="station__dot">⑤</div>
+        <div class="station__body">
+          <div class="station__name" data-copy="map.st5">泰国湾</div>
+          <div class="station__meta" data-copy="map.locked">未解锁</div>
+        </div>
+      </div>
+
+      <div class="station" data-state="locked">
+        <div class="station__dot">⑥</div>
+        <div class="station__body">
+          <div class="station__name" data-copy="map.st6">莫塔马湾</div>
+          <div class="station__meta" data-copy="map.locked">未解锁</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="dock">
+    <div class="dock__row">
+      <div>
+        <div style="font-size:var(--fs-body);font-weight:700" data-copy="map.next">下一站 · 华南湿地</div>
+        <div class="dock__meta" data-copy="map.cost">消耗 45 食物 · 顺风符 -20%</div>
+      </div>
+      <a class="btn" href="01-home.html" style="margin-left:auto" data-copy="map.depart">出发</a>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>调参台 · tokens 实时预览</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../screens/_shell.css">
+<!--
+  ============================================================
+  _dev/theme.html · 调参台（开发工具，不进产品）
+  ------------------------------------------------------------
+  用途：实时改 token 并看到效果，满意后「复制 CSS」覆盖 tokens.css 的 :root
+  说明：只改数值，不改结构；结构问题去 screens/*.html 改
+  ============================================================
+-->
+<style>
+  body {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+    align-items: start;
+    padding: 24px;
+    background: #F2F2F2;
+    min-height: 100vh;
+  }
+  .panel {
+    background: #fff;
+    border: 1px solid #DDD;
+    border-radius: 12px;
+    padding: 16px;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+  .panel h2 { font-size: 14px; margin: 16px 0 8px; color: #333; }
+  .panel h2:first-child { margin-top: 0; }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #666;
+    padding: 3px 0;
+  }
+  .row input[type="color"] {
+    width: 34px; height: 22px; border: 1px solid #CCC; border-radius: 4px; padding: 0;
+    background: none;
+  }
+  .row input[type="range"] { width: 96px; }
+  .row code { font-size: 11px; color: #999; }
+  .preview-wrap { display: grid; place-items: center; }
+  .hint { font-size: 12px; color: #999; margin-top: 12px; line-height: 1.6; }
+  textarea {
+    width: 100%; height: 120px; font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px; border: 1px solid #DDD; border-radius: 8px; padding: 8px;
+    color: #555; resize: vertical;
+  }
+  button.act {
+    min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #CCC;
+    background: #fff; font-size: 12px; cursor: pointer;
+  }
+
+  /* 预览内部的假水面 */
+  .mini-wave {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 26%;
+    background: var(--water); opacity: .55; border-radius: 40% 40% 0 0 / 14% 14% 0 0;
+  }
+  .mini-quill { position: absolute; left: 50%; bottom: 26%; width: 170px; transform: translateX(-50%); }
+  .mini-bubble {
+    position: absolute; width: 74px; height: 74px; border-radius: 50%;
+    background: var(--surface); border: var(--stroke) solid var(--line);
+    display: grid; place-items: center; font-size: 12px; color: var(--text-sub);
+  }
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <h2>主色（6 个，别加）</h2>
+  <div class="row"><span>滩涂沙</span><input type="color" data-var="--c-sand" value="#F2D7A8"><code>--c-sand</code></div>
+  <div class="row"><span>深沙</span><input type="color" data-var="--c-sand-deep" value="#E0B77F"><code>--c-sand-deep</code></div>
+  <div class="row"><span>海水</span><input type="color" data-var="--c-sea" value="#5EC5C0"><code>--c-sea</code></div>
+  <div class="row"><span>墨</span><input type="color" data-var="--c-ink" value="#2B2B2B"><code>--c-ink</code></div>
+  <div class="row"><span>米白</span><input type="color" data-var="--c-paper" value="#FFF7E8"><code>--c-paper</code></div>
+  <div class="row"><span>小勺锈红</span><input type="color" data-var="--c-quill" value="#C4553B"><code>--c-quill</code></div>
+
+  <h2>站点色（冷暖过渡）</h2>
+  <div class="row"><span>① 楚科奇</span><input type="color" data-var="--st-1" value="#DCEBF2"><code>--st-1</code></div>
+  <div class="row"><span>② 鸭绿江口</span><input type="color" data-var="--st-2" value="#B8C9A0"><code>--st-2</code></div>
+  <div class="row"><span>③ 条子泥</span><input type="color" data-var="--st-3" value="#E8B96A"><code>--st-3</code></div>
+  <div class="row"><span>④ 华南</span><input type="color" data-var="--st-4" value="#7FB08A"><code>--st-4</code></div>
+  <div class="row"><span>⑤ 泰国湾</span><input type="color" data-var="--st-5" value="#E9A46A"><code>--st-5</code></div>
+  <div class="row"><span>⑥ 莫塔马湾</span><input type="color" data-var="--st-6" value="#D98E6A"><code>--st-6</code></div>
+
+  <h2>形状与字号</h2>
+  <div class="row"><span>描边</span><input type="range" min="2" max="6" step="0.5" value="3" data-var="--stroke" data-unit="px"><code>--stroke</code></div>
+  <div class="row"><span>小圆角</span><input type="range" min="6" max="24" step="1" value="12" data-var="--r-sm" data-unit="px"><code>--r-sm</code></div>
+  <div class="row"><span>中圆角</span><input type="range" min="10" max="32" step="1" value="16" data-var="--r-md" data-unit="px"><code>--r-md</code></div>
+  <div class="row"><span>正文字号</span><input type="range" min="13" max="18" step="0.5" value="15" data-var="--fs-body" data-unit="px"><code>--fs-body</code></div>
+  <div class="row"><span>场景站点</span><input type="range" min="1" max="6" step="1" value="1" data-var="--bg-scene-top" data-station="1"><code>scene</code></div>
+
+  <h2>导出</h2>
+  <textarea id="out" readonly></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <button class="act" id="copy">复制 CSS</button>
+    <button class="act" id="reset">恢复默认</button>
+  </div>
+  <p class="hint">复制后覆盖 tokens.css 里对应的行；字号会按 28/20/13/22 的比例同步缩放。</p>
+</div>
+
+<div class="preview-wrap">
+  <div class="phone" id="preview">
+    <header class="hud">
+      <div class="hud__food">
+        <span style="width:36px;height:36px;border-radius:50%;border:var(--stroke) solid var(--line);display:grid;place-items:center;font-size:12px">虾</span>
+        <span class="hud__count">128</span>
+      </div>
+      <button class="hud__btn"></button>
+    </header>
+
+    <main class="scene" id="scene">
+      <div class="mini-wave"></div>
+      <img class="mini-quill" src="../svg/quill-master.svg" alt="小勺">
+      <div class="mini-bubble" style="left:22px;top:80px">虾</div>
+      <div class="mini-bubble" style="right:22px;top:150px">贝</div>
+      <div class="scene__hint">点击滩涂收菜</div>
+    </main>
+
+    <nav class="nav">
+      <a class="nav__item" href="#"><span class="nav__icon"></span><span>出发</span></a>
+      <a class="nav__item" href="#"><span class="nav__icon"></span><span>观鸟</span></a>
+      <a class="nav__item" href="#"><span class="nav__icon"></span><span>小课堂</span></a>
+      <a class="nav__item" href="#"><span class="nav__icon"></span><span>小屋</span></a>
+    </nav>
+  </div>
+</div>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const defaults = {};
+  const inputs = document.querySelectorAll('[data-var]');
+
+  inputs.forEach(function (el) {
+    defaults[el.dataset.var + '|' + (el.dataset.station || '')] = el.value;
+    el.addEventListener('input', apply);
+  });
+
+  function stationColor(i) {
+    return getComputedStyle(root).getPropertyValue('--st-' + i).trim();
+  }
+
+  function apply() {
+    inputs.forEach(function (el) {
+      const name = el.dataset.var;
+      const unit = el.dataset.unit || '';
+      if (el.dataset.station) {
+        root.style.setProperty('--bg-scene-top', stationColor(el.value) || el.value);
+        return;
+      }
+      root.style.setProperty(name, el.value + unit);
+    });
+
+    // 字号联动：以正文为基准等比缩放另外 4 档
+    const base = parseFloat(getComputedStyle(root).getPropertyValue('--fs-body')) || 15;
+    const ratio = base / 15;
+    [['--fs-display', 28], ['--fs-title', 20], ['--fs-cap', 13], ['--fs-num', 22]].forEach(function (p) {
+      root.style.setProperty(p[0], (p[1] * ratio).toFixed(1) + 'px');
+    });
+
+    render();
+  }
+
+  function render() {
+    const cs = getComputedStyle(root);
+    const names = ['--c-sand','--c-sand-deep','--c-sea','--c-ink','--c-paper','--c-quill',
+                   '--st-1','--st-2','--st-3','--st-4','--st-5','--st-6',
+                   '--stroke','--r-sm','--r-md','--fs-body'];
+    let out = ':root {\n';
+    names.forEach(function (n) {
+      out += '  ' + n + ': ' + cs.getPropertyValue(n).trim() + ';\n';
+    });
+    out += '}';
+    document.getElementById('out').value = out;
+  }
+
+  document.getElementById('copy').addEventListener('click', function () {
+    const t = document.getElementById('out');
+    t.select();
+    try { document.execCommand('copy'); this.textContent = '已复制'; }
+    catch (e) { this.textContent = '请手动复制'; }
+    setTimeout(function () { document.getElementById('copy').textContent = '复制 CSS'; }, 1200);
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    inputs.forEach(function (el) {
+      el.value = defaults[el.dataset.var + '|' + (el.dataset.station || '')];
+    });
+    apply();
+  });
+
+  apply();
+})();
+</script>
+
+</body>
+</html>

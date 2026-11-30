@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  scenes/chukotka.svg · 站点① 楚科奇苔原
+  ============================================================
+  结构（三层独立，可单独替换任一层，互不影响）：
+    g-sky   天空 / 极昼的太阳 / 云        ← 换天色只改这层
+    g-far   远处丘陵 + 雪顶 + 海面细线     ← 换地貌只改这层
+    g-near  近景苔原地面 / 草簇 / 野花 / 石与贝壳 ← 站点道具都在这层
+  规矩：
+    · viewBox 390×700，preserveAspectRatio="xMidYMid slice"
+    · 颜色只走 CSS 变量，场景辅助色见 tokens.css 的 sc 一组
+    · 背景层不加描边（描边只给角色与前景区分）
+  ============================================================
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="楚科奇苔原场景">
+  <title>楚科奇苔原</title>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    style="stop-color:var(--sc-sky-top,#B9D8E6)"/>
+      <stop offset="0.55" style="stop-color:var(--sc-sky-bottom,#F3EEDF); stop-opacity:.75"/>
+      <stop offset="1"    style="stop-color:var(--sc-sky-bottom,#F3EEDF)"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--water,#5EC5C0); stop-opacity:.55"/>
+      <stop offset="1" style="stop-color:var(--water,#5EC5C0)"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .sun      { fill: #F7E2A0; }
+    .halo     { fill: #F7E2A0; opacity: .3; }
+    .cloud    { fill: var(--surface, #FFF7E8); opacity: .92; }
+    .hill     { fill: var(--sc-hill, #C4D4DB); }
+    .hill-2   { fill: var(--sc-hill, #C4D4DB); opacity: .7; }
+    .snow     { fill: var(--surface, #FFF7E8); }
+    .ground   { fill: var(--sc-tundra, #A8B98C); }
+    .ground-2 { fill: var(--sc-tundra-deep, #8C9C74); opacity: .45; }
+    .moss     { fill: var(--sc-tundra-deep, #8C9C74); opacity: .28; }
+    .grass    { stroke: var(--sc-tundra-deep, #8C9C74); stroke-width: 4; stroke-linecap: round; fill: none; }
+    .grass-2  { stroke: var(--sc-tundra-deep, #8C9C74); stroke-width: 3; stroke-linecap: round; fill: none; opacity: .7; }
+    .flower   { fill: var(--accent, #C4553B); }
+    .flower-2 { fill: var(--surface, #FFF7E8); }
+    .stone    { fill: var(--surface, #FFF7E8); }
+    .stone-2  { fill: var(--surface-deep, #E0B77F); }
+  </style>
+
+  <!-- ================= 天空层 ================= -->
+  <g id="g-sky" data-layer="sky">
+    <rect x="0" y="0" width="390" height="700" fill="url(#sky)"/>
+    <circle cx="298" cy="106" r="52" class="halo"/>
+    <circle cx="298" cy="106" r="34" class="sun"/>
+    <g class="cloud">
+      <rect x="48"  y="86"  width="96" height="24" rx="12"/>
+      <rect x="72"  y="72"  width="52" height="22" rx="11"/>
+      <rect x="214" y="152" width="74" height="20" rx="10"/>
+      <rect x="120" y="206" width="56" height="16" rx="8"  opacity=".6"/>
+    </g>
+  </g>
+
+  <!-- ================= 远景层 ================= -->
+  <g id="g-far" data-layer="far">
+    <path class="hill" d="M0,372 C52,332 96,318 140,340 C176,358 200,336 236,330 C286,322 330,344 390,360 L390,414 L0,414 Z"/>
+    <path class="hill-2" d="M0,392 C60,372 118,382 170,392 C232,404 300,384 390,394 L390,426 L0,426 Z"/>
+    <path class="snow" d="M106,341 C119,331 131,333 140,340 C130,346 118,346 106,341 Z" opacity=".92"/>
+    <path class="snow" d="M216,335 C229,326 240,328 249,334 C238,340 227,340 216,335 Z" opacity=".8"/>
+    <rect x="0" y="414" width="390" height="24" fill="url(#sea)" opacity=".9"/>
+    <path d="M0,418 C90,414 180,421 260,418 C320,416 360,420 390,418" stroke="#FFFFFF" stroke-width="3" fill="none" opacity=".5"/>
+  </g>
+
+  <!-- ================= 近景层 ================= -->
+  <g id="g-near" data-layer="near">
+    <path class="ground" d="M0,436 C74,424 150,444 226,436 C300,428 352,442 390,436 L390,700 L0,700 Z"/>
+    <!-- 苔原起伏与残雪 -->
+    <ellipse class="moss" cx="78"  cy="520" rx="86" ry="20"/>
+    <ellipse class="moss" cx="300" cy="574" rx="96" ry="22"/>
+    <ellipse class="moss" cx="180" cy="642" rx="120" ry="24"/>
+    <path class="ground-2" d="M0,468 C96,456 168,478 250,470 C316,463 360,474 390,468 L390,500 L0,500 Z"/>
+    <path class="snow" d="M232,452 C258,444 286,446 300,454 C282,460 252,460 232,452 Z" opacity=".55"/>
+
+    <!-- 草簇 -->
+    <g class="grass">
+      <path d="M62,486 C60,470 56,462 50,456"/>
+      <path d="M64,486 C66,468 70,458 76,452"/>
+      <path d="M66,486 C72,474 80,468 88,466"/>
+    </g>
+    <g class="grass-2">
+      <path d="M296,506 C294,492 290,484 284,478"/>
+      <path d="M298,506 C300,490 304,482 310,477"/>
+      <path d="M300,506 C306,496 313,490 320,488"/>
+    </g>
+    <g class="grass">
+      <path d="M170,556 C168,542 164,534 158,528"/>
+      <path d="M172,556 C176,540 181,532 188,528"/>
+    </g>
+    <g class="grass-2">
+      <path d="M340,600 C338,588 334,580 329,575"/>
+      <path d="M342,600 C346,588 351,581 358,578"/>
+    </g>
+
+    <!-- 野花：极昼苔原的小花丛 -->
+    <circle cx="96"  cy="492" r="5"   class="flower"/>
+    <circle cx="110" cy="500" r="4"   class="flower-2"/>
+    <circle cx="82"  cy="504" r="4"   class="flower-2"/>
+    <circle cx="326" cy="512" r="5"   class="flower"/>
+    <circle cx="340" cy="520" r="4"   class="flower-2"/>
+    <circle cx="200" cy="562" r="5"   class="flower"/>
+    <circle cx="214" cy="570" r="3.5" class="flower-2"/>
+    <circle cx="262" cy="616" r="4.5" class="flower"/>
+
+    <!-- 石与贝壳（站点道具位，可替换成巢址） -->
+    <ellipse cx="250" cy="600" rx="26" ry="12" class="stone"/>
+    <ellipse cx="262" cy="606" rx="14" ry="8"  class="stone-2" opacity=".65"/>
+    <path d="M120,626 C132,616 146,616 152,626 C146,632 128,632 120,626 Z" class="stone"/>
+    <path d="M124,626 C132,622 142,622 148,626" stroke="#C9B48E" stroke-width="2" fill="none"/>
+  </g>
+</svg>

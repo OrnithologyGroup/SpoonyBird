@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>壳模板 · 灰盒范例（P1 起点）</title>
+<link rel="stylesheet" href="../tokens.css">
+<!--
+  ============================================================
+  _template.html — 五屏共用的壳结构范例
+  ------------------------------------------------------------
+  用途：P0-T2 五屏线框、P1-T1 组件壳，都从这个文件复制起步。
+  规矩：
+    · 只有结构，没有美术；颜色全部来自 tokens 语义别名
+    · 文案一律 {{copy.key}} 占位，禁止内置中文句子
+    · 不写业务判断（食物够不够之类），只渲染 props（AGENTS.md R12）
+    · SLOT 注释是给下游的锚点，不要删
+  ============================================================
+-->
+<style>
+  /* 灰盒专用：把 tokens 的色压成中性灰，便于检查结构。P2 删掉整段即可上色。 */
+  .wire {
+    --surface: #F7F7F7;
+    --surface-sand: #EDEDED;
+    --line: #B9B9B9;
+    --text-main: #6B6B6B;
+    --text-sub: #A0A0A0;
+    --accent: #8C8C8C;
+    --water: #DCDCDC;
+    --bg-scene-top: #EFEFEF;
+    --bg-scene-bottom: #E4E4E4;
+  }
+
+  body { display: grid; place-items: center; min-height: 100vh; background: #E9E9E9; }
+
+  .phone {
+    position: relative;
+    width: min(var(--w-canvas), 100vw);
+    height: 844px;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border: var(--stroke-thin) solid var(--line);
+  }
+
+  /* ---- HUD ---- */
+  .hud {
+    height: var(--h-hud);
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--pad-x);
+    border-bottom: var(--stroke-thin) solid var(--line);
+  }
+  .hud__food { display: flex; align-items: center; gap: var(--sp-2); }
+  .hud__count { font-size: var(--fs-num); font-weight: 700; line-height: 1; }
+  .hud__btn { width: var(--touch); height: var(--touch); border-radius: var(--r-pill);
+              border: var(--stroke-thin) solid var(--line); }
+
+  /* ---- 场景槽 ---- */
+  .scene {
+    position: relative;
+    flex: 1 1 auto;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(var(--bg-scene-top), var(--bg-scene-bottom));
+    overflow: hidden;
+  }
+  .scene__art { position: absolute; inset: 0; }        /* SLOT: 场景分层 SVG */
+  .scene__actor { position: relative; width: 180px; }  /* SLOT: 小勺 */
+  .scene__hint {
+    position: absolute; bottom: var(--sp-4); left: 50%; transform: translateX(-50%);
+    padding: var(--sp-2) var(--sp-3);
+    border: var(--stroke-thin) dashed var(--line);
+    border-radius: var(--r-pill);
+    font-size: var(--fs-cap); color: var(--text-sub);
+  }
+
+  /* ---- 底部导航 ---- */
+  .nav {
+    height: calc(var(--h-nav) + var(--safe-b));
+    padding-bottom: var(--safe-b);
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-2);
+    padding-left: var(--sp-2);
+    padding-right: var(--sp-2);
+    border-top: var(--stroke-thin) solid var(--line);
+  }
+  .nav__item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: var(--sp-1);
+    border-radius: var(--r-md);
+    font-size: var(--fs-cap);
+    color: var(--text-main);
+  }
+  .nav__item[aria-current="true"] { background: var(--surface-sand); }
+  .nav__icon {
+    width: 28px; height: 28px;
+    border: var(--stroke-thin) solid var(--line);
+    border-radius: var(--r-sm);
+  }
+
+  /* ---- 弹窗槽（事件 / 知识卡 / 答题反馈共用） ---- */
+  .modal {
+    position: absolute; inset: 0; z-index: var(--z-modal);
+    display: none;
+  }
+  .modal[data-state="open"] { display: grid; place-items: center; }
+  .modal__mask { position: absolute; inset: 0; background: rgba(0,0,0,.28); }
+  .modal__card {
+    position: relative;
+    width: calc(100% - var(--pad-x) * 4);
+    padding: var(--sp-5);
+    border: var(--stroke) solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+</style>
+</head>
+<body class="wire">
+
+<!-- ================= 壳：一屏 ================= -->
+<div class="phone" data-screen="home" data-station="3">
+
+  <!-- SLOT:hud —— 由 HudBar 组件接管 -->
+  <header class="hud">
+    <div class="hud__food">
+      <span class="hud__icon" data-icon="shrimp" aria-hidden="true"></span>
+      <span class="hud__count">{{game.food}}</span>
+    </div>
+    <button class="hud__btn" aria-label="{{ui.setting}}"></button>
+  </header>
+
+  <!-- SLOT:scene —— 由 SceneSlot 接管：g-sky / g-far / g-near 三层 -->
+  <main class="scene">
+    <div class="scene__art" data-layer="sky"></div>
+    <div class="scene__art" data-layer="far"></div>
+    <div class="scene__art" data-layer="near"></div>
+
+    <!-- SLOT:actor —— 由小勺母版派生（fly / eat / trapped / idle） -->
+    <div class="scene__actor" data-quill="idle"></div>
+
+    <!-- SLOT:tip —— 潮汐状态 / 待触发事件提示，由引擎传 props -->
+    <div class="scene__hint">{{scene.hint}}</div>
+  </main>
+
+  <!-- SLOT:nav —— 四入口，顺序固定 -->
+  <nav class="nav">
+    <button class="nav__item" aria-current="false" data-go="map">
+      <span class="nav__icon" aria-hidden="true"></span>{{nav.depart}}
+    </button>
+    <button class="nav__item" aria-current="false" data-go="birding">
+      <span class="nav__icon" aria-hidden="true"></span>{{nav.birding}}
+    </button>
+    <button class="nav__item" aria-current="false" data-go="quiz">
+      <span class="nav__icon" aria-hidden="true"></span>{{nav.quiz}}
+    </button>
+    <button class="nav__item" aria-current="true" data-go="home">
+      <span class="nav__icon" aria-hidden="true"></span>{{nav.home}}
+    </button>
+  </nav>
+
+  <!-- SLOT:modal —— 全屏唯一弹窗实例 -->
+  <div class="modal" data-state="closed" role="dialog" aria-modal="true">
+    <div class="modal__mask" data-close></div>
+    <div class="modal__card">
+      <p data-copy="title">{{event.title}}</p>
+      <p data-copy="body">{{event.body}}</p>
+      <p data-copy="card">{{event.card.conclusion}}</p>
+      <button data-close>{{ui.close}}</button>
+    </div>
+  </div>
+
+</div>
+<!-- ================= /壳 ================= -->
+
+</body>
+</html>

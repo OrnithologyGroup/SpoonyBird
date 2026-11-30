@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>03 小屋 · 收藏</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="_shell.css">
+<!--
+  ============================================================
+  03-cabin · 小屋（收藏）
+  ------------------------------------------------------------
+  结构：顶栏 / 明信片墙（3×2）/ 徽章架（1×4）/ 统计条
+  可替换点：
+    · 明信片 = 4:5 卡片，图换 postcards/*.png 或换成分层 SVG，尺寸不变
+    · 未解锁不用问号：剪影 + 名称（AGENTS.md N6）
+    · 空槽改 data-state="locked" 即可，样式自动切换
+  ============================================================
+-->
+</head>
+<body class="wire">
+
+<div class="phone" data-screen="cabin">
+
+  <header class="topbar">
+    <a class="topbar__back" href="01-home.html" aria-label="返回">←</a>
+    <h1 class="topbar__title" data-copy="cabin.title">小勺的小屋</h1>
+    <span class="topbar__right" data-copy="cabin.count">明信片 3/6</span>
+  </header>
+
+  <div class="scroll">
+
+    <div class="section-title">
+      <span data-copy="cabin.postcards">明信片墙</span>
+      <small data-copy="cabin.postcards.sub">每站风物</small>
+    </div>
+
+    <div class="postcards">
+      <figure class="postcard">
+        <div class="postcard__art ph">苔原</div>
+        <figcaption class="postcard__name" data-copy="postcard.tundra">苔原花海</figcaption>
+      </figure>
+      <figure class="postcard">
+        <div class="postcard__art ph">鸟浪</div>
+        <figcaption class="postcard__name" data-copy="postcard.birdwave">江口万鸟齐飞</figcaption>
+      </figure>
+      <figure class="postcard">
+        <div class="postcard__art ph">日落</div>
+        <figcaption class="postcard__name" data-copy="postcard.sunset">滩涂日落</figcaption>
+      </figure>
+
+      <figure class="postcard" data-state="locked">
+        <div class="postcard__art ph">剪影</div>
+        <figcaption class="postcard__name" data-copy="cabin.locked">未解锁</figcaption>
+      </figure>
+      <figure class="postcard" data-state="locked">
+        <div class="postcard__art ph">剪影</div>
+        <figcaption class="postcard__name" data-copy="cabin.locked">未解锁</figcaption>
+      </figure>
+      <figure class="postcard" data-state="locked">
+        <div class="postcard__art ph">剪影</div>
+        <figcaption class="postcard__name" data-copy="cabin.locked">未解锁</figcaption>
+      </figure>
+    </div>
+
+    <div class="section-title">
+      <span data-copy="cabin.badges">徽章架</span>
+      <small data-copy="cabin.badges.sub">2/6</small>
+    </div>
+
+    <div class="badges">
+      <div class="badge">
+        <div class="badge__disc">图标</div>
+        <span data-copy="badge.8000">八千公里</span>
+      </div>
+      <div class="badge">
+        <div class="badge__disc">万鸟</div>
+        <span data-copy="badge.birdwave">万鸟齐飞</span>
+      </div>
+      <div class="badge" data-state="locked">
+        <div class="badge__disc">剪影</div>
+        <span data-copy="cabin.locked">未解锁</span>
+      </div>
+      <div class="badge" data-state="locked">
+        <div class="badge__disc">剪影</div>
+        <span data-copy="cabin.locked">未解锁</span>
+      </div>
+    </div>
+
+    <div class="stat-row" style="margin-top:var(--sp-5)">
+      <span data-copy="cabin.stat1">明信片 3/6</span>
+      <span data-copy="cabin.stat2">徽章 2/6</span>
+      <span data-copy="cabin.stat3">图鉴 4/24</span>
+    </div>
+
+  </div>
+
+  <nav class="nav">
+    <a class="nav__item" href="02-map.html" data-go="map">
+      <span class="nav__icon" aria-hidden="true"></span>
+      <span data-copy="nav.depart">出发</span>
+    </a>
+    <a class="nav__item" href="05-atlas.html" data-go="birding">
+      <span class="nav__icon" aria-hidden="true"></span>
+      <span data-copy="nav.birding">观鸟</span>
+    </a>
+    <a class="nav__item" href="04-quiz.html" data-go="quiz">
+      <span class="nav__icon" aria-hidden="true"></span>
+      <span data-copy="nav.quiz">小课堂</span>
+    </a>
+    <a class="nav__item" href="03-cabin.html" aria-current="true" data-go="cabin">
+      <span class="nav__icon" aria-hidden="true"></span>
+      <span data-copy="nav.cabin">小屋</span>
+    </a>
+  </nav>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>01 主页 · 收菜</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="_shell.css">
+<!--
+  ============================================================
+  01-home · 主页（收菜）
+  ------------------------------------------------------------
+  结构：HUD / 场景三层 / 小勺 / 食物浮泡 / 提示 / 四入口导航
+  可替换点：
+    · data-layer="sky|far|near" → 换成 svg/scenes/{站点}.svg 的三层 group
+    · data-quill="idle"        → 换成 svg/quill-master.svg 或派生动作
+    · .bubble 位置由引擎按食物数量注入 style
+  文案：所有中文只是样本，引擎按 data-copy 键替换；改文案不用碰这里
+  ============================================================
+-->
+</head>
+<body class="wire">
+
+<div class="phone" data-screen="home" data-station="3">
+
+  <header class="hud">
+    <div class="hud__food">
+      <span class="ph ph--pill" style="width:38px;height:38px" aria-hidden="true">虾</span>
+      <span class="hud__count" data-copy="home.food">128</span>
+    </div>
+    <button class="hud__btn" aria-label="设置" data-copy-aria="ui.setting"></button>
+  </header>
+
+  <main class="scene">
+    <div class="scene__layer" data-layer="sky">天空层 · g-sky</div>
+    <div class="scene__layer" data-layer="far">远景层 · g-far</div>
+    <div class="scene__layer" data-layer="near">近景滩涂 · g-near</div>
+
+    <div class="scene__actor ph" data-quill="idle" style="border-radius:50%">小勺<br>idle</div>
+
+    <div class="bubble" style="left:24px;top:88px" data-food="shrimp">虾</div>
+    <div class="bubble" style="right:26px;top:150px" data-food="clam">贝</div>
+    <div class="bubble" style="right:64px;bottom:120px" data-food="shrimp">虾</div>
+
+    <div class="scene__hint" data-copy="home.tip">点击滩涂收菜</div>
+  </main>
+
+  <nav class="nav">
+    <a class="nav__item" href="02-map.html" data-go="map">
+      <span class="nav__icon" aria-hidden="true"></span>
+      <span data-copy="nav.depart">出发</span>
+    </a>
+    <a class="nav__item" href="05-atlas.html" data-go="birding">
+      <span class="nav__icon" aria-hidden="true"></span>
+      <span data-copy="nav.birding">观鸟</span>
+    </a>
+    <a class="nav__item" href="04-quiz.html" data-go="quiz">
+      <span class="nav__icon" aria-hidden="true"></span>
+      <span data-copy="nav.quiz">小课堂</span>
+    </a>
+    <a class="nav__item" href="03-cabin.html" data-go="cabin">
+      <span class="nav__icon" aria-hidden="true"></span>
+      <span data-copy="nav.cabin">小屋</span>
+    </a>
+  </nav>
+
+</div>
+
+</body>
+</html>
