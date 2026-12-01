@@ -8,13 +8,13 @@
 <link rel="stylesheet" href="_shell.css">
 <!--
   ============================================================
-  05-atlas · 图鉴（滩涂图鉴）
+  05-atlas · 图鉴（滩涂图鉴）· v1.0
   ------------------------------------------------------------
-  结构：顶栏 + 观鸟入口 / 筛选 chip / 2 列鸟卡网格
+  结构：顶栏（含出门观鸟）/ 筛选 / 标本卡网格（2 列）/ 页脚小结
   可替换点：
-    · .bird__art 换成剪影 SVG（观鸟玩法用剪影，比插画更像观鸟）
-    · 喙形差异是玩法核心：蛎鹬厚直红喙 / 塍鹬长直略上翘 / 滨鹬短直 / 勺嘴鹬勺形
-    · 未收集用剪影 + 名称，不用问号（AGENTS.md N6）
+    · 每张卡 = 剪影 + 中文名 + 拉丁名 + 编号，换鸟种改 img/src 与两个文字槽
+    · 未解锁：data-state="locked"，剪影自动转灰、底纹变斜条
+    · 编号 .bird__no 是装饰位，按图鉴顺序手填即可
   ============================================================
 -->
 </head>
@@ -25,16 +25,16 @@
   <header class="topbar">
     <a class="topbar__back" href="01-home.html" aria-label="返回"><img src="../svg/icons/back.svg" alt=""></a>
     <h1 class="topbar__title" data-copy="atlas.title">滩涂图鉴</h1>
-    <a class="btn btn--ghost" href="05-atlas.html" style="margin-left:auto;min-height:36px;padding:0 var(--sp-3);font-size:var(--fs-cap)">
+    <a class="btn btn--ghost" href="05-atlas.html" style="margin-left:auto;min-height:34px;padding:0 12px;font-size:var(--fs-cap);border-width:1.4px">
       <span data-copy="atlas.birding">出门观鸟</span>
-      <span data-copy="atlas.cost">-10</span>
+      <span data-copy="atlas.cost" style="color:var(--accent)">-10</span>
     </a>
   </header>
 
   <div class="scroll">
 
-    <div class="chips">
-      <button class="chip" aria-current="true" data-copy="atlas.all">全部</button>
+    <div class="filters">
+      <button class="chip" data-on="1" data-copy="atlas.all">全部</button>
       <button class="chip" data-copy="atlas.here">本站</button>
       <button class="chip" data-copy="atlas.got">已收集</button>
     </div>
@@ -42,42 +42,70 @@
     <div class="atlas">
 
       <figure class="bird">
+        <span class="bird__no">No.04</span>
         <div class="bird__art"><img src="../svg/birds/great_knot.svg" alt=""></div>
         <figcaption class="bird__name" data-copy="bird.great_knot">大滨鹬</figcaption>
+        <div class="bird__latin">Calidris tenuirostris</div>
       </figure>
 
       <figure class="bird">
+        <span class="bird__no">No.07</span>
         <div class="bird__art"><img src="../svg/birds/bar_tailed.svg" alt=""></div>
         <figcaption class="bird__name" data-copy="bird.bar_tailed">斑尾塍鹬</figcaption>
+        <div class="bird__latin">Limosa lapponica</div>
       </figure>
 
       <figure class="bird">
+        <span class="bird__no">No.05</span>
         <div class="bird__art"><img src="../svg/birds/red_knot.svg" alt=""></div>
         <figcaption class="bird__name" data-copy="bird.red_knot">红腹滨鹬</figcaption>
+        <div class="bird__latin">Calidris canutus</div>
       </figure>
 
       <figure class="bird">
+        <span class="bird__no">No.12</span>
         <div class="bird__art"><img src="../svg/birds/oystercatcher.svg" alt=""></div>
         <figcaption class="bird__name" data-copy="bird.oystercatcher">蛎鹬</figcaption>
+        <div class="bird__latin">Haematopus ostralegus</div>
       </figure>
 
       <figure class="bird" data-state="locked">
-        <div class="bird__art"><img src="../svg/birds/silhouette.svg" alt=""></div>
+        <span class="bird__no">No.13</span>
+        <div class="bird__art bird__art--locked"><img src="../svg/icons/lock.svg" alt=""></div>
         <figcaption class="bird__name" data-copy="atlas.locked">未解锁</figcaption>
+        <div class="bird__latin">— —</div>
       </figure>
 
       <figure class="bird" data-state="locked">
-        <div class="bird__art"><img src="../svg/birds/silhouette.svg" alt=""></div>
+        <span class="bird__no">No.14</span>
+        <div class="bird__art bird__art--locked"><img src="../svg/icons/lock.svg" alt=""></div>
         <figcaption class="bird__name" data-copy="atlas.locked">未解锁</figcaption>
+        <div class="bird__latin">— —</div>
       </figure>
 
     </div>
 
-    <div class="stat-row" style="margin-top:var(--sp-5)">
-      <span data-copy="atlas.stat">本站 4/6 · 全图鉴 4/24</span>
+    <div class="footline">
+      <span data-copy="atlas.here.count">本站 <b>4</b>/6</span>
+      <span data-copy="atlas.all.count">全图鉴 <b>4</b>/24</span>
     </div>
 
   </div>
+
+  <nav class="nav">
+    <a class="nav__item" href="02-map.html" data-go="map"><img class="nav__icon" src="../svg/icons/depart.svg" alt="">
+      <span data-copy="nav.depart">出发</span>
+    </a>
+    <a class="nav__item" href="05-atlas.html" aria-current="true" data-go="birding"><img class="nav__icon" src="../svg/icons/birding.svg" alt="">
+      <span data-copy="nav.birding">观鸟</span>
+    </a>
+    <a class="nav__item" href="04-quiz.html" data-go="quiz"><img class="nav__icon" src="../svg/icons/quiz.svg" alt="">
+      <span data-copy="nav.quiz">小课堂</span>
+    </a>
+    <a class="nav__item" href="03-cabin.html" data-go="cabin"><img class="nav__icon" src="../svg/icons/cabin.svg" alt="">
+      <span data-copy="nav.cabin">小屋</span>
+    </a>
+  </nav>
 
 </div>
 

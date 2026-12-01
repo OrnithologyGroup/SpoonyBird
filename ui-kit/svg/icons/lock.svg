@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  icons/lock.svg · 24×24 · 描边 2 · 无文字
-  用法：<img src="svg/icons/lock.svg"> 或内联后改 stroke 值换色
-  改这一个图标不影响其它图标
+  icons/lock.svg · 24×24 · v1.0 双色填充（实心 砂金/自然色 + 描边 1.5）
+  用法：<img src="svg/icons/lock.svg">
+  换色：直接改本文件里的 fill；不要指望读到页面 CSS 变量（img 引入不继承）
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
-     fill="none" stroke="var(--line,#2A2622)" stroke-width="2"
-     stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="lock">
-  <rect x="5.6" y="10.6" width="12.8" height="8.8" rx="2"/>
-  <path d="M8.6 10.6V8.4a3.4 3.4 0 0 1 6.8 0v2.2"/>
-  <path d="M12 14v2"/>>
+     role="img" aria-label="lock">
+  <g>
+    <rect x="5.4" y="10.4" width="13.2" height="9.4" rx="2.2" fill="#EFD7A8"/>
+  </g>
+  <g fill="none" stroke="#3B322A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5.4" y="10.4" width="13.2" height="9.4" rx="2.2"/>
+    <path d="M8.6,10.4V8.2a3.4,3.4 0 0 1 6.8,0v2.2"/>
+    <circle cx="12" cy="14.4" r="1.2" fill="#3B322A" stroke="none"/>
+    <path d="M12,15.4v1.6"/>
+  </g>
 </svg>

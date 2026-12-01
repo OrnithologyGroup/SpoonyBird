@@ -8,13 +8,14 @@
 <link rel="stylesheet" href="_shell.css">
 <!--
   ============================================================
-  03-cabin · 小屋（收藏）
+  03-cabin · 小屋（收藏）· v1.0
   ------------------------------------------------------------
-  结构：顶栏 / 明信片墙（3×2）/ 徽章架（1×4）/ 统计条
+  结构：顶栏 / 明信片墙（相册木框 3×2）/ 徽章架（1×4）/ 统计条
   可替换点：
-    · 明信片 = 4:5 卡片，图换 postcards/*.png 或换成分层 SVG，尺寸不变
+    · 明信片 = 4:5 卡片，图换 postcards/*.jpg，尺寸不变
     · 未解锁不用问号：剪影 + 名称（AGENTS.md N6）
     · 空槽改 data-state="locked" 即可，样式自动切换
+    · 木框四角的胶带是纯装饰（.tape），删掉不影响布局
   ============================================================
 -->
 </head>
@@ -32,10 +33,13 @@
 
     <div class="section-title">
       <span data-copy="cabin.postcards">明信片墙</span>
-      <small data-copy="cabin.postcards.sub">每站风物</small>
+      <small data-copy="cabin.postcards.sub">POSTCARDS 3/6</small>
     </div>
 
     <div class="postcards">
+      <span class="tape" style="left:-12px;top:-9px"></span>
+      <span class="tape" style="right:-12px;top:-9px;transform:rotate(5deg)"></span>
+
       <figure class="postcard">
         <div class="postcard__art"><img src="../postcards/01-chukotka.jpg" alt=""></div>
         <figcaption class="postcard__name" data-copy="postcard.tundra">苔原花海</figcaption>
@@ -65,7 +69,7 @@
 
     <div class="section-title">
       <span data-copy="cabin.badges">徽章架</span>
-      <small data-copy="cabin.badges.sub">2/6</small>
+      <small data-copy="cabin.badges.sub">BADGES 2/6</small>
     </div>
 
     <div class="badges">
@@ -87,10 +91,15 @@
       </div>
     </div>
 
-    <div class="stat-row" style="margin-top:var(--sp-5)">
-      <span data-copy="cabin.stat1">明信片 3/6</span>
-      <span data-copy="cabin.stat2">徽章 2/6</span>
-      <span data-copy="cabin.stat3">图鉴 4/24</span>
+    <div class="footline">
+      <span data-copy="cabin.stat1">明信片 <b>3</b>/6</span>
+      <span data-copy="cabin.stat2">徽章 <b>2</b>/6</span>
+      <span data-copy="cabin.stat3">图鉴 <b>4</b>/24</span>
+    </div>
+
+    <div class="note-card">
+      <h3 data-copy="cabin.note.title">小屋手记</h3>
+      <p data-copy="cabin.note.text">墙上每多一张明信片，就说明小勺又平安飞过了一段海岸。湿地不是风景，是它唯一的家。</p>
     </div>
 
   </div>

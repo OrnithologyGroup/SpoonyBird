@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  quill-master.svg · 小勺母版 v7（v1.0 晨雾图鉴 · 融合版）
+  ============================================================
+  v7 相对 v6 只做"上色与体积"，不改造型（造型已定案，勿回退）：
+    · 描边 2.6 → 2.4，色改暖墨 #33291F（与 UI 描边同族，避免死黑压图）
+    · 身体改线性渐变：顶 #FFFDF7 → 中 #FDF6E6 → 底 #F5E7CF，平涂变圆润
+    · 右背加沉降面、左下加沙地反弹光（暖色），角色与写实背景才咬得住
+    · 帽改径向渐变，加顶部受光弧，不再是一块死红
+    · 喙加左上高光边，勺端略收窄，避免读成"长鼻子"
+  构造顺序（层级即顺序）：影 → 腿 → 身 → 帽 → 腮 → 眼 → 喙
+  部件 id：g-shadow g-leg g-body g-cap g-cheek g-eye g-bill（勿改名，脚本与文档引用）
+  比例锁：体宽 108、帽占三成、喙长 57、描边 2.4
+  ============================================================
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="小勺（勺嘴鹬）">
+  <title>小勺 · master v7</title>
+  <desc>奶白梨形身（带体积渐变）+ 锈红大帽 + 黑色竖向勺喙，细描边。</desc>
+
+  <defs>
+    <linearGradient id="qm7-body" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0"   stop-color="#FFFDF7"/>
+      <stop offset="0.42" stop-color="#FDF6E6"/>
+      <stop offset="1"   stop-color="#F5E7CF"/>
+    </linearGradient>
+    <radialGradient id="qm7-cap" cx="0.38" cy="0.18" r="0.9">
+      <stop offset="0"   stop-color="#E07A5E"/>
+      <stop offset="0.55" stop-color="#C4553B"/>
+      <stop offset="1"   stop-color="#A8412C"/>
+    </radialGradient>
+    <radialGradient id="qm7-bounce" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F7DFB4" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#F7DFB4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="qm7-bill" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0"   stop-color="#4A4238"/>
+      <stop offset="0.5" stop-color="#33291F"/>
+      <stop offset="1"   stop-color="#241C14"/>
+    </linearGradient>
+    <clipPath id="qm7-clip">
+      <path d="M100,30
+               C124,30 136,46 136,70
+               C136,80 134,88 131,94
+               C146,102 158,118 158,140
+               C158,166 133,184 100,184
+               C67,184 42,166 42,140
+               C42,118 54,102 69,94
+               C66,88 64,80 64,70
+               C64,46 76,30 100,30 Z"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .ink   { stroke: #33291F; stroke-width: 2.4;
+             stroke-linejoin: round; stroke-linecap: round; }
+    .dark  { fill: #33291F; }
+    .blush { fill: #F2A79B; }
+  </style>
+
+  <g id="g-shadow" data-part="shadow">
+    <ellipse cx="100" cy="187" rx="42" ry="5.5" class="dark" opacity=".16"/>
+  </g>
+
+  <g id="g-leg" data-part="leg">
+    <g fill="none" stroke="#33291F" stroke-width="3.6" stroke-linecap="round">
+      <path d="M89,182 L88,192"/>
+      <path d="M111,182 L112,192"/>
+      <path d="M83,193.6 L88,193.6 L93,193.6"/>
+      <path d="M107,193.6 L112,193.6 L117,193.6"/>
+    </g>
+  </g>
+
+  <g id="g-body" data-part="body">
+    <path d="M100,30
+             C124,30 136,46 136,70
+             C136,80 134,88 131,94
+             C146,102 158,118 158,140
+             C158,166 133,184 100,184
+             C67,184 42,166 42,140
+             C42,118 54,102 69,94
+             C66,88 64,80 64,70
+             C64,46 76,30 100,30 Z"
+          fill="url(#qm7-body)" class="ink"/>
+    <g clip-path="url(#qm7-clip)">
+      <!-- 背光侧：右下沉降 -->
+      <path d="M138,104 C150,120 156,140 150,158 L176,158 L176,96 Z"
+            fill="#E7D3B2" opacity=".55"/>
+      <!-- 腹部受光 -->
+      <ellipse cx="82" cy="146" rx="28" ry="19" fill="#FFFFFF" opacity=".55"/>
+      <!-- 沙地反弹光：左下暖晕 -->
+      <ellipse cx="60" cy="172" rx="34" ry="22" fill="url(#qm7-bounce)"/>
+    </g>
+  </g>
+
+  <g id="g-cap" data-part="cap">
+    <g clip-path="url(#qm7-clip)">
+      <rect x="34" y="18" width="132" height="56" fill="url(#qm7-cap)"/>
+      <!-- 顶部受光弧 -->
+      <path d="M72,44 C82,34 118,34 128,44"
+            fill="none" stroke="#FFD9C9" stroke-width="2.4"
+            stroke-linecap="round" opacity=".45"/>
+      <!-- 帽下缘手绘波浪 -->
+      <path d="M36,70 C44,62 52,74 60,66
+               C68,58 76,72 86,64
+               C96,56 104,72 113,64
+               C122,56 130,72 138,66
+               C146,60 154,72 164,68"
+            fill="none" stroke="#33291F" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <g id="g-cheek" data-part="cheek">
+    <ellipse cx="70" cy="92" rx="8.4" ry="5.4" class="blush" opacity=".9"/>
+    <ellipse cx="130" cy="92" rx="8.4" ry="5.4" class="blush" opacity=".9"/>
+  </g>
+
+  <g id="g-eye" data-part="eye">
+    <ellipse cx="81" cy="79" rx="4.8" ry="5.4" class="dark"/>
+    <ellipse cx="119" cy="79" rx="4.8" ry="5.4" class="dark"/>
+    <circle cx="79.6" cy="77" r="1.8" fill="#FFFFFF"/>
+    <circle cx="117.6" cy="77" r="1.8" fill="#FFFFFF"/>
+  </g>
+
+  <g id="g-bill" data-part="bill">
+    <path d="M93,74
+             C93,88 93.4,98 92,106
+             C88.4,112 85.8,118 86.6,124.6
+             C87.4,132 93.4,136.6 100,136.6
+             C106.6,136.6 112.6,132 113.4,124.6
+             C114.2,118 111.6,112 108,106
+             C106.6,100 107,90 107,74 Z"
+          fill="url(#qm7-bill)" class="ink"/>
+    <!-- 上下喙分缝 -->
+    <path d="M87.4,114 C93,111.2 107,111.2 112.6,114"
+          stroke="#7C7062" stroke-width="1.6" fill="none"
+          stroke-linecap="round" opacity=".85"/>
+    <!-- 鼻孔 -->
+    <ellipse cx="96.4" cy="82" rx="1.4" ry="1.9" fill="#7C7062" opacity=".9"/>
+    <ellipse cx="103.6" cy="82" rx="1.4" ry="1.9" fill="#7C7062" opacity=".9"/>
+  </g>
+</svg>

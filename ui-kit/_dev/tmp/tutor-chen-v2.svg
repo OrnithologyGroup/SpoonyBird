@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================
+  tutor-chen.svg · 老塍（斑尾塍鹬导师）立绘 v2
+  ============================================================
+  v1 用锈红横斑腹羽做"繁殖羽"，缩到 132px 被读成一张红色大嘴（像怪脸），
+  故 v2 全部删掉腹羽与纵纹，只留三处物种识别点 + 一处导师识别点：
+    · 喙：细长、笔直、尖端上翘（斑尾塍鹬的招牌，与勺嘴鹬的勺喙形成对比）
+    · 腿：比小勺长一截（塍鹬体型更高）
+    · 帽：锈红但面积更小、下缘平缓（与小勺的手绘波浪帽区分）
+    · 圆框眼镜 g-glasses（导师标识，整组可删，删了仍是合理的塍鹬）
+  配色与母版同族：身 #FDF6E6 渐变、帽 #C4553B、描边 2.4、腮红 #F2A79B
+  部件 id：g-shadow g-leg g-body g-cap g-cheek g-eye g-glasses g-bill
+  ============================================================
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"
+     role="img" aria-label="老塍，斑尾塍鹬导师">
+  <title>老塍 · 斑尾塍鹬</title>
+
+  <defs>
+    <linearGradient id="tc-body" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0"    stop-color="#FFFDF7"/>
+      <stop offset="0.45" stop-color="#FDF6E6"/>
+      <stop offset="1"    stop-color="#F5E7CF"/>
+    </linearGradient>
+    <radialGradient id="tc-cap" cx="0.38" cy="0.2" r="0.9">
+      <stop offset="0"    stop-color="#E07A5E"/>
+      <stop offset="0.55" stop-color="#C4553B"/>
+      <stop offset="1"    stop-color="#A8412C"/>
+    </radialGradient>
+    <clipPath id="tc-clip">
+      <path d="M100,44
+               C122,44 133,58 133,78
+               C133,88 131,95 128,101
+               C144,108 154,124 154,144
+               C154,166 131,180 100,180
+               C69,180 46,166 46,144
+               C46,124 56,108 72,101
+               C69,95 67,88 67,78
+               C67,58 78,44 100,44 Z"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .ink { stroke: #33291F; stroke-width: 2.4;
+           stroke-linejoin: round; stroke-linecap: round; }
+    .dark { fill: #33291F; }
+    .blush { fill: #F2A79B; }
+  </style>
+
+  <g id="g-shadow" data-part="shadow">
+    <ellipse cx="100" cy="184" rx="40" ry="5" class="dark" opacity=".15"/>
+  </g>
+
+  <!-- 腿：比小勺长一截 -->
+  <g id="g-leg" data-part="leg">
+    <g fill="none" stroke="#33291F" stroke-width="3.4" stroke-linecap="round">
+      <path d="M88,176 L86,190"/>
+      <path d="M112,176 L114,190"/>
+      <path d="M81,191.6 L86,191.6 L91,191.6"/>
+      <path d="M109,191.6 L114,191.6 L119,191.6"/>
+    </g>
+  </g>
+
+  <g id="g-body" data-part="body">
+    <path d="M100,44
+             C122,44 133,58 133,78
+             C133,88 131,95 128,101
+             C144,108 154,124 154,144
+             C154,166 131,180 100,180
+             C69,180 46,166 46,144
+             C46,124 56,108 72,101
+             C69,95 67,88 67,78
+             C67,58 78,44 100,44 Z"
+          fill="url(#tc-body)" class="ink"/>
+    <g clip-path="url(#tc-clip)">
+      <path d="M136,110 C147,126 152,144 146,160 L172,160 L172,104 Z"
+            fill="#E7D3B2" opacity=".5"/>
+      <ellipse cx="82" cy="148" rx="26" ry="17" fill="#FFFFFF" opacity=".5"/>
+    </g>
+  </g>
+
+  <!-- 帽：面积小、下缘平缓（与小勺的波浪帽区分） -->
+  <g id="g-cap" data-part="cap">
+    <g clip-path="url(#tc-clip)">
+      <rect x="62" y="38" width="76" height="38" fill="url(#tc-cap)"/>
+      <path d="M64,74 C76,69 88,76 100,71 C112,66 124,74 136,70"
+            fill="none" stroke="#33291F" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M78,52 C88,45 112,45 122,52"
+            fill="none" stroke="#FFD9C9" stroke-width="2.2"
+            stroke-linecap="round" opacity=".4"/>
+    </g>
+  </g>
+
+  <!-- 腮红：压低到脸下部，不挡喙 -->
+  <g id="g-cheek" data-part="cheek">
+    <ellipse cx="74" cy="118" rx="8" ry="5" class="blush" opacity=".85"/>
+    <ellipse cx="126" cy="118" rx="8" ry="5" class="blush" opacity=".85"/>
+  </g>
+
+  <g id="g-eye" data-part="eye">
+    <ellipse cx="83" cy="94" rx="4.4" ry="5" class="dark"/>
+    <ellipse cx="117" cy="94" rx="4.4" ry="5" class="dark"/>
+    <circle cx="81.8" cy="92.2" r="1.6" fill="#FFFFFF"/>
+    <circle cx="115.8" cy="92.2" r="1.6" fill="#FFFFFF"/>
+  </g>
+
+  <!-- 圆框眼镜：导师标识，整组可删 -->
+  <g id="g-glasses" data-part="glasses"
+     fill="none" stroke="#33291F" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="83" cy="94" r="12.5"/>
+    <circle cx="117" cy="94" r="12.5"/>
+    <path d="M95.5,94 L104.5,94"/>
+    <path d="M70.5,93 L63,89.5"/>
+    <path d="M129.5,93 L137,89.5"/>
+  </g>
+
+  <!-- 喙：细长笔直、尖端上翘，从镜框下缘伸出去 -->
+  <g id="g-bill" data-part="bill">
+    <path d="M99,112
+             C122,110 148,104 166,95
+             C170,93 174,91.4 177.4,91.4
+             C175,94.6 170,97.6 165,99.6
+             C143,108.6 120,116 103,117.6
+             C99,117.9 97,114.2 99,112 Z"
+          fill="#33291F" opacity=".94"/>
+    <path d="M104,113.4 C126,111 148,105.4 164,97.6"
+          fill="none" stroke="#7C7062" stroke-width="1.4"
+          stroke-linecap="round" opacity=".65"/>
+  </g>
+</svg>

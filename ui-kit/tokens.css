@@ -1,104 +1,83 @@
 /* ============================================================
-   tokens.css — 《小勺，一路向南》唯一数值来源
-   规则：本项目所有颜色 / 字号 / 间距 / 圆角 / 描边 / 时长
-        只能在这里定义。组件文件出现裸数值即违规（见 AGENTS.md R2/R4/R5）。
-   用法：组件只引用第二层的「语义别名」，不直接引用 --c-* / --st-*。
+   tokens.css — 《小勺，一路向南》唯一数值来源 · v1.0「晨雾图鉴」
+   ------------------------------------------------------------
+   v1.0 与 v0.5 的根本差别（这是全部"精致度"的来源，改前先读）：
+     1. 描边由 3/5px 降到 1.4/2.2px。提案图宽 1152 时线约 5px，
+        折算 390 宽只有 1.7px —— v0.5 用了 2~3 倍粗，细节全被糊死。
+     2. 卡片不再是"白底+黑边+硬影"一种；改为纸面微渐变 + 1px 内高光
+        + 2px 暖墨外框 + 贴地硬影(1.5) + 环境柔影(18) 的三层结构。
+     3. 阴影一律用暖褐半透明，禁止纯黑；投影方向统一向下，近距离硬、
+        远距离软，模拟"纸片浮在桌面上"。
+     4. 增加材质层（噪点/纸纤维/暗角）与装饰层（缝线/菱形分隔/胶带）。
+     5. 字阶从 5 档扩到 7 档，新增微标签与拉丁学名两支，撑起图鉴气质。
+   规则：颜色/字号/间距/圆角/描边/时长只在这里定义；组件文件出现裸数值即违规。
    ============================================================ */
 
 :root {
-  /* ---------- 1. 主色板（6 个封顶，禁止新增） ----------
-     v0.5 转向提案风格：饱和、平涂、粗描边。整体比 v0.4 提亮约一档、加饱和约 15%。 */
-  --c-sand:      #F6DCA6; /* 滩涂沙 */
-  --c-sand-deep: #E8C078; /* 深滩 / 阴影沙 */
-  --c-sea:       #57C8D6; /* 海水 */
-  --c-ink:       #2A2622; /* 墨描边 / 正文（略偏暖，避免死黑） */
-  --c-paper:     #FFF7E4; /* 奶油底 */
-  --c-quill:     #D2553E; /* 小勺锈红 */
+  /* ============================================================
+     1. 底层色板（原始色，组件不得直接引用，只用第 4 节语义层）
+     ============================================================ */
+  /* --- 纸与墨 --- */
+  --p-paper-hi:  #FFFDF6;  /* 纸面最亮（受光顶边） */
+  --p-paper:     #FBF5E6;  /* 纸面本体 */
+  --p-paper-mid: #F4EAD5;  /* 纸面沉降 */
+  --p-paper-low: #EBDFC4;  /* 纸面背光 / 内嵌槽 */
+  --p-paper-edge:#E0D2B4;  /* 纸张侧边 */
 
-  /* ---------- 2. 站点 accent（只用于场景氛围与小面积强调） ---------- */
-  --st-1: #DCEBF2; /* ① 楚科奇   冷灰蓝 */
-  --st-2: #B8C9A0; /* ② 鸭绿江口 河口青 */
-  --st-3: #E8B96A; /* ③ 条子泥   暖沙金 */
-  --st-4: #7FB08A; /* ④ 华南     红树林绿 */
-  --st-5: #E9A46A; /* ⑤ 泰国湾   热带橙 */
-  --st-6: #D98E6A; /* ⑥ 莫塔马湾 暖褐 */
+  --p-ink-900:   #33291F;  /* 标题 / 外框 */
+  --p-ink-700:   #4E4133;  /* 正文 */
+  --p-ink-500:   #6F5F4B;  /* 次级正文 */
+  --p-ink-300:   #9A8A72;  /* 弱化 / 锁定 */
+  --p-ink-150:   #C4B79E;  /* 极弱 / 分隔 */
 
-  /* ---------- 2b. 场景辅助色（只允许 svg/scenes/*.svg 使用，禁止进 UI） ---------- */
-  --sc-sky-top:    #7FCBE8;
-  --sc-sky-mid:    #BFE8F5;
-  --sc-sky-bottom: #FFF3D6;
-  --sc-sky-horizon:#FFE8B8;
-  --sc-tundra:     #8FCC6E; /* 苔原地面 */
-  --sc-tundra-light:#A9DC86;/* 苔原受光 */
-  --sc-tundra-deep:#6FAA50; /* 苔原阴影 */
-  --sc-hill:       #9FC0D4; /* 中景山脊 */
-  --sc-hill-far:   #C9DEEA; /* 远景山脊（最淡） */
-  --sc-hill-near:  #7FA3BC; /* 近岸丘陵（最沉） */
-  --sc-hill-shade: #86A7BE; /* 山体背阴面 */
-  --sc-shore:      #E8CE9E; /* 湿泥岸 */
-  --sc-shore-deep: #D2B47F;
+  /* --- 主题色（每色三阶：亮面 / 本体 / 暗面） --- */
+  --t-rust-hi:  #E07A5E;
+  --t-rust:     #C4553B;   /* 小勺锈红 */
+  --t-rust-lo:  #963C29;
 
-  /* ---------- 2b-② 鸭绿江口专属场景色（scenes/yalu.svg） ---------- */
-  --sc2-sky-top:   #9FBFD4;
-  --sc2-sky-mid:   #CFE0E4;
-  --sc2-sky-bottom:#EDE7D6;
-  --sc2-sky-horizon:#F5E8CB;
-  --sc2-cloud-shade:#D9E4E6;
-  --sc2-hill-far:  #C3D3CE;
-  --sc2-hill:      #A3BAAE;
-  --sc2-hill-near: #84A08C;
-  --sc2-hill-shade:#93A79C;
-  --sc2-water-far: #A7BFB4; /* 河口混浊水，偏灰绿，与泥滩拉开 */
-  --sc2-water:     #8AA79A;
-  --sc2-water-deep:#6E8C7E;
-  --sc2-mud-light: #E2D6B2;
-  --sc2-mud:       #CBBE95;
-  --sc2-mud-deep:  #AB9F76;
-  --sc2-pool-light:#CBD6C0;
-  --sc2-pool:      #9FB094;
-  --sc2-reed:      #8E9C63; /* 芦苇 */
-  --sc2-reed-lit:  #C0CB8E;
-  --sc2-plume:     #D8C79A; /* 芦穗 */
-  --sc2-reed-fore: #5E6B3E;
-  --sc2-reed-fore-lit:#8A9760;
+  --t-teal-hi:  #6FA8B4;
+  --t-teal:     #2C5C68;   /* 深海青（结构色） */
+  --t-teal-lo:  #1D4149;
 
-  /* ---------- 2b-③ 条子泥专属场景色（scenes/tiaozini.svg） ---------- */
-  --sc3-sky-top:   #A8CBDD;
-  --sc3-sky-mid:   #DCE7E2;
-  --sc3-sky-bottom:#F7E6C4;
-  --sc3-sky-horizon:#FBDCA6;
-  --sc3-cloud-shade:#EBD9BE;
-  --sc3-sun:       #FBD98E;
-  --sc3-sun-core:  #FFF0C8;
-  --sc3-sea-far:   #9CC6C6;
-  --sc3-sea:       #7FB6B4;
-  --sc3-sea-deep:  #6AA3A0;
-  --sc3-turbine:   #FBF6EA; /* 海上风机 */
-  --sc3-flat-light:#F0D9A8; /* 金色泥滩 */
-  --sc3-flat:      #E3C489;
-  --sc3-flat-deep: #C9A96C;
-  --sc3-ridge-light:#F7E6BE;/* 辐射沙脊 */
-  --sc3-ridge:     #DCBE84;
-  --sc3-film:      #CFE0DA; /* 残留水膜 */
-  --sc3-suaeda:    #B4523F; /* 盐地碱蓬红滩 */
-  --sc3-suaeda-lit:#D0705A;
-  --sc3-suaeda-deep:#8E3E2E;
-  --sc3-fore:      #A8823F;
+  --t-moss-hi:  #9BAF7C;
+  --t-moss:     #6E8354;   /* 苔绿 */
+  --t-moss-lo:  #4E6039;
 
-  /* ---------- 2d. 地图卷轴（svg/map.svg） ---------- */
-  --map-paper-top: #FBF1DA;
-  --map-paper:     #F6E9CE;
-  --map-paper-deep:#EBD9B6;
-  --map-ink:       #8A7350;
-  --map-locked:    #DACDB4;
+  --t-gold-hi:  #F0C877;
+  --t-gold:     #D9A94E;   /* 砂金（奖励 / 强调） */
+  --t-gold-lo:  #AE8232;
 
-  /* ---------- 2c. 角色与道具色（只允许 svg/quill-*.svg 与场景道具使用） ---------- */
-  --bird-light:  #FFFDF7; /* 身体受光 */
-  --bird-shade:  #EFE0C6; /* 身体背光 */
+  --t-mist-hi:  #C6DCE6;
+  --t-mist:     #8FB2C4;   /* 雾蓝（冷色平衡） */
+  --t-mist-lo:  #6A8FA3;
+
+  --t-sand-hi:  #F8E2B2;
+  --t-sand:     #EBCB92;
+  --t-sand-lo:  #D2AF72;
+
+  /* ============================================================
+     2. 站点色（每站三阶，用于站内氛围与站点徽记）
+     ============================================================ */
+  --st1-a: #DCEBF2; --st1-b: #8FB2C4; --st1-c: #4E7385;  /* ① 楚科奇  冷灰蓝 */
+  --st2-a: #E4EAD2; --st2-b: #A9BD8C; --st2-c: #6E8354;  /* ② 鸭绿江口 河口青 */
+  --st3-a: #FBE6BE; --st3-b: #EBCB92; --st3-c: #C79A55;  /* ③ 条子泥  暖沙金 */
+  --st4-a: #DCEBD8; --st4-b: #8FB98A; --st4-c: #567C57;  /* ④ 华南    红树林绿 */
+  --st5-a: #FBE0CB; --st5-b: #E9A46A; --st5-c: #B8703C;  /* ⑤ 泰国湾  热带橙 */
+  --st6-a: #F1DCD0; --st6-b: #D98E6A; --st6-c: #A55F41;  /* ⑥ 莫塔马湾 暖褐 */
+
+  /* 兼容旧名（SVG 与旧组件仍在引用，勿删） */
+  --st-1: var(--st1-a); --st-2: var(--st2-a); --st-3: var(--st3-a);
+  --st-4: var(--st4-b); --st-5: var(--st5-b); --st-6: var(--st6-b);
+
+  /* ============================================================
+     3. 角色 / 场景 / 地图色（只允许 svg/ 下文件使用）
+     ============================================================ */
+  --bird-light:  #FFFDF7;
+  --bird-shade:  #F0E3C9;
   --wing-light:  #F0E3C9;
-  --wing-deep:   #D9C4A0; /* 初级飞羽 */
-  --bill-light:  #4A4640; /* 喙高光，避免死黑 */
-  --accent-deep: #A8412C; /* 头顶锈红深端 */
+  --wing-deep:   #D9C4A0;
+  --bill-light:  #4A4640;
+  --accent-deep: #A8412C;
   --sun:         #F9E6A8;
   --sun-core:    #FBF0C4;
   --cloud-shade: #DCEAF0;
@@ -108,7 +87,7 @@
   --rock-deep:   #D8C9AC;
   --grass-deep:  #75865C;
   --grass-light: #C3D19C;
-  --grass-fore:  #5F7048; /* 前景框景叶片 */
+  --grass-fore:  #5F7048;
   --grass-fore-lit:#8B9C6C;
   --flower-b:    #E8C86A;
   --flower-c:    #C9A7D4;
@@ -117,131 +96,230 @@
   --nest-deep:   #B99A6B;
   --egg:         #F2E3C4;
   --egg-light:   #FAF0DA;
-  --mud:         #CDB88C; /* 觅食滩涂 */
+  --mud:         #CDB88C;
   --mud-light:   #E4D3AC;
-  --shrimp:      #E8927C; /* 食物：小虾 */
-  --shell:       #F6E3D0; /* 食物：小贝 */
-  --worm:        #D98C6A; /* 食物：沙蚕 */
-  --net:         #FCFAF4; /* 捕鸟网 */
+  --shrimp:      #E8927C;
+  --shell:       #F6E3D0;
+  --worm:        #D98C6A;
+  --net:         #FCFAF4;
 
-  /* ---------- 3. 语义别名层（组件只能用这一层） ---------- */
-  --bg-page:        var(--c-paper);
-  --bg-scene-top:   var(--st-1);
-  --bg-scene-bottom: var(--c-sand);
-  --surface:        var(--c-paper);
-  --surface-sand:   var(--c-sand);
-  --surface-deep:   var(--c-sand-deep);
-  --text-main:      var(--c-ink);
-  --text-sub:       rgba(43, 43, 43, 0.62);
-  --text-on-dark:   var(--c-paper);
-  --line:           var(--c-ink);
-  --line-soft:      rgba(43, 43, 43, 0.28);
-  --accent:         var(--c-quill);
-  --accent-soft:    rgba(196, 85, 59, 0.35);
-  --water:          var(--c-sea);
-  --feedback-ok:    var(--st-4);
-  --feedback-bad:   var(--c-quill);
-  --mask:           rgba(43, 43, 43, 0.55);
+  /* 场景 sc 系列（scenes/*.svg 专用，含站点 2/3） */
+  --sc-sky-top:#7FCBE8; --sc-sky-mid:#BFE8F5; --sc-sky-bottom:#FFF3D6;
+  --sc-sky-horizon:#FFE8B8; --sc-tundra:#8FCC6E; --sc-tundra-light:#A9DC86;
+  --sc-tundra-deep:#6FAA50; --sc-hill:#9FC0D4; --sc-hill-far:#C9DEEA;
+  --sc-hill-near:#7FA3BC; --sc-hill-shade:#86A7BE; --sc-shore:#E8CE9E;
+  --sc-shore-deep:#D2B47F;
+  --sc2-sky-top:#9FBFD4; --sc2-sky-mid:#CFE0E4; --sc2-sky-bottom:#EDE7D6;
+  --sc2-sky-horizon:#F5E8CB; --sc2-cloud-shade:#D9E4E6; --sc2-hill-far:#C3D3CE;
+  --sc2-hill:#A3BAAE; --sc2-hill-near:#84A08C; --sc2-hill-shade:#93A79C;
+  --sc2-water-far:#A7BFB4; --sc2-water:#8AA79A; --sc2-water-deep:#6E8C7E;
+  --sc2-mud-light:#E2D6B2; --sc2-mud:#CBBE95; --sc2-mud-deep:#AB9F76;
+  --sc2-pool-light:#CBD6C0; --sc2-pool:#9FB094; --sc2-reed:#8E9C63;
+  --sc2-reed-lit:#C0CB8E; --sc2-plume:#D8C79A; --sc2-reed-fore:#5E6B3E;
+  --sc2-reed-fore-lit:#8A9760;
+  --sc3-sky-top:#A8CBDD; --sc3-sky-mid:#DCE7E2; --sc3-sky-bottom:#F7E6C4;
+  --sc3-sky-horizon:#FBDCA6; --sc3-cloud-shade:#EBD9BE; --sc3-sun:#FBD98E;
+  --sc3-sun-core:#FFF0C8; --sc3-sea-far:#9CC6C6; --sc3-sea:#7FB6B4;
+  --sc3-sea-deep:#6AA3A0; --sc3-turbine:#FBF6EA; --sc3-flat-light:#F0D9A8;
+  --sc3-flat:#E3C489; --sc3-flat-deep:#C9A96C; --sc3-ridge-light:#F7E6BE;
+  --sc3-ridge:#DCBE84; --sc3-film:#CFE0DA; --sc3-suaeda:#B4523F;
+  --sc3-suaeda-lit:#D0705A; --sc3-suaeda-deep:#8E3E2E; --sc3-fore:#A8823F;
 
-  /* ---------- 4. 字体 ---------- */
-  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+  /* 地图卷轴 */
+  --map-paper-top:#FBF1DA; --map-paper:#F6E9CE; --map-paper-deep:#EBD9B6;
+  --map-ink:#8A7350; --map-locked:#DACDB4;
+
+  /* ============================================================
+     4. 语义层（组件只能引用这一层）
+     ============================================================ */
+  --bg-page:        #E4D8C0;          /* 台面（机身外的桌面） */
+  --bg-page-2:      #F0E6D2;
+
+  --surface:        var(--p-paper);   /* 纸面 */
+  --surface-hi:     var(--p-paper-hi);/* 纸面受光（卡片顶） */
+  --surface-sand:   var(--p-paper-mid);
+  --surface-deep:   var(--p-paper-low);
+  --surface-edge:   var(--p-paper-edge);
+  --surface-sunk:   #EADCC0;          /* 内嵌凹槽 */
+
+  --text-main:      var(--p-ink-900);
+  --text-body:      var(--p-ink-700);
+  --text-sub:       var(--p-ink-500);
+  --text-mute:      var(--p-ink-300);
+  --text-on-dark:   var(--p-paper-hi);
+
+  --line:           #3B322A;          /* 主描边（暖墨，非纯黑） */
+  --line-mid:       rgba(59, 50, 42, 0.55);
+  --line-soft:      rgba(59, 50, 42, 0.24);
+  --line-hair:      rgba(59, 50, 42, 0.13);
+
+  --accent:         var(--t-rust);
+  --accent-hi:      var(--t-rust-hi);
+  --accent-lo:      var(--t-rust-lo);
+  --accent-soft:    rgba(196, 85, 59, 0.14);
+  --accent-ink:     #FFF6EC;          /* 强调底上的文字 */
+
+  --water:          var(--t-teal);
+  --gold:           var(--t-gold);
+  --gold-soft:      rgba(217, 169, 78, 0.2);
+  --moss:           var(--t-moss);
+  --mist:           var(--t-mist);
+  --feedback-ok:    var(--t-moss);
+  --feedback-bad:   var(--t-rust);
+  --mask:           rgba(43, 34, 24, 0.52);
+
+  /* 站点高亮（换站只改这一个变量，五屏通用） */
+  --station-a: var(--st1-a);
+  --station-b: var(--st1-b);
+  --station-c: var(--st1-c);
+
+  /* ============================================================
+     5. 材质与光影（v1.0 核心：三层影 + 两层高光）
+     ============================================================ */
+  /* 贴地硬影：纸片压桌面的"厚度" */
+  --sh-1: 0 1.5px 0 rgba(64, 48, 30, 0.16);
+  --sh-2: 0 2px 0 rgba(64, 48, 30, 0.14), 0 8px 18px -6px rgba(64, 48, 30, 0.22);
+  --sh-3: 0 3px 0 rgba(64, 48, 30, 0.12), 0 16px 30px -10px rgba(64, 48, 30, 0.26);
+  --sh-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --sh-inset-sunk: inset 0 2px 4px rgba(96, 74, 48, 0.14);
+  --sh-glow: 0 0 0 4px var(--accent-soft);
+
+  /* 旧名映射（勿删，旧组件仍在引用） */
+  --shadow-sticker: var(--sh-1);
+  --shadow-soft:    var(--sh-2);
+
+  /* 纸面微渐变：所有卡片共用，让平面"鼓"起来 */
+  --grad-paper: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 46%, var(--surface-sand) 100%);
+  --grad-paper-flat: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);
+  --grad-accent: linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 55%, var(--accent-lo) 100%);
+  --grad-sunken: linear-gradient(180deg, var(--surface-deep) 0%, var(--surface-sand) 100%);
+
+  /* 噪点：纸纤维颗粒，铺在最上层，pointer-events:none */
+  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.5'/></svg>");
+  --noise-opacity: 0.05;
+
+  /* 缝线：手账式虚线，用于卡片内部与导航上沿 */
+  --stitch: repeating-linear-gradient(90deg,
+              var(--line-soft) 0 4px, transparent 4px 9px);
+
+  /* ============================================================
+     6. 字体与字号（v1.0 扩到 7 档 + 拉丁学名）
+     ============================================================ */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI",
                "Noto Sans SC", system-ui, sans-serif;
-  --font-round: var(--font-sans); /* 圆体字库待 D 确认版权后替换此处，组件不动 */
+  --font-round: var(--font-sans);
+  --font-serif: "Songti SC", "SimSun", "Noto Serif SC", Georgia, serif;
+  --font-latin: Georgia, "Times New Roman", serif;
 
-  /* ---------- 5. 字号（5 档封顶） ---------- */
-  --fs-display: 28px;
-  --fs-title:   20px;
-  --fs-body:    15px;
-  --fs-cap:     13px;
+  --fs-hero:    30px;  /* 屏级大数 / 主视觉标题 */
+  --fs-display: 24px;
+  --fs-title:   18px;
+  --fs-lead:    16px;
+  --fs-body:    14px;
+  --fs-cap:     12px;
+  --fs-micro:   10px;  /* 微标签：全大写/宽字距 */
   --fs-num:     22px;
 
-  --lh-tight: 1.2;
-  --lh-body:  1.7;
+  --lh-tight: 1.15;
+  --lh-snug:  1.4;
+  --lh-body:  1.65;
 
-  /* ---------- 6. 间距 ---------- */
+  --tr-tight: -0.01em;
+  --tr-wide:   0.14em;  /* 微标签字距 */
+
+  /* ============================================================
+     7. 间距
+     ============================================================ */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
   --sp-4: 16px;
   --sp-5: 24px;
   --sp-6: 32px;
+  --sp-7: 44px;
 
-  /* ---------- 7. 圆角 ---------- */
-  --r-sm:   12px;
-  --r-md:   16px;
-  --r-lg:   24px;
+  /* ============================================================
+     8. 圆角（squircle 倾向：大件更圆、小件更方，避免全站同一种圆角）
+     ============================================================ */
+  --r-xs:   6px;
+  --r-sm:   10px;
+  --r-md:   14px;
+  --r-lg:   18px;
+  --r-xl:   24px;
   --r-pill: 999px;
 
-  /* ---------- 8. 描边（v0.5 加粗：提案风格靠粗描边撑住） ---------- */
-  --stroke:       3px;   /* UI 常规描边 */
-  --stroke-bold:  5px;   /* 卡片 / 按钮 / 气泡主描边 */
-  --stroke-thin:  2px;   /* 分隔线、次要线 */
-  --stroke-char:  5;     /* SVG 角色，viewBox 200 下使用 */
-  --stroke-scene: 3.6;   /* SVG 场景，viewBox 390 下使用 */
-  --stroke-icon:  2.6;   /* SVG 图标，viewBox 24 下使用 */
+  /* ============================================================
+     9. 描边（v1.0 全线收细，这是精致度的第一杠杆）
+     ============================================================ */
+  --stroke:       1.4px;  /* UI 常规 */
+  --stroke-bold:  2.2px;  /* 卡片 / 主按钮 */
+  --stroke-thin:  1px;    /* 分隔 / 内高光 */
+  --stroke-char:  2.8;    /* SVG 角色 viewBox 200 */
+  --stroke-scene: 1.6;    /* SVG 场景 viewBox 390 */
+  --stroke-icon:  1.6;    /* SVG 图标 viewBox 24 */
 
-  /* 贴纸式硬投影：提案风格不用柔和阴影，用实心偏移 */
-  --shadow-sticker: 0 4px 0 var(--c-ink);
-  --shadow-soft:    0 6px 0 rgba(42, 38, 34, 0.12);
-
-  /* ---------- 9. 布局 ---------- */
+  /* ============================================================
+     10. 布局
+     ============================================================ */
   --w-canvas: 390px;
   --w-max:    480px;
-  --h-hud:    56px;
-  --h-nav:    88px;
-  --pad-x:    16px;
-  --touch:    44px;
+  --h-hud:    60px;
+  --h-nav:    78px;
+  --pad-x:    14px;
+  --touch:    42px;
 
-  /* ---------- 10. 动效 ---------- */
-  --t-fast:   180ms;
-  --t-base:   300ms;
+  /* ============================================================
+     11. 动效
+     ============================================================ */
+  --t-fast:   160ms;
+  --t-base:   280ms;
+  --t-slow:   560ms;
   --t-travel: 3400ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.25, 1);
   --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* ---------- 11. 层级 ---------- */
+  /* ============================================================
+     12. 层级
+     ============================================================ */
   --z-scene: 0;
+  --z-scrim: 2;
   --z-hud:   10;
   --z-nav:   20;
   --z-modal: 30;
   --z-toast: 40;
+  --z-grain: 60;
 
-  /* ---------- 12. 安全区 ---------- */
+  /* ============================================================
+     13. 安全区
+     ============================================================ */
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
 }
 
 /* ============================================================
-   基础重置（只做必要的，不做整体 normalize）
+   基础重置
    ============================================================ */
 *,
 *::before,
-*::after {
-  box-sizing: border-box;
-}
+*::after { box-sizing: border-box; }
 
 html,
 body {
   margin: 0;
   padding: 0;
   background: var(--bg-page);
-  color: var(--text-main);
+  color: var(--text-body);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
 }
 
-h1, h2, h3, p, figure {
-  margin: 0;
-}
-
-ul, ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+h1, h2, h3, p, figure { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
 
 button {
   font: inherit;
@@ -254,19 +332,11 @@ button {
   cursor: pointer;
 }
 
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
+img, svg { display: block; max-width: 100%; }
 
-/* ============================================================
-   降级：系统要求减少动效时，全部动画归零（AGENTS.md R10）
-   ============================================================ */
+/* 降级：系统要求减少动效时全部归零 */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

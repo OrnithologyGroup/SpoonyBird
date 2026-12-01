@@ -8,13 +8,13 @@
 <link rel="stylesheet" href="_shell.css">
 <!--
   ============================================================
-  04-quiz · 答题（老塍的小课堂）
+  04-quiz · 答题（老塍的小课堂）· v1.0
   ------------------------------------------------------------
-  结构：顶栏（含今日进度）/ 导师立绘 / 题干 / 四选项 / 反馈 / 下一题
+  结构：顶栏 / 导师立绘 / 题面卡 / 四选项 / 反馈行 / 冷知识卡 / 下一题
   可替换点：
-    · .tutor 换成 svg 导师立绘（斑尾塍鹬），尺寸 148×148 不变
-    · 选项状态由 data-state="right|wrong" 控制，样式自动反馈
-    · 题库来自 JSON，题干与选项文本一律由 data-copy 键注入，不写死
+    · .tutor img → 换导师立绘（svg/tutor-chen.svg），132×132 不变
+    · 选项状态 data-state="right|wrong"，改状态只改属性
+    · 进度点 .dots i[data-on="1"] 表示当前题
   ============================================================
 -->
 </head>
@@ -63,10 +63,21 @@
       <p data-copy="quiz.tip">老塍冷知识：勺嘴鹬被 IUCN 红色名录列为<b>极危（CR）</b>，全球仅存约 <b>443 只</b>，比大熊猫还稀有。</p>
     </div>
 
+    <div class="stat-row" style="margin-top:12px">
+      <span>今日已答 <b>1</b>/3</span>
+      <span>连对 <b>2</b></span>
+      <span style="margin-left:auto">累计 +<b>12</b> 食物</span>
+    </div>
+
   </div>
 
   <div class="dock">
-    <a class="btn btn--block" href="04-quiz.html" data-copy="quiz.next">下一题</a>
+    <div class="dock__row">
+      <div class="dots" aria-hidden="true">
+        <i data-on="1"></i><i></i><i></i>
+      </div>
+      <a class="btn btn--accent btn--block" href="04-quiz.html" data-copy="quiz.next" style="flex:1">下一题</a>
+    </div>
   </div>
 
 </div>

@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  icons/shrimp.svg · 24×24 · 描边 2 · 无文字
-  用法：<img src="svg/icons/shrimp.svg"> 或内联后改 stroke 值换色
-  改这一个图标不影响其它图标
+  icons/shrimp.svg · 24×24 · v1.0 双色填充（实心 砂金/自然色 + 描边 1.5）
+  用法：<img src="svg/icons/shrimp.svg">
+  换色：直接改本文件里的 fill；不要指望读到页面 CSS 变量（img 引入不继承）
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
-     fill="none" stroke="var(--line,#2A2622)" stroke-width="2"
-     stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="shrimp">
-  <path d="M16.8 6.6C12 6 7.6 9.2 7 13.6c-.4 2.6 1.2 4.4 3.6 4.8"/>
-  <path d="M10.6 18.4 7.6 20.4l.2-3"/>
-  <path d="M16.8 6.6c1.8 0 3.2.9 3.8 2.2"/>
-  <path d="M13.4 8.2l-1.4 2.6"/>
-  <path d="M12.6 12l-1.4 2.6"/>
-  <circle cx="16.4" cy="8.4" r=".8" fill="var(--line,#2A2622)" stroke="none"/>>
+     role="img" aria-label="shrimp">
+  <g>
+    <path d="M19.2,6.6C13.6,5.4 8.8,9 8.2,14.2c-.3,2.6 1.4,4.6 4,4.9" fill="none" stroke="#E8927C" stroke-width="3.4" stroke-linecap="round"/>
+    <path fill="#D97862" d="M7.6,14.8 4.2,17.6 4.6,13.2z"/>
+    <circle cx="17.6" cy="8.2" r="1.05" fill="#3B322A"/>
+  </g>
+  <g fill="none" stroke="#3B322A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19.2,6.6c1.6-.6 2.6-.8 3.2-.6"/>
+    <path d="M14.6,8.4l-1.4,2"/>
+    <path d="M12.4,11.8l-1.4,2"/>
+    <path d="M10.6,15.4l-1.2,1.6"/>
+  </g>
 </svg>

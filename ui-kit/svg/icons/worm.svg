@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  icons/worm.svg · 24×24 · 描边 2 · 无文字
-  用法：<img src="svg/icons/worm.svg"> 或内联后改 stroke 值换色
-  改这一个图标不影响其它图标
+  icons/worm.svg · 24×24 · v1.0 双色填充（实心 砂金/自然色 + 描边 1.5）
+  用法：<img src="svg/icons/worm.svg">
+  换色：直接改本文件里的 fill；不要指望读到页面 CSS 变量（img 引入不继承）
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
-     fill="none" stroke="var(--line,#2A2622)" stroke-width="2"
-     stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="worm">
-  <path d="M4 16.4c2.4 0 3-4.2 5.4-4.2s3.2 4.2 5.6 4.2 2.6-3.2 4.6-3.2"/>
-  <path d="M8.2 13.6v2.4"/>
-  <path d="M11.8 13.8v2.4"/>
-  <path d="M15.4 14v2"/>
-  <circle cx="20.4" cy="13" r="1.1" fill="var(--line,#2A2622)" stroke="none"/>>
+     role="img" aria-label="worm">
+  <g>
+    <path d="M3.6,17c2.4,0 3-4.2 5.4-4.2s3,4.2 5.4,4.2 2.6-3.4 4.6-3.4" fill="none" stroke="#D98C6A" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="20.2" cy="13.2" r="1.1" fill="#3B322A"/>
+  </g>
+  <g fill="none" stroke="#3B322A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.6,14.6v2.2"/>
+    <path d="M9,15v2.2"/>
+    <path d="M12.6,15v2.2"/>
+    <path d="M15,14.8v2.2"/>
+  </g>
 </svg>

@@ -1,12 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 蛎鹬 · 图鉴剪影（未收集态）。参数见 _dev/make_birds.py，改参数重跑 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"
-     role="img" aria-label="蛎鹬剪影">
-  <title>蛎鹬 · 剪影</title>
-  <g fill="#7C7A72" opacity=".38">
-    <path d="M23,70 a27,19 0 1,0 54,0 a27,19 0 1,0 -54,0 Z M25,68 C15,64 11,68 9,74 C15,76 21,75 26,73 Z"/>
-    <path d="M72,56 C72,48 78,43 85,43 C92,43 97,48 97,54 C97,61 92,65 85,65 C78,65 73,62 72,56 Z"/>
-    <path d="M96,52 C106,52 114,54 119,57 C114,60 105,60 96,58 Z"/>
-    <path d="M44,88 L43,107 M58,88 L59,107" stroke="#7C7A72" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+<!-- 蛎鹬 Haematopus ostralegus · 图鉴标本插画 v2（生成器 _dev/make_bird_art.py） -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"
+     role="img" aria-label="蛎鹬">
+  <title>蛎鹬 · Haematopus ostralegus</title>
+  <defs>
+    <linearGradient id="bp-no12" x1="0.28" y1="0.05" x2="0.7" y2="1">
+      <stop offset="0"   stop-color="#26221F"/>
+      <stop offset="0.5" stop-color="#161311"/>
+      <stop offset="1"   stop-color="#161311"/>
+    </linearGradient>
+    <linearGradient id="bw-no12" x1="0.2" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#433C36"/>
+      <stop offset="1" stop-color="#2E2A26"/>
+    </linearGradient>
+    <radialGradient id="bl-no12" cx="0.42" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="bc-no12"><path d="M28,95 C38,85 52,74 64,67 C74,61 84,52 92,46 C96,38 102,33.5 108,35.5 C116,38 121,44 122,50 C123,56 121,60 118,62.5 C112,66.5 108,72 108,78 C112,86 118,94 118,102 C118,118 104,128 84,128 C64,128 46,120 36,110 C31,105 28,100 28,95 Z"/></clipPath>
+  </defs>
+
+  <ellipse cx="78" cy="140" rx="31" ry="4.6" fill="#33291F" opacity=".12"/>
+
+  <!-- 腿：墨线包色线 -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#33291F" stroke-width="5.6">
+      <path d="M72,122 L70,138"/><path d="M88,122 L90,138"/>
+    </g>
+    <g stroke="#D08A78" stroke-width="2.6">
+      <path d="M72,122 L70,138"/><path d="M88,122 L90,138"/>
+    </g>
+    <g stroke="#33291F" stroke-width="4.2">
+      <path d="M61,140 L70,140 L78,140"/><path d="M82,140 L90,140 L98,140"/>
+    </g>
+    <g stroke="#D08A78" stroke-width="1.9">
+      <path d="M61,140 L70,140 L78,140"/><path d="M82,140 L90,140 L98,140"/>
+    </g>
   </g>
+
+  <!-- 尾羽（先画，根部被身体压住） -->
+  <path d="M46,116 C36,110 30,100 27,93 C36,97 45,99 52,100 Z"
+        fill="#161311" stroke="#33291F" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- 主体 -->
+  <path d="M28,95 C38,85 52,74 64,67 C74,61 84,52 92,46 C96,38 102,33.5 108,35.5 C116,38 121,44 122,50 C123,56 121,60 118,62.5 C112,66.5 108,72 108,78 C112,86 118,94 118,102 C118,118 104,128 84,128 C64,128 46,120 36,110 C31,105 28,100 28,95 Z" fill="url(#bp-no12)" stroke="#33291F" stroke-width="2.2"
+        stroke-linejoin="round"/>
+
+  <g clip-path="url(#bc-no12)">
+    <path d="M94,33 C112,33 124,44 123,58 C121,69 112,75 103,77 L90,66 Z" fill="#26221F"/><path d="M101,84 C113,95 118,106 113,115 C105,125 92,128 82,128 C70,128 59,124 53,117 C66,123 81,121 90,112 C98,104 100,93 101,84 Z" fill="#FBF6EA"/>
+    <circle cx="58.0" cy="78.0" r="1.5" fill="#000" opacity=".16"/><circle cx="66.0" cy="72.0" r="1.5" fill="#000" opacity=".16"/><circle cx="74.0" cy="68.0" r="1.5" fill="#000" opacity=".16"/><circle cx="82.0" cy="64.0" r="1.5" fill="#000" opacity=".16"/><circle cx="90.0" cy="60.0" r="1.5" fill="#000" opacity=".16"/><circle cx="98.0" cy="56.0" r="1.5" fill="#000" opacity=".16"/><circle cx="62.0" cy="88.0" r="1.5" fill="#000" opacity=".16"/><circle cx="70.0" cy="82.0" r="1.5" fill="#000" opacity=".16"/>
+    <path d="M104,42 C118,50 123,64 119,80 L130,74 L130,36 Z" fill="#000" opacity=".10"/>
+    <ellipse cx="72" cy="100" rx="28" ry="20" fill="url(#bl-no12)"/>
+  </g>
+
+  <!-- 翅膀 -->
+  <path d="M60,79 C75,73 91,82 96,95 C96,107 86,115 74,113 C62,110 56,97 60,79 Z" fill="url(#bw-no12)" stroke="#33291F" stroke-width="2.2"
+        stroke-linejoin="round"/>
+  <g fill="none" stroke="#33291F" stroke-width="1.3" opacity=".22" stroke-linecap="round">
+    <path d="M64,84 C74,90 82,100 86,112"/>
+    <path d="M71,80 C81,87 89,97 92,108"/>
+    <path d="M58,90 C67,95 74,104 77,114"/>
+  </g>
+
+  <!-- 喙 -->
+  <path d="M118,53.2 C134.8,52.93 155.6,54.94 158,55.9 C156.56,58.54 134.8,59.62 118,59.8 Z" fill="#E0663C" stroke="#33291F" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- 眼 -->
+  <circle cx="110" cy="49.5" r="5.4" fill="#C0392B"/>
+  <circle cx="108.2" cy="47.6" r="1.8" fill="#FFFFFF"/>
 </svg>

@@ -8,14 +8,15 @@
 <link rel="stylesheet" href="_shell.css">
 <!--
   ============================================================
-  01-home · 主页（收菜）
+  01-home · 主页（收菜）· v1.0
   ------------------------------------------------------------
-  结构：HUD / 场景三层 / 小勺 / 食物浮泡 / 提示 / 四入口导航
+  结构：HUD / 场景（背景 + 站点吊牌 + 小勺 + 食物浮泡 + 提示）/ 四入口导航
   可替换点：
-    · data-layer="sky|far|near" → 换成 svg/scenes/{站点}.svg 的三层 group
-    · data-quill="idle"        → 换成 svg/quill-master.svg 或派生动作
-    · .bubble 位置由引擎按食物数量注入 style
-  文案：所有中文只是样本，引擎按 data-copy 键替换；改文案不用碰这里
+    · .scene__art src      → 换站只改这一张图（scenes/01|02|03-*.jpg）
+    · .scene__tag          → 站点号、中英文名
+    · .scene__actor img    → 换动作只改 src（quill-master / fly / eat / trapped）
+    · .bubble 位置         → 引擎按食物数量注入 style；默认三处见 _shell.css
+  文案：中文均为样本，引擎按 data-copy 键替换
   ============================================================
 -->
 </head>
@@ -27,20 +28,26 @@
     <div class="hud__food">
       <img class="hud__icon" src="../svg/icons/shrimp.svg" alt="">
       <span class="hud__count" data-copy="home.food">128</span>
+      <span class="hud__unit" data-copy="home.food.unit">份</span>
     </div>
-    <button class="hud__btn" aria-label="设置" data-copy-aria="ui.setting"><img src="../svg/icons/settings.svg" alt=""></button>
+    <button class="hud__btn" aria-label="设置" data-copy-aria="ui.setting">
+      <img src="../svg/icons/settings.svg" alt="">
+    </button>
   </header>
 
   <main class="scene">
-    <!-- 背景：AI 生成的一整张插画，想换站就换 src（scenes/01|02|03-*.jpg） -->
     <img class="scene__art" src="../scenes/01-chukotka.jpg" alt="楚科奇苔原">
 
-    <!-- 角色：SVG，部件可改；换动作只改 src -->
+    <div class="scene__tag">
+      <span data-copy="home.station.no">第 1 站</span>
+      <b data-copy="home.station.name">楚科奇</b>
+      <i>Chukotka</i>
+    </div>
+
     <div class="scene__actor" data-quill="idle">
       <img src="../svg/quill-master.svg" alt="小勺">
     </div>
 
-    <!-- 食物浮泡：位置由引擎注入，这里只给样式基准 -->
     <div class="bubble bub-a" data-food="shrimp">
       <img src="../svg/icons/shrimp.svg" alt="虾">
     </div>
@@ -55,7 +62,7 @@
   </main>
 
   <nav class="nav">
-    <a class="nav__item" href="02-map.html" data-go="map">
+    <a class="nav__item" href="02-map.html" data-go="map" aria-current="true">
       <img class="nav__icon" src="../svg/icons/depart.svg" alt="">
       <span data-copy="nav.depart">出发</span>
     </a>

@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  icons/map.svg · 24×24 · 描边 2 · 无文字
-  用法：<img src="svg/icons/map.svg"> 或内联后改 stroke 值换色
-  改这一个图标不影响其它图标
+  icons/map.svg · 24×24 · v1.0 双色填充（实心 砂金/自然色 + 描边 1.5）
+  用法：<img src="svg/icons/map.svg">
+  换色：直接改本文件里的 fill；不要指望读到页面 CSS 变量（img 引入不继承）
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
-     fill="none" stroke="var(--line,#2A2622)" stroke-width="2"
-     stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="map">
-  <path d="M4 7.4 9 5.4v11.2L4 18.6z"/>
-  <path d="M9 5.4l6 2v11.2l-6-2z"/>
-  <path d="M15 7.4l5-2v11.2l-5 2z"/>>
+     role="img" aria-label="map">
+  <g>
+    <path fill="#D9B87C" d="M4,7.6l4.8-1.9v11.6L4,19.2z"/>
+    <path fill="#EFD7A8" d="M8.8,5.7l6.4,2v11.6l-6.4-2z"/>
+    <path fill="#D9B87C" d="M15.2,7.7L20,5.8v11.6l-4.8,1.9z"/>
+  </g>
+  <g fill="none" stroke="#3B322A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4,7.6l4.8-1.9v11.6L4,19.2z"/>
+    <path d="M8.8,5.7l6.4,2v11.6l-6.4-2z"/>
+    <path d="M15.2,7.7L20,5.8v11.6l-4.8,1.9z"/>
+    <path d="M6.4,11.2h1.2"/>
+    <path d="M16.6,11.4h1.2"/>
+  </g>
 </svg>
