@@ -73,7 +73,7 @@
     <g clip-path="url(#qm6-body)">
       <ellipse cx="78" cy="152" rx="26" ry="17" fill="#FFFFFF" opacity=".5"/>
       <path d="M140,112 C152,124 158,142 152,158 L172,158 L172,104 Z"
-            fill="var(--bird-shade,#F3E4C4)" opacity=".55"/>
+            fill="var(--bird-shade,#EFE0C6)" opacity=".55"/>
     </g>
   </g>
 

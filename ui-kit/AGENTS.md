@@ -398,8 +398,14 @@ SVG 以 `<img src>` 引入时是独立文档，**不继承页面 CSS 变量**，
 - 5px 粗描边 + 贴纸投影用在角色上（v3–v5，太硬）
 - 背景用分层 SVG 手绘（v3–v5，密度不够）——SVG 场景文件保留作备选，不再作为主路径
 
-### A7 下一步（P3，交给 A 联调时按此顺序）
+### A7 进度与下一步
+已完成（P2 收尾）：
+- fly / eat 重画为侧视 v4：fly 横身扬翅收腿加气流弧；eat 低头喙插沙、`g-ground`（沙面/贝壳/溅沙）整组可删。截图验证过，勿回退正面版。
+- 图鉴分鸟种剪影：`svg/birds/{great_knot,bar_tailed,red_knot,oystercatcher}.svg`，由 `_dev/make_birds.py` 参数化生成（改喙形/腿长改 REGISTRY 重跑）；未知鸟种仍用 `silhouette.svg`。
+- 导师老塍独立立绘 `svg/tutor-chen.svg`（斑尾塍鹬：超长上翘喙 / 圆眼镜 g-glasses 可整组删 / 锈红横斑腹羽 g-belly / 头顶纵纹），已接 04-quiz，不再用母版占位。
+- 小课堂底部 `.quiz-tip` 冷知识卡（文案键 `quiz.tip`），填白兼科普位。
+
+剩余（P3，交给 A 联调时按此顺序）：
 1. 角色四态接动画：idle 呼吸 → 点击 eat → 出行 fly → 事件 trapped
 2. `scene__art` 换成 `<picture>` 支持三站切换 + 预加载
 3. 食物气泡位置由数据注入（现在硬编码在 CSS `.bub-a/b/c`）
-4. 图鉴剪影换真实鸟种 SVG（`svg/birds/` 下按 `silhouette.svg` 复制改 path）

@@ -30,7 +30,7 @@
     <g data-prop="sun">
       <circle cx="84" cy="92" r="50" fill="#FFF3C8" opacity=".45"/>
       <circle cx="84" cy="92" r="38" fill="#FFEFB0" opacity=".5"/>
-      <circle cx="84" cy="92" r="23" fill="var(--sun, #FFD84D)"/>
+      <circle cx="84" cy="92" r="23" fill="var(--sun,#F9E6A8)"/>
     </g>
 
     <g data-prop="cloud-a" fill="#FFFFFF" opacity=".95">
@@ -57,7 +57,7 @@
 
     <!-- 主峰：偏右、稍小，雪帽带手绘缺口 -->
     <path d="M196,352 L276,196 C282,184 296,184 302,196 L382,352 Z"
-          fill="var(--sc-hill, #A2C2D6)"/>
+          fill="var(--sc-hill,#9FC0D4)"/>
     <path d="M276,196 C282,184 296,184 302,196
              L318,228 C309,222 304,236 294,229
              C285,241 278,224 268,234
@@ -68,7 +68,7 @@
 
     <!-- 左近丘 -->
     <path d="M-20,352 C26,318 74,322 122,352 L122,372 L-20,372 Z"
-          fill="var(--sc-hill-near, #86AAC2)" opacity=".5"/>
+          fill="var(--sc-hill-near,#7FA3BC)" opacity=".5"/>
   </g>
 
   <g id="g-mid" data-layer="mid">
@@ -234,7 +234,7 @@
   <g id="g-fore" data-layer="fore">
     <path d="M0,650 C58,630 128,646 194,638 C258,630 328,644 390,632
              L390,700 L0,700 Z"
-          fill="var(--water-deep, #3BAFC2)" opacity=".92"/>
+          fill="var(--water-deep,#3FA9A6)" opacity=".92"/>
     <path d="M0,650 C58,630 128,646 194,638 C258,630 328,644 390,632
              L390,656 L0,670 Z"
           fill="#8FE0E6" opacity=".7"/>

@@ -78,3 +78,13 @@
 ### 角色母版
 `svg/quill-master.svg` v6 —— 梨形蛋身 + 锈红大帽 + 竖垂勺喙。
 派生：`quill-fly.svg` / `quill-eat.svg` / `quill-trapped.svg`（同部件 id）。
+
+## v0.5 收尾增补（P2 完成态）
+| 资产 | 路径 | 来源 / 改法 |
+| --- | --- | --- |
+| 飞行 / 进食侧视 v4 | `svg/quill-fly.svg` `svg/quill-eat.svg` | 手绘矢量，母版同族色与描边 2.6；eat 的 `g-ground` 整组可删 |
+| 导师老塍立绘 | `svg/tutor-chen.svg` | 手绘矢量；部件 g-shadow/g-leg/g-body/g-belly/g-cap/g-cheek/g-eye/g-glasses/g-bill；眼镜可整组删 |
+| 分鸟种剪影 ×4 | `svg/birds/great_knot.svg` 等 | `_dev/make_birds.py` 参数化生成，改 REGISTRY 重跑；通用占位仍为 `silhouette.svg` |
+| 冷知识卡样式 | `screens/_shell.css` `.quiz-tip` | 文案键 `quiz.tip`，图标复用 `icons/quiz.svg` |
+| 收尾补丁脚本 | `_dev/patch_quiz.py` `_dev/make_birds.py` | 批量改 HTML/CSS 一律走 Python，勿在 PowerShell 拼引号替换 |
+版权：以上全部自绘矢量，无外部素材；AI 背景三张见上表 v0.5 节。

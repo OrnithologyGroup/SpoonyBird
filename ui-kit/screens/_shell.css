@@ -647,3 +647,23 @@ body:not(.wire) .ph:not(.scene__actor) { border-style: solid; }
 .quiz__art img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
 .tutor img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* 小课堂底部冷知识卡（填白 + 科普位，文案走 data-copy="quiz.tip"） */
+.quiz-tip {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: var(--sp-4);
+  padding: 12px 14px;
+  border: var(--stroke-bold) solid var(--c-ink);
+  border-radius: var(--r-lg);
+  background: var(--surface-sand);
+  box-shadow: var(--shadow-soft);
+  font-size: var(--fs-cap);
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text-main);
+}
+.quiz-tip img { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+.quiz-tip p { margin: 0; }
+.quiz-tip b { color: var(--accent); font-weight: 800; }

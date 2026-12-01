@@ -1,22 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  quill-fly.svg · 飞行 · v3.1
+  quill-fly.svg · 飞行 · v4（侧视，对照 UI提案/01 第二格）
   ============================================================
-  与母版同部件画法，改动：
-    · 整身 rotate(-8)，抬 6
-    · 双翅上扬成 V，翅形是细长桨片（上一版太圆，读成大象耳）
-    · 腿收成两截小短棍
+  为什么重画：v3 用正面母版加两根直板翅，读成「举手的正面鸟」。
+  提案里的飞行是侧视：横蛋身、头在前、翅从背上扬起、腿收在尾下。
+  画法与母版一致：平涂 + 2.6 描边 + 锈红帽 + 黑豆眼。
+  部件 id：g-body g-cap g-cheek g-eye g-bill g-wing g-tail g-leg（可整块替换）
   viewBox 200x200
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"
      role="img" aria-label="小勺飞行">
-  <title>小勺 · 飞行</title>
+  <title>小勺 · 飞行 v4</title>
+
   <defs>
-    <clipPath id="fly-body">
-      <path d="M100,30 C124,30 136,46 136,70 C136,80 134,88 131,94
-               C146,102 158,118 158,140 C158,166 133,184 100,184
-               C67,184 42,166 42,140 C42,118 54,102 69,94
-               C66,88 64,80 64,70 C64,46 76,30 100,30 Z"/>
+    <clipPath id="fly4-body">
+      <path d="M42,104 C42,78 68,62 100,62 C136,62 162,82 162,106
+               C162,130 134,146 100,146 C68,146 42,130 42,104 Z"/>
     </clipPath>
   </defs>
 
@@ -27,86 +26,92 @@
     .dark  { fill: var(--line, #2A2622); }
     .rust  { fill: var(--accent, #D2553E); }
     .blush { fill: var(--cheek, #F2A79B); }
-    .wing  { fill: var(--wing-light, #F3E4C4); }
+    .wing  { fill: var(--wing-light,#F0E3C9); }
   </style>
 
-  <g transform="rotate(-8 100 110) translate(0 -6)">
-    <!-- 翅：细长桨片，上扬成 V -->
-    <g id="g-wing" data-part="wing">
-      <path d="M72,102 C54,92 32,72 12,46 C7,39 17,30 24,37
-               C46,58 66,80 78,94 Z" class="wing ink"/>
-      <path d="M60,90 C48,78 36,64 26,50" fill="none"
-            stroke="var(--line,#2A2622)" stroke-width="1.6" opacity=".25"/>
-      <path d="M128,102 C146,90 168,68 186,42 C191,35 181,26 174,33
-               C152,56 134,78 122,94 Z" class="wing ink"/>
-      <path d="M140,90 C152,76 164,62 174,48" fill="none"
-            stroke="var(--line,#2A2622)" stroke-width="1.6" opacity=".25"/>
-    </g>
+  <!-- 尾：右端小桨片，先画被身体压住 -->
+  <g id="g-tail" data-part="tail">
+    <path d="M156,96 C170,90 182,92 190,99 C183,107 170,109 158,106 Z"
+          class="wing ink"/>
+  </g>
 
-    <g id="g-leg" data-part="leg">
-      <g class="ink" fill="none" stroke-width="3.6">
-        <path d="M89,176 C86,182 82,186 78,188"/>
-        <path d="M111,176 C114,182 118,186 122,188"/>
-      </g>
-    </g>
-
-    <g id="g-body" data-part="body">
-      <path d="M100,30 C124,30 136,46 136,70 C136,80 134,88 131,94
-               C146,102 158,118 158,140 C158,166 133,184 100,184
-               C67,184 42,166 42,140 C42,118 54,102 69,94
-               C66,88 64,80 64,70 C64,46 76,30 100,30 Z"
-            class="paper ink"/>
-      <g clip-path="url(#fly-body)">
-        <ellipse cx="78" cy="150" rx="26" ry="17" fill="#FFFFFF" opacity=".5"/>
-        <path d="M140,112 C152,124 158,142 152,158 L172,158 L172,104 Z"
-              fill="var(--bird-shade,#F3E4C4)" opacity=".45"/>
-      </g>
-    </g>
-
-    <g id="g-cap" data-part="cap">
-      <g clip-path="url(#fly-body)">
-        <rect x="36" y="20" width="128" height="52" class="rust"/>
-        <path d="M36,70 C44,62 52,74 60,66 C68,58 76,72 86,64
-                 C96,56 104,72 113,64 C122,56 130,72 138,66
-                 C146,60 154,72 164,68"
-              fill="none" stroke="var(--line, #2A2622)" stroke-width="2.6"
-              stroke-linecap="round" stroke-linejoin="round"/>
-      </g>
-    </g>
-
-    <g id="g-cheek" data-part="cheek">
-      <ellipse cx="69" cy="92" rx="8.6" ry="5.6" class="blush"/>
-      <ellipse cx="131" cy="92" rx="8.6" ry="5.6" class="blush"/>
-    </g>
-
-    <g id="g-eye" data-part="eye">
-      <ellipse cx="81" cy="79" rx="5" ry="5.6" class="dark"/>
-      <ellipse cx="119" cy="79" rx="5" ry="5.6" class="dark"/>
-      <circle cx="79.4" cy="76.8" r="1.9" fill="#FFFFFF"/>
-      <circle cx="117.4" cy="76.8" r="1.9" fill="#FFFFFF"/>
-    </g>
-
-    <g id="g-bill" data-part="bill">
-      <path d="M92,74 C92,88 92.6,98 91,106
-               C87,112 84,118 85,125
-               C86,133 93,138 100,138
-               C107,138 114,133 115,125
-               C116,118 113,112 109,106
-               C107.4,98 108,88 108,74 Z"
-            class="dark ink"/>
-      <path d="M88,121 C93,118 107,118 112,121"
-            stroke="#6B655C" stroke-width="1.8" fill="none"
-            stroke-linecap="round" opacity=".9"/>
-      <ellipse cx="96" cy="82" rx="1.5" ry="2" fill="#6B655C" opacity=".9"/>
-      <ellipse cx="104" cy="82" rx="1.5" ry="2" fill="#6B655C" opacity=".9"/>
+  <!-- 腿：收在尾下，两截向后的小短棍 -->
+  <g id="g-leg" data-part="leg">
+    <g class="ink" fill="none" stroke-width="3.6">
+      <path d="M128,142 C134,150 140,154 148,156"/>
+      <path d="M140,138 C146,144 152,148 160,150"/>
     </g>
   </g>
 
-  <!-- 气流：三道短弧，交代「在飞」 -->
+  <!-- 身：横蛋 -->
+  <g id="g-body" data-part="body">
+    <path d="M42,104 C42,78 68,62 100,62 C136,62 162,82 162,106
+             C162,130 134,146 100,146 C68,146 42,130 42,104 Z"
+          class="paper ink"/>
+    <g clip-path="url(#fly4-body)">
+      <ellipse cx="84" cy="126" rx="30" ry="14" fill="#FFFFFF" opacity=".55"/>
+      <path d="M146,84 C160,94 166,110 160,126 L180,126 L180,78 Z"
+            fill="var(--bird-shade,#EFE0C6)" opacity=".45"/>
+    </g>
+  </g>
+
+  <!-- 帽：罩住头部左上前区，下缘波浪 -->
+  <g id="g-cap" data-part="cap">
+    <g clip-path="url(#fly4-body)">
+      <path d="M34,108 C32,62 74,48 106,56
+               C102,68 94,74 86,78
+               C78,72 70,82 60,78
+               C50,88 40,98 34,108 Z"
+            class="rust"/>
+      <path d="M106,56 C102,68 94,74 86,78 C78,72 70,82 60,78 C50,88 40,98 34,108"
+            fill="none" stroke="var(--line,#2A2622)" stroke-width="2.6"
+            stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 脸 -->
+  <g id="g-cheek" data-part="cheek">
+    <ellipse cx="72" cy="112" rx="7.4" ry="4.8" class="blush"/>
+  </g>
+  <g id="g-eye" data-part="eye">
+    <ellipse cx="63" cy="97" rx="4.6" ry="5.2" class="dark"/>
+    <circle cx="61.4" cy="95" r="1.8" fill="#FFFFFF"/>
+  </g>
+
+  <!-- 喙：从脸前向左下探出的勺 -->
+  <g id="g-bill" data-part="bill">
+    <path d="M50,98
+             C44,101 39,105 36,110
+             C30,111 25,116 26,122
+             C27,128 34,131 40,128
+             C45,126 47,121 46,116
+             C49,111 53,107 58,104 Z"
+          class="dark ink"/>
+    <ellipse cx="33" cy="120" rx="3.6" ry="2" fill="#FFFFFF" opacity=".28"
+             transform="rotate(-30 33 120)"/>
+  </g>
+
+  <!-- 翅：从背上向后上方扬起的大桨片 -->
+  <g id="g-wing" data-part="wing">
+    <path d="M102,88
+             C110,62 128,38 150,26
+             C159,21 166,29 161,38
+             C148,58 134,78 126,94
+             C118,100 108,96 102,88 Z"
+          class="wing ink"/>
+    <path d="M116,80 C126,62 138,46 150,34" fill="none"
+          stroke="var(--line,#2A2622)" stroke-width="1.8" opacity=".3"
+          stroke-linecap="round"/>
+    <path d="M122,88 C132,72 142,58 152,46" fill="none"
+          stroke="var(--line,#2A2622)" stroke-width="1.6" opacity=".22"
+          stroke-linecap="round"/>
+  </g>
+
+  <!-- 气流弧：身后三道，交代在飞 -->
   <g data-prop="wind" stroke="#FFFFFF" stroke-width="4.4" fill="none"
      stroke-linecap="round" opacity=".85">
-    <path d="M14,118 C6,110 4,98 8,88"/>
-    <path d="M186,126 C194,118 196,106 192,96"/>
-    <path d="M22,150 C14,144 10,134 12,124"/>
+    <path d="M176,64 C186,60 194,60 200,64"/>
+    <path d="M180,120 C190,116 196,118 200,122"/>
+    <path d="M170,158 C180,156 188,158 194,162"/>
   </g>
 </svg>

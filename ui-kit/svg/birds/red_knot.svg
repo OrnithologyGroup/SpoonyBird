@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 红腹滨鹬 · 图鉴剪影（未收集态）。参数见 _dev/make_birds.py，改参数重跑 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"
+     role="img" aria-label="红腹滨鹬剪影">
+  <title>红腹滨鹬 · 剪影</title>
+  <g fill="#7C7A72" opacity=".38">
+    <path d="M30,74 a24,19 0 1,0 48,0 a24,19 0 1,0 -48,0 Z M32,72 C22,68 18,72 16,78 C22,80 28,79 33,77 Z"/>
+    <path d="M72,60 C72,53 77,48 84,48 C90,48 95,52 95,58 C95,64 90,68 84,68 C77,68 73,65 72,60 Z"/>
+    <path d="M94,57 C100,57 105,58 108,60 C104,62 99,62 94,61 Z"/>
+    <path d="M48,92 L47,105 M62,92 L63,105" stroke="#7C7A72" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 大滨鹬 · 图鉴剪影（未收集态）。参数见 _dev/make_birds.py，改参数重跑 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"
+     role="img" aria-label="大滨鹬剪影">
+  <title>大滨鹬 · 剪影</title>
+  <g fill="#7C7A72" opacity=".38">
+    <path d="M26,72 a26,18 0 1,0 52,0 a26,18 0 1,0 -52,0 Z M28,70 C18,66 14,70 12,76 C18,78 24,77 29,75 Z"/>
+    <path d="M72,58 C72,50 78,45 85,45 C92,45 97,50 97,56 C97,62 92,66 85,66 C78,66 73,63 72,58 Z"/>
+    <path d="M96,54 C104,55 111,58 115,62 C111,63 104,62 96,60 Z"/>
+    <path d="M46,89 L45,106 M60,89 L61,106" stroke="#7C7A72" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

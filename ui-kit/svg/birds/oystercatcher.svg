@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 蛎鹬 · 图鉴剪影（未收集态）。参数见 _dev/make_birds.py，改参数重跑 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"
+     role="img" aria-label="蛎鹬剪影">
+  <title>蛎鹬 · 剪影</title>
+  <g fill="#7C7A72" opacity=".38">
+    <path d="M23,70 a27,19 0 1,0 54,0 a27,19 0 1,0 -54,0 Z M25,68 C15,64 11,68 9,74 C15,76 21,75 26,73 Z"/>
+    <path d="M72,56 C72,48 78,43 85,43 C92,43 97,48 97,54 C97,61 92,65 85,65 C78,65 73,62 72,56 Z"/>
+    <path d="M96,52 C106,52 114,54 119,57 C114,60 105,60 96,58 Z"/>
+    <path d="M44,88 L43,107 M58,88 L59,107" stroke="#7C7A72" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

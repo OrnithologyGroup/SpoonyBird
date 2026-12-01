@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  tutor-chen.svg · 老塍（斑尾塍鹬导师）立绘 v1
+  与 quill-master 同族：蛋身 / 描边 2.6 / 黑豆眼 / 腮红 / 锈红帽。
+  物种差异（认鸟点）：喙超长且尖端上翘 / 腿更长 / 腹部锈红繁殖羽带横斑 / 头顶纵纹。
+  导师标识：圆框眼镜（g-glasses 整组可删）。
+  部件顺序即层级：影 腿 身 腹 帽 腮 眼 镜 喙。改部件只动对应 g。
+  色值与 tokens.css 同步，改色后跑 _dev/sync_tokens.py。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"
+     role="img" aria-label="老塍，斑尾塍鹬导师">
+  <title>老塍 · 斑尾塍鹬</title>
+
+  <g id="g-shadow">
+    <ellipse cx="100" cy="183" rx="44" ry="7" fill="#2A2622" opacity=".08"/>
+  </g>
+
+  <g id="g-leg" stroke="#2A2622" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M86,152 L83,179 M83,179 L76,181 M83,179 L89,181"/>
+    <path d="M112,152 L115,179 M115,179 L108,181 M115,179 L121,181"/>
+  </g>
+
+  <g id="g-body">
+    <path d="M100,52 C136,52 150,86 150,116 C150,146 128,158 100,158
+             C72,158 50,146 50,116 C50,86 64,52 100,52 Z"
+          fill="#FDF6E6" stroke="#2A2622" stroke-width="2.6"/>
+  </g>
+
+  <g id="g-belly">
+    <path d="M60,114 C66,140 82,152 100,152 C118,152 134,140 140,114
+             C128,124 114,128 100,128 C86,128 72,124 60,114 Z"
+          fill="#D2553E" opacity=".88"/>
+    <g stroke="#8E3325" stroke-width="2" stroke-linecap="round" opacity=".55" fill="none">
+      <path d="M72,132 q9,4 18,4"/>
+      <path d="M110,136 q9,0 18,-4"/>
+      <path d="M82,143 q9,3 18,3"/>
+    </g>
+  </g>
+
+  <g id="g-cap">
+    <path d="M64,80 C68,60 82,52 100,52 C118,52 132,60 136,80
+             C128,74 120,80 112,75 C104,80 96,75 88,79 C80,75 72,79 64,80 Z"
+          fill="#D2553E"/>
+    <path d="M64,80 C72,76 80,80 88,76 C96,80 104,76 112,79 C120,75 128,79 136,80"
+          fill="none" stroke="#2A2622" stroke-width="2.6" stroke-linecap="round"/>
+    <g stroke="#8E3325" stroke-width="2" stroke-linecap="round" opacity=".6">
+      <path d="M84,62 l4,7"/>
+      <path d="M100,58 l0,9"/>
+      <path d="M116,62 l-4,7"/>
+    </g>
+  </g>
+
+  <g id="g-cheek" fill="#F2A79B" opacity=".8">
+    <ellipse cx="66" cy="113" rx="8" ry="5"/>
+    <ellipse cx="134" cy="113" rx="8" ry="5"/>
+  </g>
+
+  <g id="g-eye">
+    <circle cx="84" cy="93" r="5.4" fill="#2A2622"/>
+    <circle cx="116" cy="93" r="5.4" fill="#2A2622"/>
+    <circle cx="86" cy="91" r="1.7" fill="#FFF7E4"/>
+    <circle cx="118" cy="91" r="1.7" fill="#FFF7E4"/>
+  </g>
+
+  <g id="g-glasses" fill="none" stroke="#2A2622" stroke-width="2.4" stroke-linecap="round">
+    <circle cx="84" cy="93" r="11"/>
+    <circle cx="116" cy="93" r="11"/>
+    <path d="M95,93 L105,93"/>
+    <path d="M73,92 L64,88"/>
+    <path d="M127,92 L136,88"/>
+  </g>
+
+  <g id="g-bill">
+    <path d="M96,97 C124,95 150,87 168,75 C171,73 174,70 176,66
+             C176,72 172,77 168,80 C148,93 122,102 100,105
+             C96,105 94,101 96,97 Z"
+          fill="#2A2622"/>
+    <circle cx="112" cy="98" r="1.3" fill="#FFF7E4" opacity=".55"/>
+  </g>
+</svg>

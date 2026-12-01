@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 斑尾塍鹬 · 图鉴剪影（未收集态）。参数见 _dev/make_birds.py，改参数重跑 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"
+     role="img" aria-label="斑尾塍鹬剪影">
+  <title>斑尾塍鹬 · 剪影</title>
+  <g fill="#7C7A72" opacity=".38">
+    <path d="M25,70 a25,16 0 1,0 50,0 a25,16 0 1,0 -50,0 Z M27,68 C17,64 13,68 11,74 C17,76 23,75 28,73 Z"/>
+    <path d="M70,56 C70,49 75,44 82,44 C88,44 93,48 93,54 C93,60 88,64 82,64 C75,64 71,61 70,56 Z"/>
+    <path d="M92,52 C102,49 112,44 119,38 C114,46 104,53 93,57 Z"/>
+    <path d="M44,85 L43,108 M58,85 L59,108" stroke="#7C7A72" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

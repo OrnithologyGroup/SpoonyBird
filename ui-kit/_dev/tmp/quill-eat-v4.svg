@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  quill-eat.svg · 进食 · v4（侧视低头，对照 UI提案/01 第四格）
+  ============================================================
+  为什么重画：v3 是正面母版整体旋转，喙悬在半空，读成「亲一口」。
+  提案里的进食是侧视：身体横置、头颈压低到地面、喙尖真的插进沙里，
+  沙面溅起小点，旁边一枚贝壳交代「在吃什么」。
+  部件 id：g-ground g-leg g-tail g-body g-cap g-cheek g-eye g-bill g-wing
+  viewBox 200x200，地面线 y=170
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"
+     role="img" aria-label="小勺进食">
+  <title>小勺 · 进食 v4</title>
+
+  <defs>
+    <clipPath id="eat4-body">
+      <path d="M40,132 C40,112 52,100 68,98
+               C70,72 96,56 124,58
+               C156,60 178,78 176,104
+               C174,130 148,144 118,142
+               C96,140 80,134 72,124
+               C70,140 58,150 46,148
+               C40,146 38,140 40,132 Z"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .ink   { stroke: var(--line, #2A2622); stroke-width: 2.6;
+             stroke-linejoin: round; stroke-linecap: round; }
+    .paper { fill: var(--bird-body, #FDF6E6); }
+    .dark  { fill: var(--line, #2A2622); }
+    .rust  { fill: var(--accent, #D2553E); }
+    .blush { fill: var(--cheek, #F2A79B); }
+    .wing  { fill: var(--wing-light, #F3E4C4); }
+  </style>
+
+  <!-- 地面：沙面 + 贝壳 + 溅沙，整组可删 -->
+  <g id="g-ground" data-part="ground">
+    <path d="M0,172 C40,166 80,174 120,170 C156,167 180,172 200,169
+             L200,200 L0,200 Z" fill="#F0DCB0"/>
+    <path d="M0,172 C40,166 80,174 120,170 C156,167 180,172 200,169
+             L200,178 L0,180 Z" fill="#F7E7C4"/>
+    <ellipse cx="100" cy="176" rx="58" ry="6" fill="#2A2622" opacity=".08"/>
+    <g data-prop="clam">
+      <path d="M64,180 C67,170 79,170 82,179 C79,184 68,184 64,180 Z"
+            fill="#F6E3D4" stroke="#2A2622" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M68,179 C70,174 76,174 78,178" fill="none"
+            stroke="#D9BFA8" stroke-width="1.4"/>
+    </g>
+    <g data-prop="splash" fill="#D9BC82">
+      <circle cx="26" cy="160" r="3.2"/>
+      <circle cx="18" cy="150" r="2.4"/>
+      <circle cx="34" cy="148" r="2"/>
+      <circle cx="56" cy="162" r="2.6"/>
+    </g>
+  </g>
+
+  <!-- 尾 -->
+  <g id="g-tail" data-part="tail">
+    <path d="M172,92 C184,86 194,88 200,94 C194,101 182,103 172,100 Z"
+          class="wing ink"/>
+  </g>
+
+  <!-- 腿：站直在沙上 -->
+  <g id="g-leg" data-part="leg">
+    <g class="ink" fill="none" stroke-width="3.8">
+      <path d="M118,140 L117,168"/>
+      <path d="M140,138 L141,168"/>
+      <path d="M111,169 L117,169 L123,169"/>
+      <path d="M135,169 L141,169 L147,169"/>
+    </g>
+  </g>
+
+  <!-- 身 + 低头的头：一条连续轮廓，无接缝 -->
+  <g id="g-body" data-part="body">
+    <path d="M40,132 C40,112 52,100 68,98
+             C70,72 96,56 124,58
+             C156,60 178,78 176,104
+             C174,130 148,144 118,142
+             C96,140 80,134 72,124
+             C70,140 58,150 46,148
+             C40,146 38,140 40,132 Z"
+          class="paper ink"/>
+    <g clip-path="url(#eat4-body)">
+      <ellipse cx="106" cy="126" rx="30" ry="12" fill="#FFFFFF" opacity=".5"/>
+      <path d="M158,78 C172,90 178,108 172,126 L192,126 L192,72 Z"
+            fill="var(--bird-shade,#F3E4C4)" opacity=".45"/>
+    </g>
+  </g>
+
+  <!-- 帽：低头后罩在头的左下前区 -->
+  <g id="g-cap" data-part="cap">
+    <g clip-path="url(#eat4-body)">
+      <path d="M34,134 C32,104 50,90 76,92
+               C74,104 66,110 58,114
+               C50,110 44,120 38,118
+               C35,124 34,129 34,134 Z"
+            class="rust"/>
+      <path d="M76,92 C74,104 66,110 58,114 C50,110 44,120 38,118"
+            fill="none" stroke="var(--line,#2A2622)" stroke-width="2.6"
+            stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 脸 -->
+  <g id="g-cheek" data-part="cheek">
+    <ellipse cx="64" cy="132" rx="6.6" ry="4.4" class="blush"/>
+  </g>
+  <g id="g-eye" data-part="eye">
+    <ellipse cx="55" cy="120" rx="4.2" ry="4.8" class="dark"/>
+    <circle cx="53.6" cy="118.2" r="1.6" fill="#FFFFFF"/>
+  </g>
+
+  <!-- 喙：从头底直插进沙里，勺端没入沙面 -->
+  <g id="g-bill" data-part="bill">
+    <path d="M46,138
+             C44,146 42,152 40,158
+             C34,160 30,166 32,172
+             C34,178 42,180 48,176
+             C52,172 52,166 48,162
+             C48,154 50,146 52,138 Z"
+          class="dark ink"/>
+    <!-- 沙面盖住勺端下沿：一条沙色小弧 -->
+    <path d="M28,174 C34,170 48,170 54,174 C48,179 34,179 28,174 Z"
+          fill="#EFD9A8"/>
+  </g>
+
+  <!-- 翅：背上收拢的折翅 -->
+  <g id="g-wing" data-part="wing">
+    <path d="M102,82 C126,78 148,86 156,102
+             C148,114 126,118 106,112
+             C98,102 98,90 102,82 Z"
+          class="wing ink"/>
+    <path d="M112,90 C128,88 142,94 150,102" fill="none"
+          stroke="var(--line,#2A2622)" stroke-width="1.8" opacity=".3"
+          stroke-linecap="round"/>
+    <path d="M110,100 C124,100 138,104 146,108" fill="none"
+          stroke="var(--line,#2A2622)" stroke-width="1.6" opacity=".22"
+          stroke-linecap="round"/>
+  </g>
+</svg>
