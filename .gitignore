@@ -20,3 +20,6 @@ dist/
 
 # 本机同步状态（github_api_sync.py 的断点缓存）
 ui-kit/_dev/github_sync_cache.json
+
+# 风格锚点参考图：仅本地保留，不入仓库（带第三方水印）
+UI提案/

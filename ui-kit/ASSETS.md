@@ -88,3 +88,5 @@
 | 冷知识卡样式 | `screens/_shell.css` `.quiz-tip` | 文案键 `quiz.tip`，图标复用 `icons/quiz.svg` |
 | 收尾补丁脚本 | `_dev/patch_quiz.py` `_dev/make_birds.py` | 批量改 HTML/CSS 一律走 Python，勿在 PowerShell 拼引号替换 |
 版权：以上全部自绘矢量，无外部素材；AI 背景三张见上表 v0.5 节。
+
+- `UI提案/` 参考图：仅本地风格锚点，不入仓库（gitignore 忽略）；仓库内风格依据以 `AGENTS.md` 附录 A 为准。
