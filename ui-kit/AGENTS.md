@@ -409,10 +409,32 @@ SVG 以 `<img src>` 引入时是独立文档，**不继承页面 CSS 变量**，
 - 导师老塍独立立绘 `svg/tutor-chen.svg`（斑尾塍鹬：超长上翘喙 / 圆眼镜 g-glasses 可整组删 / 锈红横斑腹羽 g-belly / 头顶纵纹），已接 04-quiz，不再用母版占位。
 - 小课堂底部 `.quiz-tip` 冷知识卡（文案键 `quiz.tip`），填白兼科普位。
 
-剩余（P3，交给 A 联调时按此顺序）：
-1. 角色四态接动画：idle 呼吸 → 点击 eat → 出行 fly → 事件 trapped
-2. `scene__art` 换成 `<picture>` 支持三站切换 + 预加载
-3. 食物气泡位置由数据注入（现在硬编码在 CSS `.bub-a/b/c`）
+**P3 已完成（2026-12-01）**，实现集中在 `screens/_app.js`（无框架、无构建）：
+1. 角色四态：`.scene__actor[data-quill]` 驱动，idle 呼吸 / eat 啄食 / fly 漂浮 / trapped 挣扎，
+   动画写在 `_shell.css` 第 15 节，时长集中看 `:root` 的 `--mo-*`。
+2. 换站：`App.setStation(n)` 先 fly 再交叉淡入新图；三张场景进入时 `preload()` 预拉；
+   `.phone[data-station]` 同步站点色（场景底、地图色条跟着变）。
+3. 气泡：落点来自 `_app.js` 的 `FEED`（百分比，相对 `.scene`），注入 `--bx/--by`；
+   CSS 里的 `.bub-a/b/c` 只在没跑脚本时兜底。
+
+联调入口（给 A 岗，直接当测试用）：
+| URL / 操作 | 效果 |
+|---|---|
+| `01-home.html?station=2` | 直接落在第 2 站（`?station=3` 同理） |
+| `01-home.html?quill=trapped` | 直接进事件态，4 秒后回 idle |
+| 点场景空白 | 收菜一次（+1~3 食物、飘字、HUD 弹跳、eat 动作） |
+| 点气泡 | 吃掉这一处，表情吃、2.4 秒后补一个新气泡 |
+| 键盘 `1/2/3` | 换站；`空格` 收菜；`T` 触发 trapped |
+| `02-map` 的「出发」 | 把 `data-depart` 写进存档再回主页，落点即新站 |
+
+对外 API：`App.state` / `setQuill(name,ms)` / `collect()` / `setStation(n)` /
+`applyStation(n,instant)` / `go(url,n)` / `reset()`。存档键 `spoonbill.state.v1`。
+
+### A7.1 还欠着的（下一轮 P4）
+- 事件态的 `quill-trapped.svg` 还是 v4 旧版（长喙），要按当前母版重生成
+- `quill-fly.svg` / `quill-eat.svg` 同样待重生成，与新母版保持同一张脸
+- 02 地图的 6 站只做了前 3 站有图；4–6 站待补场景与缩略图
+- 答题 / 图鉴两屏的交互（选项判定、解锁动画）还没接 `_app.js`
 
 ### A8 参考图管理
 `UI提案/` 六张带水印提案图**仅作本地风格锚点，不入仓库**（`.gitignore` 整目录忽略；远端曾由网页提交删除，本地自 `1b222b8` 之后亦移出跟踪）。

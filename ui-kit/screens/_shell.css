@@ -12,9 +12,18 @@
      · 视觉细节能靠 CSS 就靠 CSS，HTML 只留可替换的内容槽
    ============================================================ */
 
+/* ---------- 动效手感：只这一处，改完不要散落到别处 ---------- */
+:root {
+  --mo-idle: 3.4s;                              /* 待机呼吸周期 */
+  --mo-eat: 0.62s;                              /* 啄食一次 */
+  --mo-fly: 0.9s;                               /* 飞行漂浮周期 */
+  --mo-pop: 0.38s;                              /* 气泡消失 */
+  --mo-fade: 0.56s;                             /* 换站交叉淡入 */
+  --mo-ease: cubic-bezier(0.34, 1.2, 0.64, 1);  /* 带一点点回弹 */
+}
+
 /* ---------- 桌面台面：让 390 机身浮起来 ---------- */
-body {
-  display: grid;
+body {  display: grid;
   place-items: center;
   min-height: 100vh;
   padding: 28px 0;
@@ -226,6 +235,15 @@ body {
   border-bottom: 1.6px solid var(--line);
   background: var(--station-a);
 }
+
+/* 换站时底色跟着站点色走：只改 .phone 的 data-station，
+   场景兜底色、地图左色条、强调元素都会同步（色值在 tokens.css） */
+.phone[data-station="1"] { --station-a: var(--st1-a); --station-b: var(--st1-b); --station-c: var(--st1-c); }
+.phone[data-station="2"] { --station-a: var(--st2-a); --station-b: var(--st2-b); --station-c: var(--st2-c); }
+.phone[data-station="3"] { --station-a: var(--st3-a); --station-b: var(--st3-b); --station-c: var(--st3-c); }
+.phone[data-station="4"] { --station-a: var(--st4-a); --station-b: var(--st4-b); --station-c: var(--st4-c); }
+.phone[data-station="5"] { --station-a: var(--st5-a); --station-b: var(--st5-b); --station-c: var(--st5-c); }
+.phone[data-station="6"] { --station-a: var(--st6-a); --station-b: var(--st6-b); --station-c: var(--st6-c); }
 .scene > img.scene__art {
   position: absolute;
   inset: 0;
@@ -340,8 +358,12 @@ body:not(.wire) .scene__layer { display: none; }
 .bubble {
   position: absolute;
   z-index: 3;
+  left: var(--bx, 20%);
+  top: var(--by, 29%);
+  transform: translate(-50%, -50%);
   width: 68px;
   height: 68px;
+  cursor: pointer;
   display: grid;
   place-items: center;
   border: 1.6px solid var(--line);
@@ -351,9 +373,11 @@ body:not(.wire) .scene__layer { display: none; }
   box-shadow: 0 3px 0 rgba(48, 34, 18, 0.18), 0 10px 16px -8px rgba(48, 34, 18, 0.45);
 }
 .bubble img { width: 42px; height: 42px; display: block; }
-.bubble.bub-a { left: 24px;  top: 76px; }
-.bubble.bub-b { right: 26px; top: 132px; }
-.bubble.bub-c { right: 58px; bottom: 132px; }
+/* 落点由 _app.js 注入 --bx/--by（相对 .scene 的百分比）；
+   下面三条是没跑脚本时的兜底，换位置改这里或改 FEED 都行 */
+.bubble.bub-a { --bx: 20%; --by: 29%; }
+.bubble.bub-b { --bx: 75%; --by: 37%; }
+.bubble.bub-c { --bx: 70%; --by: 71%; }
 .bubble::after {
   content: "";
   position: absolute;
@@ -1317,3 +1341,119 @@ body:not(.wire) .ph:not(.scene__actor) { border-style: solid; border-color: var(
 }
 .note-card p { margin: 0; }
 .note-card b { color: var(--text-body); font-weight: 800; }
+
+/* ============================================================
+   15. 角色四态 + 收菜反馈（P3）
+   ------------------------------------------------------------
+   四态由 .scene__actor[data-quill] 驱动，只换动画，不换布局：
+     idle    常驻呼吸（默认态）
+     eat     点一下收菜：低头啄 + 回正
+     fly     换站途中：振翅漂浮
+     trapped 事件态：快速挣扎抖动
+   动画一律带 translateX(-50%)，因为 .scene__actor 靠它居中。
+   ============================================================ */
+
+.scene__actor { transform-origin: 50% 92%; }
+.scene__actor[data-quill="idle"] img {
+  animation: quillIdle var(--mo-idle) ease-in-out infinite;
+  transform-origin: 50% 92%;
+}
+.scene__actor[data-quill="eat"] {
+  animation: quillEat var(--mo-eat) var(--mo-ease) 1;
+}
+.scene__actor[data-quill="fly"] {
+  animation: quillFly var(--mo-fly) ease-in-out infinite;
+}
+.scene__actor[data-quill="trapped"] {
+  animation: quillTrapped 0.28s linear infinite;
+}
+
+@keyframes quillIdle {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-3px) scale(1.012); }
+}
+@keyframes quillEat {
+  0%   { transform: translateX(-50%) translateY(0) rotate(0deg); }
+  38%  { transform: translateX(-50%) translateY(8px) rotate(-3.5deg); }
+  72%  { transform: translateX(-50%) translateY(2px) rotate(1deg); }
+  100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+}
+@keyframes quillFly {
+  0%, 100% { transform: translateX(-50%) translateY(-6px) rotate(-1.2deg); }
+  50%      { transform: translateX(-50%) translateY(2px) rotate(1.2deg); }
+}
+@keyframes quillTrapped {
+  0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+  50%      { transform: translateX(-50%) rotate(2deg); }
+}
+
+/* 气泡：轻晃 / 新生 / 被吃掉 */
+.bubble.is-wiggle {
+  animation: bubbleWiggle 1.2s ease-in-out;
+}
+.bubble.is-new {
+  animation: bubbleIn var(--mo-pop) var(--mo-ease);
+}
+.bubble.is-gone {
+  animation: bubblePop var(--mo-pop) ease-in forwards;
+  pointer-events: none;
+}
+@keyframes bubbleWiggle {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+  30%      { transform: translate(-50%, -54%) rotate(-4deg); }
+  70%      { transform: translate(-50%, -48%) rotate(3deg); }
+}
+@keyframes bubbleIn {
+  0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+@keyframes bubblePop {
+  0%   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -62%) scale(0.55); opacity: 0; }
+}
+
+/* 收菜飘字 */
+.float-num {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  color: var(--accent-lo);
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 0 #FFFDF6, 0 0 12px rgba(255, 253, 246, 0.9);
+  pointer-events: none;
+  animation: floatUp 0.9s ease-out forwards;
+}
+@keyframes floatUp {
+  0%   { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
+  25%  { transform: translate(-50%, -70%) scale(1.05); opacity: 1; }
+  100% { transform: translate(-50%, -130%) scale(1); opacity: 0; }
+}
+
+/* HUD 数字弹一下 */
+.hud__count.is-bump {
+  animation: hudBump 0.42s var(--mo-ease);
+  display: inline-block;
+}
+@keyframes hudBump {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.14); color: var(--accent); }
+  100% { transform: scale(1); }
+}
+
+/* 换站：旧图淡出，新图淡入 */
+.scene__art {
+  transition: opacity var(--mo-fade) ease;
+}
+.scene__art.is-out { opacity: 0; }
+.scene__art--next {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--mo-fade) ease;
+}
+.scene__art--next.is-in { opacity: 1; }
