@@ -39,6 +39,11 @@
                C69,95 67,88 67,78
                C67,58 78,44 100,44 Z"/>
     </clipPath>
+    <radialGradient id="tc-belly" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"   stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1"   stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
   <style>
@@ -76,7 +81,7 @@
     <g clip-path="url(#tc-clip)">
       <path d="M136,110 C147,126 152,144 146,160 L172,160 L172,104 Z"
             fill="#E7D3B2" opacity=".5"/>
-      <ellipse cx="82" cy="148" rx="26" ry="17" fill="#FFFFFF" opacity=".5"/>
+      <ellipse cx="82" cy="150" rx="34" ry="23" fill="url(#tc-belly)"/>
     </g>
   </g>
 
