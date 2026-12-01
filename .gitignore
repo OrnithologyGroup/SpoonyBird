@@ -17,3 +17,6 @@ dist/
 *.tmp
 *.log
 ~$*
+
+# 本机同步状态（github_api_sync.py 的断点缓存）
+ui-kit/_dev/github_sync_cache.json
