@@ -8,13 +8,14 @@
 <link rel="stylesheet" href="_shell.css">
 <!--
   ============================================================
-  03-cabin · 小屋（收藏）· v1.0
+  03-cabin · 小屋（收藏）· v1.1（P4 已接 _app.js）
   ------------------------------------------------------------
   结构：顶栏 / 明信片墙（相册木框 3×2）/ 徽章架（1×4）/ 统计条
+  数据驱动：明信片按 state.station 解锁（飞到第 N 站解锁第 N 张），
+            徽章按 _app.js 的 BADGES.test(state) 点亮。
   可替换点：
-    · 明信片 = 4:5 卡片，图换 postcards/*.jpg，尺寸不变
-    · 未解锁不用问号：剪影 + 名称（AGENTS.md N6）
-    · 空槽改 data-state="locked" 即可，样式自动切换
+    · 明信片 = 4:5 卡片，图在 _app.js 的 STATIONS[].postcard
+    · 未解锁不用问号：锁形图标 + 名称槽（AGENTS.md N6）
     · 木框四角的胶带是纯装饰（.tape），删掉不影响布局
   ============================================================
 -->
@@ -26,75 +27,33 @@
   <header class="topbar">
     <a class="topbar__back" href="01-home.html" aria-label="返回"><img src="../svg/icons/back.svg" alt=""></a>
     <h1 class="topbar__title" data-copy="cabin.title">小勺的小屋</h1>
-    <span class="topbar__right" data-copy="cabin.count">明信片 3/6</span>
+    <span class="topbar__right" data-cabin="pcCount">明信片 3/6</span>
   </header>
 
   <div class="scroll">
 
     <div class="section-title">
       <span data-copy="cabin.postcards">明信片墙</span>
-      <small data-copy="cabin.postcards.sub">POSTCARDS 3/6</small>
+      <small data-cabin="pcSub">POSTCARDS 3/6</small>
     </div>
 
-    <div class="postcards">
-      <span class="tape" style="left:-12px;top:-9px"></span>
-      <span class="tape" style="right:-12px;top:-9px;transform:rotate(5deg)"></span>
-
-      <figure class="postcard">
-        <div class="postcard__art"><img src="../postcards/01-chukotka.jpg" alt=""></div>
-        <figcaption class="postcard__name" data-copy="postcard.tundra">苔原花海</figcaption>
-      </figure>
-      <figure class="postcard">
-        <div class="postcard__art"><img src="../postcards/02-yalu.jpg" alt=""></div>
-        <figcaption class="postcard__name" data-copy="postcard.birdwave">江口万鸟齐飞</figcaption>
-      </figure>
-      <figure class="postcard">
-        <div class="postcard__art"><img src="../postcards/03-tiaozini.jpg" alt=""></div>
-        <figcaption class="postcard__name" data-copy="postcard.sunset">滩涂日落</figcaption>
-      </figure>
-
-      <figure class="postcard" data-state="locked">
-        <div class="postcard__art"><img class="postcard__lock" src="../svg/icons/lock.svg" alt=""></div>
-        <figcaption class="postcard__name" data-copy="cabin.locked">未解锁</figcaption>
-      </figure>
-      <figure class="postcard" data-state="locked">
-        <div class="postcard__art"><img class="postcard__lock" src="../svg/icons/lock.svg" alt=""></div>
-        <figcaption class="postcard__name" data-copy="cabin.locked">未解锁</figcaption>
-      </figure>
-      <figure class="postcard" data-state="locked">
-        <div class="postcard__art"><img class="postcard__lock" src="../svg/icons/lock.svg" alt=""></div>
-        <figcaption class="postcard__name" data-copy="cabin.locked">未解锁</figcaption>
-      </figure>
+    <div class="postcards" data-cabin="postcards">
+      <!-- 六张明信片由 _app.js 渲染，这里不放静态卡 -->
     </div>
 
     <div class="section-title">
       <span data-copy="cabin.badges">徽章架</span>
-      <small data-copy="cabin.badges.sub">BADGES 2/6</small>
+      <small data-cabin="bdSub">BADGES 2/6</small>
     </div>
 
-    <div class="badges">
-      <div class="badge">
-        <div class="badge__disc"><img src="../svg/icons/medal.svg" alt=""></div>
-        <span data-copy="badge.8000">八千公里</span>
-      </div>
-      <div class="badge">
-        <div class="badge__disc"><img src="../svg/icons/birding.svg" alt=""></div>
-        <span data-copy="badge.birdwave">万鸟齐飞</span>
-      </div>
-      <div class="badge" data-state="locked">
-        <div class="badge__disc"><img src="../svg/icons/lock.svg" alt=""></div>
-        <span data-copy="cabin.locked">未解锁</span>
-      </div>
-      <div class="badge" data-state="locked">
-        <div class="badge__disc"><img src="../svg/icons/lock.svg" alt=""></div>
-        <span data-copy="cabin.locked">未解锁</span>
-      </div>
+    <div class="badges" data-cabin="badges">
+      <!-- 徽章由 _app.js 渲染 -->
     </div>
 
     <div class="footline">
-      <span data-copy="cabin.stat1">明信片 <b>3</b>/6</span>
-      <span data-copy="cabin.stat2">徽章 <b>2</b>/6</span>
-      <span data-copy="cabin.stat3">图鉴 <b>4</b>/24</span>
+      <span data-cabin="stat1">明信片 3/6</span>
+      <span data-cabin="stat2">徽章 2/6</span>
+      <span data-cabin="stat3">图鉴 5/12</span>
     </div>
 
     <div class="note-card">

@@ -1457,3 +1457,103 @@ body:not(.wire) .ph:not(.scene__actor) { border-style: solid; border-color: var(
   transition: opacity var(--mo-fade) ease;
 }
 .scene__art--next.is-in { opacity: 1; }
+
+/* ============================================================
+   16. P4 交互反馈：图鉴入场 / 解锁 / 选项揭晓
+   ------------------------------------------------------------
+   时长都走 --mo-*，改节奏只改 tokens 里的变量。
+   ============================================================ */
+
+/* 图鉴卡入场：按 index 错开，由脚本写 style.animationDelay */
+.bird.is-enter {
+  animation: birdIn 0.42s var(--mo-ease) both;
+}
+@keyframes birdIn {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.97); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* 刚解锁的卡：先压暗再弹亮，右上角盖一次印章 */
+.bird.is-unlock {
+  animation: birdUnlock 0.86s var(--mo-ease) both;
+  position: relative;
+}
+.bird.is-unlock::before {
+  content: "新";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #FFFDF6;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 0 0 2px rgba(255, 253, 246, 0.85);
+  animation: stampIn 0.5s 0.34s both cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+@keyframes birdUnlock {
+  0%   { opacity: 0; transform: scale(0.9); filter: grayscale(1) brightness(0.9); }
+  55%  { opacity: 1; transform: scale(1.02); filter: grayscale(0.2) brightness(1.04); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes stampIn {
+  0%   { opacity: 0; transform: scale(1.9) rotate(-16deg); }
+  70%  { opacity: 1; transform: scale(0.94) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* 选项揭晓：正确项弹一下，错误项抖一下 */
+.option[data-state="right"] {
+  animation: optionRight 0.5s var(--mo-ease) both;
+}
+.option[data-state="wrong"] {
+  animation: optionWrong 0.42s var(--mo-ease) both;
+}
+.option[data-state="none"] { opacity: 0.62; }
+@keyframes optionRight {
+  0%   { transform: none; }
+  35%  { transform: translateY(-2px) scale(1.014); }
+  100% { transform: none; }
+}
+@keyframes optionWrong {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-4px); }
+  45%      { transform: translateX(3px); }
+  70%      { transform: translateX(-2px); }
+}
+
+/* 明信片/徽章入场，避免刷新时整块空着跳出来 */
+.postcard, .badge { animation: birdIn 0.4s var(--mo-ease) both; }
+.postcard:nth-child(3) { animation-delay: 0.03s; }
+.postcard:nth-child(4) { animation-delay: 0.06s; }
+.postcard:nth-child(5) { animation-delay: 0.09s; }
+.postcard:nth-child(6) { animation-delay: 0.12s; }
+.postcard:nth-child(7) { animation-delay: 0.15s; }
+
+/* 答题进度点：当前题空心 */
+.dots i[data-cur="1"] {
+  background: transparent;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* 地图未解锁站点的缩略图：压暗、去饱和，保留一点“预告”信息 */
+.station__thumb--dim img {
+  filter: grayscale(0.85) brightness(1.04);
+  opacity: 0.5;
+}
+.station__thumb--dim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg,
+    rgba(255, 253, 246, 0.35) 0 4px,
+    rgba(255, 253, 246, 0.08) 4px 8px);
+}
+
+/* 徽章超过 4 个时改 3 列，避免 4+2 的断行缺口 */
+.badges:has(.badge:nth-child(5)) { grid-template-columns: repeat(3, 1fr); }

@@ -8,13 +8,15 @@
 <link rel="stylesheet" href="_shell.css">
 <!--
   ============================================================
-  02-map · 地图（南迁之路）· v1.0
+  02-map · 地图（南迁之路）· v1.1（P4 已接 _app.js）
   ------------------------------------------------------------
   结构：顶栏 / 行程小结 / 竖向路线（6 站）/ 出发底座
+  数据驱动：六个站点由 _app.js 的 STATIONS + state.station 渲染，
+            站点状态 done / current / locked 自动算，出发按钮指向下一站。
   可替换点：
-    · data-state = done | current | locked，改状态只改这个属性
+    · 换站名 → 改 _app.js 的 STATIONS[].name / en
     · 站点色：.station__body 的 --st-color（默认取 tokens 的 --st1~6 中阶）
-    · 站名下的拉丁名是装饰位，换站名时一起换
+    · 缩略图 = 该站场景图 scenes/xx.jpg，换图只改 STATIONS[].art
   ============================================================
 -->
 </head>
@@ -25,14 +27,14 @@
   <header class="topbar">
     <a class="topbar__back" href="01-home.html" aria-label="返回"><img src="../svg/icons/back.svg" alt=""></a>
     <h1 class="topbar__title" data-copy="map.title">南迁之路</h1>
-    <span class="topbar__right"><b data-copy="map.distance">8000</b>&nbsp;公里</span>
+    <span class="topbar__right"><b>8000</b>&nbsp;公里</span>
   </header>
 
   <div class="scroll">
 
     <div class="stat-row">
-      <span>已过 <b data-copy="map.passed">2</b>/6 站</span>
-      <span>观鸟 <b data-copy="map.birds">4</b> 种</span>
+      <span>已过 <b data-map="passed">2</b>/6 站</span>
+      <span>观鸟 <b data-map="birds">5</b> 种</span>
       <span style="margin-left:auto">顺风 <b>+1</b></span>
     </div>
 
@@ -40,63 +42,8 @@
       迁徙路线 <small>FLYWAY</small>
     </div>
 
-    <div class="route">
-
-      <div class="station" data-state="done">
-        <div class="station__dot"><img src="../svg/icons/check.svg" alt=""></div>
-        <div class="station__body" style="--st-color:var(--st1-b)">
-          <div class="station__thumb"><img src="../scenes/01-chukotka.jpg" alt=""></div>
-          <div class="station__name"><span data-copy="map.st1">楚科奇苔原</span><i>Chukotka</i></div>
-          <div class="station__meta" data-copy="map.st1.meta">起点 · 已离开</div>
-        </div>
-      </div>
-
-      <div class="station" data-state="done">
-        <div class="station__dot"><img src="../svg/icons/check.svg" alt=""></div>
-        <div class="station__body" style="--st-color:var(--st2-b)">
-          <div class="station__thumb"><img src="../scenes/03-yalu.jpg" alt=""></div>
-          <div class="station__name"><span data-copy="map.st2">鸭绿江口</span><i>Yalu</i></div>
-          <div class="station__meta" data-copy="map.st2.meta">停歇地 · 已停留</div>
-        </div>
-      </div>
-
-      <div class="station" data-state="current">
-        <span class="station__now">当前</span>
-        <div class="station__dot"><img src="../svg/icons/birding.svg" alt=""></div>
-        <div class="station__body" style="--st-color:var(--st3-b)">
-          <div class="station__thumb"><img src="../scenes/02-tiaozini.jpg" alt=""></div>
-          <div class="station__name"><span data-copy="map.st3">条子泥</span><i>Tiaozini</i></div>
-          <div class="station__meta" data-copy="map.st3.meta">当前位置 · 换羽中</div>
-        </div>
-      </div>
-
-      <div class="station" data-state="locked">
-        <div class="station__dot">
-          <div class="station__thumb station__thumb--unknown">?</div><img src="../svg/icons/lock.svg" alt=""></div>
-        <div class="station__body" style="--st-color:var(--st4-b)">
-          <div class="station__name"><span data-copy="map.st4">华南湿地</span><i>South China</i></div>
-          <div class="station__meta" data-copy="map.locked">未解锁</div>
-        </div>
-      </div>
-
-      <div class="station" data-state="locked">
-        <div class="station__dot">
-          <div class="station__thumb station__thumb--unknown">?</div><img src="../svg/icons/lock.svg" alt=""></div>
-        <div class="station__body" style="--st-color:var(--st5-b)">
-          <div class="station__name"><span data-copy="map.st5">泰国湾</span><i>Gulf of Thailand</i></div>
-          <div class="station__meta" data-copy="map.locked">未解锁</div>
-        </div>
-      </div>
-
-      <div class="station" data-state="locked">
-        <div class="station__dot">
-          <div class="station__thumb station__thumb--unknown">?</div><img src="../svg/icons/lock.svg" alt=""></div>
-        <div class="station__body" style="--st-color:var(--st6-b)">
-          <div class="station__name"><span data-copy="map.st6">莫塔马湾</span><i>Mottama</i></div>
-          <div class="station__meta" data-copy="map.locked">未解锁</div>
-        </div>
-      </div>
-
+    <div class="route" data-map="route">
+      <!-- 六个站点由 _app.js 渲染 -->
     </div>
 
     <div class="footline">
@@ -114,10 +61,10 @@
   <div class="dock">
     <div class="dock__row">
       <div>
-        <div style="font-size:var(--fs-lead);font-weight:800;letter-spacing:.02em" data-copy="map.next">下一站 · 华南湿地</div>
+        <div style="font-size:var(--fs-lead);font-weight:800;letter-spacing:.02em" data-map="next" data-copy="map.next">下一站 · 华南湿地</div>
         <div class="dock__meta" data-copy="map.cost">消耗 45 食物 · 顺风符 -20%</div>
       </div>
-      <a class="btn btn--accent" href="01-home.html" style="margin-left:auto" data-copy="map.depart" data-depart="3">出发</a>
+      <a class="btn btn--accent" href="01-home.html" style="margin-left:auto" data-copy="map.depart" data-depart="4">出发</a>
     </div>
   </div>
 

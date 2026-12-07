@@ -8,13 +8,14 @@
 <link rel="stylesheet" href="_shell.css">
 <!--
   ============================================================
-  05-atlas · 图鉴（滩涂图鉴）· v1.0
+  05-atlas · 图鉴（滩涂图鉴）· v1.1（P4 已接 _app.js）
   ------------------------------------------------------------
   结构：顶栏（含出门观鸟）/ 筛选 / 标本卡网格（2 列）/ 页脚小结
+  数据驱动：卡片由 _app.js 的 BIRDS + state.unlocked 渲染，本文件只留网格容器。
   可替换点：
-    · 每张卡 = 剪影 + 中文名 + 拉丁名 + 编号，换鸟种改 img/src 与两个文字槽
-    · 未解锁：data-state="locked"，剪影自动转灰、底纹变斜条
-    · 编号 .bird__no 是装饰位，按图鉴顺序手填即可
+    · 加鸟种 → 改 _app.js 的 BIRDS 数组（id / 编号 / 中名 / 拉丁名 / 图）
+    · 未解锁：data-state="locked"，剪影转灰、底纹变斜条（不用问号）
+    · 答对一题会解锁一只，进本屏时该卡播一次 is-unlock 动画
   ============================================================
 -->
 </head>
@@ -34,60 +35,18 @@
   <div class="scroll">
 
     <div class="filters">
-      <button class="chip" data-on="1" data-copy="atlas.all">全部</button>
-      <button class="chip" data-copy="atlas.here">本站</button>
-      <button class="chip" data-copy="atlas.got">已收集</button>
+      <button class="chip" data-atlas="filter" data-filter="all" data-on="1" data-copy="atlas.all">全部</button>
+      <button class="chip" data-atlas="filter" data-filter="here" data-copy="atlas.here">本站</button>
+      <button class="chip" data-atlas="filter" data-filter="got" data-copy="atlas.got">已收集</button>
     </div>
 
-    <div class="atlas">
-
-      <figure class="bird">
-        <span class="bird__no">No.04</span>
-        <div class="bird__art"><img src="../svg/birds/great_knot.svg" alt=""></div>
-        <figcaption class="bird__name" data-copy="bird.great_knot">大滨鹬</figcaption>
-        <div class="bird__latin">Calidris tenuirostris</div>
-      </figure>
-
-      <figure class="bird">
-        <span class="bird__no">No.07</span>
-        <div class="bird__art"><img src="../svg/birds/bar_tailed.svg" alt=""></div>
-        <figcaption class="bird__name" data-copy="bird.bar_tailed">斑尾塍鹬</figcaption>
-        <div class="bird__latin">Limosa lapponica</div>
-      </figure>
-
-      <figure class="bird">
-        <span class="bird__no">No.05</span>
-        <div class="bird__art"><img src="../svg/birds/red_knot.svg" alt=""></div>
-        <figcaption class="bird__name" data-copy="bird.red_knot">红腹滨鹬</figcaption>
-        <div class="bird__latin">Calidris canutus</div>
-      </figure>
-
-      <figure class="bird">
-        <span class="bird__no">No.12</span>
-        <div class="bird__art"><img src="../svg/birds/oystercatcher.svg" alt=""></div>
-        <figcaption class="bird__name" data-copy="bird.oystercatcher">蛎鹬</figcaption>
-        <div class="bird__latin">Haematopus ostralegus</div>
-      </figure>
-
-      <figure class="bird" data-state="locked">
-        <span class="bird__no">No.13</span>
-        <div class="bird__art bird__art--locked"><img src="../svg/icons/lock.svg" alt=""></div>
-        <figcaption class="bird__name" data-copy="atlas.locked">未解锁</figcaption>
-        <div class="bird__latin">— —</div>
-      </figure>
-
-      <figure class="bird" data-state="locked">
-        <span class="bird__no">No.14</span>
-        <div class="bird__art bird__art--locked"><img src="../svg/icons/lock.svg" alt=""></div>
-        <figcaption class="bird__name" data-copy="atlas.locked">未解锁</figcaption>
-        <div class="bird__latin">— —</div>
-      </figure>
-
+    <div class="atlas" data-atlas="grid">
+      <!-- 卡片由 _app.js 渲染，这里不放静态卡 -->
     </div>
 
     <div class="footline">
-      <span data-copy="atlas.here.count">本站 <b>4</b>/6</span>
-      <span data-copy="atlas.all.count">全图鉴 <b>4</b>/24</span>
+      <span data-atlas="hereCount">本站 0/0</span>
+      <span data-atlas="allCount">全图鉴 0/0</span>
     </div>
 
   </div>

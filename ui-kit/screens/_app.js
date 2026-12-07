@@ -1,15 +1,17 @@
 /* ============================================================
-   _app.js · 前端薄状态层（P3）· v1.0
+   _app.js · 前端薄状态层 · v1.1（P4）
    ------------------------------------------------------------
    职责边界（改代码前先看这段）：
      · 本文件只管「数据 + 状态 + 时序」
      · 颜色 / 描边 / 圆角 / 动画曲线 → tokens.css、_shell.css
      · 素材 → svg/ 与 scenes/，本文件只写相对路径
 
-   要改玩法只动下面三块：
-     1) STATIONS —— 站点（数组顺序 = 迁徙顺序）
-     2) FEED     —— 食物气泡的种类与落点（百分比，相对 .scene 盒）
-     3) CONFIG   —— 数值（收菜范围、各动作时长、补泡间隔）
+   要改玩法只动下面五块：
+     1) STATIONS  —— 站点（数组顺序 = 迁徙顺序，含场景图与明信片）
+     2) FEED      —— 食物气泡的种类与落点（百分比，相对 .scene 盒）
+     3) CONFIG    —— 数值（收菜范围、各动作时长、补泡间隔、每日题数）
+     4) QUIZ      —— 题库（答案 key、解析、冷知识、答对解锁哪只鸟）
+     5) BIRDS / BADGES —— 图鉴与徽章（解锁条件写在 unlock 函数里）
 
    对外 API（window.App）：
      App.state                    当前状态（只读用）
@@ -17,6 +19,9 @@
      App.collect(srcEl?)          收一次菜
      App.setStation(no)           换站（带 fly 过渡）
      App.go(url, stationNo)       跳页并记住当前站
+     App.answer(key)              答题判定（quiz 屏用）
+     App.nextQuestion()           下一题 / 收卷
+     App.unlock(id)               解锁图鉴（也用于调试）
      App.reset()                  清本地存档
 
    无框架、无构建步骤，直接 <script src="_app.js"></script>。
@@ -25,10 +30,26 @@
   'use strict';
 
   /* ---------- 1. 站点表 ---------- */
+  /* cn 给场景吊牌（短），name 给地图与明信片（长） */
   var STATIONS = [
-    { no: 1, id: 'chukotka', cn: '楚科奇',   en: 'Chukotka', art: '../scenes/01-chukotka.jpg' },
-    { no: 2, id: 'yalu',     cn: '鸭绿江口', en: 'Yalu',     art: '../scenes/03-yalu.jpg' },
-    { no: 3, id: 'tiaozini', cn: '条子泥',   en: 'Tiaozini', art: '../scenes/02-tiaozini.jpg' }
+    { no: 1, id: 'chukotka', cn: '楚科奇',   name: '楚科奇苔原', en: 'Chukotka',
+      art: '../scenes/01-chukotka.jpg', postcard: '../postcards/01-chukotka.jpg', pc: '苔原花海',
+      meta: '起点 · 繁殖地' },
+    { no: 2, id: 'yalu',     cn: '鸭绿江口', name: '鸭绿江口',   en: 'Yalu',
+      art: '../scenes/03-yalu.jpg',     postcard: '../postcards/02-yalu.jpg',     pc: '江口万鸟齐飞',
+      meta: '停歇地 · 补给' },
+    { no: 3, id: 'tiaozini', cn: '条子泥',   name: '条子泥',     en: 'Tiaozini',
+      art: '../scenes/02-tiaozini.jpg', postcard: '../postcards/03-tiaozini.jpg', pc: '滩涂日落',
+      meta: '当前位置 · 换羽' },
+    { no: 4, id: 'huanan',   cn: '华南湿地', name: '华南湿地',   en: 'South China',
+      art: '../scenes/04-huanan.jpg',   postcard: '../postcards/04-huanan.jpg',   pc: '红树林的清晨',
+      meta: '越冬地 · 潮沟' },
+    { no: 5, id: 'thaigulf', cn: '泰国湾',   name: '泰国湾',     en: 'Gulf of Thailand',
+      art: '../scenes/05-thaigulf.jpg', postcard: '../postcards/05-thaigulf.jpg', pc: '椰影下的浅滩',
+      meta: '越冬地 · 盐田' },
+    { no: 6, id: 'mottama',  cn: '莫塔马湾', name: '莫塔马湾',   en: 'Mottama',
+      art: '../scenes/06-mottama.jpg',  postcard: '../postcards/06-mottama.jpg',  pc: '金塔与泥滩',
+      meta: '终点 · 越冬地' }
   ];
 
   /* ---------- 2. 食物气泡 ---------- */
@@ -48,13 +69,106 @@
     flyMs: 1150,
     respawnMs: 2400,
     idleMs: 9000,
+    quizPerDay: 3,
+    quizRightFood: 5,     /* 答对奖励，题里没写 reward 时用这个 */
+    quizWrongFood: 1,     /* 答错安慰奖 */
     storeKey: 'spoonbill.state.v1'
   };
 
+  /* ---------- 4. 题库 ---------- */
+  /* answer 是正确选项 key；unlocks 是答对后解锁的图鉴 id（见 BIRDS） */
+  var QUIZ = [
+    { id: 'q1', q: '勺嘴鹬最独一无二的特征是什么？',
+      opts: { A: '勺子形的喙', B: '红色的脚掌', C: '超长的尾羽', D: '会学人说话' },
+      answer: 'A',
+      explain: '全球只有它一种鸟，喙尖膨大成勺状，用来在泥里左右扫着找吃的。',
+      tip: '勺嘴鹬被 IUCN 红色名录列为极危（CR），全球仅存约 443 只，比大熊猫还稀有。',
+      unlocks: 'spoonbill' },
+
+    { id: 'q2', q: '勺嘴鹬的喙尖为什么是勺形的？',
+      opts: { A: '为了打架更有力', B: '增加触觉感受面积，便于在泥里扫食', C: '为了在水里划水', D: '纯粹是装饰' },
+      answer: 'B',
+      explain: '勺形喙尖布满触觉小体，插进泥里左右一扫，就能感到沙蚕和虾的动静。',
+      tip: '它觅食时几乎不看，全靠喙尖“摸”，所以一片安静的滩涂比一堆食物更重要。',
+      unlocks: 'dunlin' },
+
+    { id: 'q3', q: '它每年往返迁徙的总里程大约是多少？',
+      opts: { A: '800 公里', B: '3,000 公里', C: '16,000 公里（往返）', D: '500 公里' },
+      answer: 'C',
+      explain: '单程约 8,000 公里，沿东亚—澳大利西亚迁飞区飞行，往返就是一万六千公里。',
+      tip: '一只体重不到 60 克的小鸟，每年要飞完北京到悉尼的距离。',
+      unlocks: 'bar_tailed' },
+
+    { id: 'q4', q: '条子泥湿地位于哪个省？',
+      opts: { A: '广东', B: '江苏', C: '福建', D: '辽宁' },
+      answer: 'B',
+      explain: '条子泥在江苏盐城东台，是黄海（渤海）候鸟栖息地世界自然遗产的一部分。',
+      tip: '这里是勺嘴鹬南迁路上最重要的“加油站”，一次停歇要长胖近一倍。',
+      unlocks: 'oystercatcher' },
+
+    { id: 'q5', q: '勺嘴鹬在“换羽”期最需要的是什么？',
+      opts: { A: '安静的滩涂和充足的食物', B: '高大的树木', C: '淡水湖', D: '陡峭的岩壁' },
+      answer: 'A',
+      explain: '换羽期飞行力最弱，必须停在高潮位淹不到、人少、食物多的滩涂上。',
+      tip: '围垦和非法捕鸟网，正是让这些“加油站”一个个消失的主因。',
+      unlocks: 'redshank' },
+
+    { id: 'q6', q: 'IUCN 红色名录给勺嘴鹬的等级是？',
+      opts: { A: '无危（LC）', B: '近危（NT）', C: '濒危（EN）', D: '极危（CR）' },
+      answer: 'D',
+      explain: '极危（CR）是红色名录里除“野外灭绝”之外最高的一档。',
+      tip: '从“濒危”升到“极危”，它只用了十几年——种群数量下降超过八成。',
+      unlocks: 'kentish' },
+
+    { id: 'q7', q: '下面哪种做法真的能帮到迁徙的水鸟？',
+      opts: { A: '把滩涂填平种树', B: '在滩涂上放无人机追着拍', C: '退养还滩、拆掉捕鸟网', D: '往滩涂里投喂面包' },
+      answer: 'C',
+      explain: '恢复滩涂、拆网、减少干扰，是目前最有效的保护手段。',
+      tip: '观鸟守则：不靠近、不驱赶、不放无人机。看到鸟抬头，就说明你太近了。',
+      unlocks: 'spoonbill' }
+  ];
+
+  /* ---------- 5. 图鉴 ---------- */
+  /* 初始解锁 5 种；其余靠答题解锁。locked 的用剪影，不用问号（AGENTS N6） */
+  var BIRDS = [
+    { id: 'spoonbill',    no: 'No.01', cn: '勺嘴鹬',   latin: 'Calidris pygmaea',        art: '../svg/quill-master.svg',        here: 1 },
+    { id: 'great_knot',   no: 'No.04', cn: '大滨鹬',   latin: 'Calidris tenuirostris',   art: '../svg/birds/great_knot.svg',    here: 1 },
+    { id: 'red_knot',     no: 'No.05', cn: '红腹滨鹬', latin: 'Calidris canutus',        art: '../svg/birds/red_knot.svg',      here: 1 },
+    { id: 'bar_tailed',   no: 'No.07', cn: '斑尾塍鹬', latin: 'Limosa lapponica',        art: '../svg/birds/bar_tailed.svg',    here: 1 },
+    { id: 'oystercatcher',no: 'No.12', cn: '蛎鹬',     latin: 'Haematopus ostralegus',   art: '../svg/birds/oystercatcher.svg', here: 1 },
+    { id: 'dunlin',       no: 'No.13', cn: '黑腹滨鹬', latin: 'Calidris alpina',         art: '../svg/birds/dunlin.svg',    here: 0 },
+    { id: 'kentish',      no: 'No.14', cn: '环颈鸻',   latin: 'Charadrius alexandrinus', art: '../svg/birds/kentish.svg',    here: 0 },
+    { id: 'curlew',       no: 'No.16', cn: '白腰杓鹬', latin: 'Numenius arquata',        art: '../svg/birds/curlew.svg',    here: 0 },
+    { id: 'redshank',     no: 'No.18', cn: '鹤鹬',     latin: 'Tringa erythropus',       art: '../svg/birds/redshank.svg',    here: 0 },
+    { id: 'relict_gull',  no: 'No.21', cn: '遗鸥',     latin: 'Ichthyaetus relictus',    art: '../svg/birds/relict_gull.svg',    here: 0 },
+    { id: 'saunders_gull',no: 'No.22', cn: '黑嘴鸥',   latin: 'Saundersilarus saundersi',art: '../svg/birds/saunders_gull.svg',    here: 0 },
+    { id: 'stork',        no: 'No.23', cn: '东方白鹳', latin: 'Ciconia boyciana',        art: '../svg/birds/stork.svg',    here: 0 }
+  ];
+
+  /* 徽章：unlock(state) 返回 true 即点亮 */
+  var BADGES = [
+    { id: 'km8000', icon: 'medal',   cn: '八千公里', test: function (s) { return s.station >= 2; } },
+    { id: 'birdwave', icon: 'birding', cn: '万鸟齐飞', test: function (s) { return s.station >= 3; } },
+    { id: 'spooner', icon: 'quiz',   cn: '勺子猎手', test: function (s) { return s.quizRight >= 3; } },
+    { id: 'atlas10', icon: 'atlas',  cn: '图鉴十种', test: function (s) { return s.unlocked.length >= 10; } },
+    { id: 'shorewatch', icon: 'clam', cn: '滩涂守望', test: function (s) { return s.collected >= 50; } },
+    { id: 'allroute', icon: 'depart', cn: '全线抵达', test: function (s) { return s.station >= 6; } }
+  ];
+
+  /* ---------- 状态 ---------- */
   var state = {
     station: 1,
     food: CONFIG.startFood,
-    quill: 'idle'
+    quill: 'idle',
+    quizDay: '',
+    quizDone: 0,        /* 今日已答几题 */
+    quizRight: 0,       /* 今日答对几题 */
+    quizStreak: 0,      /* 当前连对 */
+    quizGain: 0,        /* 今日累计获得食物 */
+    answered: [],       /* 今日已答题 id（防重复计分） */
+    unlocked: ['spoonbill', 'great_knot', 'red_knot', 'bar_tailed', 'oystercatcher'],
+    justUnlocked: [],   /* 待播解锁动画的图鉴 id */
+    collected: 0        /* 累计收菜次数 */
   };
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -62,25 +176,51 @@
 
   var dom = {};
   var timers = { eat: 0, fly: 0, idle: 0 };
-  var bubbleSeq = 0;
 
   /* ---------- 存档 ---------- */
   function load() {
     try {
       var raw = localStorage.getItem(CONFIG.storeKey);
       if (!raw) return;
-      var saved = JSON.parse(raw);
-      if (saved && typeof saved.food === 'number') state.food = saved.food;
-      if (saved && saved.station) state.station = saved.station;
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return;
+      if (typeof s.food === 'number') state.food = s.food;
+      if (s.station) state.station = s.station;
+      if (Array.isArray(s.unlocked)) state.unlocked = s.unlocked;
+      if (typeof s.collected === 'number') state.collected = s.collected;
+      if (s.quizDay === dayKey()) {
+        state.quizDay = s.quizDay;
+        state.quizDone = s.quizDone || 0;
+        state.quizRight = s.quizRight || 0;
+        state.quizStreak = s.quizStreak || 0;
+        state.quizGain = s.quizGain || 0;
+        if (Array.isArray(s.answered)) state.answered = s.answered;
+      }
+      if (Array.isArray(s.justUnlocked)) state.justUnlocked = s.justUnlocked;
     } catch (e) { /* 存档坏了就当没有 */ }
   }
 
   function save() {
     try {
       localStorage.setItem(CONFIG.storeKey, JSON.stringify({
-        food: state.food, station: state.station
+        food: state.food,
+        station: state.station,
+        unlocked: state.unlocked,
+        collected: state.collected,
+        quizDay: dayKey(),
+        quizDone: state.quizDone,
+        quizRight: state.quizRight,
+        quizStreak: state.quizStreak,
+        quizGain: state.quizGain,
+        answered: state.answered,
+        justUnlocked: state.justUnlocked
       }));
     } catch (e) { /* 隐私模式忽略 */ }
+  }
+
+  function dayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
   }
 
   /* ---------- 角色四态 ---------- */
@@ -112,6 +252,7 @@
   function collect(srcEl) {
     var gain = randInt(CONFIG.gainMin, CONFIG.gainMax);
     state.food += gain;
+    state.collected += 1;
     renderHud(true);
     save();
 
@@ -237,7 +378,7 @@
     setTimeout(function () { applyStation(no, false); }, 260);
   }
 
-  /* 预加载：进站前把三张图都拉一遍，切站不白 */
+  /* 预加载：进站前把六张图都拉一遍，切站不白 */
   function preload() {
     STATIONS.forEach(function (s) { var i = new Image(); i.src = s.art; });
   }
@@ -252,6 +393,14 @@
     localStorage.removeItem(CONFIG.storeKey);
     state.food = CONFIG.startFood;
     state.station = 1;
+    state.collected = 0;
+    state.quizDone = 0;
+    state.quizRight = 0;
+    state.quizStreak = 0;
+    state.quizGain = 0;
+    state.answered = [];
+    state.justUnlocked = [];
+    state.unlocked = ['spoonbill', 'great_knot', 'red_knot', 'bar_tailed', 'oystercatcher'];
     renderHud(false);
   }
 
@@ -263,6 +412,328 @@
     var b = list[Math.floor(Math.random() * list.length)];
     b.classList.add('is-wiggle');
     setTimeout(function () { b.classList.remove('is-wiggle'); }, 1200);
+  }
+
+  /* ============================================================
+     以下为 P4：答题 / 图鉴 / 小屋 / 地图 四屏的数据接线
+     ============================================================ */
+
+  /* ---------- 今日三题 ---------- */
+  function todayQuiz() {
+    var d = new Date();
+    var seed = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
+    var pool = QUIZ.slice(), out = [];
+    var n = Math.min(CONFIG.quizPerDay, pool.length);
+    for (var i = 0; i < n; i++) {
+      out.push(pool.splice(seed % pool.length, 1)[0]);
+      seed = seed * 7 + 13;
+    }
+    return out;
+  }
+
+  function bird(id) {
+    return BIRDS.filter(function (b) { return b.id === id; })[0];
+  }
+
+  function isUnlocked(id) { return state.unlocked.indexOf(id) !== -1; }
+
+  function unlock(id) {
+    if (!id || isUnlocked(id)) return false;
+    if (!bird(id)) return false;
+    state.unlocked.push(id);
+    state.justUnlocked.push(id);
+    save();
+    return true;
+  }
+
+  /* ---------- 04 答题屏 ---------- */
+  function initQuiz() {
+    var qs = todayQuiz();
+    var box = $('[data-quiz="opts"]');
+    if (!box) return;
+
+    var idx = Math.min(state.quizDone, qs.length - 1);
+    var cur = qs[idx];
+    var answered = state.answered.indexOf(cur.id) !== -1;
+
+    /* 题面 */
+    var qEl = $('[data-quiz="q"]');
+    if (qEl) qEl.textContent = cur.q;
+
+    /* 选项：每次都重建，避免残留上次的判定状态 */
+    box.innerHTML = '';
+    ['A', 'B', 'C', 'D'].forEach(function (k) {
+      var btn = document.createElement('button');
+      btn.className = 'option';
+      btn.setAttribute('data-key', k);
+      btn.innerHTML = '<span class="option__key">' + k + '</span>' +
+                      '<span>' + cur.opts[k] + '</span>';
+      if (answered) {
+        if (k === cur.answer) btn.setAttribute('data-state', 'right');
+      } else {
+        btn.addEventListener('click', function () { answer(k); });
+      }
+      box.appendChild(btn);
+    });
+
+    /* 亮度：已答的题直接把解析摊开 */
+    var explainEl = $('[data-quiz="explain"]');
+    if (explainEl) {
+      explainEl.textContent = answered
+        ? '解析：' + cur.explain
+        : '答对 +' + (cur.reward || CONFIG.quizRightFood) + ' 食物 · 答错 +' + CONFIG.quizWrongFood + ' 安慰';
+    }
+    var tipEl = $('[data-quiz="tip"]');
+    if (tipEl) tipEl.innerHTML = '<b>老塍冷知识：</b>' + cur.tip;
+
+    renderQuizStats(qs);
+
+    /* 联调入口：?pick=A 直接按 A 判一次，方便截图看判定态 */
+    var pick = new URLSearchParams(location.search).get('pick');
+    if (pick && !answered) setTimeout(function () { answer(pick.toUpperCase()); }, 60);
+
+    /* 下一题 / 收卷 */
+    var nextBtn = $('[data-quiz="next"]');
+    if (nextBtn) {
+      var isLast = state.quizDone >= qs.length;
+      nextBtn.textContent = isLast ? '去图鉴收鸟' : (answered ? '下一题' : '下一题');
+      nextBtn.href = isLast ? '05-atlas.html' : '04-quiz.html';
+      if (!isLast && answered) {
+        nextBtn.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          go('04-quiz.html');
+        });
+      }
+    }
+  }
+
+  function renderQuizStats(qs) {
+    var total = qs.length;
+    var today = $('[data-quiz="today"]');
+    if (today) today.textContent = '第 ' + Math.min(state.quizDone + 1, total) + '/' + total + ' 题';
+
+    var doneEl = $('[data-quiz="done"]');
+    if (doneEl) doneEl.textContent = String(state.quizDone);
+    var streakEl = $('[data-quiz="streak"]');
+    if (streakEl) streakEl.textContent = String(state.quizStreak);
+    var gainEl = $('[data-quiz="gain"]');
+    if (gainEl) gainEl.textContent = String(state.quizGain);
+
+    /* 进度点：已答实心，当前题空心，未到的不亮 */
+    var dots = $$('.dots i');
+    dots.forEach(function (d, i) {
+      d.removeAttribute('data-on');
+      d.removeAttribute('data-cur');
+      if (i < state.quizDone) d.setAttribute('data-on', '1');
+      else if (i === state.quizDone) d.setAttribute('data-cur', '1');
+    });
+  }
+
+  function answer(key) {
+    var qs = todayQuiz();
+    var idx = Math.min(state.quizDone, qs.length - 1);
+    var cur = qs[idx];
+    if (!cur || state.answered.indexOf(cur.id) !== -1) return;
+
+    var right = key === cur.answer;
+    var gain = right ? (cur.reward || CONFIG.quizRightFood) : CONFIG.quizWrongFood;
+
+    /* 选项视觉判定：错的标红、正确项同时亮出来 */
+    $$('[data-quiz="opts"] .option').forEach(function (b) {
+      var k = b.getAttribute('data-key');
+      b.setAttribute('data-state', k === cur.answer ? 'right' : (k === key ? 'wrong' : 'none'));
+    });
+
+    state.answered.push(cur.id);
+    state.quizDone += 1;
+    state.quizRight += right ? 1 : 0;
+    state.quizStreak = right ? state.quizStreak + 1 : 0;
+    state.quizGain += gain;
+    state.food += gain;
+
+    var newly = null;
+    if (right && cur.unlocks) {
+      if (unlock(cur.unlocks)) newly = bird(cur.unlocks);
+    }
+
+    save();
+    renderQuizStats(qs);
+    renderHud(false);
+
+    var explainEl = $('[data-quiz="explain"]');
+    if (explainEl) {
+      var head = right ? '答对了 +' + gain + ' 食物' : '差一点，+1 安慰食物';
+      explainEl.innerHTML = '<b>' + head + '</b> · ' + cur.explain +
+        (newly ? '　<b>新收录：' + newly.cn + '</b>' : '');
+    }
+
+    return { right: right, gain: gain, newly: newly };
+  }
+
+  function nextQuestion() {
+    var qs = todayQuiz();
+    if (state.quizDone >= qs.length) { go('05-atlas.html'); return; }
+    go('04-quiz.html');
+  }
+
+  /* ---------- 05 图鉴屏 ---------- */
+  var ATLAS_FILTER = 'all';
+
+  function initAtlas() {
+    var grid = $('[data-atlas="grid"]');
+    if (!grid) return;
+    renderAtlas();
+
+    $$('[data-atlas="filter"]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        ATLAS_FILTER = chip.getAttribute('data-filter');
+        $$('[data-atlas="filter"]').forEach(function (c) {
+          if (c === chip) c.setAttribute('data-on', '1');
+          else c.removeAttribute('data-on');
+        });
+        renderAtlas();
+      });
+    });
+  }
+
+  function renderAtlas() {
+    var grid = $('[data-atlas="grid"]');
+    if (!grid) return;
+    var list = BIRDS.filter(function (b) {
+      if (ATLAS_FILTER === 'here') return b.here === 1;
+      if (ATLAS_FILTER === 'got') return isUnlocked(b.id);
+      return true;
+    });
+
+    grid.innerHTML = '';
+    list.forEach(function (b, i) {
+      var on = isUnlocked(b.id);
+      var fig = document.createElement('figure');
+      fig.className = 'bird is-enter';
+      fig.style.animationDelay = (i * 0.035).toFixed(3) + 's';
+      if (!on) fig.setAttribute('data-state', 'locked');
+      if (state.justUnlocked.indexOf(b.id) !== -1) fig.classList.add('is-unlock');
+
+      var art = on ? b.art : '../svg/birds/silhouette.svg';
+      fig.innerHTML =
+        '<span class="bird__no">' + b.no + '</span>' +
+        '<div class="bird__art' + (on ? '' : ' bird__art--locked') + '"><img src="' + art + '" alt=""></div>' +
+        '<figcaption class="bird__name">' + (on ? b.cn : '未解锁') + '</figcaption>' +
+        '<div class="bird__latin">' + (on ? b.latin : '— —') + '</div>';
+      grid.appendChild(fig);
+    });
+
+    /* 动画只播一次 */
+    if (state.justUnlocked.length) {
+      state.justUnlocked = [];
+      save();
+    }
+
+    var all = BIRDS.length, got = state.unlocked.length;
+    var hereTotal = BIRDS.filter(function (b) { return b.here === 1; }).length;
+    var hereGot = BIRDS.filter(function (b) { return b.here === 1 && isUnlocked(b.id); }).length;
+    setText('[data-atlas="hereCount"]', '本站 ' + hereGot + '/' + hereTotal);
+    setText('[data-atlas="allCount"]', '全图鉴 ' + got + '/' + all);
+  }
+
+  /* ---------- 03 小屋 ---------- */
+  function initCabin() {
+    var pcWrap = $('[data-cabin="postcards"]');
+    if (pcWrap) {
+      pcWrap.innerHTML = '';
+      [['-12px', '-9px', '0deg'], ['-12px', '-9px', '5deg']].forEach(function (t, i) {
+        var tape = document.createElement('span');
+        tape.className = 'tape';
+        tape.style.left = t[0]; tape.style.top = t[1];
+        tape.style.transform = 'rotate(' + t[2] + ')';
+        if (i === 1) { tape.style.left = 'auto'; tape.style.right = t[0]; }
+        pcWrap.appendChild(tape);
+      });
+
+      STATIONS.forEach(function (s) {
+        var on = state.station >= s.no;
+        var fig = document.createElement('figure');
+        fig.className = 'postcard';
+        if (!on) fig.setAttribute('data-state', 'locked');
+        fig.innerHTML = on
+          ? '<div class="postcard__art"><img src="' + s.postcard + '" alt=""></div>' +
+            '<figcaption class="postcard__name">' + s.pc + '</figcaption>'
+          : '<div class="postcard__art"><img class="postcard__lock" src="../svg/icons/lock.svg" alt=""></div>' +
+            '<figcaption class="postcard__name">未解锁</figcaption>';
+        pcWrap.appendChild(fig);
+      });
+    }
+
+    var badgeWrap = $('[data-cabin="badges"]');
+    if (badgeWrap) {
+      badgeWrap.innerHTML = '';
+      BADGES.forEach(function (bd) {
+        var on = bd.test(state);
+        var el = document.createElement('div');
+        el.className = 'badge';
+        if (!on) el.setAttribute('data-state', 'locked');
+        el.innerHTML = '<div class="badge__disc"><img src="../svg/icons/' +
+          (on ? bd.icon : 'lock') + '.svg" alt=""></div>' +
+          '<span>' + (on ? bd.cn : '未解锁') + '</span>';
+        badgeWrap.appendChild(el);
+      });
+    }
+
+    var pcOn = STATIONS.filter(function (s) { return state.station >= s.no; }).length;
+    var bdOn = BADGES.filter(function (b) { return b.test(state); }).length;
+
+    setText('[data-cabin="pcCount"]', '明信片 ' + pcOn + '/' + STATIONS.length);
+    setText('[data-cabin="pcSub"]', 'POSTCARDS ' + pcOn + '/' + STATIONS.length);
+    setText('[data-cabin="bdSub"]', 'BADGES ' + bdOn + '/' + BADGES.length);
+    setText('[data-cabin="stat1"]', '明信片 ' + pcOn + '/' + STATIONS.length);
+    setText('[data-cabin="stat2"]', '徽章 ' + bdOn + '/' + BADGES.length);
+    setText('[data-cabin="stat3"]', '图鉴 ' + state.unlocked.length + '/' + BIRDS.length);
+  }
+
+  /* ---------- 02 地图 ---------- */
+  function initMap() {
+    var route = $('[data-map="route"]');
+    if (!route) return;
+    route.innerHTML = '';
+
+    STATIONS.forEach(function (s) {
+      var st = s.no < state.station ? 'done' : (s.no === state.station ? 'current' : 'locked');
+      var row = document.createElement('div');
+      row.className = 'station';
+      row.setAttribute('data-state', st);
+
+      var dotIcon = st === 'done' ? 'check' : (st === 'current' ? 'birding' : 'lock');
+      var dot = '<div class="station__dot">' +
+        '<img src="../svg/icons/' + dotIcon + '.svg" alt="">' +
+        '</div>';
+
+      /* 未解锁也给缩略图，但压暗＋锁标（不用问号，见 AGENTS N6） */
+      var thumb = '<div class="station__thumb' + (st === 'locked' ? ' station__thumb--dim' : '') + '">' +
+        '<img src="' + s.art + '" alt=""></div>';
+
+      var meta = st === 'done' ? '已抵达' : (st === 'current' ? '当前位置 · ' + s.meta.split('·')[1] : '未解锁');
+
+      row.innerHTML = dot +
+        (st === 'current' ? '<span class="station__now">当前</span>' : '') +
+        '<div class="station__body" style="--st-color:var(--st' + s.no + '-b)">' +
+          thumb +
+          '<div class="station__name"><span>' + s.name + '</span><i>' + s.en + '</i></div>' +
+          '<div class="station__meta">' + meta + '</div>' +
+        '</div>';
+      route.appendChild(row);
+    });
+
+    var next = STATIONS.filter(function (s) { return s.no === Math.min(state.station + 1, STATIONS.length); })[0] || STATIONS[0];
+    setText('[data-map="passed"]', String(Math.max(state.station - 1, 0)));
+    setText('[data-map="birds"]', String(state.unlocked.length));
+    setText('[data-map="next"]', '下一站 · ' + next.name);
+    var depart = $('[data-depart]');
+    if (depart) depart.setAttribute('data-depart', String(next.no));
+  }
+
+  function setText(sel, text) {
+    var el = $(sel);
+    if (el) el.textContent = text;
   }
 
   /* ---------- 初始化 ---------- */
@@ -293,15 +764,27 @@
 
     if (dom.art) applyStation(state.station, true);
 
-    /* 联调入口：?station=2/3 直接落到指定站，?quill=trapped 直接看事件态 */
+    /* 联调入口：?station=2 直接落到指定站，?quill=trapped 直接看事件态 */
     var qs = new URLSearchParams(location.search);
     if (qs.get('station')) applyStation(qs.get('station'), true);
 
     var q = qs.get('quill');
     setQuill(q || 'idle', q && q !== 'idle' ? 4000 : 0);
 
+    /* 联调入口：?unlock=all 全图鉴解锁（只影响本次页面，不写存档） */
+    if (qs.get('unlock') === 'all') {
+      state.unlocked = BIRDS.map(function (b) { return b.id; });
+    }
+
     preload();
     timers.idle = setInterval(idleTick, CONFIG.idleMs);
+
+    /* 各屏接线（页面里没对应节点时这些函数自己会退出） */
+    var screen = dom.phone ? dom.phone.getAttribute('data-screen') : '';
+    if (screen === 'quiz') initQuiz();
+    if (screen === 'atlas') initAtlas();
+    if (screen === 'cabin') initCabin();
+    if (screen === 'map') initMap();
 
     /* 「出发」按钮：把目标站先写进存档，回到主页直接落在新站 */
     $$('[data-depart]').forEach(function (a) {
@@ -311,10 +794,10 @@
       });
     });
 
-    /* 键盘：1/2/3 换站，空格收菜（方便录屏与联调） */
+    /* 键盘：1–6 换站，空格收菜（方便录屏与联调） */
     document.addEventListener('keydown', function (e) {
-      if (e.key === '1' || e.key === '2' || e.key === '3') setStation(Number(e.key));
-      if (e.code === 'Space') { e.preventDefault(); collect(null); }
+      if (/^[1-6]$/.test(e.key)) setStation(Number(e.key));
+      if (e.code === 'Space' && dom.scene) { e.preventDefault(); collect(null); }
       if (e.key === 't' || e.key === 'T') setQuill('trapped', 3000);
     });
   }
@@ -324,11 +807,17 @@
     CONFIG: CONFIG,
     STATIONS: STATIONS,
     FEED: FEED,
+    QUIZ: QUIZ,
+    BIRDS: BIRDS,
+    BADGES: BADGES,
     setQuill: setQuill,
     collect: collect,
     setStation: setStation,
     applyStation: applyStation,
     go: go,
+    answer: answer,
+    nextQuestion: nextQuestion,
+    unlock: unlock,
     reset: reset,
     init: init
   };

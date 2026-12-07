@@ -50,6 +50,56 @@ SPECIES = {
         belly="#FBF6EA", wing="#2E2A26", winghi="#433C36",
         legs="#D08A78", patch="black_bib", eye="#C0392B",
     ),
+    # ---- v3 新增六种（P4 图鉴补全） ----
+    "dunlin": dict(
+        sid="no13", cn="黑腹滨鹬", en="Calidris alpina",
+        bill=(28, 5.0, 1.6, -2.2, "#2B2622"),
+        head="#BCA683", back="#AD9A78", back2="#8B7A5C",
+        belly="#FBF6EA", wing="#9A8663", winghi="#BCA681",
+        legs="#3A332B", patch="belly", patch_color="#2A2622", eye="#161311",
+    ),
+    "kentish": dict(
+        sid="no14", cn="环颈鸻", en="Charadrius alexandrinus",
+        bill=(16, 5.2, 1.8, 0.0, "#2B2622"),
+        head="#D8BE97", back="#C9AB80", back2="#A98E6A",
+        belly="#FFFDF6", wing="#CDB089", winghi="#E0C6A0",
+        legs="#6B5E50", patch="bands", patch_color="#3A332B", eye="#161311",
+    ),
+    "curlew": dict(
+        sid="no16", cn="白腰杓鹬", en="Numenius arquata",
+        bill=(34, 4.8, 1.6, -6.2, "#3A2E26"),
+        head="#B39872", back="#A08A66", back2="#7E6B4E",
+        belly="#FBF6EA", wing="#8F7A58", winghi="#AF9871",
+        legs="#6E6258", patch="none", eye="#161311",
+    ),
+    "redshank": dict(
+        sid="no18", cn="鹤鹬", en="Tringa erythropus",
+        bill=(36, 4.4, 1.5, -1.4, "#2B2622"),
+        head="#4A423B", back="#3E3833", back2="#2C2825",
+        belly="#F6EFE3", wing="#332E29", winghi="#514942",
+        legs="#C4553B", patch="belly", patch_color="#FBF6EA", eye="#161311",
+    ),
+    "relict_gull": dict(
+        sid="no21", cn="遗鸥", en="Ichthyaetus relictus",
+        bill=(24, 5.6, 2.2, 1.6, "#B8452E"),
+        head="#2A2622", back="#E7E3D7", back2="#C9C4B6",
+        belly="#FFFFFF", wing="#D8D3C4", winghi="#EFEADB",
+        legs="#8A2B22", patch="hood", patch_color="#2A2622", eye="#161311",
+    ),
+    "saunders_gull": dict(
+        sid="no22", cn="黑嘴鸥", en="Saundersilarus saundersi",
+        bill=(24, 5.4, 2.2, 1.2, "#2B2622"),
+        head="#FFFDF6", back="#DCD8CA", back2="#BFB9A8",
+        belly="#FFFFFF", wing="#CFC9B9", winghi="#E8E2D2",
+        legs="#8A2B22", patch="cap", patch_color="#2A2622", eye="#161311",
+    ),
+    "stork": dict(
+        sid="no23", cn="东方白鹳", en="Ciconia boyciana",
+        bill=(40, 6.0, 2.4, -0.6, "#3A2E26"),
+        head="#FBF6EA", back="#F7F2E6", back2="#DCD5C4",
+        belly="#FFFFFF", wing="#2E2A26", winghi="#484039",
+        legs="#C4553B", patch="wing_black", eye="#161311",
+    ),
 }
 
 
@@ -67,8 +117,27 @@ def build(name, p):
     bill = bill_path(118, 56.5, L, base, tip, curve)
 
     belly_patch = ""
+    pc = p.get("patch_color", "#3B332B")
     if p["patch"] == "belly":
-        belly_patch = '<ellipse cx="90" cy="120" rx="27" ry="10" fill="#3B332B"/>'
+        belly_patch = '<ellipse cx="90" cy="120" rx="27" ry="10" fill="%s"/>' % pc
+    elif p["patch"] == "bands":
+        # 环颈鸻：胸前的两道横带
+        belly_patch = ('<path d="M104,64 C112,70 116,78 114,84 '
+                       'C100,80 88,80 76,84 C70,74 78,64 90,62 Z" fill="%s" opacity=".85"/>' % pc)
+        belly_patch += ('<path d="M99,44 C110,46 118,52 120,58 L112,60 '
+                        'C108,54 102,50 95,48 Z" fill="%s"/>' % pc)
+    elif p["patch"] == "hood":
+        # 遗鸥：整个头是黑的
+        belly_patch = ('<path d="M92,30 C112,30 125,42 124,58 C123,70 114,77 104,79 '
+                       'L88,66 Z" fill="%s"/>' % pc)
+    elif p["patch"] == "cap":
+        # 黑嘴鸥：只盖头顶一块
+        belly_patch = ('<path d="M96,30 C114,30 124,40 124,50 C114,46 104,44 94,46 Z" fill="%s"/>' % pc)
+    elif p["patch"] == "wing_black":
+        # 东方白鹳：黑色飞羽压在体侧
+        belly_patch = ('<path d="M60,74 C82,72 96,88 96,106 C96,120 86,128 72,128 '
+                       'C64,128 56,124 52,118 C66,122 80,116 86,104 C90,94 78,80 60,78 Z" '
+                       'fill="%s"/>' % pc)
     elif p["patch"] == "head_neck":
         belly_patch = ('<path d="M94,33 C112,33 124,44 123,58 C121,69 112,75 103,77 '
                        'L90,66 Z" fill="#C4694A"/>')
@@ -77,7 +146,7 @@ def build(name, p):
         belly_patch = ('<path d="M104,72 C114,82 120,94 118,105 C116,120 100,128 84,128 '
                        'C73,128 65,123 59,116 C70,120 83,117 91,109 C99,101 103,86 102,76 Z" '
                        'fill="#C4553B"/>')
-    else:  # 蛎鹬：黑头黑胸 + 白腹
+    else:  # black_bib：蛎鹬黑头黑胸 + 白腹
         belly_patch = ('<path d="M94,33 C112,33 124,44 123,58 C121,69 112,75 103,77 '
                        'L90,66 Z" fill="#26221F"/>')
         belly_patch += ('<path d="M101,84 C113,95 118,106 113,115 C105,125 92,128 82,128 '
