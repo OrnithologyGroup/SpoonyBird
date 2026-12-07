@@ -80,6 +80,29 @@
     </a>
   </nav>
 
+  <!-- 设置面板：右下角抽屉。数值与按钮都由 _app.js 的 initSettings() 接管 -->
+  <div class="sheet" data-sheet="settings" aria-hidden="true">
+    <div class="sheet__scrim" data-sheet-close></div>
+    <div class="sheet__panel" role="dialog" aria-label="设置">
+      <div class="sheet__grip"></div>
+      <h2 class="sheet__title">设置</h2>
+
+      <div class="sheet__rows">
+        <div class="sheet__row"><span>食物</span><b data-set="food">128</b></div>
+        <div class="sheet__row"><span>当前站点</span><b data-set="station">第 1 站 · 楚科奇</b></div>
+        <div class="sheet__row"><span>图鉴</span><b data-set="birds">5/12</b></div>
+        <div class="sheet__row"><span>明信片</span><b data-set="stamp">1/6</b></div>
+      </div>
+
+      <p class="sheet__note">小勺，一路向南 · 课程原型 v1.1<br>单程 8,000 公里，每一片滩涂都要停下补给。</p>
+
+      <div class="sheet__actions">
+        <button class="btn btn--ghost" data-set-reset>重置进度</button>
+        <button class="btn btn--accent" data-sheet-close>继续游戏</button>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script src="_app.js"></script>

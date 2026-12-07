@@ -72,6 +72,10 @@
     quizPerDay: 3,
     quizRightFood: 5,     /* 答对奖励，题里没写 reward 时用这个 */
     quizWrongFood: 1,     /* 答错安慰奖 */
+    birdingCost: 10,      /* 出门观鸟：扣多少食物看一只新鸟 */
+    flyCost: 45,          /* 换站基础消耗 */
+    tailwind: 0.8,        /* 顺风符折扣：实付 = flyCost × tailwind */
+    toastMs: 2600,
     storeKey: 'spoonbill.state.v1'
   };
 
@@ -129,20 +133,21 @@
   ];
 
   /* ---------- 5. 图鉴 ---------- */
-  /* 初始解锁 5 种；其余靠答题解锁。locked 的用剪影，不用问号（AGENTS N6） */
+  /* 初始解锁 5 种；其余靠答题 / 观鸟解锁。locked 用剪影，不用问号（AGENTS N6）
+     st = 这只鸟会出现在哪几站（站号数组）；「本站」筛选＝ st 里含 state.station */
   var BIRDS = [
-    { id: 'spoonbill',    no: 'No.01', cn: '勺嘴鹬',   latin: 'Calidris pygmaea',        art: '../svg/quill-master.svg',        here: 1 },
-    { id: 'great_knot',   no: 'No.04', cn: '大滨鹬',   latin: 'Calidris tenuirostris',   art: '../svg/birds/great_knot.svg',    here: 1 },
-    { id: 'red_knot',     no: 'No.05', cn: '红腹滨鹬', latin: 'Calidris canutus',        art: '../svg/birds/red_knot.svg',      here: 1 },
-    { id: 'bar_tailed',   no: 'No.07', cn: '斑尾塍鹬', latin: 'Limosa lapponica',        art: '../svg/birds/bar_tailed.svg',    here: 1 },
-    { id: 'oystercatcher',no: 'No.12', cn: '蛎鹬',     latin: 'Haematopus ostralegus',   art: '../svg/birds/oystercatcher.svg', here: 1 },
-    { id: 'dunlin',       no: 'No.13', cn: '黑腹滨鹬', latin: 'Calidris alpina',         art: '../svg/birds/dunlin.svg',    here: 0 },
-    { id: 'kentish',      no: 'No.14', cn: '环颈鸻',   latin: 'Charadrius alexandrinus', art: '../svg/birds/kentish.svg',    here: 0 },
-    { id: 'curlew',       no: 'No.16', cn: '白腰杓鹬', latin: 'Numenius arquata',        art: '../svg/birds/curlew.svg',    here: 0 },
-    { id: 'redshank',     no: 'No.18', cn: '鹤鹬',     latin: 'Tringa erythropus',       art: '../svg/birds/redshank.svg',    here: 0 },
-    { id: 'relict_gull',  no: 'No.21', cn: '遗鸥',     latin: 'Ichthyaetus relictus',    art: '../svg/birds/relict_gull.svg',    here: 0 },
-    { id: 'saunders_gull',no: 'No.22', cn: '黑嘴鸥',   latin: 'Saundersilarus saundersi',art: '../svg/birds/saunders_gull.svg',    here: 0 },
-    { id: 'stork',        no: 'No.23', cn: '东方白鹳', latin: 'Ciconia boyciana',        art: '../svg/birds/stork.svg',    here: 0 }
+    { id: 'spoonbill',    no: 'No.01', cn: '勺嘴鹬',   latin: 'Calidris pygmaea',        art: '../svg/quill-master.svg',        st: [1, 2, 3, 4, 5, 6] },
+    { id: 'great_knot',   no: 'No.04', cn: '大滨鹬',   latin: 'Calidris tenuirostris',   art: '../svg/birds/great_knot.svg',    st: [1, 2, 3] },
+    { id: 'red_knot',     no: 'No.05', cn: '红腹滨鹬', latin: 'Calidris canutus',        art: '../svg/birds/red_knot.svg',      st: [2, 3, 4] },
+    { id: 'bar_tailed',   no: 'No.07', cn: '斑尾塍鹬', latin: 'Limosa lapponica',        art: '../svg/birds/bar_tailed.svg',    st: [1, 2, 3, 4] },
+    { id: 'oystercatcher',no: 'No.12', cn: '蛎鹬',     latin: 'Haematopus ostralegus',   art: '../svg/birds/oystercatcher.svg', st: [3, 4, 5] },
+    { id: 'dunlin',       no: 'No.13', cn: '黑腹滨鹬', latin: 'Calidris alpina',         art: '../svg/birds/dunlin.svg',        st: [3, 4, 5] },
+    { id: 'kentish',      no: 'No.14', cn: '环颈鸻',   latin: 'Charadrius alexandrinus', art: '../svg/birds/kentish.svg',       st: [2, 3, 4] },
+    { id: 'curlew',       no: 'No.16', cn: '白腰杓鹬', latin: 'Numenius arquata',        art: '../svg/birds/curlew.svg',        st: [1, 2, 3] },
+    { id: 'redshank',     no: 'No.18', cn: '鹤鹬',     latin: 'Tringa erythropus',       art: '../svg/birds/redshank.svg',      st: [2, 3, 4, 5] },
+    { id: 'relict_gull',  no: 'No.21', cn: '遗鸥',     latin: 'Ichthyaetus relictus',    art: '../svg/birds/relict_gull.svg',   st: [1, 2] },
+    { id: 'saunders_gull',no: 'No.22', cn: '黑嘴鸥',   latin: 'Saundersilarus saundersi',art: '../svg/birds/saunders_gull.svg', st: [2, 3, 4] },
+    { id: 'stork',        no: 'No.23', cn: '东方白鹳', latin: 'Ciconia boyciana',        art: '../svg/birds/stork.svg',         st: [2, 3, 4, 5, 6] }
   ];
 
   /* 徽章：unlock(state) 返回 true 即点亮 */
@@ -168,6 +173,7 @@
     answered: [],       /* 今日已答题 id（防重复计分） */
     unlocked: ['spoonbill', 'great_knot', 'red_knot', 'bar_tailed', 'oystercatcher'],
     justUnlocked: [],   /* 待播解锁动画的图鉴 id */
+    earned: [],         /* 已弹过提示的徽章 id（防重复弹） */
     collected: 0        /* 累计收菜次数 */
   };
 
@@ -187,6 +193,7 @@
       if (typeof s.food === 'number') state.food = s.food;
       if (s.station) state.station = s.station;
       if (Array.isArray(s.unlocked)) state.unlocked = s.unlocked;
+      if (Array.isArray(s.earned)) state.earned = s.earned;
       if (typeof s.collected === 'number') state.collected = s.collected;
       if (s.quizDay === dayKey()) {
         state.quizDay = s.quizDay;
@@ -206,6 +213,7 @@
         food: state.food,
         station: state.station,
         unlocked: state.unlocked,
+        earned: state.earned,
         collected: state.collected,
         quizDay: dayKey(),
         quizDone: state.quizDone,
@@ -261,6 +269,7 @@
     if (srcEl) popBubble(srcEl);
 
     spawnFloat('+' + gain);
+    checkBadges();
     return gain;
   }
 
@@ -370,6 +379,7 @@
       }
     }
     save();
+    checkBadges();
   }
 
   function setStation(no) {
@@ -389,6 +399,24 @@
     location.href = url;
   }
 
+  /* 换站要花食物：实付 = flyCost × 顺风折扣 */
+  function flyCost() { return Math.round(CONFIG.flyCost * CONFIG.tailwind); }
+
+  function depart(url, stationNo) {
+    var cost = flyCost();
+    if (stationNo && Number(stationNo) !== state.station) {
+      if (state.food < cost) {
+        toast('食物不够飞下一站，还差 ' + (cost - state.food) + ' 份', { kind: 'warn' });
+        shakeBtn('[data-depart]');
+        return false;
+      }
+      state.food -= cost;
+      save();
+    }
+    go(url, stationNo);
+    return true;
+  }
+
   function reset() {
     localStorage.removeItem(CONFIG.storeKey);
     state.food = CONFIG.startFood;
@@ -401,6 +429,7 @@
     state.answered = [];
     state.justUnlocked = [];
     state.unlocked = ['spoonbill', 'great_knot', 'red_knot', 'bar_tailed', 'oystercatcher'];
+    state.earned = [];
     renderHud(false);
   }
 
@@ -559,6 +588,7 @@
     save();
     renderQuizStats(qs);
     renderHud(false);
+    checkBadges();
 
     var explainEl = $('[data-quiz="explain"]');
     if (explainEl) {
@@ -584,6 +614,20 @@
     if (!grid) return;
     renderAtlas();
 
+    /* 出门观鸟：花食物认一只新鸟 */
+    var birdBtn = $('[data-atlas="birding"]');
+    if (birdBtn) {
+      birdBtn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        birding();
+      });
+      renderBirdingBtn();
+      /* 联调入口：?birding=1 直接点一次观鸟，方便看提示与解锁动画 */
+      if (new URLSearchParams(location.search).get('birding')) {
+        setTimeout(function () { birding(); }, 700);
+      }
+    }
+
     $$('[data-atlas="filter"]').forEach(function (chip) {
       chip.addEventListener('click', function () {
         ATLAS_FILTER = chip.getAttribute('data-filter');
@@ -594,13 +638,24 @@
         renderAtlas();
       });
     });
+
+    /* 联调入口：?filter=here|got 直接落到对应筛选 */
+    var f = new URLSearchParams(location.search).get('filter');
+    if (f) {
+      ATLAS_FILTER = f;
+      $$('[data-atlas="filter"]').forEach(function (c) {
+        if (c.getAttribute('data-filter') === f) c.setAttribute('data-on', '1');
+        else c.removeAttribute('data-on');
+      });
+      renderAtlas();
+    }
   }
 
   function renderAtlas() {
     var grid = $('[data-atlas="grid"]');
     if (!grid) return;
     var list = BIRDS.filter(function (b) {
-      if (ATLAS_FILTER === 'here') return b.here === 1;
+      if (ATLAS_FILTER === 'here') return b.st.indexOf(state.station) !== -1;
       if (ATLAS_FILTER === 'got') return isUnlocked(b.id);
       return true;
     });
@@ -630,10 +685,11 @@
     }
 
     var all = BIRDS.length, got = state.unlocked.length;
-    var hereTotal = BIRDS.filter(function (b) { return b.here === 1; }).length;
-    var hereGot = BIRDS.filter(function (b) { return b.here === 1 && isUnlocked(b.id); }).length;
-    setText('[data-atlas="hereCount"]', '本站 ' + hereGot + '/' + hereTotal);
+    var hereAll = BIRDS.filter(function (b) { return b.st.indexOf(state.station) !== -1; });
+    var hereGot = hereAll.filter(function (b) { return isUnlocked(b.id); }).length;
+    setText('[data-atlas="hereCount"]', '本站 ' + hereGot + '/' + hereAll.length);
     setText('[data-atlas="allCount"]', '全图鉴 ' + got + '/' + all);
+    setText('[data-atlas="hereName"]', station(state.station).cn);
   }
 
   /* ---------- 03 小屋 ---------- */
@@ -727,8 +783,27 @@
     setText('[data-map="passed"]', String(Math.max(state.station - 1, 0)));
     setText('[data-map="birds"]', String(state.unlocked.length));
     setText('[data-map="next"]', '下一站 · ' + next.name);
-    var depart = $('[data-depart]');
-    if (depart) depart.setAttribute('data-depart', String(next.no));
+    var departEl = $('[data-depart]');
+    if (departEl) departEl.setAttribute('data-depart', String(next.no));
+    setText('[data-map="cost"]', '消耗 ' + flyCost() + ' 食物（顺风符 -20%）· 手里 ' + state.food + ' 份');
+    if (departEl) departEl.classList.toggle('is-dim', state.food < flyCost() && next.no !== state.station);
+
+    /* 联调入口：?depart=4 自动点一次出发（会真的跳页）；
+       ?depart=4&dry=1 只走扣费逻辑不跳页，方便脚本核对 */
+    var qsMap = new URLSearchParams(location.search);
+    var autoDepart = qsMap.get('depart');
+    if (autoDepart) {
+      setTimeout(function () {
+        if (qsMap.get('dry')) {
+          var cost = flyCost(), ok = state.food >= cost;
+          if (ok) { state.food -= cost; save(); }
+          sessionStorage.setItem('dryDepart', JSON.stringify({ ok: ok, cost: cost, food: state.food }));
+          setText('[data-map="cost"]', 'DRY ok=' + ok + ' cost=' + cost + ' food=' + state.food);
+          return;
+        }
+        depart('../screens/01-home.html', autoDepart);
+      }, 700);
+    }
   }
 
   function setText(sel, text) {
@@ -736,9 +811,175 @@
     if (el) el.textContent = text;
   }
 
+  /* ---------- 轻提示（toast） ---------- */
+  /* 统一出口：徽章达成、食物不足、观鸟结果都走这里，避免各屏自己弹窗 */
+  function toastHost() {
+    var host = $('.toast-stack');
+    if (!host) {
+      host = document.createElement('div');
+      host.className = 'toast-stack';
+      (dom.phone || document.body).appendChild(host);
+    }
+    return host;
+  }
+
+  function toast(text, opts) {
+    opts = opts || {};
+    var el = document.createElement('div');
+    el.className = 'toast' + (opts.kind ? ' toast--' + opts.kind : '');
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    var icon = opts.icon ? '<img class="toast__icon" src="../svg/icons/' + opts.icon + '.svg" alt="">' : '';
+    el.innerHTML = icon + '<span>' + text + '</span>';
+    toastHost().appendChild(el);
+    setTimeout(function () {
+      el.classList.add('is-out');
+      setTimeout(function () { el.remove(); }, 320);
+    }, opts.ms || CONFIG.toastMs);
+    return el;
+  }
+
+  /* ---------- 徽章：达标即弹一次 ---------- */
+  function checkBadges() {
+    var fresh = BADGES.filter(function (b) {
+      return b.test(state) && state.earned.indexOf(b.id) === -1;
+    });
+    if (!fresh.length) return;
+    fresh.forEach(function (b, i) {
+      state.earned.push(b.id);
+      setTimeout(function () {
+        toast('解锁徽章 · ' + b.cn, { kind: 'badge', icon: b.icon });
+      }, i * 380);
+    });
+    save();
+  }
+
+  /* 首次进入时把已经达成的徽章记成“已弹过”，避免一进游戏刷一串 */
+  function baselineBadges() {
+    if (state.earned.length) return;
+    state.earned = BADGES.filter(function (b) { return b.test(state); })
+                         .map(function (b) { return b.id; });
+  }
+
+  /* ---------- 出门观鸟：花食物认一只新鸟 ---------- */
+  function birding() {
+    var cost = CONFIG.birdingCost;
+
+    if (state.unlocked.length >= BIRDS.length) {
+      toast('这个季节的鸟都认全了，去下一站看看', { kind: 'plain' });
+      return null;
+    }
+    if (state.food < cost) {
+      toast('食物不够啦，先去滩涂收点菜（余 ' + state.food + '）', { kind: 'warn' });
+      shakeBtn('[data-atlas="birding"]');
+      return null;
+    }
+
+    /* 优先抽本站的鸟，本站都收齐了再抽别的 */
+    var pool = BIRDS.filter(function (b) {
+      return !isUnlocked(b.id) && b.st.indexOf(state.station) !== -1;
+    });
+    if (!pool.length) {
+      pool = BIRDS.filter(function (b) { return !isUnlocked(b.id); });
+    }
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+
+    state.food -= cost;
+    unlock(pick.id);
+    renderAtlas();
+    renderBirdingBtn();
+    checkBadges();
+    renderHud(false);
+    toast('观鸟成功 · ' + pick.cn + '（-' + cost + '，余 ' + state.food + '）', { kind: 'good', icon: 'birding' });
+    return pick;
+  }
+
+  function renderBirdingBtn() {
+    var b = $('[data-atlas="birding"]');
+    if (!b) return;
+    var full = state.unlocked.length >= BIRDS.length;
+    var poor = state.food < CONFIG.birdingCost;
+    b.classList.toggle('is-dim', full || poor);
+    var cost = $('[data-atlas="cost"]', b);
+    if (cost) cost.textContent = full ? '已集齐' : '-' + CONFIG.birdingCost;
+  }
+
+  function shakeBtn(sel) {
+    var el = $(sel);
+    if (!el) return;
+    el.classList.remove('is-shake');
+    void el.offsetWidth;
+    el.classList.add('is-shake');
+  }
+
+  /* ---------- 01 主页：设置抽屉 ---------- */
+  function initSettings() {
+    var sheet = $('[data-sheet="settings"]');
+    var btn = $('.hud__btn');
+    if (!sheet || !btn) return;
+
+    function fill() {
+      setText('[data-set="food"]', String(state.food));
+      var s = station(state.station);
+      setText('[data-set="station"]', '第 ' + s.no + ' 站 · ' + s.cn);
+      setText('[data-set="birds"]', state.unlocked.length + '/' + BIRDS.length);
+      var pcOn = STATIONS.filter(function (x) { return state.station >= x.no; }).length;
+      setText('[data-set="stamp"]', pcOn + '/' + STATIONS.length);
+    }
+
+    function open() {
+      /* 抽屉是模态的：先把还在飘的提示清掉，别压在面板上 */
+      $$('.toast').forEach(function (t) { t.remove(); });
+      fill();
+      sheet.classList.add('is-open');
+    }
+    function close() { sheet.classList.remove('is-open'); }
+
+    btn.addEventListener('click', open);
+    /* 联调入口：?settings=1 直接拉开抽屉 */
+    if (new URLSearchParams(location.search).get('settings')) {
+      setTimeout(open, 400);
+    }
+    $$('[data-sheet-close]', sheet).forEach(function (el) {
+      el.addEventListener('click', close);
+    });
+
+    /* 重置：点两次才生效，避免误触把进度清掉 */
+    var resetBtn = $('[data-set-reset]', sheet);
+    var armed = false;
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        if (!armed) {
+          armed = true;
+          resetBtn.textContent = '再点一次确认清零';
+          resetBtn.classList.add('is-armed');
+          return;
+        }
+        reset();
+        baselineBadges();
+        renderHud(false);
+        if (dom.art) applyStation(1, true);
+        close();
+        resetBtn.textContent = '重置进度';
+        resetBtn.classList.remove('is-armed');
+        armed = false;
+        toast('进度已清零，从头再飞一次', { kind: 'plain' });
+      });
+    }
+
+    /* 关闭抽屉时把“待确认”状态复位 */
+    sheet.addEventListener('transitionend', function () {
+      if (sheet.classList.contains('is-open') || !resetBtn) return;
+      armed = false;
+      resetBtn.textContent = '重置进度';
+      resetBtn.classList.remove('is-armed');
+    });
+  }
+
   /* ---------- 初始化 ---------- */
   function init() {
     load();
+    baselineBadges();
 
     dom.phone = $('.phone');
     dom.scene = $('.scene');
@@ -785,20 +1026,25 @@
     if (screen === 'atlas') initAtlas();
     if (screen === 'cabin') initCabin();
     if (screen === 'map') initMap();
+    if (screen === 'home') initSettings();
 
-    /* 「出发」按钮：把目标站先写进存档，回到主页直接落在新站 */
+    /* 「出发」按钮：先扣食物，再写目标站进存档 */
     $$('[data-depart]').forEach(function (a) {
       a.addEventListener('click', function (ev) {
         ev.preventDefault();
-        go(a.getAttribute('href'), a.getAttribute('data-depart'));
+        depart(a.getAttribute('href'), a.getAttribute('data-depart'));
       });
     });
 
-    /* 键盘：1–6 换站，空格收菜（方便录屏与联调） */
+    /* 键盘：1–6 换站，空格收菜，T 事件态，Esc 关抽屉 */
     document.addEventListener('keydown', function (e) {
       if (/^[1-6]$/.test(e.key)) setStation(Number(e.key));
       if (e.code === 'Space' && dom.scene) { e.preventDefault(); collect(null); }
       if (e.key === 't' || e.key === 'T') setQuill('trapped', 3000);
+      if (e.key === 'Escape') {
+        var sh = $('[data-sheet="settings"]');
+        if (sh && sh.classList.contains('is-open')) sh.classList.remove('is-open');
+      }
     });
   }
 
@@ -815,6 +1061,7 @@
     setStation: setStation,
     applyStation: applyStation,
     go: go,
+    depart: depart,
     answer: answer,
     nextQuestion: nextQuestion,
     unlock: unlock,

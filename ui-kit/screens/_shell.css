@@ -1557,3 +1557,146 @@ body:not(.wire) .ph:not(.scene__actor) { border-style: solid; border-color: var(
 
 /* 徽章超过 4 个时改 3 列，避免 4+2 的断行缺口 */
 .badges:has(.badge:nth-child(5)) { grid-template-columns: repeat(3, 1fr); }
+
+/* ============================================================
+   17. 轻提示 toast / 按钮不可用与抖动（P4 收尾）
+   ============================================================ */
+.toast-stack {
+  position: absolute;
+  z-index: 90;
+  bottom: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 9px 14px 9px 12px;
+  border: 1.6px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-hi);
+  box-shadow: 0 2px 0 rgba(59, 50, 42, 0.18), 0 10px 24px -12px rgba(59, 50, 42, 0.5);
+  color: var(--text-main);
+  font-size: var(--fs-cap);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  animation: toastIn 0.42s cubic-bezier(0.2, 1.4, 0.35, 1) both;
+}
+.toast__icon { width: 18px; height: 18px; flex: none; }
+.toast.is-out { animation: toastOut 0.3s ease-in forwards; }
+.toast--badge { border-color: var(--gold); background: linear-gradient(180deg, #FFF8E4, #FBEBC4); }
+.toast--good { border-color: var(--moss); }
+.toast--warn { border-color: var(--accent); }
+.toast--warn span { color: var(--accent-lo); }
+
+@keyframes toastIn {
+  0%   { opacity: 0; transform: translateY(14px) scale(0.96); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes toastOut {
+  0%   { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+
+/* 食物不够 / 已集齐：按钮变灰，点了会抖一下 */
+.btn.is-dim {
+  color: var(--text-mute);
+  border-color: var(--line-hair);
+  background: var(--surface-deep);
+  box-shadow: var(--sh-inset-sunk);
+}
+.btn.is-shake { animation: btnShake 0.4s var(--mo-ease); }
+@keyframes btnShake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-4px); }
+  45%      { transform: translateX(3px); }
+  70%      { transform: translateX(-2px); }
+}
+
+/* ============================================================
+   18. 设置面板（底部抽屉）
+   ------------------------------------------------------------
+   打开：给 .sheet 加 .is-open；关闭：去掉。其余都靠 CSS 过渡。
+   ============================================================ */
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.sheet__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(51, 41, 31, 0.42);
+  opacity: 0;
+  transition: opacity 0.26s ease;
+}
+.sheet__panel {
+  position: relative;
+  width: 100%;
+  padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
+  background: var(--surface-hi);
+  border-top: 1.8px solid var(--line);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -12px 30px -18px rgba(51, 41, 31, 0.6);
+  transform: translateY(102%);
+  transition: transform 0.32s cubic-bezier(0.2, 1.1, 0.35, 1);
+}
+.sheet.is-open { pointer-events: auto; }
+.sheet.is-open .sheet__scrim { opacity: 1; }
+.sheet.is-open .sheet__panel { transform: none; }
+
+.sheet__grip {
+  width: 44px;
+  height: 4px;
+  margin: 0 auto 10px;
+  border-radius: 2px;
+  background: var(--line-hair);
+}
+.sheet__title {
+  margin: 0 0 10px;
+  font-size: var(--fs-lead);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+}
+.sheet__rows { display: flex; flex-direction: column; gap: 2px; }
+.sheet__row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line-hair);
+  font-size: var(--fs-cap);
+  color: var(--text-sub);
+}
+.sheet__row b {
+  margin-left: auto;
+  font-size: var(--fs-body);
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: 0.01em;
+}
+.sheet__note {
+  margin: 12px 0 14px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--text-mute);
+}
+.sheet__actions { display: flex; gap: 10px; }
+.sheet__actions .btn { flex: 1; }
+.btn.is-armed {
+  border-color: var(--accent);
+  color: var(--accent-lo);
+  background: var(--accent-soft);
+}

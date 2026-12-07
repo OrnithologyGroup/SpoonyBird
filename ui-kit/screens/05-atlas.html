@@ -26,9 +26,10 @@
   <header class="topbar">
     <a class="topbar__back" href="01-home.html" aria-label="返回"><img src="../svg/icons/back.svg" alt=""></a>
     <h1 class="topbar__title" data-copy="atlas.title">滩涂图鉴</h1>
-    <a class="btn btn--ghost" href="05-atlas.html" style="margin-left:auto;min-height:34px;padding:0 12px;font-size:var(--fs-cap);border-width:1.4px">
+    <a class="btn btn--ghost" href="05-atlas.html" data-atlas="birding" style="margin-left:auto;min-height:34px;padding:0 12px;font-size:var(--fs-cap);border-width:1.4px">
+      <img src="../svg/icons/birding.svg" alt="" style="width:16px;height:16px;margin-right:5px">
       <span data-copy="atlas.birding">出门观鸟</span>
-      <span data-copy="atlas.cost" style="color:var(--accent)">-10</span>
+      <span data-atlas="cost" data-copy="atlas.cost" style="color:var(--accent);margin-left:3px">-10</span>
     </a>
   </header>
 
@@ -36,7 +37,7 @@
 
     <div class="filters">
       <button class="chip" data-atlas="filter" data-filter="all" data-on="1" data-copy="atlas.all">全部</button>
-      <button class="chip" data-atlas="filter" data-filter="here" data-copy="atlas.here">本站</button>
+      <button class="chip" data-atlas="filter" data-filter="here" data-copy="atlas.here">本站 · <span data-atlas="hereName">条子泥</span></button>
       <button class="chip" data-atlas="filter" data-filter="got" data-copy="atlas.got">已收集</button>
     </div>
 
