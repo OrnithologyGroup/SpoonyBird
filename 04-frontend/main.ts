@@ -1,0 +1,240 @@
+/**
+ * 04-frontend/main.ts
+ * 全屏活态世界总控入口：
+ * - 零底栏、零通栏、零原生 Emoji；
+ * - 主画布始终保持 100% 活态自然湿地场景，按需弹出迁飞海图 / 野外手账 / 老塍课堂 / 剧情 / 双画风小挑战。
+ */
+
+import type { GameEvent, IntroHotspot, MiniGame, MiniGameResult } from '../01-types/index.ts';
+import { createGameAPI } from '../03-backend/index.ts';
+import { renderIcon, type GameIconName } from './art/icons.ts';
+import { launchForageGridPixel } from './engines/forage-grid-pixel.ts';
+import { launchRhythmBalance } from './engines/rhythm-balance.ts';
+import { renderEndingOverlay } from './overlays/ending-card.ts';
+import { renderIdentitySetupOverlay } from './overlays/identity-setup.ts';
+import { renderIntroVignetteOverlay } from './overlays/intro-vignette.ts';
+import { renderJournalOverlay } from './overlays/journal-drawer.ts';
+import { renderStoryModalOverlay } from './overlays/story-modal.ts';
+import { renderHomeScreen } from './screens/01-home.ts';
+import { renderMapOverlay } from './screens/02-map.ts';
+import { renderQuizOverlay } from './screens/04-quiz.ts';
+
+type ActivePanel = 'map' | 'journal' | 'quiz' | null;
+
+const api = createGameAPI();
+
+let activePanel: ActivePanel = null;
+let activeHotspot: IntroHotspot | null = null;
+let activeMiniGame: {
+  readonly miniGame: MiniGame;
+  readonly modifiers: Readonly<Record<string, number | boolean>>;
+  readonly insightActive: boolean;
+  readonly flagCodePool: readonly string[];
+} | null = null;
+let cleanupMiniGame: (() => void) | null = null;
+
+const worldEl = document.getElementById('world-viewport')!;
+const overlayEl = document.getElementById('overlay-root')!;
+const toastEl = document.getElementById('toast-stack')!;
+
+function pushWhisper(tone: 'info' | 'warm' | 'warn' | 'insight', text: string, icon: GameIconName = 'storybook_mode'): void {
+  const el = document.createElement('div');
+  el.className = `whisper-toast ${tone}`;
+  el.innerHTML = `${renderIcon(icon, 15)}<span>${text}</span>`;
+  toastEl.appendChild(el);
+  window.setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.25s ease';
+    window.setTimeout(() => el.remove(), 260);
+  }, 3400);
+}
+
+function renderWorld(): void {
+  const home = api.getView('home');
+  const quiz = api.getView('quiz');
+  const hasUnownedInsight = Boolean(
+    quiz.question?.grantsInsight && !home.unlockedInsights.includes(quiz.question.grantsInsight),
+  );
+
+  renderHomeScreen(
+    worldEl,
+    api,
+    home,
+    {
+      onOpenMap: () => {
+        activePanel = 'map';
+        renderOverlays();
+      },
+      onOpenJournal: () => {
+        activePanel = 'journal';
+        renderOverlays();
+      },
+      onOpenQuiz: () => {
+        activePanel = 'quiz';
+        renderOverlays();
+      },
+    },
+    hasUnownedInsight,
+  );
+}
+
+function renderOverlays(): void {
+  if (activeMiniGame) return;
+
+  const home = api.getView('home');
+
+  if (home.needsIdentitySetup) {
+    renderIdentitySetupOverlay(overlayEl, api);
+    return;
+  }
+
+  if (home.resolvedEnding) {
+    activePanel = null;
+    renderEndingOverlay(overlayEl, api, home);
+    return;
+  }
+
+  if (home.activeIntro) {
+    renderIntroVignetteOverlay(overlayEl, api, home, activeHotspot, (hs) => {
+      activeHotspot = hs;
+    });
+    return;
+  }
+
+  if (home.activeStory) {
+    renderStoryModalOverlay(overlayEl, api, home);
+    return;
+  }
+
+  if (activePanel === 'map') {
+    renderMapOverlay(overlayEl, api, api.getView('map'), () => {
+      activePanel = null;
+      renderOverlays();
+    });
+    return;
+  }
+
+  if (activePanel === 'journal') {
+    renderJournalOverlay(overlayEl, api, () => {
+      activePanel = null;
+      renderOverlays();
+    });
+    return;
+  }
+
+  if (activePanel === 'quiz') {
+    renderQuizOverlay(overlayEl, api, api.getView('quiz'), () => {
+      activePanel = null;
+      renderAll();
+    });
+    return;
+  }
+
+  overlayEl.innerHTML = '';
+}
+
+function mountActiveMiniGame(): void {
+  if (!activeMiniGame) return;
+  if (cleanupMiniGame) {
+    cleanupMiniGame();
+    cleanupMiniGame = null;
+  }
+
+  const { miniGame, modifiers, insightActive, flagCodePool } = activeMiniGame;
+  const home = api.getView('home');
+
+  const onFinish = async (result: MiniGameResult) => {
+    activeMiniGame = null;
+    cleanupMiniGame = null;
+    await api.dispatch({ type: 'FINISH_MINIGAME', result });
+  };
+
+  const onCancel = () => {
+    activeMiniGame = null;
+    cleanupMiniGame = null;
+    renderAll();
+  };
+
+  if (miniGame.config.engine === 'ForageGrid') {
+    cleanupMiniGame = launchForageGridPixel({
+      container: overlayEl,
+      miniGame,
+      modifiers,
+      insightActive,
+      onFinish,
+      onCancel,
+    });
+    return;
+  }
+
+  if (miniGame.config.engine === 'RhythmBalance') {
+    cleanupMiniGame = launchRhythmBalance({
+      container: overlayEl,
+      miniGame,
+      modifiers,
+      insightActive,
+      flagCodePool,
+      plumage: home.plumage,
+      sex: home.identity?.sex ?? 'female',
+      onFinish,
+      onCancel,
+    });
+  }
+}
+
+function renderAll(): void {
+  renderWorld();
+  renderOverlays();
+}
+
+api.onEvent((ev: GameEvent) => {
+  switch (ev.type) {
+    case 'UPDATED':
+      renderAll();
+      break;
+    case 'OPEN_MINIGAME':
+      activePanel = null;
+      activeMiniGame = {
+        miniGame: ev.miniGame,
+        modifiers: ev.modifiers,
+        insightActive: ev.insightActive,
+        flagCodePool: ev.flagCodePool,
+      };
+      mountActiveMiniGame();
+      break;
+    case 'GAME_SETTLED':
+      pushWhisper('warm', `${ev.grade} 级结算：${ev.feedback}`, 'badge_medal');
+      break;
+    case 'TRAVEL_STARTED':
+      pushWhisper(
+        ev.drifted ? 'warn' : 'warm',
+        ev.drifted
+          ? `偏航至 ${ev.toName}：${ev.driftReason ?? ''}`
+          : `已跨越 ${ev.km.toLocaleString()} km 抵达 ${ev.toName}`,
+        ev.drifted ? 'threat_fog' : 'wind_depart',
+      );
+      break;
+    case 'BADGE_UNLOCKED':
+      pushWhisper('insight', `解锁徽章「${ev.badge.title}」`, 'badge_medal');
+      break;
+    case 'BIRD_UNLOCKED':
+      pushWhisper('info', `图鉴新收录：${ev.bird.cnName}`, 'atlas_bird');
+      break;
+    case 'INSIGHT_GAINED':
+      pushWhisper('insight', `点亮鸟类学直觉：${ev.label}`, 'insight');
+      break;
+    case 'RUN_ENDED':
+      activePanel = null;
+      renderAll();
+      break;
+    case 'TOAST':
+      pushWhisper(ev.tone, ev.text, ev.tone === 'insight' ? 'insight' : 'storybook_mode');
+      break;
+    default:
+      break;
+  }
+});
+
+void api.init().then(() => {
+  renderAll();
+});

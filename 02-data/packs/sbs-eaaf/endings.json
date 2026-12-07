@@ -1,0 +1,39 @@
+[
+  {
+    "id": "END-DEMO-01",
+    "code": "CH-01",
+    "tone": "safe",
+    "priority": 10,
+    "title": "初见黄海鸟浪",
+    "subtitle": "第一站楚科奇完整通关 · 下一章：鸭绿江口与条子泥",
+    "epilogue": "从北纬 62.5° 的极地砂嘴一路南下 3,200 公里，你带着刚戴上的脚旗与满满体脂，稳稳汇入了黄海遮天蔽日的鸻鹬鸟浪。八千里南迁，才刚刚拉开序幕。",
+    "hope": "跨国迁飞区保护联盟正把楚科奇繁殖地与黄渤海世界自然遗产湿地紧密连接起来。",
+    "visual": { "mode": "storybook", "scene": "loc_yalu", "pose": "fly", "weather": "clear" },
+    "refs": [{ "citationId": "eaafp_sbs_plan_2025" }]
+  },
+  {
+    "id": "END-DEMO-02",
+    "code": "BR-S9",
+    "tone": "special",
+    "priority": 20,
+    "title": "雾岸偏航日志",
+    "subtitle": "成功触发高纬支线 S9 · 俄罗斯萨哈林岛泻湖",
+    "epilogue": "一次大胆的浓雾抢跑，把你带到了地图主线之外的萨哈林岛东岸泻湖。你在工业平台的红灯与冷海薄雾间找到了一方洁净砂嘴，记住了能源开发与候鸟家园之间脆弱的边界。",
+    "hope": "环北极湿地与 EAAFP 正持续推动能源航道避让与溢油应急监测，守住高纬停歇绿洲。",
+    "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "oil_haze" },
+    "refs": [{ "citationId": "sakhalin_wader_2020" }]
+  },
+  {
+    "id": "End 26",
+    "code": "End 26",
+    "tone": "mortality",
+    "priority": 100,
+    "title": "白茫茫的坐标",
+    "subtitle": "离别结局 · 高纬浓雾迷航",
+    "epilogue": "鄂霍次克海的秋雾厚得像一层拉不开的棉絮。没有大群的呼应，星辰与海岸线一起隐没在灰白水天之间。那枚小小的脚旗，最终停在了无人抵达的冷海坐标里。",
+    "archiveNote": "【EAAFP 环志最后记录】最后目击：楚科奇梅内皮尔吉诺繁殖地；后续黄海与东南亚冬季联合普查未再记录。",
+    "hope": "现实中，缺乏经验的当年幼鸟首次南迁死亡率极高——守住沿途每一处连续停歇地，就是为迷途者留下一盏返航的灯。",
+    "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "roost", "weather": "blizzard" },
+    "refs": [{ "citationId": "clark_headstart_2022" }, { "citationId": "botw_sbs_2025" }]
+  }
+]

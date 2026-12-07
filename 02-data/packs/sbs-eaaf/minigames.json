@@ -1,0 +1,145 @@
+[
+  {
+    "id": "GAME-01",
+    "placeId": "LOC-01",
+    "title": "苔原勺喙扫食",
+    "tip": "在浅水泥面匀速左右滑动！靠勺喙触觉（赫布斯特小体）探出隐藏涟漪并啄起虫虾，避开灰石保持连击！",
+    "config": {
+      "engine": "ForageGrid",
+      "cols": 6,
+      "rows": 5,
+      "sec": 22,
+      "hazards": ["gravel_rock"],
+      "targetScore": [34, 22, 12]
+    },
+    "insightId": "insight_tactile_bill",
+    "insightHint": "已点亮【勺喙触觉直觉】：金色双倍沙虫涟漪将延长显影 0.7 秒！",
+    "visual": { "mode": "pixel", "scene": "loc_chukotka", "pose": "eat", "weather": "clear", "tide": "low" },
+    "outcomes": [
+      {
+        "grade": "S",
+        "feedback": "完美扫食！你的小黑勺像一台高效雷达，连水底最肥的摇蚊幼虫都没逃掉！",
+        "effects": [
+          { "addStat": "fat", "by": 26 },
+          { "addStat": "food", "by": 12 },
+          { "addStat": "forageSkill", "by": 18 },
+          { "setFlag": "st1_m1_done", "to": true },
+          { "setFlag": "game01_perfect", "to": true },
+          { "unlock": "badge", "id": "badge_mud_master" },
+          { "log": "在楚科奇浅水洼施展完美勺喙扫食，储备了满满的启程体脂。" }
+        ],
+        "nextStoryId": null
+      },
+      {
+        "grade": "A",
+        "feedback": "吃得肚子圆滚滚！北极苔原的最后一顿浅水自助餐真香。",
+        "effects": [
+          { "addStat": "fat", "by": 18 },
+          { "addStat": "food", "by": 8 },
+          { "addStat": "forageSkill", "by": 12 },
+          { "setFlag": "st1_m1_done", "to": true },
+          { "log": "在楚科奇浅水洼顺利吃饱，攒够了启程能量。" }
+        ],
+        "nextStoryId": null
+      },
+      {
+        "grade": "B",
+        "feedback": "虽然啄到了几块冷冰冰的小砾石，但还是摸到了不少小甲壳填饱肚子。",
+        "effects": [
+          { "addStat": "fat", "by": 12 },
+          { "addStat": "food", "by": 5 },
+          { "addStat": "forageSkill", "by": 6 },
+          { "setFlag": "st1_m1_done", "to": true },
+          { "log": "在苔原洼地磕磕绊绊地填饱了肚子。" }
+        ],
+        "nextStoryId": null
+      },
+      {
+        "grade": "F",
+        "feedback": "水太凉有点手忙脚乱，好在顺手吃下了一点泥表生物膜垫底，不妨再练习或先继续下一件事。",
+        "effects": [
+          { "addStat": "fat", "by": 8 },
+          { "addStat": "food", "by": 3 },
+          { "setFlag": "st1_m1_done", "to": true },
+          { "log": "第一次苔原扫食略显青涩，只垫了点底。" }
+        ],
+        "nextStoryId": null
+      }
+    ],
+    "refs": [
+      { "citationId": "herbst_biofilm_2012", "note": "赫布斯特小体触觉扫食与底栖生物膜" }
+    ]
+  },
+  {
+    "id": "GAME-02",
+    "placeId": "LOC-01",
+    "title": "环志稳态呼吸",
+    "tip": "当柔和光环缩入绿色舒缓区时轻按稳住心跳，冷静配合科学家完成 4 轮测量并挑一枚你的专属脚旗号！",
+    "config": {
+      "engine": "RhythmBalance",
+      "sec": 20,
+      "targets": 4,
+      "restraint": false,
+      "allowFlagCodePick": true,
+      "targetScore": [90, 68, 45]
+    },
+    "insightId": "insight_flag_protocol",
+    "insightHint": "已点亮【环志色标直觉】：绿色舒缓区宽度 +25%，稳态容错更高！",
+    "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "prop": "banding_tent" },
+    "outcomes": [
+      {
+        "grade": "S",
+        "feedback": "全程零惊慌！林博士轻轻赞叹你的沉着，为你戴上了轻盈的亮绿色脚旗，并把你的信息录入全球追踪网。",
+        "effects": [
+          { "addStat": "trust", "by": 20 },
+          { "addStat": "health", "by": 5 },
+          { "setFlag": "st1_m2_done", "to": true },
+          { "setFlag": "game02_perfect", "to": true },
+          { "unlock": "badge", "id": "badge_calm_bird" },
+          { "unlock": "postcard", "id": "pc_chukotka" },
+          { "log": "在楚科奇从容配合环志科研，戴上了跨越八千公里的专属脚旗。" }
+        ],
+        "nextStoryId": null
+      },
+      {
+        "grade": "A",
+        "feedback": "稍微扑腾了两下就安静下来了，脚踝上多了一抹醒目的标志——这可比任何勋章都轻巧！",
+        "effects": [
+          { "addStat": "trust", "by": 14 },
+          { "setFlag": "st1_m2_done", "to": true },
+          { "unlock": "postcard", "id": "pc_chukotka" },
+          { "log": "在楚科奇苔原戴上 EAAFP 塑料脚旗，从此有了全球观鸟档案。" }
+        ],
+        "nextStoryId": null
+      },
+      {
+        "grade": "B",
+        "feedback": "虽然紧张得心砰砰直跳，科学家依然轻手轻脚飞快测完放飞，让你安稳回到水洼边。",
+        "effects": [
+          { "addStat": "trust", "by": 8 },
+          { "addStat": "health", "by": -3 },
+          { "setFlag": "st1_m2_done", "to": true },
+          { "unlock": "postcard", "id": "pc_chukotka" },
+          { "log": "略显紧张地完成了环志标记，带着新脚旗扑扇翅膀飞回浅滩。" }
+        ],
+        "nextStoryId": null
+      },
+      {
+        "grade": "F",
+        "feedback": "你气呼呼地用小黑勺啄了科学家手套一口，林博士笑着加快动作完成上旗并立刻放你自由。",
+        "effects": [
+          { "addStat": "trust", "by": 5 },
+          { "addStat": "curiosity", "by": 6 },
+          { "addStat": "health", "by": -6 },
+          { "setFlag": "st1_m2_done", "to": true },
+          { "unlock": "postcard", "id": "pc_chukotka" },
+          { "log": "抗议着完成了环志测重，气鼓鼓地飞离了迷彩帐篷。" }
+        ],
+        "nextStoryId": null
+      }
+    ],
+    "refs": [
+      { "citationId": "eaafp_flag_protocol", "note": "EAAFP 楚科奇亮绿两位码脚旗规范" }
+    ]
+  }
+]

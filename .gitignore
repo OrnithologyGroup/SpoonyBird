@@ -23,3 +23,14 @@ ui-kit/_dev/github_sync_cache.json
 
 # 风格锚点参考图：仅本地保留，不入仓库（带第三方水印）
 UI提案/
+
+# outlines & prompt
+prompts/
+outlines/
+
+# trials
+trials/
+
+# 本地 API 密钥（严禁入库）
+.env
+.env.*

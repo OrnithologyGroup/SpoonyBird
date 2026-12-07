@@ -1,0 +1,9 @@
+{
+  "id": "sbs-eaaf",
+  "title": "小勺，一路向南（东亚—澳大利西亚迁飞区）",
+  "protagonistBirdId": "sbs",
+  "startPlaceId": "LOC-01",
+  "headstartStartPlaceId": "SUB-S6",
+  "implementedPlaceIds": ["LOC-01", "SUB-S6"],
+  "flagCodePool": ["E7", "C2", "K4", "H9", "M3", "P5", "U8", "V2"]
+}

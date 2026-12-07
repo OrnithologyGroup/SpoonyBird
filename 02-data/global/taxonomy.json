@@ -1,0 +1,56 @@
+{
+  "sbs": {
+    "id": "sbs",
+    "cnName": "勺嘴鹬",
+    "enName": "Spoon-billed Sandpiper",
+    "latinName": "Calidris pygmaea",
+    "order": "鸻形目 Charadriiformes",
+    "family": "鹬科 Scolopacidae",
+    "iucn": "CR"
+  },
+  "red_necked_stint": {
+    "id": "red_necked_stint",
+    "cnName": "红颈滨鹬",
+    "enName": "Red-necked Stint",
+    "latinName": "Calidris ruficollis",
+    "order": "鸻形目 Charadriiformes",
+    "family": "鹬科 Scolopacidae",
+    "iucn": "NT"
+  },
+  "dunlin": {
+    "id": "dunlin",
+    "cnName": "黑腹滨鹬",
+    "enName": "Dunlin",
+    "latinName": "Calidris alpina",
+    "order": "鸻形目 Charadriiformes",
+    "family": "鹬科 Scolopacidae",
+    "iucn": "LC"
+  },
+  "long_tailed_jaeger": {
+    "id": "long_tailed_jaeger",
+    "cnName": "长尾贼鸥",
+    "enName": "Long-tailed Jaeger",
+    "latinName": "Stercorarius longicaudus",
+    "order": "鸻形目 Charadriiformes",
+    "family": "贼鸥科 Stercorariidae",
+    "iucn": "LC"
+  },
+  "bar_tailed_godwit": {
+    "id": "bar_tailed_godwit",
+    "cnName": "斑尾塍鹬",
+    "enName": "Bar-tailed Godwit",
+    "latinName": "Limosa lapponica",
+    "order": "鸻形目 Charadriiformes",
+    "family": "鹬科 Scolopacidae",
+    "iucn": "NT"
+  },
+  "great_knot": {
+    "id": "great_knot",
+    "cnName": "大滨鹬",
+    "enName": "Great Knot",
+    "latinName": "Calidris tenuirostris",
+    "order": "鸻形目 Charadriiformes",
+    "family": "鹬科 Scolopacidae",
+    "iucn": "EN"
+  }
+}

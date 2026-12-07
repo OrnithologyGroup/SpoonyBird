@@ -1,0 +1,129 @@
+[
+  {
+    "id": "sbs",
+    "catalogNo": "No.01",
+    "cnName": "勺嘴鹬",
+    "enName": "Spoon-billed Sandpiper",
+    "latinName": "Calidris pygmaea",
+    "iucn": "CR",
+    "placeIds": ["LOC-01", "SUB-S6", "LOC-03", "LOC-13"],
+    "diet": ["tundra_insect_larvae", "polychaete", "crustacean", "bivalve", "intertidal_biofilm"],
+    "traits": [
+      "喙尖呈显著黑扁铲状（全球唯一具铲状勺喙的鹬科鸟类）",
+      "反向体型二态：{{fact.sbs_female_mass}}",
+      "繁殖羽头胸亮锈红，非繁殖冬羽银灰洁白，当年幼羽呈淡黄褐鳞斑"
+    ],
+    "coldFact": "全球现存仅{{fact.sbs_mature_pop}}，每年沿东亚—澳大利西亚迁飞区迁徙{{fact.sbs_oneway_km}}。",
+    "artKey": "sbs",
+    "refs": [
+      { "citationId": "botw_sbs_2025" },
+      { "citationId": "green_pop_2021" },
+      { "citationId": "ioc_zheng_2023" }
+    ]
+  },
+  {
+    "id": "red_necked_stint",
+    "catalogNo": "No.02",
+    "cnName": "红颈滨鹬",
+    "enName": "Red-necked Stint",
+    "latinName": "Calidris ruficollis",
+    "iucn": "NT",
+    "placeIds": ["LOC-01", "LOC-03"],
+    "diet": ["tundra_insect_larvae", "crustacean", "intertidal_biofilm"],
+    "traits": [
+      "体型与勺嘴鹬相近，繁殖期头颈亦呈锈红色",
+      "关键鉴别点：喙短直尖细，先端绝无铲状展宽",
+      "东亚沿海数量最庞大的小型滨鹬之一，常混群保护落单勺嘴鹬"
+    ],
+    "coldFact": "观鸟者在滩涂找勺嘴鹬时，往往要先在成百上千只红颈滨鹬里逐一盯紧嘴巴尖！",
+    "artKey": "red_necked_stint",
+    "refs": [
+      { "citationId": "ioc_zheng_2023" },
+      { "citationId": "botw_sbs_2025", "note": "同域易混种鉴别对照" }
+    ]
+  },
+  {
+    "id": "dunlin",
+    "catalogNo": "No.03",
+    "cnName": "黑腹滨鹬",
+    "enName": "Dunlin",
+    "latinName": "Calidris alpina",
+    "iucn": "LC",
+    "placeIds": ["LOC-01", "LOC-03"],
+    "diet": ["tundra_insect_larvae", "polychaete", "bivalve", "intertidal_biofilm"],
+    "traits": [
+      "嘴略长且先端微下弯，明显长于勺嘴鹬",
+      "繁殖期腹部具一大块标志性黑色斑块",
+      "秋冬季常结成数万只大群在黄海和东海潮间带觅食"
+    ],
+    "coldFact": "它细长略下弯的喙尖同样密布赫布斯特小体，擅长像缝纫机一样在软泥里快速探食。",
+    "artKey": "dunlin",
+    "refs": [
+      { "citationId": "ioc_zheng_2023" },
+      { "citationId": "herbst_biofilm_2012" }
+    ]
+  },
+  {
+    "id": "long_tailed_jaeger",
+    "catalogNo": "No.04",
+    "cnName": "长尾贼鸥",
+    "enName": "Long-tailed Jaeger",
+    "latinName": "Stercorarius longicaudus",
+    "iucn": "LC",
+    "placeIds": ["LOC-01"],
+    "diet": ["tundra_insect_larvae"],
+    "traits": [
+      "成鸟中央尾羽极度细长飘逸，飞行矫健如隼",
+      "繁殖于北极苔原，旅鼠稀少年份会大量搜寻涉禽鸟卵与早成幼雏"
+    ],
+    "coldFact": "长尾贼鸥与北极狐是楚科奇勺嘴鹬繁殖期最主要的自然天敌，直接催生了人工孵育保育计划。",
+    "artKey": "long_tailed_jaeger",
+    "refs": [
+      { "citationId": "ioc_zheng_2023" },
+      { "citationId": "clark_headstart_2022" }
+    ]
+  },
+  {
+    "id": "bar_tailed_godwit",
+    "catalogNo": "No.05",
+    "cnName": "斑尾塍鹬",
+    "enName": "Bar-tailed Godwit",
+    "latinName": "Limosa lapponica",
+    "iucn": "NT",
+    "placeIds": ["LOC-03"],
+    "diet": ["polychaete", "bivalve", "crustacean"],
+    "traits": [
+      "超长直且微微上翘的双色长喙（基部粉肉色、端部深黑）",
+      "繁殖期雄鸟头颈胸腹呈耀眼砖红色",
+      "鸟类连续不落地迁徙世界纪录保持者"
+    ],
+    "coldFact": "导师老塍的真实原型！2022 年编号 234684 的幼鸟创下{{fact.btg_nonstop_record}}的世界纪录。",
+    "artKey": "bar_tailed_godwit",
+    "artSimplificationNote": "老塍在课堂小头像中为保持 Q 版正面构图清晰未画侧向长喙，真实野外形态具标志性超长微翘喙。",
+    "refs": [
+      { "citationId": "gwr_btg_2022" },
+      { "citationId": "ioc_zheng_2023" }
+    ]
+  },
+  {
+    "id": "great_knot",
+    "catalogNo": "No.06",
+    "cnName": "大滨鹬",
+    "enName": "Great Knot",
+    "latinName": "Calidris tenuirostris",
+    "iucn": "EN",
+    "placeIds": ["LOC-03", "LOC-13"],
+    "diet": ["bivalve", "polychaete"],
+    "traits": [
+      "体型较壮硕的滨鹬，喙粗直略长",
+      "繁殖羽胸腹密布黑褐色粗斑、肩羽点缀栗红",
+      "对黄海潮间带双壳贝类高度依赖，是鸭绿江口“鸟浪”主角"
+    ],
+    "coldFact": "大滨鹬喜欢把整颗小贝壳吞下，靠极其发达的肌胃把贝壳碾碎消化！",
+    "artKey": "great_knot",
+    "refs": [
+      { "citationId": "ioc_zheng_2023" },
+      { "citationId": "sakhalin_wader_2020" }
+    ]
+  }
+]

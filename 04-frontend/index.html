@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>小勺，一路向南 · 东亚—澳大利西亚迁飞区科普互动游戏</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css" />
+  <link rel="stylesheet" href="./art/spoony-rig.css" />
+  <link rel="stylesheet" href="./styles/app.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="app-shell" id="app-shell" data-climate="arctic">
+    <main class="world-viewport" id="world-viewport"></main>
+    <div class="whisper-stack" id="toast-stack" aria-live="polite"></div>
+  </div>
+  <div class="overlay-root" id="overlay-root"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

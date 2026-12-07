@@ -1,0 +1,59 @@
+[
+  {
+    "id": "badge_mud_master",
+    "category": "challenge",
+    "title": "泥滩扫地僧",
+    "desc": "在 GAME-01《苔原勺喙扫食》中获得 S 级完美评价。"
+  },
+  {
+    "id": "badge_calm_bird",
+    "category": "challenge",
+    "title": "稳如老鸟",
+    "desc": "在 GAME-02《环志稳态呼吸》中零恐慌获得 S 级完美评价。"
+  },
+  {
+    "id": "badge_white_flag_grad",
+    "category": "journey",
+    "title": "白旗毕业季",
+    "desc": "以 Headstarting 白旗幼鸟身份从营地毕业并完成第一站。",
+    "secret": true,
+    "when": {
+      "all": [
+        { "identity": "flagColor", "is": "white" },
+        { "flag": "sub_s6_graduated", "op": "==", "value": true },
+        { "flag": "st1_m3_done", "op": "==", "value": true }
+      ]
+    }
+  },
+  {
+    "id": "badge_two_flags_start",
+    "category": "bond",
+    "title": "两面旗帜的约定",
+    "desc": "在楚科奇营地外围结识白旗伙伴阿白，开启跨季重逢隐藏线。",
+    "secret": true,
+    "when": { "flag": "flag_met_abai_camp", "op": "==", "value": true }
+  },
+  {
+    "id": "badge_fog_runner",
+    "category": "explore",
+    "title": "雾岸穿行者",
+    "desc": "触发高纬偏航支线 S9 俄罗斯萨哈林岛雾岸并稳住阵脚。",
+    "secret": true
+  },
+  {
+    "id": "badge_tide_remembers",
+    "category": "reflection",
+    "title": "潮水记得你",
+    "desc": "首次经历离别结局，在小屋点亮第一枚银色羽毛纪念印记。",
+    "secret": true,
+    "when": { "meta": "ending", "has": "End 26" }
+  },
+  {
+    "id": "badge_insight_scholar",
+    "category": "scholar",
+    "title": "老塍的得意门生",
+    "desc": "通过老塍的小课堂解锁知识直觉，并在第 1 站成功使用金色【鸟类学直觉】选项。",
+    "secret": true,
+    "when": { "flag": "used_insight_st1", "op": "==", "value": true }
+  }
+]

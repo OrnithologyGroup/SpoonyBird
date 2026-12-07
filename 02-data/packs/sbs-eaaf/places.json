@@ -1,0 +1,241 @@
+[
+  {
+    "id": "LOC-01",
+    "order": 1,
+    "kind": "main",
+    "name": "楚科奇苔原",
+    "enName": "Meinypilgyno, Chukotka",
+    "subtitle": "北纬 62.5° · 极地苔原起点",
+    "coord": [62.5, 177.0],
+    "mapPos": [76, 10],
+    "badges": ["EAAFP", "核心繁殖区"],
+    "foods": ["tundra_insect_larvae", "crustacean", "polychaete", "intertidal_biofilm"],
+    "threats": ["6.1_human_disturbance"],
+    "birdIds": ["sbs", "red_necked_stint", "dunlin", "long_tailed_jaeger"],
+    "entryStoryId": "st1_m1_forage",
+    "mainStoryIds": ["st1_m1_forage", "st1_m2_banding", "st1_m3_wind_depart"],
+    "branchStoryIds": ["st1_b1_camp_glimpse", "st1_b2_identity_echo"],
+    "routes": [
+      {
+        "id": "route_chukotka_to_yalu",
+        "to": "LOC-03",
+        "label": "随鸻鹬群沿海岸南下 · 前往鸭绿江口",
+        "season": "autumn",
+        "style": "main",
+        "km": 3200,
+        "when": {
+          "all": [
+            { "flag": "st1_m1_done", "op": "==", "value": true },
+            { "flag": "st1_m2_done", "op": "==", "value": true },
+            { "flag": "st1_m3_done", "op": "==", "value": true },
+            { "stat": "fat", "op": ">=", "value": 45 }
+          ]
+        },
+        "costs": [
+          { "addStat": "fat", "by": -28 },
+          { "log": "告别楚科奇苔原，踏上单程约 8,000 公里的南迁征途。" }
+        ],
+        "driftWhen": {
+          "any": [
+            { "flag": "rush_solo_fog", "op": "==", "value": true },
+            {
+              "all": [
+                { "identity": "age", "is": "juvenile" },
+                { "stat": "nav", "op": "<", "value": 48 }
+              ]
+            }
+          ]
+        },
+        "driftTo": "LOC-13",
+        "driftReason": "白令海秋雾骤起，你在逆风中偏离主走廊，飘向俄罗斯萨哈林岛东岸雾海！"
+      },
+      {
+        "id": "route_chukotka_to_sakhalin",
+        "to": "LOC-13",
+        "label": "趁冷锋夜雾独自抢跑 · 切往萨哈林雾岸（高风险支线）",
+        "season": "autumn",
+        "style": "branch",
+        "km": 2100,
+        "when": {
+          "all": [
+            { "flag": "st1_m3_done", "op": "==", "value": true },
+            { "flag": "rush_solo_fog", "op": "==", "value": true }
+          ]
+        },
+        "costs": [
+          { "addStat": "fat", "by": -20 },
+          { "setFlag": "disoriented", "to": true },
+          { "log": "在浓雾中独自抢跑，偏航切入萨哈林岛东岸泻湖。" }
+        ]
+      }
+    ],
+    "intro": [
+      {
+        "theme": "map",
+        "title": "北纬 62.5° · 世界的东北尽头",
+        "text": "这里是俄罗斯楚科奇半岛梅内皮尔吉诺沿岸苔原，全球已知最集中的勺嘴鹬野生繁殖区。极昼正在退去，一场{{fact.sbs_oneway_km}}的漫长远行即将从这里起飞。",
+        "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear", "tide": "low" },
+        "hotspots": [
+          {
+            "id": "hs_loc1_coord",
+            "x": 72,
+            "y": 32,
+            "label": "梅内皮尔吉诺砂嘴",
+            "detailTitle": "为什么只在这里繁殖？",
+            "detailBody": "勺嘴鹬对繁殖地要求极挑剔：必须同时拥有临海砾石砂嘴、低矮极地柳灌丛和浅水苔原洼地。无雪繁殖窗每年仅约 60–70 天。"
+          }
+        ]
+      },
+      {
+        "theme": "nature",
+        "title": "短暂丰饶的极地浅水洼",
+        "text": "融雪灌满砾石滩旁的浅水洼，摇蚊幼虫与小型甲壳在冰凉浅水里悄悄苏醒。趁着冻土再次冰封前，每只小勺都要抓紧用小黑勺攒足第一桶体脂。",
+        "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "eat", "weather": "clear", "tide": "low" },
+        "hotspots": [
+          {
+            "id": "hs_loc1_water",
+            "x": 38,
+            "y": 64,
+            "label": "浅水洼涟漪",
+            "detailTitle": "勺子嘴里的黑科技",
+            "detailBody": "勺嘴鹬宽扁的喙尖密布赫布斯特小体（Herbst corpuscles）机械感受器，在浑浊浅水中左右横扫就能“摸”出泥下的小虫和生物膜。",
+            "effects": [{ "addStat": "curiosity", "by": 5 }]
+          }
+        ]
+      },
+      {
+        "theme": "culture",
+        "title": "苔原木屋与守护者营地",
+        "text": "世代与白令海和驯鹿相伴的楚科奇原住民，如今正与国际科考队并肩守护这片繁殖地——拴好散养村犬、记录巢址、为小鸟戴上跨越国界的彩色脚旗。",
+        "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "tide": "low" },
+        "hotspots": [
+          {
+            "id": "hs_loc1_camp",
+            "x": 66,
+            "y": 54,
+            "label": "白布科研围笼",
+            "detailTitle": "Headstarting 人工孵育计划",
+            "detailBody": "科学家会在安全评估后收集高危窝卵人工恒温孵育，待约{{fact.sbs_headstart_fledge_days}}放归，戴上白色脚旗，同时刺激亲鸟自然补窝，大幅提升成活率。",
+            "effects": [{ "setFlag": "noticed_camp_in_intro", "to": true }, { "addStat": "trust", "by": 4 }]
+          }
+        ]
+      },
+      {
+        "theme": "birds",
+        "title": "北极苔原邻居谱",
+        "text": "全球勺嘴鹬仅存{{fact.sbs_mature_pop}}。启程之前，你的身边还聚着红颈滨鹬、黑腹滨鹬等极地邻居，以及盘旋高空的掠食者长尾贼鸥。",
+        "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear", "tide": "low" },
+        "hotspots": [
+          {
+            "id": "hs_loc1_stint",
+            "x": 28,
+            "y": 58,
+            "label": "红颈滨鹬",
+            "detailTitle": "最容易混淆的苔原近亲",
+            "detailBody": "红颈滨鹬（Calidris ruficollis）繁殖期同样长着锈红头颈，但它的喙尖细直尖锐，没有勺嘴鹬独一无二的铲状宽喙尖！",
+            "effects": [{ "unlock": "bird", "id": "red_necked_stint" }]
+          }
+        ]
+      }
+    ],
+    "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear", "tide": "low" },
+    "refs": [
+      { "citationId": "botw_sbs_2025", "note": "繁殖地分布、体重性二态与生活史" },
+      { "citationId": "eaafp_sbs_plan_2025", "note": "楚科奇核心繁殖区保护行动" },
+      { "citationId": "green_pop_2021", "note": "443 成熟个体估算口径" }
+    ]
+  },
+  {
+    "id": "SUB-S6",
+    "order": 1.5,
+    "kind": "micro",
+    "parentId": "LOC-01",
+    "name": "Headstarting 孵育营地外围",
+    "enName": "Headstarting Camp Outskirts",
+    "subtitle": "楚科奇保育微场景 · 白旗的生命接力",
+    "coord": [62.52, 177.04],
+    "mapPos": [82, 13],
+    "badges": ["WWT / Birds Russia 联合保育"],
+    "foods": ["tundra_insect_larvae", "crustacean"],
+    "threats": [],
+    "birdIds": ["sbs"],
+    "entryStoryId": "sub_s6_abai_meet",
+    "mainStoryIds": ["sub_s6_abai_meet", "sub_s6_fledge_lesson"],
+    "branchStoryIds": [],
+    "routes": [],
+    "intro": [
+      {
+        "theme": "nature",
+        "title": "防风白布下的极地育婴室",
+        "text": "几顶防风帐篷围出一片半自然苔原浅水池，细密的顶网替刚刚破壳的幼雏挡住了北极狐与长尾贼鸥。",
+        "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "prop": "camp_cage" },
+        "hotspots": []
+      },
+      {
+        "theme": "culture",
+        "title": "17 日龄的科学放飞窗口",
+        "text": "研究发现，在约{{fact.sbs_headstart_fledge_days}}（恰逢自然离巢学飞日龄）打开网笼放飞的幼鸟，比圈养过久的个体拥有更高的首年野外存活率。",
+        "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "fly", "weather": "clear" },
+        "hotspots": []
+      },
+      {
+        "theme": "birds",
+        "title": "白色脚旗的暗号",
+        "text": "每一只从这里毕业的小勺，脚踝上都会戴着一枚醒目的白色脚旗——那是它们与亮绿野生同族在八千里外彼此相认的密码。",
+        "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear" },
+        "hotspots": []
+      }
+    ],
+    "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "prop": "camp_cage" },
+    "refs": [
+      { "citationId": "clark_headstart_2022", "note": "人工孵育 17 日龄最佳放飞与补窝机制" },
+      { "citationId": "eaafp_flag_protocol", "note": "白色脚旗专用于 Headstarting 个体" }
+    ]
+  },
+  {
+    "id": "LOC-03",
+    "order": 2,
+    "kind": "main",
+    "name": "鸭绿江口湿地",
+    "enName": "Yalu Jiang Estuary",
+    "subtitle": "北纬 39.8° · 下一站（黄海鸟浪加油站）",
+    "coord": [39.8, 124.1],
+    "mapPos": [56, 36],
+    "badges": ["国家级自然保护区", "EAAFP"],
+    "foods": ["bivalve", "polychaete", "crustacean"],
+    "threats": ["5.4_fishing_harvesting", "6.1_human_disturbance"],
+    "birdIds": ["sbs", "bar_tailed_godwit", "great_knot"],
+    "entryStoryId": "st2_preview_arrival",
+    "mainStoryIds": ["st2_preview_arrival"],
+    "branchStoryIds": [],
+    "routes": [],
+    "intro": [],
+    "visual": { "mode": "storybook", "scene": "loc_yalu", "pose": "fly", "weather": "clear", "tide": "low" },
+    "refs": [
+      { "citationId": "gwr_btg_2022", "note": "黄海鸭绿江口与斑尾塍鹬补给" }
+    ]
+  },
+  {
+    "id": "LOC-13",
+    "order": 1.8,
+    "kind": "branch",
+    "name": "萨哈林岛雾岸",
+    "enName": "Sakhalin Lagoons",
+    "subtitle": "北纬 52.9° · 高纬偏航支线（油气海岸雾海）",
+    "coord": [52.9, 143.2],
+    "mapPos": [66, 22],
+    "badges": ["俄远东关键泻湖", "溢油警戒区"],
+    "foods": ["crustacean", "polychaete"],
+    "threats": ["9.2_industrial_oil"],
+    "birdIds": ["sbs", "great_knot"],
+    "entryStoryId": "st_s9_preview_arrival",
+    "mainStoryIds": ["st_s9_preview_arrival"],
+    "branchStoryIds": [],
+    "routes": [],
+    "intro": [],
+    "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "fly", "weather": "oil_haze", "tide": "low" },
+    "refs": [
+      { "citationId": "sakhalin_wader_2020", "note": "萨哈林奥多普图/柴沃泻湖停歇与油气威胁" }
+    ]
+  }
+]

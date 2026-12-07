@@ -1,0 +1,60 @@
+{
+  "statCaps": {
+    "fat":         { "min": 0, "max": 108 },
+    "health":      { "min": 0, "max": 100 },
+    "molt":        { "min": 0, "max": 100 },
+    "forageSkill": { "min": 0, "max": 100 },
+    "flock":       { "min": 0, "max": 100 },
+    "trust":       { "min": 0, "max": 100 },
+    "curiosity":   { "min": 0, "max": 100 },
+    "nav":         { "min": 0, "max": 100 },
+    "springDays":  { "min": 0, "max": 60  },
+    "plumageGlow": { "min": 0, "max": 100 },
+    "eggs":        { "min": 0, "max": 4   },
+    "chicks":      { "min": 0, "max": 4   },
+    "food":        { "min": 0, "max": 999 }
+  },
+  "identityPresets": {
+    "adult_female": {
+      "maxFatCap": 108,
+      "agilityMod": 1.0,
+      "initialPlumage": "breeding",
+      "initialStats": {
+        "fat": 65, "health": 92, "molt": 0, "forageSkill": 82,
+        "flock": 35, "trust": 12, "curiosity": 20, "nav": 76, "food": 25
+      }
+    },
+    "adult_male": {
+      "maxFatCap": 100,
+      "agilityMod": 1.1,
+      "initialPlumage": "breeding",
+      "initialStats": {
+        "fat": 60, "health": 88, "molt": 0, "forageSkill": 80,
+        "flock": 35, "trust": 12, "curiosity": 20, "nav": 74, "food": 25
+      }
+    },
+    "juvenile_female": {
+      "maxFatCap": 104,
+      "agilityMod": 0.96,
+      "initialPlumage": "juvenile",
+      "initialStats": {
+        "fat": 56, "health": 86, "molt": 0, "forageSkill": 26,
+        "flock": 20, "trust": 10, "curiosity": 35, "nav": 45, "food": 20
+      }
+    },
+    "juvenile_male": {
+      "maxFatCap": 100,
+      "agilityMod": 1.04,
+      "initialPlumage": "juvenile",
+      "initialStats": {
+        "fat": 54, "health": 85, "molt": 0, "forageSkill": 25,
+        "flock": 20, "trust": 10, "curiosity": 35, "nav": 45, "food": 20
+      }
+    }
+  },
+  "dailyRewardedQuizLimit": 3,
+  "quizRewardCorrectFood": 6,
+  "quizRewardWrongFood": 2,
+  "forageFoodPerTap": 3,
+  "foodToFatRatio": 1.5
+}

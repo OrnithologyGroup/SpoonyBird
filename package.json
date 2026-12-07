@@ -1,0 +1,30 @@
+{
+  "name": "spoony-bird",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "《小勺，一路向南》——鸻鹬迁徙多分支科普交互网页游戏",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test 03-backend/tests/*.test.ts",
+    "check:data": "node --experimental-strip-types 05-tools/check-data.ts",
+    "check:story": "node --experimental-strip-types 05-tools/check-story.ts",
+    "check:science": "node --experimental-strip-types 05-tools/check-science.ts",
+    "check": "npm run check:data && npm run check:story && npm run check:science",
+    "export:review": "node --experimental-strip-types 05-tools/export-review.ts",
+    "build:map": "node --experimental-strip-types 05-tools/build-eaaf-map.ts"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/node": "^26.6.11",
+    "@types/topojson-client": "^3.1.5",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "sbs_mature_pop": {
+    "value": "约 443 只成熟个体（95% 置信区间 331–554 只，2024 年标志重捕估算均值）",
+    "shortValue": "约 443 只成熟个体",
+    "asOfYear": 2024,
+    "citationId": "green_pop_2021"
+  },
+  "sbs_oneway_km": {
+    "value": "单程约 8,000 公里（每年往返约 16,000 公里）",
+    "shortValue": "单程约 8,000 公里",
+    "asOfYear": 2025,
+    "citationId": "botw_sbs_2025"
+  },
+  "sbs_female_mass": {
+    "value": "雌鸟平均约 34 克，略重于雄鸟的约 29.5 克（反向体型二态）",
+    "shortValue": "雌约 34g / 雄约 29.5g",
+    "asOfYear": 2025,
+    "citationId": "botw_sbs_2025"
+  },
+  "sbs_tiaozini_molt_days": {
+    "value": "约 72 天（成鸟多自 8 月初在条子泥/如东完成初级飞羽全换羽）",
+    "shortValue": "约 72 天",
+    "asOfYear": 2019,
+    "citationId": "chang_molt_2019"
+  },
+  "sbs_headstart_fledge_days": {
+    "value": "约 17 日龄（自然离巢日龄放归的幼鸟首年存活率更高）",
+    "shortValue": "约 17 日龄",
+    "asOfYear": 2022,
+    "citationId": "clark_headstart_2022"
+  },
+  "btg_nonstop_record": {
+    "value": "13,560 公里、约 11 天 1 小时（2022 年 10 月，编号 234684，阿拉斯加至塔斯马尼亚）",
+    "shortValue": "13,560 公里 / 11 天",
+    "asOfYear": 2022,
+    "citationId": "gwr_btg_2022"
+  }
+}

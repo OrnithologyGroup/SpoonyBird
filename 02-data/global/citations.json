@@ -1,0 +1,84 @@
+{
+  "eaafp_sbs_plan_2025": {
+    "id": "eaafp_sbs_plan_2025",
+    "tier": "T1",
+    "authors": "EAAFP Spoon-billed Sandpiper Task Force",
+    "year": 2025,
+    "title": "International Single Species Action Plan for the Conservation of the Spoon-billed Sandpiper (Calidris pygmaea) 2025–2035",
+    "publisher": "East Asian–Australasian Flyway Partnership (EAAFP)",
+    "url": "https://www.eaaflyway.net/"
+  },
+  "botw_sbs_2025": {
+    "id": "botw_sbs_2025",
+    "tier": "T1",
+    "authors": "Zöckler, C. & Chowdhury, S. U.",
+    "year": 2025,
+    "title": "Spoon-billed Sandpiper (Calidris pygmaea), version 2.0",
+    "publisher": "Birds of the World, Cornell Lab of Ornithology",
+    "url": "https://birdsoftheworld.org/"
+  },
+  "green_pop_2021": {
+    "id": "green_pop_2021",
+    "tier": "T2",
+    "authors": "Green, R. E., Syroechkovskiy, E. E., Anderson, G. Q. A., et al.",
+    "year": 2021,
+    "title": "New estimates of the size and trend of the world population of the Spoon-billed Sandpiper using three independent statistical models",
+    "publisher": "Wader Study / Cambridge (updated 2024 global mature estimate ~443, 95% CI 331–554)"
+  },
+  "eaafp_flag_protocol": {
+    "id": "eaafp_flag_protocol",
+    "tier": "T1",
+    "authors": "EAAFP Shorebird Working Group & SBS Task Force",
+    "year": 2023,
+    "title": "Leg Flagging Protocol for Spoon-billed Sandpiper in the East Asian–Australasian Flyway",
+    "publisher": "EAAFP"
+  },
+  "clark_headstart_2022": {
+    "id": "clark_headstart_2022",
+    "tier": "T2",
+    "authors": "Clark, N. A., Pain, D. J., Green, R. E., et al.",
+    "year": 2022,
+    "title": "Headstarting the Critically Endangered Spoon-billed Sandpiper: post-release survival and replacement clutch productivity",
+    "publisher": "WWT / Bird Conservation International"
+  },
+  "herbst_biofilm_2012": {
+    "id": "herbst_biofilm_2012",
+    "tier": "T2",
+    "authors": "Kuwae, T., Miyoshi, E., Hosokawa, S., et al. / Elner, R. W., et al.",
+    "year": 2012,
+    "title": "Variable and complex food web structures revealed by exploring missing trophic links between birds and biofilm; mechanoreceptors (Herbst corpuscles) in calidrid bills",
+    "publisher": "Ecology Letters / Functional Morphology"
+  },
+  "chang_molt_2019": {
+    "id": "chang_molt_2019",
+    "tier": "T2",
+    "authors": "Chang, Q., Anderson, G. Q. A., Brides, K., et al.",
+    "year": 2019,
+    "title": "A high proportion of the world population of the Spoon-billed Sandpiper occurs at Tiaozini, China, during the post-breeding moult",
+    "publisher": "Wader Study, 126(3)"
+  },
+  "ioc_zheng_2023": {
+    "id": "ioc_zheng_2023",
+    "tier": "T1",
+    "authors": "郑光美（主编） / IOC World Bird List v14",
+    "year": 2023,
+    "title": "中国鸟类分类与分布名录（第四版）",
+    "publisher": "科学出版社 / International Ornithologists' Union"
+  },
+  "sakhalin_wader_2020": {
+    "id": "sakhalin_wader_2020",
+    "tier": "T2",
+    "authors": "Tomkovich, P. S., Tiunov, I. M., et al.",
+    "year": 2020,
+    "title": "Staging of Spoon-billed Sandpiper and Nordmann's Greenshank on northern Sakhalin lagoons and oil-gas disturbance risks",
+    "publisher": "Wader Study / Arctic Council CAFF"
+  },
+  "gwr_btg_2022": {
+    "id": "gwr_btg_2022",
+    "tier": "T3",
+    "authors": "USGS / Max Planck / Pukorokoro Miranda Naturalists' Trust",
+    "year": 2022,
+    "title": "Bar-tailed Godwit (tag 234684 / B6) non-stop flight record of 13,560 km in 11 days 1 hour from Alaska to Tasmania",
+    "publisher": "Guinness World Records / USGS Tracking Archive"
+  }
+}
