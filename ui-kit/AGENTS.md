@@ -430,9 +430,17 @@ SVG 以 `<img src>` 引入时是独立文档，**不继承页面 CSS 变量**，
 对外 API：`App.state` / `setQuill(name,ms)` / `collect()` / `setStation(n)` /
 `applyStation(n,instant)` / `go(url,n)` / `reset()`。存档键 `spoonbill.state.v1`。
 
-### A7.1 还欠着的（下一轮 P4）
-- 事件态的 `quill-trapped.svg` 还是 v4 旧版（长喙），要按当前母版重生成
-- `quill-fly.svg` / `quill-eat.svg` 同样待重生成，与新母版保持同一张脸
+### A7.1 动作态参数化（2026-12-07 已完成）
+四态不再各自手画，统一由 `_dev/make_quill.py` 生成（**唯一真源，改脸只改这个文件**）：
+- 外形常量 `BODY` / `BILL` / `CAP_WAVE`，四态共用同一张脸；改喙长、帽高、体宽只动这里，四个 SVG 一起更新。
+- 状态差异只用「位移 / 缩放 / 部件增减」，**禁止整体 rotate**（会把脸转歪、眼睛被帽压住）：
+  - eat `translate(100,184) scale(1.04,0.92) translate(-100,-184) translate(0,7)` → 下蹲压扁；
+  - fly `translate(0,-16)` → 上浮，翅膀挂进 `g-pose` 内部（`inner_pre`），跟随位移且根部被身体压住；
+  - trapped 原位，只叠 `g-net`（三横两斜 + 绳结）/ `g-sweat`（脸侧太阳穴）/ `g-struggle`（两侧挣扎线）。
+- 翅膀是**后掠下垂**的水滴形（尖端低于根部），不是从肚子两侧垂直伸出；气流线用 `#A9C7D2`，纯白在浅底看不见。
+- 生成后必须 `[xml](Get-Content ... -Raw)` 校验；**SVG 注释里不能出现连续两个减号**，分隔线用 `====`。
+
+### A7.2 还欠着的（P4 进行中）
 - 02 地图的 6 站只做了前 3 站有图；4–6 站待补场景与缩略图
 - 答题 / 图鉴两屏的交互（选项判定、解锁动画）还没接 `_app.js`
 

@@ -1,123 +1,139 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  quill-trapped.svg · 被困 · v3
   ============================================================
-  母版基础上改三处：
-    · 眼改成惊恐大眼（白底 + 小黑点 + 上方一道眉）
-    · 两侧加三滴汗/惊叹弧
-    · 加一层 g-net 网线（薄灰线 + 四个结点），可整组删掉做「未落网」状态
-  viewBox 200x200
+  quill-trapped.svg · 小勺 · 受困
+  ============================================================
+  本文件由 _dev/make_quill.py 生成，不要手改（会被下次重跑覆盖）。
+  改外形请改生成器的 BODY / BILL / CAP_WAVE 常量，四态一起更新。
+  状态差异只靠 transform 与装饰件，脸永远是同一张。
+  部件 id：g-shadow g-leg g-pose(内层 g-body g-cap g-cheek g-eye g-bill)
+           g-ground / g-wing / g-net / g-sweat / g-struggle（按需）
+  ============================================================
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"
-     role="img" aria-label="小勺被困">
-  <title>小勺 · 被困</title>
+     role="img" aria-label="小勺 · 受困">
+  <title>小勺 · 受困</title>
+  <desc>被缠住：斜向网绳、脸侧汗滴、两侧挣扎线。</desc>
+
   <defs>
-    <clipPath id="trap-body">
-      <path d="M100,30 C124,30 136,46 136,70 C136,80 134,88 131,94
-               C146,102 158,118 158,140 C158,166 133,184 100,184
-               C67,184 42,166 42,140 C42,118 54,102 69,94
-               C66,88 64,80 64,70 C64,46 76,30 100,30 Z"/>
-    </clipPath>
+    <linearGradient id="qm-body" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0"    stop-color="#FFFDF7"/>
+      <stop offset="0.42" stop-color="#FDF6E6"/>
+      <stop offset="1"    stop-color="#F5E7CF"/>
+    </linearGradient>
+    <radialGradient id="qm-cap" cx="0.38" cy="0.18" r="0.9">
+      <stop offset="0"    stop-color="#E07A5E"/>
+      <stop offset="0.55" stop-color="#C4553B"/>
+      <stop offset="1"    stop-color="#A8412C"/>
+    </radialGradient>
+    <radialGradient id="qm-bounce" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F7DFB4" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#F7DFB4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="qm-bellylight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"   stop-color="#FFFFFF" stop-opacity="0.5"/>
+      <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1"   stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="qm-bill" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0"   stop-color="#4A4238"/>
+      <stop offset="0.5" stop-color="#33291F"/>
+      <stop offset="1"   stop-color="#241C14"/>
+    </linearGradient>
+    <clipPath id="qm-clip"><path d="M100,30 C124,30 136,46 136,70 C136,80 134,88 131,94 C146,102 158,118 158,140 C158,166 133,184 100,184 C67,184 42,166 42,140 C42,118 54,102 69,94 C66,88 64,80 64,70 C64,46 76,30 100,30 Z"/></clipPath>
   </defs>
 
   <style>
-    .ink   { stroke: var(--line, #2A2622); stroke-width: 2.6;
+    .ink   { stroke: #33291F; stroke-width: 2.4;
              stroke-linejoin: round; stroke-linecap: round; }
-    .paper { fill: var(--bird-body, #FDF6E6); }
-    .dark  { fill: var(--line, #2A2622); }
-    .rust  { fill: var(--accent, #D2553E); }
-    .blush { fill: var(--cheek, #F2A79B); }
+    .dark  { fill: #33291F; }
+    .blush { fill: #F2A79B; }
   </style>
 
   <g id="g-shadow" data-part="shadow">
-    <ellipse cx="100" cy="187" rx="40" ry="5.5" class="dark" opacity=".14"/>
+    <ellipse cx="100" cy="187" rx="42" ry="5.5" class="dark" opacity=".16"/>
   </g>
 
+
+
   <g id="g-leg" data-part="leg">
-    <g class="ink" fill="none" stroke-width="4">
-      <path d="M89,182 L88,193"/>
-      <path d="M111,182 L112,193"/>
-      <path d="M83,194 L88,194 L93,194"/>
-      <path d="M107,194 L112,194 L117,194"/>
+    <g fill="none" stroke="#33291F" stroke-width="3.6" stroke-linecap="round">
+      <path d="M84,180 L78,192"/>
+      <path d="M116,180 L122,192"/>
+      <path d="M72,193.4 L78,193.4 L84,193.4"/>
+      <path d="M116,193.4 L122,193.4 L128,193.4"/>
     </g>
   </g>
 
+  <g id="g-pose">
+
   <g id="g-body" data-part="body">
-    <path d="M100,30 C124,30 136,46 136,70 C136,80 134,88 131,94
-             C146,102 158,118 158,140 C158,166 133,184 100,184
-             C67,184 42,166 42,140 C42,118 54,102 69,94
-             C66,88 64,80 64,70 C64,46 76,30 100,30 Z"
-          class="paper ink"/>
-    <g clip-path="url(#trap-body)">
-      <ellipse cx="78" cy="150" rx="26" ry="17" fill="#FFFFFF" opacity=".55"/>
-      <path d="M140,112 C152,124 158,142 152,158 L172,158 L172,104 Z"
-            fill="var(--bird-shade,#EFE0C6)" opacity=".5"/>
+    <path d="M100,30 C124,30 136,46 136,70 C136,80 134,88 131,94 C146,102 158,118 158,140 C158,166 133,184 100,184 C67,184 42,166 42,140 C42,118 54,102 69,94 C66,88 64,80 64,70 C64,46 76,30 100,30 Z" fill="url(#qm-body)" class="ink"/>
+    <g clip-path="url(#qm-clip)">
+      <path d="M138,104 C150,120 156,140 150,158 L176,158 L176,96 Z"
+            fill="#E7D3B2" opacity=".55"/>
+      <ellipse cx="86" cy="152" rx="30" ry="20" fill="url(#qm-bellylight)"/>
+      <ellipse cx="60" cy="172" rx="34" ry="22" fill="url(#qm-bounce)"/>
     </g>
   </g>
 
   <g id="g-cap" data-part="cap">
-    <g clip-path="url(#trap-body)">
-      <rect x="36" y="20" width="128" height="52" class="rust"/>
-      <path d="M36,70 C44,62 52,74 60,66 C68,58 76,72 86,64
-               C96,56 104,72 113,64 C122,56 130,72 138,66
-               C146,60 154,72 164,68"
-            fill="none" stroke="var(--line, #2A2622)" stroke-width="2.6"
+    <g clip-path="url(#qm-clip)">
+      <rect x="34" y="18" width="132" height="56" fill="url(#qm-cap)"/>
+      <path d="M72,44 C82,34 118,34 128,44" fill="none" stroke="#FFD9C9"
+            stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+      <path d="M36,70 C44,62 52,74 60,66 C68,58 76,72 86,64 C96,56 104,72 113,64 C122,56 130,72 138,66 C146,60 154,72 164,68" fill="none" stroke="#33291F" stroke-width="2.4"
             stroke-linecap="round" stroke-linejoin="round"/>
     </g>
   </g>
 
   <g id="g-cheek" data-part="cheek">
-    <ellipse cx="67" cy="96" rx="7.6" ry="5" class="blush"/>
-    <ellipse cx="133" cy="96" rx="7.6" ry="5" class="blush"/>
+    <ellipse cx="66" cy="96" rx="8.6" ry="5.6" class="blush" opacity=".88"/>
+    <ellipse cx="134" cy="96" rx="8.6" ry="5.6" class="blush" opacity=".88"/>
   </g>
 
-  <!-- 惊恐大眼：白圈 + 小黑点 + 抬高的眉 -->
   <g id="g-eye" data-part="eye">
-    <ellipse cx="80" cy="80" rx="6.4" ry="6.8" fill="#FFFFFF"
-             stroke="var(--line,#2A2622)" stroke-width="2.2"/>
-    <ellipse cx="120" cy="80" rx="6.4" ry="6.8" fill="#FFFFFF"
-             stroke="var(--line,#2A2622)" stroke-width="2.2"/>
-    <circle cx="80.4" cy="81" r="2.5" class="dark"/>
-    <circle cx="119.6" cy="81" r="2.5" class="dark"/>
+    <ellipse cx="76" cy="75" rx="6" ry="6.6" class="dark"/>
+    <ellipse cx="124" cy="75" rx="6" ry="6.6" class="dark"/>
+    <circle cx="74.2" cy="72.6" r="2.2" fill="#FFFFFF"/>
+    <circle cx="122.2" cy="72.6" r="2.2" fill="#FFFFFF"/>
   </g>
 
   <g id="g-bill" data-part="bill">
-    <path d="M94,88 C94,100 94.4,108 93,114
-             C90,119 88,124 89,129
-             C90,135 95,139 100,139
-             C105,139 110,135 111,129
-             C112,124 110,119 107,114
-             C105.6,108 106,100 106,88 Z"
-          class="dark ink"/>
-    <ellipse cx="97.6" cy="94" rx="1.4" ry="1.8" fill="#6B655C" opacity=".9"/>
-    <ellipse cx="102.4" cy="94" rx="1.4" ry="1.8" fill="#6B655C" opacity=".9"/>
+    <path d="M93,74 C93,84 93.4,93 92.2,99 C88.8,103.4 87,107.4 87.8,111.4 C88.6,116.2 93.6,119.2 100,119.2 C106.4,119.2 111.4,116.2 112.2,111.4 C113,107.4 111.2,103.4 107.8,99 C106.6,93 107,84 107,74 Z" fill="url(#qm-bill)" class="ink"/>
+    <path d="M90,105 C94.6,103 105.4,103 110,105" stroke="#7C7062"
+          stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/>
+    <ellipse cx="96.6" cy="86" rx="1.3" ry="1.7" fill="#7C7062" opacity=".85"/>
+    <ellipse cx="103.4" cy="86" rx="1.3" ry="1.7" fill="#7C7062" opacity=".85"/>
+  </g>
   </g>
 
-  <!-- 汗滴与惊叹弧 -->
-  <g data-prop="sweat" fill="#7FD3E8" stroke="#2A2622" stroke-width="2"
-     stroke-linejoin="round">
-    <path d="M40,70 C44,78 46,84 42,88 C38,91 34,88 35,83 C36,78 38,74 40,70 Z"/>
-    <path d="M162,78 C166,86 168,92 164,96 C160,99 156,96 157,91 C158,86 160,82 162,78 Z"/>
+  <g id="g-net" data-part="net">
+    <g stroke="#8A7355" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".88">
+      <path d="M34,126 C70,142 130,144 166,130"/>
+      <path d="M36,153 C72,167 128,169 164,155"/>
+      <path d="M42,179 C76,189 124,191 158,181"/>
+      <path d="M52,113 C86,138 114,166 136,193"/>
+      <path d="M148,115 C114,140 86,166 64,191"/>
+    </g>
+    <circle cx="76" cy="134" r="3.4" fill="#B99A6E" class="ink"/>
+    <circle cx="124" cy="160" r="3.4" fill="#B99A6E" class="ink"/>
+    <circle cx="70" cy="170" r="3" fill="#B99A6E" class="ink"/>
   </g>
-  <g data-prop="stress" stroke="#2A2622" stroke-width="3" fill="none"
-     stroke-linecap="round" opacity=".55">
-    <path d="M24,42 C30,36 36,34 42,34"/>
-    <path d="M158,40 C164,38 170,40 174,44"/>
-    <path d="M20,110 C26,108 30,110 34,114"/>
+  <g id="g-sweat" data-part="sweat">
+    <path d="M40,84 C35,94 36,101 42,102 C48,103 49,94 45,86 Z"
+          fill="#9CC6DA" class="ink" opacity=".95"/>
+    <path d="M163,90 C159,98 160,104 165,105 C170,106 171,98 168,92 Z"
+          fill="#9CC6DA" class="ink" opacity=".9"/>
   </g>
-
-  <!-- 网：整组删掉就是「未落网」状态 -->
-  <g id="g-net" data-part="net" stroke="#7A756B" stroke-width="1.6"
-     fill="none" opacity=".5" stroke-linecap="round">
-    <path d="M6,58 C46,84 92,106 140,122 C164,130 184,134 196,136"/>
-    <path d="M2,110 C40,128 84,146 128,158 C154,164 178,168 196,170"/>
-    <path d="M14,196 C48,166 88,138 128,116 C152,102 178,88 194,78"/>
-    <path d="M60,196 C86,162 112,132 142,104"/>
-    <path d="M146,196 C160,168 172,142 182,116"/>
-    <g fill="#7A756B" stroke="none">
-      <circle cx="92" cy="106" r="2.2"/>
-      <circle cx="128" cy="158" r="2.2"/>
-      <circle cx="128" cy="116" r="2.2"/>
+  <g id="g-struggle" data-part="struggle">
+    <g stroke="#33291F" stroke-width="2.2" stroke-linecap="round" opacity=".4">
+      <path d="M30,138 L17,132"/>
+      <path d="M28,152 L15,151"/>
+      <path d="M32,166 L20,170"/>
+      <path d="M170,138 L183,132"/>
+      <path d="M172,152 L185,151"/>
+      <path d="M168,166 L180,170"/>
     </g>
   </g>
 </svg>
