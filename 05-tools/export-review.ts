@@ -1,6 +1,6 @@
 /**
  * 05-tools/export-review.ts
- * 一键导出面向鸟类学授课教师的《科学内容审查总表》（outlines/scientific_review_sheet.md）。
+ * 一键导出面向鸟类学授课教师的《科学内容审查总表》（_outlines/scientific_review_sheet.md）。
  */
 
 import { writeFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { loadPack } from '../03-backend/core/loader.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const outPath = resolve(__dirname, '../outlines/scientific_review_sheet.md');
+const outPath = resolve(__dirname, '../_outlines/scientific_review_sheet.md');
 
 const pack = loadPack('sbs-eaaf');
 const lines: string[] = [];

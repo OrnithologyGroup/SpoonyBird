@@ -235,6 +235,13 @@ api.onEvent((ev: GameEvent) => {
   }
 });
 
-void api.init().then(() => {
+void api.init().then(async () => {
+  const params = new URLSearchParams(window.location.search);
+  const demo = params.get('demo');
+  if (demo === 'station1_ready' || demo === 'station1_post_banding') {
+    await api.dispatch({ type: 'LOAD_DEMO', preset: demo });
+  } else if (demo === 'setup') {
+    await api.dispatch({ type: 'RESET_RUN' });
+  }
   renderAll();
 });

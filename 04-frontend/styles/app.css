@@ -895,17 +895,17 @@ html, body {
 
 /* ======================== 身份开局与到站短片 ======================== */
 .identity-preview-stage {
-  height: 184px;
+  height: 156px;
   border-radius: 16px;
   border: 1.4px solid rgba(59, 50, 42, 0.2);
   background: linear-gradient(180deg, #D2E5EE 0%, #EEF4F0 64%, #D2C3A7 65%, #BDAE91 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 11px;
+  margin-bottom: 10px;
 }
 
-.identity-preview-stage .spoony-rig-wrap { width: 170px; height: 164px; }
+.identity-preview-stage .spoony-rig-wrap { width: 148px; height: 144px; }
 
 .choice-grid-2 {
   display: grid;
