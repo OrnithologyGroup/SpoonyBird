@@ -153,7 +153,7 @@ export class LocalGameAPI implements GameAPI {
       }
 
       case 'CLOSE_STORY': {
-        const next = closeStory(state, now);
+        const next = closeStory(state, this.pack, now);
         this.store.setState(next);
         this.store.emit({ type: 'UPDATED' });
         return { ok: true };

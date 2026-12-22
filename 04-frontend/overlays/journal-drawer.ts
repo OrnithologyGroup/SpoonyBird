@@ -17,6 +17,7 @@ export function renderJournalOverlay(
   container: HTMLElement,
   api: GameAPI,
   onClose: () => void,
+  onReplayGuide: () => void,
 ): void {
   const draw = () => {
     const home = api.getView('home');
@@ -92,6 +93,9 @@ export function renderJournalOverlay(
                 ${renderIcon(home.tide === 'low' ? 'tide_high' : 'tide_low', 16)}
                 切换为${home.tide === 'low' ? '涨潮' : '退潮'}
               </button>
+              <button class="btn btn-soft" id="j-replay-guide" style="flex:1;font-size:12px;min-height:36px;">
+                ${renderIcon('insight', 16)} 重看背景与操作引导
+              </button>
             </div>
           </div>
 
@@ -132,6 +136,7 @@ export function renderJournalOverlay(
         await api.dispatch({ type: 'TOGGLE_TIDE' });
         draw();
       });
+      bodyEl.querySelector('#j-replay-guide')?.addEventListener('click', onReplayGuide);
     } else if (currentTab === 'atlas') {
       renderAtlasInto(bodyEl, atlas);
     } else if (currentTab === 'cabin') {

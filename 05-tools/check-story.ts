@@ -79,7 +79,7 @@ while (placeQueue.length > 0) {
     placeQueue.push(place.parentId);
   }
 
-  // 地点内全部剧情
+  // 站内剧情可由地点进入。途中事件必须有可到达该站的航线。
   visitStory(place.entryStoryId);
   for (const sid of [...place.mainStoryIds, ...place.branchStoryIds]) {
     visitStory(sid);
@@ -89,7 +89,17 @@ while (placeQueue.length > 0) {
   for (const route of place.routes) {
     if (!visitedPlaces.has(route.to)) placeQueue.push(route.to);
     if (route.driftTo && !visitedPlaces.has(route.driftTo)) placeQueue.push(route.driftTo);
-    if (route.transitStoryId) visitStory(route.transitStoryId);
+    for (const story of Object.values(pack.stories)) {
+      if (story.role === 'transit' && (story.placeId === route.to || story.placeId === route.driftTo)) {
+        visitStory(story.id);
+      }
+    }
+    if (route.transitStoryId) {
+      const pinned = pack.stories[route.transitStoryId];
+      if (pinned?.role !== 'transit' || (pinned.placeId !== route.to && pinned.placeId !== route.driftTo)) {
+        errors.push(`航线 ${route.id} 的指定途中事件无效或地点不匹配: ${route.transitStoryId}`);
+      }
+    }
   }
 }
 

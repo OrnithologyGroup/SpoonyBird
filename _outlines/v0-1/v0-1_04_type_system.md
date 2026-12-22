@@ -175,6 +175,12 @@ export interface Story {
   refs: [Ref, ...Ref[]];
 }
 
+// 当前实现补充：role = main | branch | arrival | transit。
+// transit 复用 tone 作为四类事件权重键，不新增顶层事件类型。
+// 旅行计数、空白段数与危机冷却只存入既有 RunState.flags：
+// travel_segments / segments_without_event / last_event_crisis，旧存档缺省为 0 / false。
+// 暂退时 paused_transit_story 保存事件 ID，恢复时置为 false。旧存档缺省代表无暂退事件。
+
 /** 3. 小挑战（MiniGame）：5 套通用微引擎承载全部 21 个小挑战（对应 v0-1_02_games.md） */
 export type MiniGameConfig =
   | { engine: 'ForageGrid';    cols: number; rows: number; sec?: number; steps?: number; hazards: string[] }

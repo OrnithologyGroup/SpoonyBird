@@ -3,7 +3,9 @@
     "id": "q_s1_01",
     "topic": "morphology.bill",
     "topicLabel": "形态与触觉觅食",
-    "placeIds": ["LOC-01"],
+    "placeIds": [
+      "LOC-01"
+    ],
     "difficulty": 1,
     "grantsInsight": "insight_tactile_bill",
     "insightLabel": "勺喙触觉直觉（扫食金色波纹延长）",
@@ -11,25 +13,43 @@
     "format": {
       "kind": "mcq",
       "options": [
-        { "key": "A", "text": "它是全球唯一喙尖呈显著铲状的鹬科（鸻鹬类）鸟类，喙尖富含触觉感受器" },
-        { "key": "B", "text": "它是全世界唯一长着勺子形嘴巴的鸟类，其他科没有任何类似喙形" },
-        { "key": "C", "text": "勺子嘴专门用来在森林里啄开硬壳坚果和落果" },
-        { "key": "D", "text": "刚孵出的雏鸟是尖嘴，要长到成年才会慢慢变扁成勺子" }
+        {
+          "key": "A",
+          "text": "它是全球唯一喙尖呈显著铲状的鹬科（鸻鹬类）鸟类，喙尖富含触觉感受器"
+        },
+        {
+          "key": "B",
+          "text": "它是全世界唯一长着勺子形嘴巴的鸟类，其他科没有任何类似喙形"
+        },
+        {
+          "key": "C",
+          "text": "勺子嘴专门用来在森林里啄开硬壳坚果和落果"
+        },
+        {
+          "key": "D",
+          "text": "刚孵出的雏鸟是尖嘴，要长到成年才会慢慢变扁成勺子"
+        }
       ],
       "answer": "A"
     },
     "explain": "黑脸琵鹭（鹮科）和琵嘴鸭（鸭科）也具勺状喙，因此勺嘴鹬是唯一具铲状喙的鹬科鸟类；而且刚破壳的早成雏鸟就天生自带迷你勺形喙，喙尖密布赫布斯特小体用于浅水触觉扫食。",
     "tip": "老塍提醒：答对形态题可点亮【勺喙触觉直觉】，在 GAME-01 扫食挑战中获得金色波纹延长提示！",
     "refs": [
-      { "citationId": "herbst_biofilm_2012" },
-      { "citationId": "botw_sbs_2025" }
+      {
+        "citationId": "herbst_biofilm_2012"
+      },
+      {
+        "citationId": "botw_sbs_2025"
+      }
     ]
   },
   {
     "id": "q_s1_02",
     "topic": "migration.wind",
     "topicLabel": "迁徙风场与导航",
-    "placeIds": ["LOC-01"],
+    "placeIds": [
+      "LOC-01"
+    ],
     "difficulty": 2,
     "grantsInsight": "insight_tailwind",
     "insightLabel": "尾风航道直觉（解锁起飞金色最优选项）",
@@ -37,25 +57,44 @@
     "format": {
       "kind": "mcq",
       "options": [
-        { "key": "A", "text": "为了凑够偶数只鸟排队形" },
-        { "key": "B", "text": "利用高空顺风（尾风）大幅节省脂肪能耗，并借大群降低迷航与被捕食风险" },
-        { "key": "C", "text": "必须等海面全部结冰后才能起飞" },
-        { "key": "D", "text": "逆风飞行能帮助它们飞得更高更快" }
+        {
+          "key": "A",
+          "text": "为了凑够偶数只鸟排队形"
+        },
+        {
+          "key": "B",
+          "text": "利用高空顺风（尾风）大幅节省脂肪能耗，并借大群降低迷航与被捕食风险"
+        },
+        {
+          "key": "C",
+          "text": "必须等海面全部结冰后才能起飞"
+        },
+        {
+          "key": "D",
+          "text": "逆风飞行能帮助它们飞得更高更快"
+        }
       ],
       "answer": "B"
     },
     "explain": "跨海长途迁徙能耗极大，候鸟会敏锐感知气压与风向，优先选择顺风窗口起飞；集结混群还能通过稀释效应降低游隼等天敌捕食风险。",
     "tip": "老塍提醒：掌握本题将立刻点亮【尾风航道直觉】，在第 1 站【主 1-3】起飞抉择中解锁金色专属求生选项！",
     "refs": [
-      { "citationId": "botw_sbs_2025" },
-      { "citationId": "eaafp_sbs_plan_2025" }
+      {
+        "citationId": "botw_sbs_2025"
+      },
+      {
+        "citationId": "eaafp_sbs_plan_2025"
+      }
     ]
   },
   {
     "id": "q_s1_03",
     "topic": "conservation.flag",
     "topicLabel": "环志脚旗与保育",
-    "placeIds": ["LOC-01", "SUB-S6"],
+    "placeIds": [
+      "LOC-01",
+      "SUB-S6"
+    ],
     "difficulty": 2,
     "grantsInsight": "insight_flag_protocol",
     "insightLabel": "环志色标直觉（环志呼吸稳态窗加宽）",
@@ -63,49 +102,85 @@
     "format": {
       "kind": "mcq",
       "options": [
-        { "key": "A", "text": "亮绿=雄鸟，白色=雌鸟" },
-        { "key": "B", "text": "亮绿=楚科奇野生环志个体，白色=Headstarting 人工孵育放归个体" },
-        { "key": "C", "text": "亮绿=当年幼鸟，白色=老年个体" },
-        { "key": "D", "text": "只是科研人员随机挑选的装饰颜色" }
+        {
+          "key": "A",
+          "text": "亮绿=雄鸟，白色=雌鸟"
+        },
+        {
+          "key": "B",
+          "text": "亮绿=楚科奇野生环志个体，白色=Headstarting 人工孵育放归个体"
+        },
+        {
+          "key": "C",
+          "text": "亮绿=当年幼鸟，白色=老年个体"
+        },
+        {
+          "key": "D",
+          "text": "只是科研人员随机挑选的装饰颜色"
+        }
       ],
       "answer": "B"
     },
     "explain": "EAAFP 脚旗颜色与环志地/保育来源严格对应：亮绿=楚科奇野生，白=Headstarting 人工孵育，黄=停歇地，橙=越冬地，刻有两位字母数字编码供远程望远镜读号。",
     "tip": "老塍提醒：点亮【环志色标直觉】能让 GAME-02 环志稳态呼吸的绿色舒缓区变宽 25%！",
     "refs": [
-      { "citationId": "eaafp_flag_protocol" },
-      { "citationId": "clark_headstart_2022" }
+      {
+        "citationId": "eaafp_flag_protocol"
+      },
+      {
+        "citationId": "clark_headstart_2022"
+      }
     ]
   },
   {
     "id": "q_s1_04",
     "topic": "life_history.sex_age",
     "topicLabel": "性二态与育雏分工",
-    "placeIds": ["LOC-01"],
+    "placeIds": [
+      "LOC-01"
+    ],
     "difficulty": 2,
     "stem": "以下关于勺嘴鹬雌鸟、雄鸟与当年幼鸟的生理与迁徙差异，哪一项是正确的？",
     "format": {
       "kind": "mcq",
       "options": [
-        { "key": "A", "text": "雌鸟平均略重于雄鸟；出壳约 5 天后雌鸟率先南迁，雄鸟独自留守育雏 15–20 天" },
-        { "key": "B", "text": "雄鸟比雌鸟大一倍，且只有雄鸟会换锈红繁殖羽" },
-        { "key": "C", "text": "当年幼鸟由父母一路带着飞到缅甸莫塔马湾" },
-        { "key": "D", "text": "当年幼鸟第一年秋天也要在条子泥花 72 天全换初级飞羽" }
+        {
+          "key": "A",
+          "text": "雌鸟平均略重于雄鸟；出壳约 5 天后雌鸟率先南迁，雄鸟独自留守育雏 15–20 天"
+        },
+        {
+          "key": "B",
+          "text": "雄鸟比雌鸟大一倍，且只有雄鸟会换锈红繁殖羽"
+        },
+        {
+          "key": "C",
+          "text": "当年幼鸟由父母一路带着飞到缅甸莫塔马湾"
+        },
+        {
+          "key": "D",
+          "text": "当年幼鸟第一年秋天也要在条子泥花 72 天全换初级飞羽"
+        }
       ],
       "answer": "A"
     },
     "explain": "勺嘴鹬具反向体型二态（{{fact.sbs_female_mass}}），雌雄繁殖期同披锈红婚羽；雌鸟早迁恢复体能，雄鸟独担后期育雏，当年幼鸟则无亲鸟带路且首秋不进行初级飞羽全换羽。",
     "tip": "这也是你在开局选择雌鸟、雄鸟或当年幼鸟时，体验截然不同故事线的真实生物学依据！",
     "refs": [
-      { "citationId": "botw_sbs_2025" },
-      { "citationId": "chang_molt_2019" }
+      {
+        "citationId": "botw_sbs_2025"
+      },
+      {
+        "citationId": "chang_molt_2019"
+      }
     ]
   },
   {
     "id": "q_s1_05",
     "topic": "migration.distance",
     "topicLabel": "迁飞距离与种群现状",
-    "placeIds": ["LOC-01"],
+    "placeIds": [
+      "LOC-01"
+    ],
     "difficulty": 1,
     "stem": "判断：勺嘴鹬每年沿东亚—澳大利西亚迁飞区迁徙，从楚科奇繁殖地到东南亚越冬地单程约 8,000 公里（年往返约 16,000 公里）。",
     "format": {
@@ -115,31 +190,1822 @@
     "explain": "正确！很多非专业资料容易把单程 8,000 公里误写成往返 8,000 公里。体长仅约 15 厘米的小勺每年往返总航程约 16,000 公里，目前全球成熟个体估算仅{{fact.sbs_mature_pop}}。",
     "tip": "极危（CR）等级意味着它正处于野生灭绝边缘，沿线任何一片核心滩涂的消失都是致命打击。",
     "refs": [
-      { "citationId": "botw_sbs_2025" },
-      { "citationId": "green_pop_2021" }
+      {
+        "citationId": "botw_sbs_2025"
+      },
+      {
+        "citationId": "green_pop_2021"
+      }
     ]
   },
   {
     "id": "q_s1_06",
     "topic": "conservation.headstart",
     "topicLabel": "人工孵育与补窝机制",
-    "placeIds": ["LOC-01", "SUB-S6"],
+    "placeIds": [
+      "LOC-01",
+      "SUB-S6"
+    ],
     "difficulty": 3,
     "stem": "楚科奇 Headstarting 项目在繁殖早期安全收集高危窝卵人工孵育，为什么能令野外亲鸟当季繁殖产出接近翻倍？",
     "format": {
       "kind": "mcq",
       "options": [
-        { "key": "A", "text": "因为人工孵化可以把每枚蛋变成双胞胎" },
-        { "key": "B", "text": "因为早期收卵会自然触发雌鸟的「补窝机制（Replacement clutch）」，亲鸟会再产并孵育第二窝" },
-        { "key": "C", "text": "因为科学家把其他物种的蛋混进了勺嘴鹬巢里" },
-        { "key": "D", "text": "因为人工放归的雏鸟当月就能产卵" }
+        {
+          "key": "A",
+          "text": "因为人工孵化可以把每枚蛋变成双胞胎"
+        },
+        {
+          "key": "B",
+          "text": "因为早期收卵会自然触发雌鸟的「补窝机制（Replacement clutch）」，亲鸟会再产并孵育第二窝"
+        },
+        {
+          "key": "C",
+          "text": "因为科学家把其他物种的蛋混进了勺嘴鹬巢里"
+        },
+        {
+          "key": "D",
+          "text": "因为人工放归的雏鸟当月就能产卵"
+        }
       ],
       "answer": "B"
     },
     "explain": "野生勺嘴鹬早期失卵后具备自然补窝能力。科学家收集高危首窝卵进行恒温保护，同时亲鸟在野外再产第二窝，使单对亲鸟一个夏天的后代成活潜力显著倍增。",
     "tip": "在约{{fact.sbs_headstart_fledge_days}}放归的白旗幼鸟存活率最佳！",
     "refs": [
-      { "citationId": "clark_headstart_2022" }
+      {
+        "citationId": "clark_headstart_2022"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_07",
+    "topic": "evolution.feather",
+    "topicLabel": "羽毛的起源",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "如果把羽毛送进“材料检测所”，最符合鸟类羽毛本质的报告是哪一份？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "主要由 β 角蛋白构成，是表皮角质化衍生物，与爬行类鳞片同源"
+        },
+        {
+          "key": "B",
+          "text": "主要由钙质构成，本质上是变薄的骨骼"
+        },
+        {
+          "key": "C",
+          "text": "主要由几丁质构成，与昆虫外骨骼完全相同"
+        },
+        {
+          "key": "D",
+          "text": "主要由肌肉纤维构成，因此羽毛能随意伸缩"
+        }
+      ],
+      "answer": "A"
+    },
+    "explain": "羽毛是表皮的角质化衍生物，与爬行类鳞片具有同源关系，主要含 β 角蛋白。它既不是骨头，也不是肌肉。",
+    "refs": [
+      {
+        "citationId": "course_2_1",
+        "note": "PDF 第 5 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_08",
+    "topic": "anatomy.skeleton",
+    "topicLabel": "轻量骨骼",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "鸟类尾巴里那块叫“尾综骨”的结构，是怎样形成的？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "髋骨向后延伸而成"
+        },
+        {
+          "key": "B",
+          "text": "多枚尾椎愈合而成"
+        },
+        {
+          "key": "C",
+          "text": "飞羽的羽轴黏合而成"
+        },
+        {
+          "key": "D",
+          "text": "胸骨折叠而成"
+        }
+      ],
+      "answer": "B"
+    },
+    "explain": "尾综骨由愈合的尾椎形成，是鸟类骨骼愈合、精简并适应飞行的一例。",
+    "refs": [
+      {
+        "citationId": "course_2_1",
+        "note": "PDF 第 7—9 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_09",
+    "topic": "anatomy.muscle",
+    "topicLabel": "飞行重心",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "许多鸟类的肌腹靠近躯体中心，再用长肌腱牵动肢骨。这样安排的主要好处是什么？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "让每根羽毛都能单独思考"
+        },
+        {
+          "key": "B",
+          "text": "把胃移到翅膀里，边吃边消化"
+        },
+        {
+          "key": "C",
+          "text": "减少肢体远端重量，有利于稳定重心"
+        },
+        {
+          "key": "D",
+          "text": "让骨骼完全失去重量"
+        }
+      ],
+      "answer": "C"
+    },
+    "explain": "肌腹集中在躯体近端、长肌腱操纵肢骨，可以减轻远端负担并稳定飞行时的重心。",
+    "refs": [
+      {
+        "citationId": "course_2_1",
+        "note": "PDF 第 12 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_10",
+    "topic": "evolution.archaeopteryx",
+    "topicLabel": "化石与演化",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "判断：始祖鸟既具有一些似爬行类的特征，也具有一些似鸟类的特征，呈现出“镶嵌”的性状组合。",
+    "format": {
+      "kind": "boolean",
+      "answer": true
+    },
+    "explain": "始祖鸟同时保留了似爬行类与似鸟类的特征，是理解鸟类演化历史的重要化石之一。",
+    "refs": [
+      {
+        "citationId": "course_2_1",
+        "note": "PDF 第 27 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_11",
+    "topic": "taxonomy.phylogeny",
+    "topicLabel": "演化支系",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 3,
+    "stem": "分类学家要划出一个严格的“单系群”，下列哪种打包方式合格？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "一个共同祖先加上任意挑选的一部分后代"
+        },
+        {
+          "key": "B",
+          "text": "把没有共同祖先、只是长得像的类群拼在一起"
+        },
+        {
+          "key": "C",
+          "text": "只按中文名的字数分组"
+        },
+        {
+          "key": "D",
+          "text": "一个共同祖先及其全部后代"
+        }
+      ],
+      "answer": "D"
+    },
+    "explain": "单系群包含共同祖先及其全部后代；漏掉部分后代可形成并系群，把不同支系的相似成员拼凑起来则可能是复系群。",
+    "refs": [
+      {
+        "citationId": "course_2_1",
+        "note": "PDF 第 44 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_12",
+    "topic": "taxonomy.integrative",
+    "topicLabel": "整合分类学",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "两个种群长得很像，究竟是不是同一物种？最符合整合分类学思路的做法是：",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "综合形态、鸣声、行为、DNA 和分布等多类证据"
+        },
+        {
+          "key": "B",
+          "text": "只比较一张照片里谁的喙更亮"
+        },
+        {
+          "key": "C",
+          "text": "只看某一条基因，其他证据全部忽略"
+        },
+        {
+          "key": "D",
+          "text": "谁能先被起一个好听的名字就归谁"
+        }
+      ],
+      "answer": "A"
+    },
+    "explain": "整合分类学强调多种证据互相印证，而不是把物种判断押在单一性状或单一数据上。",
+    "refs": [
+      {
+        "citationId": "course_2_2a",
+        "note": "PDF 第 14 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_13",
+    "topic": "morphology.feet",
+    "topicLabel": "游禽的脚",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "䴙䴘下水时不像鸭子的“全掌蹼鞋”，它典型的游泳装备是：",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "对趾足"
+        },
+        {
+          "key": "B",
+          "text": "瓣蹼"
+        },
+        {
+          "key": "C",
+          "text": "完全退化的后肢"
+        },
+        {
+          "key": "D",
+          "text": "蹄"
+        }
+      ],
+      "answer": "B"
+    },
+    "explain": "䴙䴘具有瓣蹼，并常筑浮巢、由雌雄共同孵化；不能简单把所有善游泳的鸟都想成鸭式蹼足。",
+    "refs": [
+      {
+        "citationId": "course_2_2a",
+        "note": "PDF 第 42 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_14",
+    "topic": "physiology.digestion",
+    "topicLabel": "特殊食性",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "判断：麝雉能利用前肠发酵来处理高纤维叶片，这一描述是正确的。",
+    "format": {
+      "kind": "boolean",
+      "answer": true
+    },
+    "explain": "麝雉以叶片等高纤维食物为食，前肠发酵在其消化适应中具有重要作用。",
+    "refs": [
+      {
+        "citationId": "course_2_2a",
+        "note": "PDF 第 49 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_15",
+    "topic": "physiology.crop_milk",
+    "topicLabel": "鸽乳",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "鸽子喂雏的“鸽乳”来自哪里？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "乳腺"
+        },
+        {
+          "key": "B",
+          "text": "肝脏分泌的胆汁"
+        },
+        {
+          "key": "C",
+          "text": "嗉囊上皮细胞"
+        },
+        {
+          "key": "D",
+          "text": "尾脂腺"
+        }
+      ],
+      "answer": "C"
+    },
+    "explain": "鸽乳由嗉囊上皮细胞产生，虽然名字里有“乳”，来源却与哺乳动物的乳汁不同。",
+    "refs": [
+      {
+        "citationId": "course_2_2a",
+        "note": "PDF 第 56 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_16",
+    "topic": "ecology.shorebirds",
+    "topicLabel": "鸻鹬类画像",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "下列哪组特征最符合许多鸻形目鸻鹬类成员的“标准形象”？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "翼短圆且完全不能飞，终身生活在树冠层"
+        },
+        {
+          "key": "B",
+          "text": "具有对趾足和凿木喙，主要在树干里筑巢"
+        },
+        {
+          "key": "C",
+          "text": "以后肢划水为主，所有种类都筑浮巢"
+        },
+        {
+          "key": "D",
+          "text": "翅较狭长，奔跑和飞行能力较强，常在地表营巢"
+        }
+      ],
+      "answer": "D"
+    },
+    "explain": "鸻鹬类多为中小型涉禽，喙形多样，翅较狭长，奔跑和飞行能力强，常在水边取食、地表营巢，雏鸟多为早成性。",
+    "refs": [
+      {
+        "citationId": "course_2_2b",
+        "note": "PDF 第 25 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_17",
+    "topic": "plumage.silent_flight",
+    "topicLabel": "消音飞羽",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "猫头鹰夜间飞行像开了“静音模式”，与之关系最密切的羽毛结构是：",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "飞羽外缘的梳齿状结构与后缘的流苏状结构"
+        },
+        {
+          "key": "B",
+          "text": "更厚的钙质羽轴"
+        },
+        {
+          "key": "C",
+          "text": "完全消失的羽片"
+        },
+        {
+          "key": "D",
+          "text": "沾水后会膨胀的绒羽"
+        }
+      ],
+      "answer": "A"
+    },
+    "explain": "鸮类飞羽的梳齿状外缘和流苏状后缘有助于降低飞行噪声。",
+    "refs": [
+      {
+        "citationId": "course_3_1",
+        "note": "PDF 第 58 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_18",
+    "topic": "morphology.woodpecker",
+    "topicLabel": "攀树工具箱",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "啄木鸟在垂直树干上边支撑边凿洞，哪套组合最像它的专业工具箱？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "瓣蹼、扁喙和浮巢"
+        },
+        {
+          "key": "B",
+          "text": "对趾足、较硬的支撑性尾羽、凿状喙和长舌"
+        },
+        {
+          "key": "C",
+          "text": "有蹼足、滤食栉板和绒羽"
+        },
+        {
+          "key": "D",
+          "text": "钩爪、回声定位和膜状翼"
+        }
+      ],
+      "answer": "B"
+    },
+    "explain": "对趾足和硬尾羽帮助啄木鸟支撑身体，凿状喙负责凿木，长舌则有助于取食。",
+    "refs": [
+      {
+        "citationId": "course_2_2b",
+        "note": "PDF 第 45 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_19",
+    "topic": "plumage.flight_feathers",
+    "topicLabel": "飞羽着生位置",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 3,
+    "stem": "给翼骨“登记羽毛住址”：初级飞羽与次级飞羽分别主要着生在哪里？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "两者都只着生在尾综骨上"
+        },
+        {
+          "key": "B",
+          "text": "初级飞羽在尺骨上，次级飞羽在胸骨上"
+        },
+        {
+          "key": "C",
+          "text": "初级飞羽在指、掌、腕骨区域，次级飞羽在尺骨上"
+        },
+        {
+          "key": "D",
+          "text": "两者都只在皮肤里，不与翼骨区域对应"
+        }
+      ],
+      "answer": "C"
+    },
+    "explain": "初级飞羽主要着生于指、掌、腕骨区域，次级飞羽着生于尺骨；位置不同，不能只凭“都在翅膀上”混答。",
+    "refs": [
+      {
+        "citationId": "course_3_1",
+        "note": "PDF 第 16—17 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_20",
+    "topic": "plumage.peacock",
+    "topicLabel": "尾上覆羽",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "判断：雄孔雀开屏时最醒目的那块华丽“大屏”，主要由尾上覆羽构成，而不是尾羽本身。",
+    "format": {
+      "kind": "boolean",
+      "answer": true
+    },
+    "explain": "雄孔雀开屏的华丽部分主要是尾上覆羽。它看起来像尾巴，却并非尾羽本身。",
+    "refs": [
+      {
+        "citationId": "course_3_1",
+        "note": "PDF 第 35—36 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_21",
+    "topic": "plumage.down",
+    "topicLabel": "绒羽保温",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "绒羽为什么像一床蓬松的“羽绒被”？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "每根羽轴里都装满热水"
+        },
+        {
+          "key": "B",
+          "text": "表面覆盖金属鳞片"
+        },
+        {
+          "key": "C",
+          "text": "羽小钩把全身锁成一块硬板"
+        },
+        {
+          "key": "D",
+          "text": "缺乏羽小钩，结构蓬松，能形成隔热空气层"
+        }
+      ],
+      "answer": "D"
+    },
+    "explain": "绒羽缺乏羽小钩，不能形成紧密羽片，却能以蓬松结构保留空气、帮助隔热。",
+    "refs": [
+      {
+        "citationId": "course_3_1",
+        "note": "PDF 第 49 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_22",
+    "topic": "plumage.powder_down",
+    "topicLabel": "粉䎃",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "有些鸟自带“羽毛清洁粉”。这种粉粒主要来自哪种结构？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "终生生长并不断破碎的粉䎃"
+        },
+        {
+          "key": "B",
+          "text": "脱落后的卵齿"
+        },
+        {
+          "key": "C",
+          "text": "嗉囊里的砂粒"
+        },
+        {
+          "key": "D",
+          "text": "尾综骨的碎屑"
+        }
+      ],
+      "answer": "A"
+    },
+    "explain": "粉䎃可终生生长并破碎成细粉，粉粒有助于清洁羽毛。",
+    "refs": [
+      {
+        "citationId": "course_3_1",
+        "note": "PDF 第 55 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_23",
+    "topic": "plumage.molt",
+    "topicLabel": "飞羽更换顺序",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 3,
+    "stem": "在课件介绍的标准换羽模式中，初级飞羽与次级飞羽通常怎样依次更换？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "初级飞羽向内换，次级飞羽向外换"
+        },
+        {
+          "key": "B",
+          "text": "初级飞羽向外换，次级飞羽向内换"
+        },
+        {
+          "key": "C",
+          "text": "两者每天都同时全部脱落"
+        },
+        {
+          "key": "D",
+          "text": "只换左侧，右侧永久保留"
+        }
+      ],
+      "answer": "B"
+    },
+    "explain": "标准换羽中，初级飞羽通常由内向外交替更换，次级飞羽则由外向内更换；多数鸟类的飞羽逐次、对称替换，以维持飞行能力。",
+    "refs": [
+      {
+        "citationId": "course_3_1",
+        "note": "PDF 第 73—74 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_24",
+    "topic": "plumage.melanin",
+    "topicLabel": "黑色素",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "许多鸟类的翼尖常聚集较多黑色素。除了显色，这还有什么实用价值？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "让羽毛变成真正的磁铁"
+        },
+        {
+          "key": "B",
+          "text": "让羽毛永久停止磨损"
+        },
+        {
+          "key": "C",
+          "text": "使羽小枝角质层更耐磨损，并有助于阻挡紫外线伤害"
+        },
+        {
+          "key": "D",
+          "text": "把黑色素直接转化为迁徙脂肪"
+        }
+      ],
+      "answer": "C"
+    },
+    "explain": "黑色素沉积与较厚的角质层相关，可提高耐磨性，也能帮助阻挡紫外线；它不会把羽毛变成磁铁。",
+    "refs": [
+      {
+        "citationId": "course_3_2",
+        "note": "PDF 第 17 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_25",
+    "topic": "plumage.carotenoid",
+    "topicLabel": "类胡萝卜素",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "判断：鸟类一般不能从头合成类胡萝卜素，羽毛中相关色素需要从食物直接或间接获得。",
+    "format": {
+      "kind": "boolean",
+      "answer": true
+    },
+    "explain": "类胡萝卜素由植物、真菌、藻类等合成，鸟类通过饮食获得，可形成明黄、橙、红等羽色。",
+    "refs": [
+      {
+        "citationId": "course_3_2",
+        "note": "PDF 第 34—36 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_26",
+    "topic": "plumage.structural_color",
+    "topicLabel": "结构色",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "某些羽毛没有“蓝色颜料罐”，却会显得蓝。更合理的解释是：",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "羽毛一定浸泡过蓝色染料"
+        },
+        {
+          "key": "B",
+          "text": "蓝光完全由鸟的眼睛主动发射"
+        },
+        {
+          "key": "C",
+          "text": "所有蓝色羽毛都只由类胡萝卜素产生"
+        },
+        {
+          "key": "D",
+          "text": "羽毛纳米结构使短波光发生相干散射，其他波长的光可被内层黑色素吸收"
+        }
+      ],
+      "answer": "D"
+    },
+    "explain": "蓝色可由羽毛内部有序纳米结构产生的相干散射形成，内层黑色素吸收其他波长的光；这与色素色机制不同。",
+    "refs": [
+      {
+        "citationId": "course_3_2",
+        "note": "PDF 第 48—49 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_27",
+    "topic": "plumage.aberration",
+    "topicLabel": "白化与白变",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 3,
+    "stem": "看到一只白色鸟，怎样区分课件所说的典型“白化”与“白变”？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "白化常伴红眼和全身白；白变可只影响部分羽毛，眼睛颜色通常正常"
+        },
+        {
+          "key": "B",
+          "text": "白化只影响一根羽毛，白变一定红眼"
+        },
+        {
+          "key": "C",
+          "text": "两者完全等同，没有观察上的差别"
+        },
+        {
+          "key": "D",
+          "text": "只要羽毛变白，就一定是同一个基因在所有鸟类中造成的"
+        }
+      ],
+      "answer": "A"
+    },
+    "explain": "典型白化个体全身羽毛白、裸露部偏淡，常因眼内缺乏黑色素而呈红眼；白变可部分或全部影响羽毛，但眼睛颜色通常正常。",
+    "refs": [
+      {
+        "citationId": "course_3_2",
+        "note": "PDF 第 27—29 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_28",
+    "topic": "respiration.air_sacs",
+    "topicLabel": "气囊功能",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "判断：鸟类气囊能帮助含氧空气流经肺部，但气囊本身缺乏气体交换功能。",
+    "format": {
+      "kind": "boolean",
+      "answer": true
+    },
+    "explain": "气囊是辅助呼吸系统，能保障含氧空气流经肺部，还参与调温等功能，但本身并不承担主要气体交换。",
+    "refs": [
+      {
+        "citationId": "course_3_4",
+        "note": "PDF 第 20—21 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_29",
+    "topic": "respiration.double",
+    "topicLabel": "双重呼吸",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 3,
+    "stem": "鸟类“双重呼吸”的关键并不是“有两个肺”，而是：",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "吸气时交换氧气，呼气时交换食物"
+        },
+        {
+          "key": "B",
+          "text": "吸气和呼气时均有富氧气体流经肺部，肺内气流保持单向"
+        },
+        {
+          "key": "C",
+          "text": "每口气只在气囊里打转，从不进入肺"
+        },
+        {
+          "key": "D",
+          "text": "只有呼气时肺部才获得富氧空气"
+        }
+      ],
+      "answer": "B"
+    },
+    "explain": "鸟类在吸气和呼气阶段都能向肺部供应富氧气体，肺内气流单向；一团吸入的气体需经两个呼吸周期才能排出。",
+    "refs": [
+      {
+        "citationId": "course_3_4",
+        "note": "PDF 第 28 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_30",
+    "topic": "vocalization.syrinx",
+    "topicLabel": "鸣管位置",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "鸟类特有的发声器官“鸣管”通常位于哪里？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "气管最上端的喉部，位置与哺乳动物完全相同"
+        },
+        {
+          "key": "B",
+          "text": "鸟喙尖端"
+        },
+        {
+          "key": "C",
+          "text": "气管下端与支气管交界处"
+        },
+        {
+          "key": "D",
+          "text": "肺的最末端"
+        }
+      ],
+      "answer": "C"
+    },
+    "explain": "鸣管位于气管下端与支气管交界处，是鸟类特有的发声器官。",
+    "refs": [
+      {
+        "citationId": "course_3_4",
+        "note": "PDF 第 29 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_31",
+    "topic": "vocalization.song_call",
+    "topicLabel": "鸣唱与鸣叫",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "“长而复杂，常由雄鸟在繁殖季用来吸引配偶、保卫领域”，这段描述通常指：",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "警戒鸣叫"
+        },
+        {
+          "key": "B",
+          "text": "乞食鸣叫"
+        },
+        {
+          "key": "C",
+          "text": "飞行时的气流噪声"
+        },
+        {
+          "key": "D",
+          "text": "鸣唱"
+        }
+      ],
+      "answer": "D"
+    },
+    "explain": "鸣唱通常长而复杂，常与求偶和领域有关；鸣叫则多短而简单，雌雄全年均可发出，可承担联络、警戒、乞食等功能。",
+    "refs": [
+      {
+        "citationId": "course_4_1",
+        "note": "PDF 第 12、36 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_32",
+    "topic": "vocalization.learning",
+    "topicLabel": "鸣唱学习",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 3,
+    "stem": "一只学习鸣唱的幼鸟，从“记住成鸟歌声”到“开口练习”，再到“歌声稳定”，正确的阶段顺序是：",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "感知 → 练习 → 定型"
+        },
+        {
+          "key": "B",
+          "text": "定型 → 感知 → 练习"
+        },
+        {
+          "key": "C",
+          "text": "练习 → 定型 → 感知"
+        },
+        {
+          "key": "D",
+          "text": "迁徙 → 换羽 → 定型"
+        }
+      ],
+      "answer": "A"
+    },
+    "explain": "鸣唱学习的三个主要阶段是感知、练习和定型。练习早期的亚鸣唱可能轻柔、含混，之后逐渐清晰并稳定。",
+    "refs": [
+      {
+        "citationId": "course_4_1",
+        "note": "PDF 第 21—26 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_33",
+    "topic": "vocalization.dialect",
+    "topicLabel": "鸟类方言",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "判断：由于幼鸟早期常学习父母和邻居的鸣唱，不同区域的种群可能形成可传承的鸣唱“方言”。",
+    "format": {
+      "kind": "boolean",
+      "answer": true
+    },
+    "explain": "早期学习对象具有地域性，可能使不同种群形成各自独特、可传承的鸣唱方言。",
+    "refs": [
+      {
+        "citationId": "course_4_1",
+        "note": "PDF 第 27 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_34",
+    "topic": "vocalization.nonvocal",
+    "topicLabel": "非鸣管声音",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "沙锥雄鸟高空俯冲时发出“咩——”或“呼呼”声，这套“空中音响”主要靠什么发声？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "用脚蹼拍打水面"
+        },
+        {
+          "key": "B",
+          "text": "高速气流使狭长外侧尾羽振动"
+        },
+        {
+          "key": "C",
+          "text": "喙内牙齿相互摩擦"
+        },
+        {
+          "key": "D",
+          "text": "把气囊全部排出"
+        }
+      ],
+      "answer": "B"
+    },
+    "explain": "一些沙锥在求偶俯冲时，气流掠过狭长外侧尾羽，使羽片高速振动而发声；这不是鸣管发出的鸣唱。",
+    "refs": [
+      {
+        "citationId": "course_4_1",
+        "note": "PDF 第 49 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_35",
+    "topic": "reproduction.sex_role",
+    "topicLabel": "性角色逆转",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 3,
+    "stem": "灰瓣蹼鹬等性角色逆转鸟类中，常见的“家庭分工与求偶剧本”是：",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "雌鸟照顾全部后代，雄鸟之间为雌鸟竞争，且绝无例外"
+        },
+        {
+          "key": "B",
+          "text": "雌雄都不照顾后代，把卵交给杜鹃"
+        },
+        {
+          "key": "C",
+          "text": "雄鸟主要负责照顾后代，雌鸟之间更可能为雄鸟竞争"
+        },
+        {
+          "key": "D",
+          "text": "只有幼鸟参与求偶"
+        }
+      ],
+      "answer": "C"
+    },
+    "explain": "性角色逆转时，雄鸟承担较多育雏工作，能照顾的后代数量有限，雌鸟可能为雄鸟而竞争；不能套用“雄鸟永远竞争、雌鸟永远选择”的固定剧本。",
+    "refs": [
+      {
+        "citationId": "course_4_2",
+        "note": "PDF 第 32 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_36",
+    "topic": "nesting.floating",
+    "topicLabel": "水面浮巢",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "小䴙䴘把巢安在水面上，水位变化时巢也能跟着升降。它主要依靠哪种筑巢方案？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "把蛋粘在垂直的玻璃幕墙上"
+        },
+        {
+          "key": "B",
+          "text": "在树干深处凿洞"
+        },
+        {
+          "key": "C",
+          "text": "在悬崖上堆一个完全固定的石塔"
+        },
+        {
+          "key": "D",
+          "text": "用芦苇或其他水草构成漂浮的盘状浮巢"
+        }
+      ],
+      "answer": "D"
+    },
+    "explain": "许多䴙䴘、水雉和一些秧鸡科鸟类用水草筑浮巢，巢能随水面升降。",
+    "refs": [
+      {
+        "citationId": "course_4_3",
+        "note": "PDF 第 47 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_37",
+    "topic": "nesting.anthropogenic",
+    "topicLabel": "人工巢材",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "鸟巢里编进烟头，是否说明烟头就是值得推广的“免费高级巢材”？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "不是；尼古丁可能有驱避寄生虫作用，但烟头接触也会损害成鸟和雏鸟的红细胞"
+        },
+        {
+          "key": "B",
+          "text": "是；烟头只有好处，没有任何代价"
+        },
+        {
+          "key": "C",
+          "text": "是；烟头能让雏鸟立即学会飞行"
+        },
+        {
+          "key": "D",
+          "text": "不是；因为鸟类从不会使用任何人工材料"
+        }
+      ],
+      "answer": "A"
+    },
+    "explain": "人工巢材的利用不等于无害。烟头中的尼古丁可能驱避部分寄生虫，但接触烟头也会对巢内成鸟和雏鸟的红细胞造成损害。",
+    "refs": [
+      {
+        "citationId": "course_4_3",
+        "note": "PDF 第 31 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_38",
+    "topic": "nesting.distraction",
+    "topicLabel": "拟伤行为",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "判断：环颈鸻等鸟类可能用“拟伤”表演，把入侵者引离巢区，这是一种护巢行为。",
+    "format": {
+      "kind": "boolean",
+      "answer": true
+    },
+    "explain": "一些鸟类不直接攻击入侵者，而是通过拟伤等分散注意的行为将其引离巢区。",
+    "refs": [
+      {
+        "citationId": "course_4_3",
+        "note": "PDF 第 76 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_39",
+    "topic": "egg.shape",
+    "topicLabel": "洋梨形卵",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 3,
+    "stem": "哪一组鸟类较常见小头较尖的洋梨形卵？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "所有雁鸭类，且只有雁鸭类"
+        },
+        {
+          "key": "B",
+          "text": "海雀和一些鸻鹬类"
+        },
+        {
+          "key": "C",
+          "text": "所有雀形目，且每枚都完全相同"
+        },
+        {
+          "key": "D",
+          "text": "只有不会飞的鸟类"
+        }
+      ],
+      "answer": "B"
+    },
+    "explain": "海雀和一些鸻鹬类可产洋梨形卵。课件还介绍了这种形状与窝内卵集中、地面或悬崖简陋巢之间的关联，以及传统的滚动理论。",
+    "refs": [
+      {
+        "citationId": "course_4_4",
+        "note": "PDF 第 8—11 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_40",
+    "topic": "incubation.brood_patch",
+    "topicLabel": "孵卵斑",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "许多鸟类在孵卵前形成“孵卵斑”，它的典型变化是：",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "腹部长出坚硬鳞片，把卵与体温隔开"
+        },
+        {
+          "key": "B",
+          "text": "翅膀变成额外的卵壳"
+        },
+        {
+          "key": "C",
+          "text": "腹部真皮加厚、血管增多、羽毛脱落，有利于向卵传热"
+        },
+        {
+          "key": "D",
+          "text": "尾部永久失去全部羽毛"
+        }
+      ],
+      "answer": "C"
+    },
+    "explain": "孵卵斑通常通过真皮加厚、血管增多和羽毛脱落，让亲鸟腹部更有效地向卵传热；不同类群的数量和位置可有差异。",
+    "refs": [
+      {
+        "citationId": "course_4_4",
+        "note": "PDF 第 37—40 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_41",
+    "topic": "incubation.turning",
+    "topicLabel": "翻卵",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "判断：亲鸟翻卵不仅能让卵受热更均匀，也有助于防止胚膜与卵壳粘连。",
+    "format": {
+      "kind": "boolean",
+      "answer": true
+    },
+    "explain": "巢中央和边缘、卵上部和下部的温度可能不同。翻卵能让受热更均匀，并防止胚膜与卵壳粘连。",
+    "refs": [
+      {
+        "citationId": "course_4_4",
+        "note": "PDF 第 51 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_42",
+    "topic": "migration.record",
+    "topicLabel": "超长距离迁徙",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "2022 年，编号 234684／B6 的斑尾塍鹬创下了项目采用的连续飞行纪录。它的成绩单是：",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "约 720 公里、约 2 小时，只在条子泥上空盘旋"
+        },
+        {
+          "key": "B",
+          "text": "约 8,000 公里、整整一年，从楚科奇走到越冬地"
+        },
+        {
+          "key": "C",
+          "text": "约 100 公里、约 10 分钟，靠的是顺流游泳"
+        },
+        {
+          "key": "D",
+          "text": "约 13,560 公里、约 11 天 1 小时，从阿拉斯加至塔斯马尼亚"
+        }
+      ],
+      "answer": "D"
+    },
+    "explain": "项目统一采用 2022 年编号 234684／B6 个体的纪录：连续飞行约 13,560 公里、约 11 天 1 小时，从阿拉斯加至塔斯马尼亚。",
+    "refs": [
+      {
+        "citationId": "gwr_btg_2022",
+        "note": "项目统一的 2022 年纪录口径"
+      }
+    ],
+    "tip": "注意：这是斑尾塍鹬的纪录，不要与勺嘴鹬单程约 8,000 公里的迁飞距离混为一谈。"
+  },
+  {
+    "id": "q_s1_43",
+    "topic": "migration.fat",
+    "topicLabel": "迁徙燃料",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "小勺在迁徙前努力“贴膘”，这些脂肪储备最主要的用途是什么？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "提供迁徙所需能量，氧化产生的代谢水也有助于维持水分平衡"
+        },
+        {
+          "key": "B",
+          "text": "把身体变成永久浮力球，再也不用扇翅"
+        },
+        {
+          "key": "C",
+          "text": "专门用来给羽毛染成红色"
+        },
+        {
+          "key": "D",
+          "text": "直接变成喙里的触觉感受器"
+        }
+      ],
+      "answer": "A"
+    },
+    "explain": "迁徙前脂肪积累是重要生理准备，脂肪是主要能量来源，其氧化产生的代谢水也有助于维持水分平衡。",
+    "refs": [
+      {
+        "citationId": "course_4_5",
+        "note": "PDF 第 40—42 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_44",
+    "topic": "migration.zugunruhe",
+    "topicLabel": "迁徙兴奋",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "判断：候鸟的迁徙兴奋只在外界天气突然变坏时才出现，与体内生物节律和遗传因素无关。",
+    "format": {
+      "kind": "boolean",
+      "answer": false
+    },
+    "explain": "迁徙季候鸟可表现出迁徙兴奋，笼养候鸟夜间也可能朝迁徙方向振翅、跳跃。部分鸟类的这种表现与内在生物节律和遗传控制有关，并非单纯由坏天气触发。",
+    "refs": [
+      {
+        "citationId": "course_4_5",
+        "note": "PDF 第 43—44 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_45",
+    "topic": "migration.leapfrog",
+    "topicLabel": "跳跃式迁徙",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "“跳跃式迁徙”这个名字很形象，它具体指哪种空间格局？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "所有个体每次都跳过海洋，不在任何湿地停留"
+        },
+        {
+          "key": "B",
+          "text": "繁殖地越靠北的种群，越冬地往往越靠南"
+        },
+        {
+          "key": "C",
+          "text": "南北两季必须走完全相同的直线"
+        },
+        {
+          "key": "D",
+          "text": "成鸟跳跃前进，幼鸟负责飞行"
+        }
+      ],
+      "answer": "B"
+    },
+    "explain": "跳跃式迁徙指不同种群在繁殖地和越冬地上的纬度顺序发生“交叉”：越靠北繁殖的种群，越冬地往往越靠南。",
+    "refs": [
+      {
+        "citationId": "course_4_5",
+        "note": "PDF 第 46 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_46",
+    "topic": "migration.navigation",
+    "topicLabel": "多线索导航",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 3,
+    "stem": "迁飞途中遇到云层、夜色和复杂海岸，小勺最可靠的“导航系统”更接近哪一种？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "只靠手机地图，而且沿途必须联网"
+        },
+        {
+          "key": "B",
+          "text": "只认一种固定地标，其他感觉全部关闭"
+        },
+        {
+          "key": "C",
+          "text": "综合太阳、星空、地磁场、地标、声音与气味等线索"
+        },
+        {
+          "key": "D",
+          "text": "完全随机转向，成功全靠运气"
+        }
+      ],
+      "answer": "C"
+    },
+    "explain": "鸟类定向和导航可以利用多种线索，包括太阳、星星、地磁场、地标、声音和气味等，不宜简化成“只靠地磁”或“只靠记忆地标”。",
+    "refs": [
+      {
+        "citationId": "course_4_5",
+        "note": "PDF 第 53—65 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_47",
+    "topic": "flight.aspect_ratio",
+    "topicLabel": "翼型与滑翔",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 3,
+    "stem": "如果一种鸟需要在稳定气流中长时间滑翔，哪套翼型参数更合适？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "展弦比小、翼短而宽，持续滑翔能力最强且无需任何代价"
+        },
+        {
+          "key": "B",
+          "text": "完全没有飞羽，只保留绒羽"
+        },
+        {
+          "key": "C",
+          "text": "翼面积趋近于零，体重无限增加"
+        },
+        {
+          "key": "D",
+          "text": "展弦比大、翼长而狭，升阻比较高，但机动性相对较差"
+        }
+      ],
+      "answer": "D"
+    },
+    "explain": "大展弦比的长狭翼通常具有较高升阻比，适合长时间滑翔，但机动性相对较差；短宽翼更灵活，却并非持续滑翔的最佳方案。",
+    "refs": [
+      {
+        "citationId": "course_4_5",
+        "note": "PDF 第 9—10 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_48",
+    "topic": "habitat.high_tide_roost",
+    "topicLabel": "高潮停歇地",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "涨潮后，大片取食泥滩被海水覆盖。许多鸻鹬此时最合理的安排是：",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "转移到高潮停歇地休息，等退潮后再利用暴露的滩涂取食"
+        },
+        {
+          "key": "B",
+          "text": "在深水里无限潜水，直到下一次退潮"
+        },
+        {
+          "key": "C",
+          "text": "立刻开始繁殖，因为潮水会替它们孵卵"
+        },
+        {
+          "key": "D",
+          "text": "把喙当成抽水泵，把海水全部喝掉"
+        }
+      ],
+      "answer": "A"
+    },
+    "explain": "潮间带泥滩在退潮时提供取食场所，高潮时鸟类可转移到附近的高潮停歇地。取食地与停歇地共同构成完整的栖息地利用格局。",
+    "refs": [
+      {
+        "citationId": "eaafp_sbs_bulletin_31_2024",
+        "note": "PDF 第 5、26 页"
+      },
+      {
+        "citationId": "ramsar_kooragang_2010",
+        "note": "第 3.2.3 节"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_49",
+    "topic": "habitat.tiaozini_720",
+    "topicLabel": "条子泥 720 高地",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "判断：条子泥“720 高地”的名称来自海拔 720 米。",
+    "format": {
+      "kind": "boolean",
+      "answer": false
+    },
+    "explain": "“720”指面积约 720 亩，约合 48 公顷，不是海拔 720 米。这里被作为高潮位栖息地管理和使用。",
+    "refs": [
+      {
+        "citationId": "eaafp_sbs_bulletin_31_2024",
+        "note": "PDF 第 26 页"
+      }
+    ],
+    "tip": "记忆口诀：720 看“亩”，不看“米”。"
+  },
+  {
+    "id": "q_s1_50",
+    "topic": "habitat.mudflat_foodweb",
+    "topicLabel": "泥滩食物网",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "退潮后的泥滩看起来“空空如也”，但它为什么能养活大批鸻鹬？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "泥沙本身就是所有鸟类唯一需要的高能饼干"
+        },
+        {
+          "key": "B",
+          "text": "微生物、碎屑和藻类支撑底栖无脊椎动物等食物资源，泥滩因而是取食场"
+        },
+        {
+          "key": "C",
+          "text": "泥滩没有任何生物，鸟只是在表演啄地"
+        },
+        {
+          "key": "D",
+          "text": "只有人工撒面包时才有生态价值"
+        }
+      ],
+      "answer": "B"
+    },
+    "explain": "泥滩中的微生物、碎屑和藻类参与食物网，支撑多毛类、贝类、端足类等底栖动物；退潮暴露的泥滩因此成为许多鸻鹬的重要取食地。",
+    "refs": [
+      {
+        "citationId": "ramsar_kooragang_2010",
+        "note": "第 3.2.3 节"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_51",
+    "topic": "foraging.biofilm",
+    "topicLabel": "滩涂生物膜",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "某些鸻鹬会在泥滩表面“吃膜”。这里的生物膜更接近下列哪种描述？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "人类铺在滩涂上的一层塑料保鲜膜"
+        },
+        {
+          "key": "B",
+          "text": "只有肉眼可见的大鱼组成的鱼群"
+        },
+        {
+          "key": "C",
+          "text": "微生物、有机碎屑、底栖微藻分泌物与沉积物等形成的薄层，可被部分鸻鹬取食"
+        },
+        {
+          "key": "D",
+          "text": "海水蒸发后剩下的纯盐块"
+        }
+      ],
+      "answer": "C"
+    },
+    "explain": "对西方滨鹬和黑腹滨鹬等的研究表明，鸻鹬食谱不只是大型无脊椎动物，还可能包括生物膜；泥滩表面的微生物和有机碎屑等也能成为重要食物。不能由此直接推断所有鸻鹬都有相同食性。",
+    "refs": [
+      {
+        "citationId": "mathot_biofilm_2010",
+        "note": "Waterbirds 33(3): 300—306，尤其第 300 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_52",
+    "topic": "conservation.resighting",
+    "topicLabel": "脚旗再目击",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "判断：勺嘴鹬腿上的刻字脚旗本身就是卫星发射器，会自动把实时位置传回研究中心。",
+    "format": {
+      "kind": "boolean",
+      "answer": false
+    },
+    "explain": "刻字脚旗主要用于野外识别和再目击。观察者记录并上报脚旗颜色、位置与编码，研究人员再汇总数据；卫星追踪需要另外的追踪设备，不能把两者混为一谈。",
+    "refs": [
+      {
+        "citationId": "eaafp_colour_protocol_2025",
+        "note": "第 1 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_53",
+    "topic": "habitat.tidal_rhythm",
+    "topicLabel": "潮汐取食节奏",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "如果游戏要还原许多鸻鹬的“干饭闹钟”，下列哪个时段更适合安排滩涂取食？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "高潮把所有取食泥滩完全淹没时"
+        },
+        {
+          "key": "B",
+          "text": "只有午夜，与潮汐无关"
+        },
+        {
+          "key": "C",
+          "text": "只有下冰雹时"
+        },
+        {
+          "key": "D",
+          "text": "退潮、泥滩逐渐暴露时"
+        }
+      ],
+      "answer": "D"
+    },
+    "explain": "许多鸻鹬会在退潮后利用暴露的潮间带泥滩取食；高潮淹没取食地时，则常转移到停歇地等待。",
+    "refs": [
+      {
+        "citationId": "eaafp_sbs_bulletin_31_2024",
+        "note": "PDF 第 5 页"
+      },
+      {
+        "citationId": "ramsar_kooragang_2010",
+        "note": "第 3.2.3 节"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_54",
+    "topic": "life_history.precocial",
+    "topicLabel": "早成雏",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "许多鸻鹬的早成雏出壳后不久就能离巢活动。对“早成”的正确理解是：",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "雏鸟较早具备活动和自主觅食能力，但不等于完全不需要亲鸟照管"
+        },
+        {
+          "key": "B",
+          "text": "出壳当天就能独立完成往返迁徙"
+        },
+        {
+          "key": "C",
+          "text": "出壳即性成熟，可以马上产卵"
+        },
+        {
+          "key": "D",
+          "text": "早成就是没有羽毛、不能睁眼，只能长期留在巢里"
+        }
+      ],
+      "answer": "A"
+    },
+    "explain": "早成雏通常较早离巢活动并具有自主觅食能力；这与晚成雏长时间留巢、高度依赖喂食不同，也不代表早成雏立刻拥有成鸟的全部能力。",
+    "refs": [
+      {
+        "citationId": "course_2_2b",
+        "note": "PDF 第 25 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_55",
+    "topic": "conservation.flyway_network",
+    "topicLabel": "迁飞区保护网络",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 2,
+    "stem": "为什么只把某一个越冬地保护成“五星级湿地”，仍不足以保证候鸟顺利完成一年一度的旅程？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "因为候鸟只在越冬地飞行，从不经过其他地方"
+        },
+        {
+          "key": "B",
+          "text": "候鸟还依赖繁殖地和沿途多个停歇地，任何关键节点受损都可能影响整条迁飞链"
+        },
+        {
+          "key": "C",
+          "text": "因为所有湿地必须改成同一种景观"
+        },
+        {
+          "key": "D",
+          "text": "因为地图上的路线只是装饰，与真实生存无关"
+        }
+      ],
+      "answer": "B"
+    },
+    "explain": "迁徙把繁殖地、越冬地和多个停歇地连成网络。水鸟迁飞路线上的节点包括海岸湿地和内陆湖泊，保护需要覆盖关键节点，而非孤立守住一个点。",
+    "refs": [
+      {
+        "citationId": "eaafp_sbs_plan_2025",
+        "note": "迁飞区整体保护思路"
+      },
+      {
+        "citationId": "course_4_5",
+        "note": "PDF 第 49 页"
+      }
+    ]
+  },
+  {
+    "id": "q_s1_56",
+    "topic": "conservation.ethics",
+    "topicLabel": "文明观鸟",
+    "placeIds": [
+      "LOC-01"
+    ],
+    "difficulty": 1,
+    "stem": "高潮时，一大群鸻鹬正在停歇地休息。为了拍清脚旗，你最应该怎么做？",
+    "format": {
+      "kind": "mcq",
+      "options": [
+        {
+          "key": "A",
+          "text": "冲进鸟群把它们赶起来，飞起来更容易拍"
+        },
+        {
+          "key": "B",
+          "text": "用食物把鸟诱到脚边"
+        },
+        {
+          "key": "C",
+          "text": "保持距离、避免驱赶，在不惊飞鸟群的前提下记录或拍摄，再按渠道上报"
+        },
+        {
+          "key": "D",
+          "text": "抓住一只慢慢读编号，拍完再放"
+        }
+      ],
+      "answer": "C"
+    },
+    "explain": "高潮停歇地是鸟类休息的重要场所，惊飞会额外消耗能量。应在避免干扰的前提下观察，并通过正规渠道提交日期、地点、脚旗颜色与编码等再目击信息。",
+    "refs": [
+      {
+        "citationId": "ramsar_kooragang_2010",
+        "note": "PDF 第 11 页：觅食和停歇鸻鹬对人为干扰敏感"
+      },
+      {
+        "citationId": "eaafp_colour_protocol_2025",
+        "note": "第 1 页：再目击记录与上报"
+      }
     ]
   }
 ]

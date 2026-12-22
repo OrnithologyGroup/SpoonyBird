@@ -5,50 +5,30 @@
 
 import type { AtlasView } from '../../01-types/index.ts';
 import { renderIcon } from '../art/icons.ts';
-import { renderSpoonyRigHTML } from '../art/spoony-rig.ts';
-import barTailedSvg from '../../ui-kit/svg/birds/bar_tailed.svg';
+import sbsSvg from '../../ui-kit/svg/birds/sbs.svg';
+import redNeckedStintSvg from '../../ui-kit/svg/birds/red_necked_stint.svg';
+import dunlinSvg from '../../ui-kit/svg/birds/dunlin.svg';
+import barTailedGodwitSvg from '../../ui-kit/svg/birds/bar_tailed_godwit.svg';
 import greatKnotSvg from '../../ui-kit/svg/birds/great_knot.svg';
 import silhouetteSvg from '../../ui-kit/svg/birds/silhouette.svg';
 
 let selectedBirdId: string | null = null;
 
+const SPECIES_ART: Readonly<Record<string, { readonly src: string; readonly alt: string }>> = {
+  sbs: { src: sbsSvg, alt: '勺嘴鹬' },
+  red_necked_stint: { src: redNeckedStintSvg, alt: '红颈滨鹬' },
+  dunlin: { src: dunlinSvg, alt: '黑腹滨鹬' },
+  bar_tailed_godwit: { src: barTailedGodwitSvg, alt: '斑尾塍鹬' },
+  great_knot: { src: greatKnotSvg, alt: '大滨鹬' },
+};
+
 function renderSpeciesArt(artKey: string, unlocked: boolean): string {
   if (!unlocked) {
     return `<img src="${silhouetteSvg}" alt="未解锁鸟种剪影" style="opacity:0.42;"/>`;
   }
-  if (artKey === 'sbs') {
-    return renderSpoonyRigHTML({ view: 'side_standing', plumage: 'breeding', sex: 'female', flagColor: 'lime_green', flagCode: 'E7' });
-  }
-  if (artKey === 'bar_tailed_godwit') {
-    return `<img src="${barTailedSvg}" alt="斑尾塍鹬"/>`;
-  }
-  if (artKey === 'great_knot') {
-    return `<img src="${greatKnotSvg}" alt="大滨鹬"/>`;
-  }
-  if (artKey === 'red_necked_stint') {
-    return `
-      <svg viewBox="0 0 120 90" width="94" height="70" aria-label="红颈滨鹬">
-        <path d="M 55 62 L 53 80 M 67 62 L 69 80" stroke="#3B322A" stroke-width="2.4" stroke-linecap="round"/>
-        <ellipse cx="62" cy="50" rx="26" ry="15" fill="#FAF7F0" stroke="#3B322A" stroke-width="1.3"/>
-        <path d="M 46 44 C 58 34, 82 36, 94 52 C 78 56, 56 54, 46 44 Z" fill="#5A4232"/>
-        <circle cx="42" cy="38" r="13" fill="#C9643D" stroke="#3B322A" stroke-width="1.3"/>
-        <path d="M 30 37 L 14 40" stroke="#221E1B" stroke-width="2.3" stroke-linecap="round"/>
-        <circle cx="38" cy="35" r="2.6" fill="#111"/><circle cx="37.2" cy="34.2" r="0.9" fill="#FFF"/>
-      </svg>
-    `;
-  }
-  if (artKey === 'dunlin') {
-    return `
-      <svg viewBox="0 0 120 90" width="94" height="70" aria-label="黑腹滨鹬">
-        <path d="M 56 62 L 54 80 M 68 62 L 70 80" stroke="#3B322A" stroke-width="2.4" stroke-linecap="round"/>
-        <ellipse cx="63" cy="50" rx="27" ry="15" fill="#FAF7F0" stroke="#3B322A" stroke-width="1.3"/>
-        <ellipse cx="59" cy="57" rx="14" ry="7" fill="#1F2226"/>
-        <path d="M 46 43 C 60 32, 84 36, 96 52 C 78 55, 58 53, 46 43 Z" fill="#9A5334"/>
-        <circle cx="42" cy="38" r="12" fill="#E8E1D5" stroke="#3B322A" stroke-width="1.3"/>
-        <path d="M 31 37 Q 18 39 10 46" fill="none" stroke="#221E1B" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="38" cy="35" r="2.5" fill="#111"/>
-      </svg>
-    `;
+  const art = SPECIES_ART[artKey];
+  if (art) {
+    return `<img src="${art.src}" alt="${art.alt}繁殖羽简笔画"/>`;
   }
   return `
     <svg viewBox="0 0 120 90" width="94" height="70" aria-label="长尾贼鸥">

@@ -3,6 +3,7 @@
  * 独立勺嘴鹬多视图美术工坊逻辑（零后端依赖）。
  */
 
+import '../../ui-kit/tokens.css';
 import {
   renderSpoonyRigHTML,
   type SpoonyFlagColor,

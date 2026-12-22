@@ -9,7 +9,9 @@ import type {
   Bird,
   ContentPack,
   IntroHotspot,
+  Route,
   SaveData,
+  Story,
 } from '../../01-types/index.ts';
 import { applyEffects, clampStat, evalCondition, getMaxFatForIdentity } from '../core/rules.ts';
 import { evaluateAutoBadges, type ModuleError } from './run.ts';
@@ -280,6 +282,84 @@ export function leaveMicro(
   };
 }
 
+const TRANSIT_TONE_WEIGHT: Readonly<Record<Story['tone'], number>> = {
+  nature: 30,
+  crisis: 25,
+  warm: 25,
+  mystery: 20,
+};
+
+function stableRoll(text: string): number {
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0) % 10000;
+}
+
+export interface TransitEventPlan {
+  readonly storyId: string | null;
+  readonly flags: Readonly<Record<string, boolean | number | string>>;
+}
+
+/** 旅程事件由后端确定性抽取：85% 基础触发率，连续两段空白后第三段保底，危机不连续。 */
+export function planTransitEvent(
+  state: SaveData,
+  pack: ContentPack,
+  route: Route,
+  destId: string,
+): TransitEventPlan {
+  const run = state.run;
+  if (!run) return { storyId: null, flags: {} };
+  const segmentCount = typeof run.flags.travel_segments === 'number' ? run.flags.travel_segments : 0;
+  const emptySegments = typeof run.flags.segments_without_event === 'number'
+    ? run.flags.segments_without_event
+    : 0;
+  const eligible = Object.values(pack.stories).filter((story) =>
+    story.role === 'transit' &&
+    story.placeId === destId &&
+    (story.repeatable || !run.completedStories.includes(story.id)) &&
+    (!story.when || evalCondition(story.when, state)),
+  );
+  const crisisAllowed = run.flags.last_event_crisis !== true;
+  const pool = eligible.filter((story) => crisisAllowed || story.tone !== 'crisis');
+  const pinned = route.transitStoryId
+    ? pool.find((story) => story.id === route.transitStoryId)
+    : undefined;
+  const roll = stableRoll(`${run.runId}|${route.id}|${segmentCount}`);
+  const shouldTrigger = emptySegments >= 2 || roll < 8500;
+
+  let selected: Story | undefined = pinned;
+  if (!selected && shouldTrigger && pool.length > 0) {
+    const categoryRoll = stableRoll(`${run.runId}|${route.id}|${segmentCount}|category`);
+    const availableTones = (Object.keys(TRANSIT_TONE_WEIGHT) as Story['tone'][])
+      .filter((tone) => pool.some((story) => story.tone === tone));
+    const totalWeight = availableTones.reduce((sum, tone) => sum + TRANSIT_TONE_WEIGHT[tone], 0);
+    let cursor = (categoryRoll / 10000) * totalWeight;
+    let tone = availableTones[0];
+    for (const candidateTone of availableTones) {
+      cursor -= TRANSIT_TONE_WEIGHT[candidateTone];
+      if (cursor < 0) {
+        tone = candidateTone;
+        break;
+      }
+    }
+    const stories = pool.filter((story) => story.tone === tone);
+    selected = stories[stableRoll(`${run.runId}|${route.id}|${segmentCount}|story`) % stories.length];
+  }
+
+  const triggered = Boolean(selected);
+  return {
+    storyId: selected?.id ?? null,
+    flags: {
+      travel_segments: segmentCount + 1,
+      segments_without_event: triggered ? 0 : emptySegments + 1,
+      last_event_crisis: triggered ? selected?.tone === 'crisis' : false,
+    },
+  };
+}
+
 export interface TravelResult {
   readonly ok: true;
   readonly state: SaveData;
@@ -336,7 +416,7 @@ export function travelRoute(
     return { ok: false, errorCode: 'NO_ACTIVE_RUN', error: '状态异常。' };
   }
 
-  const nextFlags = drifted
+  let nextFlags = drifted
     ? { ...nextState.run.flags, disoriented: true }
     : nextState.run.flags;
 
@@ -349,8 +429,14 @@ export function travelRoute(
 
   if (destPlace.intro.length > 0 && !nextState.run.seenIntros.includes(destId)) {
     openedIntroPlaceId = destId;
-  } else if (destPlace.entryStoryId && pack.stories[destPlace.entryStoryId]) {
-    openedStoryId = destPlace.entryStoryId;
+  } else {
+    const transitPlan = planTransitEvent(nextState, pack, route, destId);
+    nextFlags = { ...nextFlags, ...transitPlan.flags };
+    openedStoryId = transitPlan.storyId ?? (
+      destPlace.entryStoryId && pack.stories[destPlace.entryStoryId]
+        ? destPlace.entryStoryId
+        : null
+    );
   }
 
   let nextMeta = {

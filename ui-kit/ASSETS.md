@@ -85,8 +85,31 @@
 | 飞行 / 进食侧视 v4 | `svg/quill-fly.svg` `svg/quill-eat.svg` | 手绘矢量，母版同族色与描边 2.6；eat 的 `g-ground` 整组可删 |
 | 导师老塍立绘 | `svg/tutor-chen.svg` | 手绘矢量；部件 g-shadow/g-leg/g-body/g-belly/g-cap/g-cheek/g-eye/g-glasses/g-bill；眼镜可整组删 |
 | 分鸟种剪影 ×4 | `svg/birds/great_knot.svg` 等 | `_dev/make_birds.py` 参数化生成，改 REGISTRY 重跑；通用占位仍为 `silhouette.svg` |
-| 冷知识卡样式 | `screens/_shell.css` `.quiz-tip` | 文案键 `quiz.tip`，图标复用 `icons/quiz.svg` |
-| 收尾补丁脚本 | `_dev/patch_quiz.py` `_dev/make_birds.py` | 批量改 HTML/CSS 一律走 Python，勿在 PowerShell 拼引号替换 |
 版权：以上全部自绘矢量，无外部素材；AI 背景三张见上表 v0.5 节。
 
 - `UI提案/` 参考图：仅本地风格锚点，不入仓库（gitignore 忽略）；仓库内风格依据以 `AGENTS.md` 附录 A 为准。
+
+## 迁飞区图鉴繁殖羽简笔画（2026-12-22）
+
+| 文件 | 鸟种 | 尺寸 | 体积 | 来源 |
+|---|---|---|---|---|
+| `svg/birds/sbs.svg` | 勺嘴鹬 | 260×220 | 4,771 B | 原创程序化 SVG |
+| `svg/birds/red_necked_stint.svg` | 红颈滨鹬 | 260×220 | 4,720 B | 原创程序化 SVG |
+| `svg/birds/dunlin.svg` | 黑腹滨鹬 | 260×220 | 4,695 B | 原创程序化 SVG |
+| `svg/birds/bar_tailed_godwit.svg` | 斑尾塍鹬 | 260×220 | 4,610 B | 原创程序化 SVG |
+| `svg/birds/great_knot.svg` | 大滨鹬 | 260×220 | 6,433 B | 原创程序化 SVG |
+
+- 五份 SVG 均经 XML 解析校验。原生成脚本 `make_eaaf_bird_art.py` 未入库，请保留这些 SVG，避免运行旧版生成脚本覆盖它们。
+- 视觉基准：繁殖羽侧视、独立圆头与身体分层、细暖墨描边、羽片分隔；重点保留喙形、腹斑、头颈色与体态差异。主场景复用 `sbs.svg`，按游戏状态调整羽色、叠加眉纹与脚旗，图鉴仍展示繁殖羽。
+- 科学边界：形态为科普辨识适度简化，非比例尺；不在正式游戏内使用第三方照片位图。
+- 参考照片只用于形态审阅，不进入游戏包，也不随仓库发布。作者、来源与许可已转录到下表，避免清理本地审阅副本后丢失 attribution 记录。
+
+| 鸟种 | 参考文件与来源 | 作者 | 许可 | 形态参考重点 |
+|---|---|---|---|---|
+| 勺嘴鹬 | [Skeryle han på ynglepladsen.jpg](https://commons.wikimedia.org/wiki/File:Skeryle_han_p%C3%A5_ynglepladsen.jpg) | Mads Syndergaard | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | 2015-06-11 楚科奇繁殖地；勺状喙 |
+| 红颈滨鹬 | [Calidris ruficollis summer plumage.JPG](https://commons.wikimedia.org/wiki/File:Calidris_ruficollis_summer_plumage.JPG) | Alpsdake | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | 夏羽；短而直的细喙 |
+| 黑腹滨鹬 | [Calidris alpina alpina, Riga, Latvia 1.jpg](https://commons.wikimedia.org/wiki/File:Calidris_alpina_alpina,_Riga,_Latvia_1.jpg) | Jevgenijs Slihto | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | 成鸟夏羽；黑色腹斑 |
+| 斑尾塍鹬 | [Bar-tailed Godwit.jpg](https://commons.wikimedia.org/wiki/File:Bar-tailed_Godwit.jpg) | Andreas Trepte | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) | 繁殖羽；长而微上翘的喙 |
+| 大滨鹬 | [Calidris tenuirostris, Nadezhdinsky, Primorsky Krai, Russia 1 (crop).jpg](https://commons.wikimedia.org/wiki/File:Calidris_tenuirostris,_Nadezhdinsky,_Primorsky_Krai,_Russia_1_(crop).jpg) | tcager；裁剪与水平翻转：MPF | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 繁殖羽；胸腹粗斑 |
+
+以上照片仅作为原创程序化 SVG 的形态参考，不是游戏内嵌素材；其许可不直接替代团队对整体项目许可证的选择。

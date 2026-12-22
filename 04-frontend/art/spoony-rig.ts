@@ -140,7 +140,7 @@ function escapeXml(str: string): string {
 }
 
 /** 绘制真实上胫部 EAAFP 塑料脚旗（跗跖关节上方） */
-function renderLegFlag(
+export function renderLegFlag(
   x: number,
   y: number,
   flagColor: SpoonyFlagColor,
@@ -303,13 +303,12 @@ function renderSideStanding(pal: PlumagePalette, uid: string, flagColor: SpoonyF
       <!-- 可动头颈总成 -->
       <g data-part="neck-head">
         <!-- 颈部与头部圆廓 -->
-        <path d="M 68 124 C 62 106, 66 76, 86 68 C 105 60, 122 72, 124 91
-                 C 125 106, 118 121, 108 129 C 93 135, 75 133, 68 124 Z"
+        <circle cx="95" cy="98" r="29"
               fill="${pal.showHood ? `url(#${uid}-hood)` : pal.belly}"
               stroke="#38302B" stroke-width="1.6"/>
 
         <!-- 冬羽/幼鸟头顶深冠与清晰白眉纹 -->
-        <path d="M 74 79 C 82 65, 106 61, 118 76 C 108 75, 92 75, 78 83 Z"
+        <path d="M 73 85 C 79 68, 106 64, 119 82 C 105 76, 88 77, 73 85 Z"
               fill="${pal.crown}"/>
         <!-- 眉纹（supercilium） -->
         <path d="M 74 88 C 82 78, 99 76, 112 83" fill="none" stroke="${pal.supercilium}" stroke-width="3.6" stroke-linecap="round" opacity="0.92"/>
@@ -380,10 +379,9 @@ function renderForageSweep(pal: PlumagePalette, uid: string, flagColor: SpoonyFl
 
       <!-- 探入水面的可动头颈与铲喙 -->
       <g data-part="neck-head">
-        <path d="M 88 134 C 72 138, 56 154, 58 172 C 60 186, 78 192, 92 184
-                 C 104 176, 108 155, 104 142 Z"
+        <circle cx="81" cy="163" r="25"
               fill="${pal.showHood ? `url(#${uid}-hood)` : pal.belly}" stroke="#38302B" stroke-width="1.6"/>
-        <path d="M 60 158 C 64 144, 82 138, 94 146 C 84 150, 72 154, 64 164 Z" fill="${pal.crown}"/>
+        <path d="M 61 155 C 66 139, 87 134, 99 148 C 85 144, 72 147, 61 155 Z" fill="${pal.crown}"/>
         <path d="M 65 167 C 71 157, 82 153, 92 155" fill="none" stroke="${pal.supercilium}" stroke-width="3" stroke-linecap="round"/>
 
         <!-- 探入水面的宽扁小黑勺 + 水花 -->
@@ -447,7 +445,7 @@ function renderFlightGlide(pal: PlumagePalette, uid: string, flagColor: SpoonyFl
 
       <!-- 飞行前伸头部与勺喙 -->
       <g data-part="neck-head">
-        <ellipse cx="69" cy="116" rx="22" ry="17" fill="${pal.showHood ? `url(#${uid}-hood)` : pal.belly}" stroke="#38302B" stroke-width="1.5"/>
+        <circle cx="69" cy="116" r="21" fill="${pal.showHood ? `url(#${uid}-hood)` : pal.belly}" stroke="#38302B" stroke-width="1.5"/>
         <path d="M 54 107 C 64 97, 84 99, 89 110 C 78 109, 64 109, 54 107 Z" fill="${pal.crown}"/>
         <path d="M 55 113 C 64 106, 76 106, 85 111" fill="none" stroke="${pal.supercilium}" stroke-width="2.8" stroke-linecap="round"/>
         <g data-part="bill-upper">
@@ -566,7 +564,7 @@ function renderPortraitFront(pal: PlumagePalette, uid: string, flagColor: Spoony
 
       <!-- 正面可动头部（微微歪头卖萌 + 双眼自然眨眼 + 宽扁大勺子喙！） -->
       <g data-part="neck-head">
-        <ellipse cx="130" cy="96" rx="44" ry="38"
+        <circle cx="130" cy="96" r="40"
                  fill="${pal.showHood ? `url(#${uid}-hood)` : pal.belly}"
                  stroke="#38302B" stroke-width="1.6"/>
         <!-- 头顶羽冠 -->

@@ -33,12 +33,23 @@ export function syncDailyQuizDate(meta: MetaState, now: number): MetaState {
   };
 }
 
-/** 选题策略：优先推荐当前站可解锁新直觉的题 -> 当前站未掌握题 -> 到期复习题 -> 其余题 */
+/**
+ * 选题策略：先让未作答题完整轮换，再进入直觉学习与间隔复习。
+ * 未答题按内容包顺序依次出现，重开课堂不会跳题，老存档也能立即进入新增题。
+ */
 export function selectNextQuiz(state: SaveData, pack: ContentPack, now: number): Quiz | null {
   const all = Object.values(pack.quizzes);
   if (all.length === 0) return null;
 
   const currentPlaceId = state.run?.placeId ?? pack.manifest.startPlaceId;
+  const unseen = all.filter((q) => !state.meta.quizStats[q.id]);
+  if (unseen.length > 0) {
+    const insightCandidates = unseen.filter((q) =>
+      Boolean(q.grantsInsight && !state.meta.insights.includes(q.grantsInsight)),
+    );
+    const candidates = insightCandidates.length > 0 ? insightCandidates : unseen;
+    return candidates[0];
+  }
 
   const scoreQuiz = (q: Quiz): number => {
     const stat = state.meta.quizStats[q.id];

@@ -1,0 +1,261 @@
+[
+  {
+    "id": "tr_yalu_nature_birdwave",
+    "placeId": "LOC-03",
+    "role": "transit",
+    "tone": "nature",
+    "title": "途中日志 · 云下忽然开出一朵花",
+    "body": "我正埋头数翅膀拍了几下，前方的鸟群忽然一齐转弯。灰褐与银白的羽面轮番闪光，像云下开出一朵会变色的花。我赶紧收拢翅膀跟上，差点因为看呆而掉队。原来“鸟浪”不是海里的浪，是大家一起写在天上的字。",
+    "footnote": "鸻鹬类集群飞行时的同步转向会形成鸟浪。鸭绿江口等黄海潮间带湿地为长途迁徙的斑尾塍鹬、大滨鹬等提供关键补给。",
+    "repeatable": true,
+    "visual": { "mode": "storybook", "scene": "loc_yalu", "pose": "fly", "weather": "clear" },
+    "choices": [
+      {
+        "id": "follow_birdwave",
+        "label": "跟紧鸟浪的节拍，把这次转弯记进导航笔记",
+        "outcome": "我照着同伴的翼尖调整方向，终于没有在队伍末尾画出一个多余的圈。",
+        "effects": [
+          { "addStat": "nav", "by": 4 },
+          { "addStat": "flock", "by": 3 },
+          { "log": "途中遇见同步转向的鸻鹬鸟浪，跟着同伴练习了一次集体转弯。" }
+        ],
+        "nextStoryId": "st2_preview_arrival"
+      }
+    ],
+    "card": {
+      "conclusion": "集群飞行中的同步转向会形成鸟浪，黄海湿地支撑着迁徙补给。",
+      "action": "观鸟时保持距离，不用追逐或无人机惊扰正在休整的鸟群。",
+      "hope": "保护连续的潮间带，就能让这场天空接力继续发生。"
+    },
+    "refs": [
+      { "citationId": "gwr_btg_2022" },
+      { "citationId": "eaafp_sbs_plan_2025" }
+    ]
+  },
+  {
+    "id": "tr_yalu_crisis_disturbance",
+    "placeId": "LOC-03",
+    "role": "transit",
+    "tone": "crisis",
+    "title": "途中求助 · 潮线边突然响起脚步声",
+    "body": "我刚落到浅滩边缘，身后突然传来急促的脚步声。有人想凑近拍清我们的脚旗，同伴们却吓得接连起飞。我的腿还有点软，但现在乱飞只会更累。幸好，一位文明观鸟者抬手示意来人停下，并带我们退到安静的潮沟另一侧。",
+    "footnote": "迁徙停歇期的鸻鹬需要集中觅食和休息，反复惊飞会额外消耗能量。文明观鸟应保持距离，尤其不要为拍摄而追逐鸟群。",
+    "repeatable": true,
+    "visual": { "mode": "storybook", "scene": "loc_yalu", "pose": "idle", "weather": "mist", "tide": "low" },
+    "choices": [
+      {
+        "id": "retreat_quiet_channel",
+        "label": "接受帮助，沿潮沟退到安静区域继续休息",
+        "outcome": "脚步声停在远处，我们也慢慢安静下来。我把“不追鸟”四个字认真写进了给远方朋友的求助回执。",
+        "effects": [
+          { "addStat": "trust", "by": 4 },
+          { "addStat": "health", "by": 2 },
+          { "log": "停歇时遇到拍摄惊扰，在文明观鸟者协助下安全转移，没有消耗过多体能。" }
+        ],
+        "nextStoryId": "st2_preview_arrival"
+      }
+    ],
+    "card": {
+      "conclusion": "停歇期的反复惊飞会消耗候鸟宝贵的迁徙能量。",
+      "action": "使用望远镜远距离观察，不追鸟、不哄赶、不遮挡鸟群退路。",
+      "hope": "每一位保持距离的观察者，都能成为候鸟的安全缓冲区。"
+    },
+    "refs": [
+      { "citationId": "eaafp_sbs_plan_2025" }
+    ]
+  },
+  {
+    "id": "tr_yalu_warm_oldchen",
+    "placeId": "LOC-03",
+    "role": "transit",
+    "tone": "warm",
+    "title": "途中来信 · 老塍留了一块干净石头",
+    "body": "高潮位快把我们歇脚的小沙洲淹没了，我正抱着翅膀发愁。老塍从旁边慢悠悠地咳了一声，原来他早给我留了一块背风的干净石头。“先睡一会儿，”他说，“长喙不一定只用来吃饭，也能用来替朋友指指路。”我假装没听见他最后一句话里的得意。",
+    "footnote": "潮水上涨会淹没低潮觅食滩面，鸻鹬会转移到高潮停歇地休息。安全、少干扰的高潮栖息地是潮间带湿地保护的重要组成部分。",
+    "repeatable": true,
+    "visual": { "mode": "storybook", "scene": "loc_yalu", "pose": "roost", "weather": "clear", "tide": "high" },
+    "choices": [
+      {
+        "id": "rest_with_oldchen",
+        "label": "挨着老塍休息，把这块石头记成旅途安全点",
+        "outcome": "我在翅膀底下藏好一丝困意。等潮水再退，我又是一条能横扫浅滩的好小勺。",
+        "effects": [
+          { "addStat": "health", "by": 4 },
+          { "addStat": "flock", "by": 3 },
+          { "log": "高潮到来时，老塍分享了背风的高潮停歇点，让我安心休息了一阵。" }
+        ],
+        "nextStoryId": "st2_preview_arrival"
+      }
+    ],
+    "card": {
+      "conclusion": "高潮停歇地与低潮觅食滩共同构成鸻鹬不可缺少的停歇空间。",
+      "action": "保护高潮栖息沙洲，减少赶海、车辆与犬只对休息鸟群的干扰。",
+      "hope": "一片安静的歇脚地，就是长路途中真正的加油站。"
+    },
+    "refs": [
+      { "citationId": "eaafp_sbs_plan_2025" },
+      { "citationId": "ramsar_kooragang_2010" }
+    ]
+  },
+  {
+    "id": "tr_yalu_mystery_feather_post",
+    "placeId": "LOC-03",
+    "role": "transit",
+    "tone": "mystery",
+    "title": "彩蛋日志 · 一根羽毛寄来的天气预报",
+    "body": "一根羽毛打着旋儿落到我头顶，正好盖住眼睛。我吓得以为自己突然秃了，赶紧甩头，才发现是同伴落下的绒羽。它轻得几乎没有重量，却沾着一路北来的潮气。我把它画进日志，假装这就是老塍说的“第一手气象资料”。",
+    "footnote": "羽毛具有保温、飞行和展示等功能。脱落单根绒羽是正常生活现象，不应把野外捡到的羽毛当作需要救助的幼鸟。",
+    "repeatable": true,
+    "visual": { "mode": "storybook", "scene": "loc_yalu", "pose": "idle", "weather": "clear" },
+    "choices": [
+      {
+        "id": "save_feather_post",
+        "label": "把羽毛留在原处，只把这段小插曲写进日志",
+        "outcome": "照片已经存进脑海，羽毛继续随风旅行。我的第一篇“气象预报”只有四个字：今天有风。",
+        "effects": [
+          { "addStat": "curiosity", "by": 5 },
+          { "log": "被一根飘落的绒羽盖住眼睛，写下了一篇只有四个字的风中日志。" }
+        ],
+        "nextStoryId": "st2_preview_arrival"
+      }
+    ],
+    "card": {
+      "conclusion": "羽毛承担飞行、保温与展示等功能，自然脱落的羽毛不是求救信号。",
+      "action": "在野外以观察和拍摄代替捡拾，让自然痕迹留在自然里。",
+      "hope": "旅途里最轻的纪念品，也可以是一段不必带走的故事。"
+    },
+    "refs": [
+      { "citationId": "course_3_1" }
+    ]
+  },
+  {
+    "id": "tr_sakhalin_nature_lagoon",
+    "placeId": "LOC-13",
+    "role": "transit",
+    "tone": "nature",
+    "title": "偏航日志 · 雾后藏着一口浅汤",
+    "body": "海风把雾掀开一道缝，我才发现下面不是空荡荡的海。泻湖浅水泛着细碎银光，泥沙里传来小甲壳和多毛类蠕动的动静。我的肚子立刻替大脑做了决定：先安全降落，再讨论方向。毕竟导航可以重算，午饭不能重长。",
+    "footnote": "萨哈林岛北部泻湖为迁徙鸻鹬提供浅水与潮间带觅食环境，是部分勺嘴鹬及其他珍稀鸻鹬的停歇地。",
+    "repeatable": true,
+    "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "fly", "weather": "mist", "tide": "low" },
+    "choices": [
+      {
+        "id": "survey_lagoon",
+        "label": "先沿泻湖边缘观察，再选择干净浅水落脚",
+        "outcome": "我看清水面和退路后才落下。偏航并没有变成乱撞，这一课值得加粗。",
+        "effects": [
+          { "addStat": "nav", "by": 4 },
+          { "addStat": "food", "by": 3 },
+          { "log": "在萨哈林雾后发现泻湖浅滩，先观察退路再安全落脚觅食。" }
+        ],
+        "nextStoryId": "st_s9_preview_arrival"
+      }
+    ],
+    "card": {
+      "conclusion": "萨哈林北部泻湖能为迁徙鸻鹬提供重要的浅水和潮间带觅食环境。",
+      "action": "关注迁飞通道上规模较小却关键的停歇地，避免孤立保护。",
+      "hope": "每一处被认出的湿地，都可能成为下一只迷途小鸟的退路。"
+    },
+    "refs": [
+      { "citationId": "sakhalin_wader_2020" }
+    ]
+  },
+  {
+    "id": "tr_sakhalin_crisis_oil",
+    "placeId": "LOC-13",
+    "role": "transit",
+    "tone": "crisis",
+    "title": "途中求助 · 彩虹色水面不能碰",
+    "body": "前面的水面漂着一层好看的彩色光，我却闻到了刺鼻气味。那不是能喝的水，也不是可以踩进去的浅汤。我立刻收住脚，跟着护林员设置的标记绕向上风处的清水湾。漂亮外衣有时会骗人，幸好这次我没有用羽毛去验证。",
+    "footnote": "油污会污染水鸟的羽毛和觅食环境，破坏羽毛防水与保温性能。发现疑似油污应远离并由专业人员处置，不应自行抓捕或清洗野鸟。",
+    "repeatable": true,
+    "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "oil_haze", "tide": "low" },
+    "choices": [
+      {
+        "id": "avoid_oil_sheen",
+        "label": "远离油膜，沿护林员标记前往清水湾",
+        "outcome": "我绕开油膜，在清水湾抖了抖依旧干爽的羽毛。护林员记下污染位置，专业处置已经接手。",
+        "effects": [
+          { "addStat": "trust", "by": 4 },
+          { "addStat": "nav", "by": 3 },
+          { "log": "识别并绕开泻湖油膜，在护林员引导下抵达清水湾，羽毛保持洁净。" }
+        ],
+        "nextStoryId": "st_s9_preview_arrival"
+      }
+    ],
+    "card": {
+      "conclusion": "油污会损害水鸟羽毛的防水保温能力，也会污染觅食环境。",
+      "action": "远离疑似污染并报告管理部门，把救助交给受过训练的专业人员。",
+      "hope": "及时报告和规范处置，可以阻止一片油膜变成更多鸟的伤害。"
+    },
+    "refs": [
+      { "citationId": "sakhalin_wader_2020" }
+    ]
+  },
+  {
+    "id": "tr_sakhalin_warm_ranger",
+    "placeId": "LOC-13",
+    "role": "transit",
+    "tone": "warm",
+    "title": "雾岸回信 · 护林员的一盏小黄灯",
+    "body": "雾越来越浓，我几乎分不清岸线的轮廓。远处却亮起一盏不刺眼的小黄灯，护林员站在高处的观察屋旁，用望远镜确认我们的位置。他没有靠近驱赶，只把通向安全浅滩的灯留到天亮。我对着灯光轻轻叫了一声，不知道他有没有听见。",
+    "footnote": "在油气开发邻近区域，长期巡护、减少干扰和及时环境监测有助于降低迁徙水鸟面临的风险。观察应以不接近、不驱赶为原则。",
+    "repeatable": true,
+    "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "roost", "weather": "mist" },
+    "choices": [
+      {
+        "id": "rest_near_ranger",
+        "label": "在安全浅滩休息，把护林员的观察屋记进地图",
+        "outcome": "我睡了一小觉，雾还散。有人在远处守着，却没有闯进我们的生活，这种温柔很合鸟的胃口。",
+        "effects": [
+          { "addStat": "health", "by": 4 },
+          { "addStat": "trust", "by": 5 },
+          { "log": "在萨哈林雾岸遇到远距离巡护的护林员，于安全浅滩恢复体力。" }
+        ],
+        "nextStoryId": "st_s9_preview_arrival"
+      }
+    ],
+    "card": {
+      "conclusion": "远距离巡护既能发现风险，也能避免观察本身成为新的惊扰。",
+      "action": "支持迁飞区长期监测和社区巡护，遇到野鸟先保持距离。",
+      "hope": "守护不一定需要靠近，有时是一盏留在远处的小灯。"
+    },
+    "refs": [
+      { "citationId": "sakhalin_wader_2020" },
+      { "citationId": "eaafp_sbs_plan_2025" }
+    ]
+  },
+  {
+    "id": "tr_sakhalin_mystery_compass",
+    "placeId": "LOC-13",
+    "role": "transit",
+    "tone": "mystery",
+    "title": "彩蛋日志 · 小黑勺不是指南针",
+    "body": "我盯着自己的喙看了半天，试图找出哪边刻着一个“南”字。结果只找到一粒刚才没吃完的小虾，还被老塍笑了个正着。看来小黑勺擅长找饭，并不兼任指南针。好在抬头还有星光和同伴，我还是别低头假装仪器了。",
+    "footnote": "勺嘴鹬的铲状喙尖与机械感受有关，适合在浅水中触觉探测食物；导航依赖多种环境线索，并不存在“喙指南”这种功能。",
+    "repeatable": true,
+    "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist" },
+    "choices": [
+      {
+        "id": "look_up_stars",
+        "label": "吃完那粒小虾，抬头重新辨认方向",
+        "outcome": "肚子和方向终于各归各位。我的喙继续负责吃饭，脑子重新负责看路。",
+        "effects": [
+          { "addStat": "food", "by": 2 },
+          { "addStat": "nav", "by": 2 },
+          { "log": "误把小黑勺当指南针，被老塍提醒后重新抬头辨认方向。" }
+        ],
+        "nextStoryId": "st_s9_preview_arrival"
+      }
+    ],
+    "card": {
+      "conclusion": "勺形喙用于触觉觅食，不承担指南针功能；迁徙导航依靠多种环境线索。",
+      "action": "认识动物时区分形态功能与想象，把有趣设定建立在科学事实上。",
+      "hope": "承认自己不认识路并不丢人，愿意重新抬头就是进步。"
+    },
+    "refs": [
+      { "citationId": "herbst_biofilm_2012" },
+      { "citationId": "course_4_5" }
+    ]
+  }
+]

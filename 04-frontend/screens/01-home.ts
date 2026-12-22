@@ -6,11 +6,16 @@
  * - 所有主线、支线、微场景与导师老塍以情景物件长在湿地画面中，点击即互动！
  */
 
-import type { GameAPI, HomeView } from '../../01-types/index.ts';
+import type { GameAPI, HomeView, PlumageKey } from '../../01-types/index.ts';
 import { renderSceneBackdropHTML } from '../art/chukotka-scene.ts';
 import { renderIcon } from '../art/icons.ts';
-import { mapPoseToRig, renderSpoonyRigHTML, type SpoonyMotion, type SpoonyView } from '../art/spoony-rig.ts';
+import { mapPoseToRig, renderLegFlag, renderSpoonyRigHTML, type SpoonyMotion, type SpoonyView } from '../art/spoony-rig.ts';
 import tutorChenSvg from '../../ui-kit/svg/tutor-chen.svg';
+import sbsSvg from '../../ui-kit/svg/birds/sbs.svg';
+
+const PLUMAGE_LABEL: Record<PlumageKey, string> = {
+  breeding: '繁殖羽', juvenile: '幼羽', molting: '换羽中', non_breeding: '非繁殖羽',
+};
 
 export interface WorldCallbacks {
   readonly onOpenMap: () => void;
@@ -360,17 +365,17 @@ export function renderHomeScreen(
         ${diegeticObjectsHtml}
       </div>
 
-      <!-- 主角精绘多视图活态勺嘴鹬（居中立于湿滩） -->
+      <!-- 主角与图鉴共用同一幅侧视简笔立绘，避免两套画风造成割裂 -->
       <div class="actor-reflection" aria-hidden="true"></div>
-      <button class="hero-actor-anchor" id="hero-actor-btn" aria-label="与小勺互动">
-        ${renderSpoonyRigHTML({
-          view: rigView,
-          motion: rigMotion,
-          plumage: view.plumage,
-          sex: id.sex,
-          flagColor: id.flagColor,
-          flagCode: id.flagCode,
-        })}
+      <button class="hero-actor-anchor" id="hero-actor-btn" aria-label="与小勺互动（${PLUMAGE_LABEL[view.plumage]}）">
+        <svg class="hero-actor-art motion-${rigMotion}" data-view="${rigView}"
+             data-plumage="${view.plumage}" viewBox="0 0 260 220" aria-hidden="true">
+          <image href="${sbsSvg}" width="260" height="220"/>
+          ${view.plumage === 'juvenile' || view.plumage === 'non_breeding'
+            ? '<path d="M155 50 Q172 37 194 47" fill="none" stroke="var(--sb-paper-hi)" stroke-width="4" stroke-linecap="round"/>'
+            : ''}
+          ${renderLegFlag(141, 174, id.flagColor, id.flagCode, 1.15)}
+        </svg>
       </button>
 
       ${view.canReturnFromMicro ? `
