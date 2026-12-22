@@ -47,15 +47,15 @@ function isValidFlagCode(code: string | undefined): code is string {
 
 function buildOriginMemory(identity: Identity, headstarted: boolean): string {
   if (headstarted) {
-    return `我在楚科奇孵育营地长大，戴上白色脚旗 ${identity.flagCode ?? 'W3'}，等着飞向苔原。`;
+    return `你在楚科奇孵育营地长大，戴上白色脚旗 ${identity.flagCode ?? 'W3'}，等着飞向苔原。`;
   }
   if (identity.age === 'adult' && identity.sex === 'female') {
-    return '雏鸟出壳五天了。我把它们留给伴侣照顾，先一步向南飞。';
+    return '雏鸟出壳五天了。你把它们留给伴侣照顾，先一步向南飞。';
   }
   if (identity.age === 'adult' && identity.sex === 'male') {
-    return '独自照顾了半个多月，孩子们终于能自己飞了。我也该赶去黄海换羽了。';
+    return '独自照顾了半个多月，孩子们终于能自己飞了。你也该赶去黄海换羽了。';
   }
-  return '第一次南迁，没有亲鸟领路。我要自己认准南方。';
+  return '第一次南迁，没有亲鸟领路。你要自己认准南方。';
 }
 
 export function startRun(

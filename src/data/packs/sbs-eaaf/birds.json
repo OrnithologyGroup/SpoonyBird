@@ -6,14 +6,14 @@
     "enName": "Spoon-billed Sandpiper",
     "latinName": "Calidris pygmaea",
     "iucn": "CR",
-    "placeIds": ["LOC-01", "SUB-S6", "LOC-03", "LOC-13"],
+    "placeIds": ["LOC-01", "SUB-S6", "LOC-03", "LOC-06", "SUB-S4", "LOC-07", "SUB-S5", "LOC-13"],
     "diet": ["tundra_insect_larvae", "polychaete", "crustacean", "bivalve", "intertidal_biofilm"],
     "traits": [
       "黑色喙尖宽扁如勺，在鹬科鸟类中独一无二",
       "雌鸟比雄鸟略重，{{fact.sbs_female_mass.short}}",
       "繁殖羽头胸亮锈红，非繁殖冬羽银灰洁白，当年幼羽呈淡黄褐鳞斑"
     ],
-    "coldFact": "多年调查显示，{{fact.sbs_mature_pop.short}}。小勺沿东亚—澳大利西亚迁飞区南迁，{{fact.sbs_oneway_km.short}}。",
+    "coldFact": "多年调查显示，{{fact.sbs_mature_pop.short}}。勺嘴鹬沿东亚—澳大利西亚迁飞区南迁，{{fact.sbs_oneway_km.short}}。",
     "artKey": "sbs",
     "refs": [
       { "citationId": "botw_sbs_2025" },
@@ -125,5 +125,19 @@
       { "citationId": "ioc_zheng_2023" },
       { "citationId": "sakhalin_wader_2020" }
     ]
+  },
+  {
+    "id": "black_faced_spoonbill",
+    "cnName": "黑脸琵鹭",
+    "enName": "Black-faced Spoonbill",
+    "latinName": "Platalea minor",
+    "iucn": "VU",
+    "catalogNo": "No.07",
+    "placeIds": ["LOC-07"],
+    "diet": ["small_fish", "crustacean"],
+    "traits": ["白羽，黑色裸皮从眼周连到喙基", "长喙扁平，前端宽得像饭勺", "在浅水中左右摆头扫食"],
+    "coldFact": "两把勺子分属不同的科。黑脸琵鹭是鹮科的大个子，勺嘴鹬是鹬科的小个子。",
+    "artKey": "black_faced_spoonbill",
+    "refs": [{"citationId": "bfs"}, {"citationId": "bfs_status"}, {"citationId": "ioc_zheng_2023"}]
   }
 ]

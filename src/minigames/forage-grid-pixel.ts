@@ -70,7 +70,7 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
           <button class="btn btn-warm" id="px-start">开始觅食</button>
         </div>
 
-        <p>拖动小勺追涟漪，避开石头</p>
+        <p>拖动追涟漪，避开石头</p>
         <span class="pixel-targets">S ≥ ${targetsThresh[0]}　A ≥ ${targetsThresh[1]}　B ≥ ${targetsThresh[2]}</span>
         ${insightActive ? '<span>金色涟漪停留更久</span>' : ''}
         ${fatiguePenalty ? '<span>体脂偏低，游速减慢</span>' : ''}

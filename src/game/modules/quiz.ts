@@ -38,17 +38,18 @@ export function syncDailyQuizDate(meta: MetaState, now: number): MetaState {
  * 未答题按内容包顺序依次出现，重开课堂不会跳题，老存档也能立即进入新增题。
  */
 export function selectNextQuiz(state: SaveData, pack: ContentPack, now: number): Quiz | null {
-  const all = Object.values(pack.quizzes);
-  if (all.length === 0) return null;
-
   const currentPlaceId = state.run?.placeId ?? pack.manifest.startPlaceId;
+  const visited = state.run?.visitedPlaces ?? [currentPlaceId];
+  const all = Object.values(pack.quizzes).filter((q) => !q.placeIds ||
+    q.placeIds.includes(pack.manifest.startPlaceId) || q.placeIds.some((id) => visited.includes(id)));
+  if (all.length === 0) return null;
   const unseen = all.filter((q) => !state.meta.quizStats[q.id]);
   if (unseen.length > 0) {
     const insightCandidates = unseen.filter((q) =>
       Boolean(q.grantsInsight && !state.meta.insights.includes(q.grantsInsight)),
     );
     const candidates = insightCandidates.length > 0 ? insightCandidates : unseen;
-    return candidates[0];
+    return candidates.find((q) => q.placeIds?.includes(currentPlaceId)) ?? candidates[0];
   }
 
   const scoreQuiz = (q: Quiz): number => {

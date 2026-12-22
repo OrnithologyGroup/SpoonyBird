@@ -268,6 +268,9 @@ export function applyEffects(
       meta = {
         ...meta,
         places: appendUnique(meta.places, eff.moveTo),
+        readCitations: targetPlace.refs.reduce<readonly string[]>(
+          (ids, ref) => appendUnique(ids, ref.citationId), meta.readCitations,
+        ),
       };
       continue;
     }

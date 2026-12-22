@@ -5,7 +5,7 @@ import type { GameEvent } from '../../src/types/index.ts';
 import { createGameAPI, MemoryStorage } from '../../src/game/index.ts';
 
 describe('src/game Station 1 end-to-end flows', () => {
-  it('runs adult female golden path: intro hotspots -> SUB-S6 -> GAME-01/02 -> Quiz insight -> LOC-03 ending', async () => {
+  it('runs adult female golden path: intro hotspots -> SUB-S6 -> GAME-01/02 -> Quiz insight -> LOC-03 arrival', async () => {
     let clock = 1_735_689_600_000;
     const events: GameEvent[] = [];
     const api = createGameAPI({ storage: new MemoryStorage(), now: () => (clock += 1000) });
@@ -110,13 +110,11 @@ describe('src/game Station 1 end-to-end flows', () => {
         choiceId: yaluTransit.choices[0].id,
       });
     }
-    assert.equal(api.getView('home').activeStory?.id, 'st2_preview_arrival');
-
-    // Finish demo ending END-DEMO-01
-    assert.equal((await api.dispatch({ type: 'PICK_CHOICE', storyId: 'st2_preview_arrival', choiceId: 'finish_demo_yalu' })).ok, true);
-    assert.equal(api.getView('home').resolvedEnding?.id, 'END-DEMO-01');
-    assert.equal(api.getView('cabin').endingsUnlocked, 1);
-    assert.ok(events.some((e) => e.type === 'RUN_ENDED' && e.ending.id === 'END-DEMO-01'));
+    assert.equal(api.getView('home').activeIntro?.totalFrames, 4);
+    await api.dispatch({ type: 'NEXT_INTRO', skip: true });
+    assert.equal(api.getView('home').tasks[0].storyId, 'yalu_meal');
+    assert.equal(api.getView('home').resolvedEnding, null);
+    assert.ok(!events.some((e) => e.type === 'RUN_ENDED'));
   });
 
   it('enforces Headstarting white-flag rules and unlocks unique white-flag banding recheck', async () => {

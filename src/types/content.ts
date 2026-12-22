@@ -151,6 +151,7 @@ export interface Choice {
 }
 
 export interface Story {
+  readonly marker?: string;
   readonly id: string;
   readonly placeId: string;
   readonly role: 'main' | 'branch' | 'arrival' | 'transit';

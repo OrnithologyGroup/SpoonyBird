@@ -8,6 +8,7 @@
 
 import type { GameAPI, HomeView, PlumageKey } from '../../types/index.ts';
 import { renderSceneBackdropHTML } from '../../assets/chukotka-scene.ts';
+import { coastalArt } from '../../assets/coast.ts';
 import { renderIcon } from '../../assets/icons.ts';
 import { mapPoseToRig, renderLegFlag, renderSpoonyRigHTML, type SpoonyMotion, type SpoonyView } from '../../assets/spoony-rig.ts';
 import tutorChenSvg from '../../../ui-kit/svg/tutor-chen.svg';
@@ -150,7 +151,7 @@ export function renderHomeScreen(
   // 同步气候色温属性至根节点
   const appShell = document.getElementById('app-shell');
   if (appShell) {
-    const climate = place.id === 'LOC-13' ? 'fog' : place.id === 'LOC-03' ? 'estuary' : 'arctic';
+    const climate = place.id === 'LOC-13' ? 'fog' : place.id === 'LOC-01' || place.id === 'SUB-S6' ? 'arctic' : 'estuary';
     appShell.setAttribute('data-climate', climate);
   }
 
@@ -180,6 +181,15 @@ export function renderHomeScreen(
   // 按当前地点动态组装“长在场景里的情景物件”
   let diegeticObjectsHtml = '';
   let tip = '';
+  const tutor = `<!-- 4. 岸边浮木上的导师老塍（点击直接开小课堂） -->
+      <button class="world-prop ${hasUnownedInsight ? 'actionable' : ''} ${guiding && hasUnownedInsight ? 'guide-pulse' : ''}"
+              id="prop-tutor-chen" aria-label="向导师老塍请教迁徙知识">
+        ${renderTutorOnDriftwoodSvg(hasUnownedInsight)}
+        <span class="prop-whisper-tag">
+          ${renderIcon(hasUnownedInsight ? 'insight' : 'tutor_chen', 13)}
+          <span>答题</span>
+        </span>
+      </button>`;
 
   if (place.id === 'LOC-01') {
     const m1Pending = Boolean(m1 && !m1.completed && !m1.locked);
@@ -188,7 +198,7 @@ export function renderHomeScreen(
     const b1Pending = Boolean(b1 && !b1.completed && !b1.locked);
     const b2Pending = Boolean(b2 && !b2.completed && !b2.locked);
 
-    if (m1Pending) tip = '我饿啦！点浅水洼，帮我找虫吃。';
+    if (m1Pending) tip = '点浅水洼，找虫吃。';
     else if (m2Pending) tip = recheck ? '点帐篷，找林博士复测体重。' : '点帐篷，去找环志员。';
     else if (m3Ready) tip = '点天上的鸟群，选出发时间。';
     else if (view.canDepart) tip = '准备好啦！打开地图选航线。';
@@ -233,15 +243,7 @@ export function renderHomeScreen(
         </button>
       ` : ''}
 
-      <!-- 4. 岸边浮木上的导师老塍（点击直接开小课堂） -->
-      <button class="world-prop ${hasUnownedInsight ? 'actionable' : ''} ${guiding && hasUnownedInsight ? 'guide-pulse' : ''}"
-              id="prop-tutor-chen" aria-label="向导师老塍请教迁徙知识">
-        ${renderTutorOnDriftwoodSvg(hasUnownedInsight)}
-        <span class="prop-whisper-tag">
-          ${renderIcon(hasUnownedInsight ? 'insight' : 'tutor_chen', 13)}
-          <span>答题</span>
-        </span>
-      </button>
+      ${tutor}
 
       <!-- 5. 砂嘴迷彩环志（主 1-2 / 绘本 GAME-02） -->
       ${m2 ? `
@@ -268,7 +270,7 @@ export function renderHomeScreen(
   } else if (place.id === 'SUB-S6') {
     const meetPending = Boolean(s6Meet && !s6Meet.completed);
     const gradPending = Boolean(s6Grad && !s6Grad.completed);
-    tip = meetPending ? '点「找阿白」，和它打个招呼。' : '点放飞门，一起飞回苔原。';
+    tip = meetPending ? '点「找阿白」，和它打个招呼。' : '点放飞门，飞向苔原。';
 
     diegeticObjectsHtml = `
       <!-- 微景 S6：隔网相望的找阿白 -->
@@ -302,16 +304,35 @@ export function renderHomeScreen(
       </button>
     `;
   } else {
-    // 到达锚点（LOC-03 鸭绿江口 / LOC-13 萨哈林雾岸）若弹窗被关闭，留一个温柔的探索信标
-    const firstOpen = view.tasks.find((t) => !t.completed && !t.locked);
-    if (firstOpen) {
-      tip = '点鸟群，继续旅程。';
-      diegeticObjectsHtml = `
-        <button class="world-prop actionable next-target" id="prop-arrival-beacon" style="left:50%;top:36%;">
+    const task = view.tasks.find((t) => !t.completed && !t.locked);
+    const refuel = !task && !view.canDepart;
+    if (place.kind === 'main') {
+      diegeticObjectsHtml = `${tutor}
+        <button class="world-prop ${refuel ? 'actionable next-target' : ''}" id="prop-forage-puddle">
+          ${renderDiegeticPuddleSvg(refuel)}
+          <span class="prop-whisper-tag">${renderIcon('forage_ripple', 13)}<span>觅食</span></span>
+        </button>`;
+    }
+    if (task) {
+      tip = task.marker ? `跟着金色箭头，点「${task.marker}」。` : '点鸟群，继续旅程。';
+      diegeticObjectsHtml += `
+        <button class="world-prop actionable next-target" id="prop-arrival-beacon" data-prop="${task.prop ?? 'flock'}">
+          ${coastalArt(task.prop) || renderDiegeticFlockSvg(true)}
+          <span class="prop-whisper-tag">${renderIcon('insight', 13)}<span>${task.marker ?? '继续旅程'}</span></span>
+        </button>`;
+    } else if (refuel) {
+      tip = view.departHint;
+      diegeticObjectsHtml += `
+        <button class="world-prop actionable" id="coast-refuel">
+          ${coastalArt('shell')}
+          <span class="prop-whisper-tag">补体脂</span>
+        </button>`;
+    } else if (view.canDepart) {
+      diegeticObjectsHtml += `
+        <button class="world-prop actionable" id="prop-sky-flock" style="left:50%;top:32%">
           ${renderDiegeticFlockSvg(true)}
-          <span class="prop-whisper-tag">${renderIcon('insight', 13)}<span>继续旅程</span></span>
-        </button>
-      `;
+          <span class="prop-whisper-tag">${renderIcon('wind_depart', 13)}<span>启程</span></span>
+        </button>`;
     }
   }
 
@@ -378,7 +399,7 @@ export function renderHomeScreen(
 
       <!-- 主角与图鉴共用同一幅侧视简笔立绘，避免两套画风造成割裂 -->
       <div class="actor-reflection" aria-hidden="true"></div>
-      <button class="hero-actor-anchor" id="hero-actor-btn" aria-label="与小勺互动 · ${PLUMAGE_LABEL[view.plumage]}">
+      <button class="hero-actor-anchor" id="hero-actor-btn" aria-label="抖抖羽毛 · ${PLUMAGE_LABEL[view.plumage]}">
         <svg class="hero-actor-art motion-${rigMotion}" data-view="${rigView}"
              data-plumage="${view.plumage}" viewBox="0 0 260 220" aria-hidden="true">
           <image href="${sbsSvg}" width="260" height="220"/>
@@ -414,6 +435,10 @@ export function renderHomeScreen(
     renderHomeScreen(container, api, view, callbacks, hasUnownedInsight);
   });
 
+  container.querySelector('#coast-refuel')?.addEventListener('click', () => {
+    foodPopOpen = true;
+    renderHomeScreen(container, api, view, callbacks, hasUnownedInsight);
+  });
   container.querySelector('#food-pouch-btn')?.addEventListener('click', () => {
     foodPopOpen = !foodPopOpen;
     renderHomeScreen(container, api, view, callbacks, hasUnownedInsight);
@@ -432,9 +457,9 @@ export function renderHomeScreen(
     temporaryActorOverride = { view: 'side_standing', motion: 'happy', until: Date.now() + 1200 };
     bottomWhisperText =
       id.flagCode
-        ? `腿上的 ${id.flagColor === 'white' ? '白色' : '亮绿'}脚旗「${id.flagCode}」在极地微光里轻轻一闪。`
+        ? `腿上的 ${id.flagColor === 'white' ? '白色' : '亮绿'}脚旗「${id.flagCode}」在微光里轻轻一闪。`
         : id.age === 'juvenile'
-          ? '第一次独自望向南方，小黑勺跃跃欲试地抖了抖羽毛。'
+          ? '第一次独自望向南方，你抖了抖羽毛。'
           : '白令海的冷风渐起，该为八千公里的南迁攒足体脂了。';
     renderHomeScreen(container, api, view, callbacks, hasUnownedInsight);
     window.setTimeout(() => {
@@ -461,7 +486,7 @@ export function renderHomeScreen(
     if (m2 && !m2.completed && !m2.locked) {
       await api.dispatch({ type: 'OPEN_STORY', storyId: 'st1_m2_banding' });
     } else {
-      bottomWhisperText = m2?.completed ? '林博士记下了我的体重和脚旗编号。' : '先去浅水洼找点吃的吧。';
+      bottomWhisperText = m2?.completed ? '林博士记下了你的体重和脚旗编号。' : '先去浅水洼找点吃的吧。';
       renderHomeScreen(container, api, view, callbacks, hasUnownedInsight);
     }
   });

@@ -10,6 +10,7 @@ import type {
   Ending,
   MetaState,
   Ref,
+  RunState,
   SaveData,
 } from '../../types/index.ts';
 import { applyEffects, evalCondition } from '../core/rules.ts';
@@ -33,6 +34,10 @@ export interface OpenStoryResult {
   readonly storyId: string;
 }
 
+export function hasPendingTransit(run: RunState, pack: ContentPack): boolean {
+  return Boolean(run.flags.paused_transit_story || (run.activeStoryId && pack.stories[run.activeStoryId]?.role === 'transit'));
+}
+
 export function openStory(
   state: SaveData,
   pack: ContentPack,
@@ -52,6 +57,9 @@ export function openStory(
   }
   if (story.placeId !== run.placeId) {
     return { ok: false, errorCode: 'WRONG_PLACE', error: `当前位于 ${run.placeId}，无法打开 ${story.placeId} 的剧情。` };
+  }
+  if (story.role !== 'transit' && (hasPendingTransit(run, pack) || run.introFrameIndex !== null)) {
+    return { ok: false, errorCode: 'STORY_LOCKED', error: '先看完途中的故事。' };
   }
   // 途中事件只能从航线抽取或从暂退处恢复，不能反复手动开启领奖。
   if (story.role === 'transit' && run.flags.paused_transit_story !== storyId) {
@@ -206,8 +214,8 @@ export function pickChoice(
       };
     } else if (nextState.run) {
       let nextIntroIdx: number | null = null;
-      if (applied.movedTo) {
-        const destPlace = pack.places[applied.movedTo];
+      if (applied.movedTo || story.role === 'transit') {
+        const destPlace = pack.places[nextState.run.placeId];
         if (destPlace && destPlace.intro.length > 0 && !nextState.run.seenIntros.includes(destPlace.id)) {
           nextIntroIdx = 0;
           openedIntroPlaceId = destPlace.id;

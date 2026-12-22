@@ -13,6 +13,8 @@
 
 楚科奇短片用单行红签和「调查」箭头标记未读笔记。同一镜头保留场景和焦点，只在首次点击时派发 `INSPECT_HOTSPOT`。手账页签只替换正文，重复点击保留滚动位置与输入。`Visual.tide` 只控制水面，首餐后点浅水洼直接派发 `FORAGE_TAP`。
 
+[南迁上篇](../src/ui/screens/home.ts)用 `TaskPinView.marker` 和 `prop` 显示短签与道具。手账按 `HomeView.canReplayIntro` 显示重看入口。场景按 `canReturnFromMicro` 显示自由返回入口。沿海挑战先展示预览，按“开始挑战”启动，暂离派发 `CANCEL_MINIGAME`，结算只派发一次 `FINISH_MINIGAME`。赶海支持方向键选格，空格或回车与点按共用落脚判定。`ForageGrid.steps` 指定步数上限。`Visual.mode` 选择绘本或像素绘制。玩家是小勺，界面叙事使用“你”，按钮采用简短动作。
+
 以下保留早期五屏原型的接口记录。正式游戏按 [GameAPI](../src/types/bridge.ts) 接收视图、发送动作，使用场景入口，无常驻底栏。
 
 ## 1. 根级结构

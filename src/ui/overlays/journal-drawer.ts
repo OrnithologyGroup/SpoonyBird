@@ -26,7 +26,7 @@ function renderJourney(body: HTMLElement, home: HomeView): void {
           <span>${renderIcon('curiosity')}探索 <b>${stats.curiosity}</b></span>
         </div>
         <div class="book-actions">
-          ${place.intro.length ? `<button class="btn btn-soft" id="j-replay-intro">${renderIcon('storybook_mode', 17)}重看短片</button>` : ''}
+          ${home.canReplayIntro ? `<button class="btn btn-soft" id="j-replay-intro">${renderIcon('storybook_mode', 17)}重看短片</button>` : ''}
           <button class="btn btn-soft" id="j-replay-guide">${renderIcon('insight', 17)}玩法</button>
         </div>
       </section>

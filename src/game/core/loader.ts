@@ -32,6 +32,8 @@ import rawBirds from '../../data/packs/sbs-eaaf/birds.json' with { type: 'json' 
 import rawMiniGames from '../../data/packs/sbs-eaaf/minigames.json' with { type: 'json' };
 import rawStoriesAutumn from '../../data/packs/sbs-eaaf/stories/autumn.json' with { type: 'json' };
 import rawStoriesBranches from '../../data/packs/sbs-eaaf/stories/branches.json' with { type: 'json' };
+import rawSouthbound from '../../data/packs/sbs-eaaf/stories/southbound.json' with { type: 'json' };
+import rawCoastQuizzes from '../../data/packs/sbs-eaaf/quizzes/coast.json' with { type: 'json' };
 import rawStoriesTransit from '../../data/packs/sbs-eaaf/stories/transit.json' with { type: 'json' };
 import rawEndings from '../../data/packs/sbs-eaaf/endings.json' with { type: 'json' };
 import rawBadges from '../../data/packs/sbs-eaaf/badges.json' with { type: 'json' };
@@ -102,13 +104,14 @@ export function loadPack(packId = 'sbs-eaaf'): ContentPack {
     [
       ...(rawStoriesAutumn as unknown as readonly Story[]),
       ...(rawStoriesBranches as unknown as readonly Story[]),
+      ...(rawSouthbound as unknown as readonly Story[]),
       ...(rawStoriesTransit as unknown as readonly Story[]),
     ],
     facts,
   );
   const endingsArr = interpolateDeep(rawEndings as unknown as readonly Ending[], facts);
   const badgesArr = interpolateDeep(rawBadges as unknown as readonly Badge[], facts);
-  const quizzesArr = interpolateDeep(rawQuizzesStation1 as unknown as readonly Quiz[], facts);
+  const quizzesArr = interpolateDeep([...rawQuizzesStation1, ...rawCoastQuizzes] as unknown as readonly Quiz[], facts);
 
   cachedSbsPack = {
     manifest,

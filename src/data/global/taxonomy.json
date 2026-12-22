@@ -52,5 +52,14 @@
     "order": "鸻形目 Charadriiformes",
     "family": "鹬科 Scolopacidae",
     "iucn": "EN"
+  },
+  "black_faced_spoonbill": {
+    "id": "black_faced_spoonbill",
+    "cnName": "黑脸琵鹭",
+    "enName": "Black-faced Spoonbill",
+    "latinName": "Platalea minor",
+    "iucn": "VU",
+    "order": "鹈形目 Pelecaniformes",
+    "family": "鹮科 Threskiornithidae"
   }
 }

@@ -83,10 +83,8 @@ for (const place of Object.values(pack.places)) {
 }
 
 const futureWaypoints = [
-  { id: 'LOC-04', name: '江苏条子泥', coord: [32.8, 120.9] as const },
-  { id: 'LOC-05', name: '广东湛江/雷州', coord: [21.1, 110.4] as const },
-  { id: 'LOC-07', name: '泰国湾盐田', coord: [13.5, 100.2] as const },
-  { id: 'LOC-08', name: '缅甸莫塔马湾', coord: [16.8, 97.1] as const },
+  { id: 'LOC-08', name: '泰国湾盐田', coord: [13.1, 100.1] as const },
+  { id: 'LOC-09', name: '缅甸莫塔马湾', coord: [16.9, 97.0] as const },
 ].map((wp) => {
   const pt = projection([wp.coord[1], wp.coord[0]]) ?? [0, 0];
   return {

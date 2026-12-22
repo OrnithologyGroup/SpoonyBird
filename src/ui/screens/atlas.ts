@@ -5,6 +5,7 @@
 
 import type { AtlasView } from '../../types/index.ts';
 import { renderIcon } from '../../assets/icons.ts';
+import spoonbillSvg from '../../../ui-kit/svg/birds/black_faced_spoonbill.svg';
 import sbsSvg from '../../../ui-kit/svg/birds/sbs.svg';
 import redNeckedStintSvg from '../../../ui-kit/svg/birds/red_necked_stint.svg';
 import dunlinSvg from '../../../ui-kit/svg/birds/dunlin.svg';
@@ -12,6 +13,7 @@ import barTailedGodwitSvg from '../../../ui-kit/svg/birds/bar_tailed_godwit.svg'
 import greatKnotSvg from '../../../ui-kit/svg/birds/great_knot.svg';
 
 const SPECIES_ART: Readonly<Record<string, { readonly src: string; readonly alt: string }>> = {
+  black_faced_spoonbill: { src: spoonbillSvg, alt: '黑脸琵鹭' },
   sbs: { src: sbsSvg, alt: '勺嘴鹬' },
   red_necked_stint: { src: redNeckedStintSvg, alt: '红颈滨鹬' },
   dunlin: { src: dunlinSvg, alt: '黑腹滨鹬' },

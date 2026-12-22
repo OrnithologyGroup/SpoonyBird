@@ -5,6 +5,7 @@
  */
 
 import chukotkaImg from '../../ui-kit/scenes/01-chukotka.jpg';
+import huananImg from '../../ui-kit/scenes/04-huanan.jpg';
 import yaluImg from '../../ui-kit/scenes/03-yalu.jpg';
 import tiaoziniImg from '../../ui-kit/scenes/02-tiaozini.jpg';
 
@@ -18,6 +19,9 @@ export interface SceneBackdropProps {
 
 const SCENE_IMAGE_MAP: Readonly<Record<string, string>> = {
   loc_chukotka: chukotkaImg,
+  loc_huanan: huananImg,
+  loc_rescue: huananImg,
+  loc_roost: tiaoziniImg,
   loc_yalu: yaluImg,
   loc_tiaozini: tiaoziniImg,
 };
@@ -25,7 +29,9 @@ const SCENE_IMAGE_MAP: Readonly<Record<string, string>> = {
 export function renderSceneBackdropHTML(props: SceneBackdropProps): string {
   const imgSrc = SCENE_IMAGE_MAP[props.scene ?? 'loc_chukotka'] ?? chukotkaImg;
   const weather = props.weather ?? 'clear';
-  const tide = props.tide ?? 'low';
+  const roost = props.scene === 'loc_roost';
+  const rescue = props.scene === 'loc_rescue';
+  const tide = props.tide ?? (roost ? 'high' : 'low');
 
   return `
     <div class="scene-backdrop weather-${weather} tide-${tide}">
@@ -38,7 +44,14 @@ export function renderSceneBackdropHTML(props: SceneBackdropProps): string {
       <div class="scene-tide-water">
         <div class="tide-foam"></div>
       </div>
-      ${props.showForegroundGrass ? `
+      ${rescue ? '<div class="rescue-window"><div></div></div>' : ''}
+      ${roost ? `<svg viewBox="0 0 360 140" class="roost-islet" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-8 87Q98 16 216 33T372 85Q187 145 -8 87" fill="var(--mud-light)" stroke="var(--p-paper-hi)" stroke-width="3"/>
+        <path d="M-2 80Q97 17 192 33T365 76Q183 112 -2 80" fill="var(--mud)"/>
+        <path d="M0 78Q26 52 35 64T94 48Q117 46 136 70T185 46Q257 16 360 63L360 54Q255 16 192 29T0 54" fill="var(--grass-fore-lit)"/>
+        <path d="M40 98h77m-27 9h70m57 -5h46m-9 8h34" fill="none" stroke="var(--p-paper)" stroke-width="2"/>
+      </svg>` : ''}
+      ${props.showForegroundGrass && !rescue ? `
         <svg class="scene-foreground-grass" viewBox="0 0 420 90" preserveAspectRatio="none" aria-hidden="true">
           <g class="grass-sway" opacity="0.82">
             <path d="M-4 92 C6 58 14 42 22 24 C18 48 16 68 18 92 Z" fill="#4E6644"/>

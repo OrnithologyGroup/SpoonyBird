@@ -56,6 +56,22 @@ export const EAAF_PLACE_POS: Readonly<Record<string, readonly [number, number]>>
     231.1,
     260.5
   ],
+  "LOC-06": [
+    211.6,
+    305.3
+  ],
+  "SUB-S4": [
+    211.6,
+    305.3
+  ],
+  "LOC-07": [
+    144.4,
+    369.1
+  ],
+  "SUB-S5": [
+    144.4,
+    369.1
+  ],
   "LOC-13": [
     308.1,
     175
@@ -68,35 +84,19 @@ export const EAAF_FUTURE_WAYPOINTS: readonly {
   readonly pos: readonly [number, number];
 }[] = [
   {
-    "id": "LOC-04",
-    "name": "江苏条子泥",
-    "pos": [
-      211.7,
-      304.7
-    ]
-  },
-  {
-    "id": "LOC-05",
-    "name": "广东湛江/雷州",
-    "pos": [
-      144.3,
-      369.7
-    ]
-  },
-  {
-    "id": "LOC-07",
+    "id": "LOC-08",
     "name": "泰国湾盐田",
     "pos": [
-      73.6,
-      399.3
+      72.2,
+      401.4
     ]
   },
   {
-    "id": "LOC-08",
+    "id": "LOC-09",
     "name": "缅甸莫塔马湾",
     "pos": [
-      62.3,
-      374.1
+      61.9,
+      373.3
     ]
   }
 ];

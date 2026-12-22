@@ -14,11 +14,12 @@ import type {
   Ending,
   MiniGame,
   MiniGameResult,
+  RunState,
   SaveData,
 } from '../../types/index.ts';
 import { applyEffects, evalCondition, getAgilityModForIdentity } from '../core/rules.ts';
 import { evaluateAutoBadges, resolveEnding, type ModuleError } from './run.ts';
-import { recordReadCitations } from './story.ts';
+import { hasPendingTransit, recordReadCitations } from './story.ts';
 
 const GRADE_RANK: Readonly<Record<ChallengeGrade, number>> = {
   F: 0,
@@ -39,11 +40,11 @@ export interface StartMiniGameSuccess {
   readonly flagCodePool: readonly string[];
 }
 
-export function startMiniGame(
+function checkMiniGame(
   state: SaveData,
   pack: ContentPack,
   miniGameId: string,
-): StartMiniGameSuccess | ModuleError {
+): { readonly ok: true; readonly miniGame: MiniGame; readonly run: RunState } | ModuleError {
   const run = state.run;
   if (!run) {
     return { ok: false, errorCode: 'NO_ACTIVE_RUN', error: '当前没有进行中的迁徙。' };
@@ -59,6 +60,26 @@ export function startMiniGame(
     return { ok: false, errorCode: 'WRONG_PLACE', error: `当前位于 ${run.placeId}，无法启动 ${miniGame.placeId} 的挑战。` };
   }
 
+  const available = Object.values(pack.stories).some((story) =>
+    story.placeId === run.placeId && (story.repeatable || !run.completedStories.includes(story.id)) &&
+    (!story.when || evalCondition(story.when, state)) && story.choices.some((choice) =>
+      choice.miniGameId === miniGameId && (!choice.visibleWhen || evalCondition(choice.visibleWhen, state)) &&
+      (!choice.enabledWhen || evalCondition(choice.enabledWhen, state))));
+  if (!available || run.introFrameIndex !== null || hasPendingTransit(run, pack)) {
+    return { ok: false, errorCode: 'MINIGAME_LOCKED', error: '现在无法开始这项挑战。' };
+  }
+
+  return { ok: true, miniGame, run };
+}
+
+export function startMiniGame(
+  state: SaveData,
+  pack: ContentPack,
+  miniGameId: string,
+): StartMiniGameSuccess | ModuleError {
+  const checked = checkMiniGame(state, pack, miniGameId);
+  if (!checked.ok) return checked;
+  const { run, miniGame } = checked;
   const insightActive = Boolean(
     miniGame.insightId && state.meta.insights.includes(miniGame.insightId),
   );
@@ -68,6 +89,14 @@ export function startMiniGame(
   const modifiers: Record<string, number | boolean> = {
     agilityMod,
     fatiguePenalty,
+    flockPreview: run.stats.flock >= 30 ? 0.3 : 0,
+    alertScale: run.identity.age === 'juvenile' ? 1.15 : 1,
+    walkerSpeed: run.identity.sex === 'female' ? 1.12 : 1,
+    shellInterval: run.identity.sex === 'female' ? 0.8 : 1,
+    extraSteps: run.identity.sex === 'female' ? 2 : 0,
+    windScale: run.stats.fat < 30 ? 1.25 : 1,
+    rangerSpeed: run.stats.trust >= 25 ? 1.25 : 1,
+    glareScale: (run.stats.nav >= 70 ? 0.55 : 1) * (run.identity.age === 'juvenile' ? 1.2 : 1),
     scanRadiusMod: run.identity.age === 'juvenile' ? 0.85 : 1.0,
     calmZoneBonus: run.identity.flagColor === 'white' ? 0.25 : 0,
   };
@@ -115,13 +144,6 @@ export function finishMiniGame(
   result: MiniGameResult,
   now: number,
 ): FinishMiniGameSuccess | ModuleError {
-  const run = state.run;
-  if (!run) {
-    return { ok: false, errorCode: 'NO_ACTIVE_RUN', error: '当前没有进行中的迁徙。' };
-  }
-  if (run.endingId) {
-    return { ok: false, errorCode: 'RUN_ALREADY_ENDED', error: '本局迁徙已结束。' };
-  }
   if (activeMiniGameId !== result.miniGameId) {
     return {
       ok: false,
@@ -129,11 +151,9 @@ export function finishMiniGame(
       error: `挑战未处于进行状态：期望 ${String(activeMiniGameId)}，收到 ${result.miniGameId}`,
     };
   }
-  const miniGame = pack.minigames[result.miniGameId];
-  if (!miniGame) {
-    return { ok: false, errorCode: 'UNKNOWN_MINIGAME', error: `未找到小挑战：${result.miniGameId}` };
-  }
-
+  const checked = checkMiniGame(state, pack, result.miniGameId);
+  if (!checked.ok) return checked;
+  const { miniGame, run } = checked;
   const outcome = miniGame.outcomes.find(
     (o) => o.grade === result.grade && (!o.when || evalCondition(o.when, state)),
   );

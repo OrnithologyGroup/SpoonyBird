@@ -23,7 +23,7 @@ export function renderEndingOverlay(
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
           <span class="ink-stamp ${isMortality ? 'cr' : 'gold'}">
             ${renderIcon(isMortality ? 'silver_feather' : 'badge_medal', 14)}
-            <span>${isMortality ? '离别' : '第一章完'}</span>
+            <span>${isMortality ? '离别' : '旅程留念'}</span>
           </span>
           ${view.identity?.flagCode ? `
             <span class="flag-charm ${view.identity.flagColor === 'white' ? 'white' : ''}">
