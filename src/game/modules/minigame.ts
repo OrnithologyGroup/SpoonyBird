@@ -101,6 +101,13 @@ export function startMiniGame(
     calmZoneBonus: run.identity.flagColor === 'white' ? 0.25 : 0,
   };
 
+  for (const outcome of miniGame.outcomes) {
+    if (outcome.failure) modifiers[outcome.failure] = !outcome.when || evalCondition(outcome.when, state);
+  }
+  if (miniGame.config.engine === 'RhythmBalance' && miniGame.config.patrol) {
+    modifiers.attention = run.stats.trust >= 35 ? miniGame.config.targetScore[2] : 0;
+    modifiers.lowPass = Boolean(run.flags.low_pass);
+  }
   if (miniGame.config.engine === 'ForageGrid' && insightActive) {
     modifiers.rippleExtendSec = 0.7;
   }
@@ -155,7 +162,7 @@ export function finishMiniGame(
   if (!checked.ok) return checked;
   const { miniGame, run } = checked;
   const outcome = miniGame.outcomes.find(
-    (o) => o.grade === result.grade && (!o.when || evalCondition(o.when, state)),
+    (o) => o.grade === result.grade && o.failure === result.failure && (!o.when || evalCondition(o.when, state)),
   );
   if (!outcome) {
     return { ok: false, errorCode: 'NO_MATCHING_OUTCOME', error: `未配置 ${result.grade} 档位的结算结果。` };

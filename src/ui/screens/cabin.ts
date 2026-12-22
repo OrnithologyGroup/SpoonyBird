@@ -8,6 +8,8 @@ import { renderIcon } from '../../assets/icons.ts';
 import pcChukotka from '../../../ui-kit/postcards/01-chukotka.jpg';
 import pcTiaozini from '../../../ui-kit/postcards/03-tiaozini.jpg';
 import pcHuanan from '../../../ui-kit/postcards/04-huanan.jpg';
+import pcThai from '../../../ui-kit/postcards/05-thaigulf.jpg';
+import pcMottama from '../../../ui-kit/postcards/06-mottama.jpg';
 import pcYalu from '../../../ui-kit/postcards/02-yalu.jpg';
 
 const POSTCARD_IMG: Readonly<Record<string, string>> = {
@@ -15,6 +17,8 @@ const POSTCARD_IMG: Readonly<Record<string, string>> = {
   pc_tiaozini: pcTiaozini,
   pc_huanan: pcHuanan,
   pc_yalu: pcYalu,
+  pc_thai: pcThai,
+  pc_mottama: pcMottama,
 };
 
 export function renderCabinContentHTML(view: CabinView): string {

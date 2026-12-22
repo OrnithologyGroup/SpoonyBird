@@ -10,15 +10,15 @@ describe('src/game save/import & demo presets', () => {
     await api.init();
     await api.dispatch({ type: 'LOAD_DEMO', preset: 'station1_post_banding' });
     const current = api.exportSave();
-    const old = JSON.stringify({ ...JSON.parse(current), version: 1 });
+    const old = JSON.stringify({ ...JSON.parse(current), version: 2 });
     const freshStorage = new MemoryStorage();
-    freshStorage.setItem('spoony_bird_save_v1', old);
+    freshStorage.setItem('spoony_bird_save_v2', old);
     const fresh = createGameAPI({ storage: freshStorage });
     await fresh.init();
     assert.equal(fresh.getView('home').identity, null);
     assert.equal((await api.dispatch({ type: 'IMPORT_SAVE', rawJson: old })).ok, false);
     assert.equal(api.exportSave(), current);
-    assert.equal(freshStorage.getItem('spoony_bird_save_v1'), old);
+    assert.equal(freshStorage.getItem('spoony_bird_save_v2'), old);
   });
 
   it('exports and imports save JSON safely while rejecting malformed inputs', async () => {

@@ -72,7 +72,7 @@ const graticuleD = pathGen(
   geoGraticule().extent([[80, 4], [180, 70]]).step([15, 15])(),
 ) ?? '';
 
-// 精确投影所有已加载数据包站点 + 迁飞区关键未来参考地标（展示完整南迁通道脉络）
+// 精确投影所有已加载数据包站点
 const pack = loadPack('sbs-eaaf');
 const placeCoords: Record<string, readonly [number, number]> = {};
 for (const place of Object.values(pack.places)) {
@@ -81,18 +81,6 @@ for (const place of Object.values(pack.places)) {
     placeCoords[place.id] = [Number(pt[0].toFixed(1)), Number(pt[1].toFixed(1))];
   }
 }
-
-const futureWaypoints = [
-  { id: 'LOC-08', name: '泰国湾盐田', coord: [13.1, 100.1] as const },
-  { id: 'LOC-09', name: '缅甸莫塔马湾', coord: [16.9, 97.0] as const },
-].map((wp) => {
-  const pt = projection([wp.coord[1], wp.coord[0]]) ?? [0, 0];
-  return {
-    id: wp.id,
-    name: wp.name,
-    pos: [Number(pt[0].toFixed(1)), Number(pt[1].toFixed(1))] as readonly [number, number],
-  };
-});
 
 const fileContent = `/**
  * src/assets/eaaf-map-data.ts
@@ -115,12 +103,6 @@ export const EAAF_LAT_LINES: readonly {
 }[] = ${JSON.stringify(latLines, null, 2)};
 
 export const EAAF_PLACE_POS: Readonly<Record<string, readonly [number, number]>> = ${JSON.stringify(placeCoords, null, 2)};
-
-export const EAAF_FUTURE_WAYPOINTS: readonly {
-  readonly id: string;
-  readonly name: string;
-  readonly pos: readonly [number, number];
-}[] = ${JSON.stringify(futureWaypoints, null, 2)};
 `;
 
 writeFileSync(outPath, fileContent, 'utf8');

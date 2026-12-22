@@ -89,5 +89,51 @@
     "format": {"kind": "boolean", "answer": true},
     "explain": "专业人员可以评估伤情并提供治疗。",
     "refs": [{"citationId": "rescue"}]
+  },
+  {
+    "id": "q_coast_salt",
+    "topic": "coast.salt",
+    "topicLabel": "盐池深浅",
+    "placeIds": ["LOC-08"],
+    "difficulty": 1,
+    "stem": "盐池越深，短腿的水鸟就越容易走进去找食物吗？",
+    "format": {"kind": "boolean", "answer": false},
+    "explain": "水太深，短腿的小鸟就够不着池底了。",
+    "refs": [{"citationId": "thai_salt"}],
+    "grantsInsight": "insight_salt",
+    "insightLabel": "盐田观风"
+  },
+  {
+    "id": "q_coast_bill",
+    "topic": "coast.bill",
+    "topicLabel": "盐田旅伴",
+    "placeIds": ["LOC-08"],
+    "difficulty": 1,
+    "stem": "喙细长、明显向下弯的那一只，是弯嘴滨鹬吗？",
+    "format": {"kind": "boolean", "answer": true},
+    "explain": "弯嘴滨鹬的黑喙细长下弯，半蹼鹬的长喙更直。",
+    "refs": [{"citationId": "hk_curlew"}, {"citationId": "hk_dowitcher"}]
+  },
+  {
+    "id": "q_coast_tide",
+    "topic": "coast.tide",
+    "topicLabel": "流动的泥滩",
+    "placeIds": ["LOC-09"],
+    "difficulty": 1,
+    "stem": "莫塔马湾的沙洲每年都在原来的位置吗？",
+    "format": {"kind": "boolean", "answer": false},
+    "explain": "潮水反复搬运泥沙，沙洲也会改变形状和位置。",
+    "refs": [{"citationId": "mottama"}]
+  },
+  {
+    "id": "q_coast_boat",
+    "topic": "coast.boat",
+    "topicLabel": "社区巡护",
+    "placeIds": ["LOC-09"],
+    "difficulty": 1,
+    "stem": "熟悉潮沟的当地居民也能参与水鸟调查吗？",
+    "format": {"kind": "boolean", "answer": true},
+    "explain": "莫塔马湾的社区保护小组会巡滩、监测水鸟。",
+    "refs": [{"citationId": "patrol"}]
   }
 ]

@@ -6,7 +6,7 @@
     "enName": "Spoon-billed Sandpiper",
     "latinName": "Calidris pygmaea",
     "iucn": "CR",
-    "placeIds": ["LOC-01", "SUB-S6", "LOC-03", "LOC-06", "SUB-S4", "LOC-07", "SUB-S5", "LOC-13"],
+    "placeIds": ["LOC-01", "SUB-S6", "LOC-03", "LOC-06", "SUB-S4", "LOC-07", "SUB-S5", "LOC-13", "LOC-08", "LOC-09"],
     "diet": ["tundra_insect_larvae", "polychaete", "crustacean", "bivalve", "intertidal_biofilm"],
     "traits": [
       "黑色喙尖宽扁如勺，在鹬科鸟类中独一无二",
@@ -139,5 +139,47 @@
     "coldFact": "两把勺子分属不同的科。黑脸琵鹭是鹮科的大个子，勺嘴鹬是鹬科的小个子。",
     "artKey": "black_faced_spoonbill",
     "refs": [{"citationId": "bfs"}, {"citationId": "bfs_status"}, {"citationId": "ioc_zheng_2023"}]
+  },
+  {
+    "id": "dowitcher",
+    "cnName": "半蹼鹬",
+    "enName": "Asian Dowitcher",
+    "latinName": "Limnodromus semipalmatus",
+    "iucn": "NT",
+    "catalogNo": "No.08",
+    "placeIds": ["LOC-08"],
+    "diet": ["marine_invertebrates"],
+    "traits": ["长直的喙从头到尾都是黑色", "长腿也接近黑色", "探泥时头一起一落"],
+    "coldFact": "半蹼鹬把长喙反复插进泥里，像一台忙个不停的缝纫机。",
+    "artKey": "dowitcher",
+    "refs": [{"citationId": "ioc_zheng_2023"}, {"citationId": "hk_dowitcher"}, {"citationId": "thai_salt"}]
+  },
+  {
+    "id": "curlew_sandpiper",
+    "cnName": "弯嘴滨鹬",
+    "enName": "Curlew Sandpiper",
+    "latinName": "Calidris ferruginea",
+    "iucn": "VU",
+    "catalogNo": "No.09",
+    "placeIds": ["LOC-08"],
+    "diet": ["marine_invertebrates"],
+    "traits": ["细长的黑喙向下弯", "冬羽上灰下白", "起飞时露出白腰"],
+    "coldFact": "弯嘴滨鹬飞起来时，白腰在灰色的背和尾巴之间闪了一下。",
+    "artKey": "curlew_sandpiper",
+    "refs": [{"citationId": "ioc_zheng_2023"}, {"citationId": "hk_curlew"}, {"citationId": "thai_salt"}]
+  },
+  {
+    "id": "sand_plover",
+    "cnName": "铁嘴沙鸻",
+    "enName": "Greater Sand Plover",
+    "latinName": "Anarhynchus leschenaultii",
+    "iucn": "LC",
+    "catalogNo": "No.10",
+    "placeIds": ["LOC-08"],
+    "diet": ["marine_invertebrates"],
+    "traits": ["黑喙粗壮，末端稍鼓", "腿长，黄绿或灰绿色", "常跑几步，停下来啄食"],
+    "coldFact": "铁嘴沙鸻会突然停下来盯住泥面，再向前啄一口。",
+    "artKey": "sand_plover",
+    "refs": [{"citationId": "ioc_zheng_2023"}, {"citationId": "hk_plover"}, {"citationId": "thai_salt"}]
   }
 ]

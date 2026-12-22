@@ -6,7 +6,6 @@
 
 import type { GameAPI, MapView } from '../../types/index.ts';
 import {
-  EAAF_FUTURE_WAYPOINTS,
   EAAF_GRATICULE_PATH,
   EAAF_LAND_PATH,
   EAAF_LAT_LINES,
@@ -31,18 +30,6 @@ export function renderMapOverlay(
 
   const posMap = new Map(view.nodes.map((n) => [n.id, getPos(n.id, n.mapPos)]));
 
-  // 绘制未来完整迁飞区主干走廊暗线（华南 → 泰国湾 → 莫塔马湾）
-  const leizhouPos = posMap.get('LOC-07');
-  const futureChain = [
-    ...(leizhouPos ? [leizhouPos] : []),
-    ...EAAF_FUTURE_WAYPOINTS.map((w) => w.pos),
-  ];
-  const futureCorridorSvg =
-    futureChain.length >= 2
-      ? `<path d="${futureChain.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0]} ${p[1]}`).join(' ')}"
-              fill="none" stroke="rgba(44, 92, 104, 0.28)" stroke-width="1.8" stroke-dasharray="3 5" stroke-linecap="round"/>`
-      : '';
-
   // 当前可交互航线弧线
   const edgesSvg = view.edges
     .map((e) => {
@@ -60,16 +47,6 @@ export function renderMapOverlay(
       `;
     })
     .join('');
-
-  // 未来参考航点（淡灰印记，展现迁飞路线全貌）
-  const futureNodesSvg = EAAF_FUTURE_WAYPOINTS.map(
-    (wp) => `
-      <g transform="translate(${wp.pos[0]}, ${wp.pos[1]})" opacity="0.62">
-        <circle r="3.6" fill="#FBF5E6" stroke="#6F5F4B" stroke-width="1.2"/>
-        <text x="7" y="3.5" font-size="9.5" fill="#5A4C3C" font-weight="600">${wp.name}</text>
-      </g>
-    `,
-  ).join('');
 
   // 当前已开放/已落脚站点节点
   const nodesSvg = view.nodes
@@ -135,9 +112,7 @@ export function renderMapOverlay(
             <path d="${EAAF_LAND_PATH}" fill="#EFE8D6" stroke="#8C7B63" stroke-width="0.9" filter="url(#map-coast-glow)"/>
 
             <!-- 完整迁飞区参考路径 + 当前站出站航线 -->
-            ${futureCorridorSvg}
             ${edgesSvg}
-            ${futureNodesSvg}
             ${nodesSvg}
 
             <!-- 复古航海风玫瑰罗盘角标 -->

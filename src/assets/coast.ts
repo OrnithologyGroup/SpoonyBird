@@ -2,6 +2,21 @@ import spoonbill from '../../ui-kit/svg/birds/black_faced_spoonbill.svg';
 
 // 同一组画稿用于场景拾取点和故事卡。道具沿同一条滩面基线对齐。
 const sketches: Record<string, string> = {
+  salt: `<path d="M4 43L35 24 88 34 58 55Z" fill="var(--coast-brine)"/>
+    <path d="M17 37L34 9 51 40Q40 46 17 37Z" fill="var(--surface-hi)"/>
+    <path d="M43 42L60 17 78 44Q59 51 43 42Z" fill="var(--surface)"/>
+    <path d="M33 11L37 33 48 39M60 20L62 39 75 43" stroke="var(--surface-edge)" fill="none"/>`,
+  orange: `<path d="M28 55V6H71L65 20 71 35H28Z" fill="var(--coast-bib)"/>
+    <path d="M38 25L43 14 48 25M40 21H46M53 14H60M56 15V25" fill="none"/>`,
+  boat: `<path d="M5 36Q42 46 87 32L72 52H24Z" fill="var(--coast-hat)"/>
+    <path d="M22 38V23H54V38Z" fill="var(--coast-sand)"/>
+    <path d="M15 24L25 14H51L60 24Z" fill="var(--accent)"/>
+    <path d="M30 28H45V35H30Z" fill="var(--coast-coat)"/>
+    <circle cx="68" cy="29" r="7" fill="var(--coast-skin)"/>
+    <path d="M57 26L68 16 80 26Z" fill="var(--coast-gold)"/>`,
+  sunset: `<circle cx="47" cy="30" r="21" fill="var(--coast-bib)"/>
+    <path d="M8 35Q29 30 53 37T88 34L73 52H23Z" fill="var(--coast-water)"/>
+    <path d="M30 39H63M38 45H55M47 49H52" stroke="var(--coast-gold)"/>`,
   shell: `<path d="M34 50C-8 32 31 0 47 14C67 4 96 35 56 50Z" fill="var(--worm)"/>
     <path d="M36 46L25 30M41 45L36 20M46 45V17M51 45L58 21M55 46L69 30" stroke="var(--p-paper-hi)" stroke-width="4"/>
     <path d="M34 53L40 46 53 46 59 53Z" fill="var(--sun)"/>`,

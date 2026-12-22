@@ -254,8 +254,8 @@ function mountActiveMiniGame(): void {
 
   const config = miniGame.config;
   if (config.engine === 'FlightLane' ||
-      (config.engine === 'ForageGrid' && (config.steps || config.hazards.includes('walkers'))) ||
-      (config.engine === 'RhythmBalance' && config.restraint)) {
+      (config.engine === 'ForageGrid' && (config.steps || config.hazards.includes('walkers') || config.hazards.includes('storm'))) ||
+      (config.engine === 'RhythmBalance' && (config.restraint || config.patrol))) {
     cleanupMiniGame = launchCoast({ container: overlayEl, miniGame, modifiers, insightActive, onFinish, onCancel });
     return;
   }

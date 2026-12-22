@@ -37,7 +37,7 @@ async function newPage(t) {
 }
 
 function readSave(page) {
-  return page.evaluate(() => JSON.parse(localStorage.getItem('spoony_bird_save_v2')));
+  return page.evaluate(() => JSON.parse(localStorage.getItem('spoony_bird_save_v3')));
 }
 
 async function finishTour(page, count = 8) {
@@ -135,8 +135,8 @@ test('手账切页保留装订和焦点，重复点页签保留输入，啄虫�
 test('首页、观察羽色、身份选择、课堂、图鉴和刷新续玩', async (t) => {
   const page = await newPage(t);
   await page.addInitScript(() => {
-    localStorage.setItem('spoony_bird_onboarding_v1', 'seen');
-    localStorage.setItem('spoony_bird_save_v1', JSON.stringify({ version: 1 }));
+    localStorage.setItem('spoony_bird_onboarding_v2', 'seen');
+    localStorage.setItem('spoony_bird_save_v2', JSON.stringify({ version: 2 }));
   });
   await page.goto(url);
   assert.equal(await page.locator('.cover small').evaluate(el => getComputedStyle(el).textShadow), 'none');
@@ -177,7 +177,7 @@ test('首页、观察羽色、身份选择、课堂、图鉴和刷新续玩', as
   await page.reload();
   await page.click('#open-journal-seal');
   await page.click('[data-jtab="atlas"]');
-  assert.equal(await page.locator('.bird-card .ink-stamp').count(), 7);
+  assert.equal(await page.locator('.bird-card .ink-stamp').count(), 10);
   const bird = page.locator('#journal-tab-body img').first();
   await bird.evaluate((image) => image.decode());
   const save = await readSave(page);
@@ -428,13 +428,17 @@ for (const [choice, route, finish, ending, direct] of [
   });
 }
 
-test('沿海三站 · 挑战暂退和重试、高地、救护站与雷州越冬', async (t) => {
+for (const winterAt of ['雷州半岛', '莫塔马湾']) test(`沿海挑战、救护放归与${winterAt}越冬`, async (t) => {
   const page = await newPage(t);
   await page.clock.install();
   await page.goto(url + '?demo=station1_post_banding');
   const click = s => page.click(s);
   const choice = id => click(`[data-choice="${id}"]`);
   const go = async id => {
+    for (let i = 0; i < 20 && await page.isVisible('#coast-refuel'); i++) {
+      if ((await readSave(page)).run.stats.food < 6) await click('#prop-forage-puddle');
+      else { await click('#coast-refuel'); await click('#quick-convert-fat'); }
+    }
     await click('#open-map-seal');
     await click(`[data-travel="${id}"]`);
     if (await page.isVisible('.story-sheet')) await page.locator('[data-choice]').first().click();
@@ -512,10 +516,48 @@ test('沿海三站 · 挑战暂退和重试、高地、救护站与雷州越冬'
     }));
   }
   await choice('different');
+  if (winterAt === '莫塔马湾') {
+    await visit('south');
+    await go('leizhou_south');
+    await visit('play');
+    await click('#coast-leave');
+    await page.reload();
+    await visit('play');
+    await click('#coast-start');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    assert.match(await page.innerText('.coast-score'), /卤虫 1/);
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('Space');
+    for (let i = 0; i < 125 && await page.isVisible('.coast-sheet'); i++) await page.clock.fastForward(250);
+    assert.equal((await readSave(page)).run.completedGames['GAME-09'], 'A');
+    await visit('run');
+    await visit('rest');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await go('thai_west');
+    await visit('flock');
+    await visit('high');
+    await click('#coast-start');
+    const canvas = page.locator('.coast-sheet canvas');
+    await canvas.hover();
+    await page.mouse.down();
+    for (let i = 0; i < 110 && await page.isVisible('.coast-sheet'); i++) {
+      await page.clock.fastForward(250);
+      if (await page.isVisible('.coast-score') && (await page.innerText('.coast-score')).includes('松开鸣叫')) {
+        await page.mouse.up();
+        if (await canvas.isVisible()) await page.mouse.down();
+      }
+    }
+    const save = await readSave(page);
+    assert.equal(save.run.completedGames['GAME-10'], 'S');
+    assert.equal(save.run.distanceKm, 8000);
+    assert.ok(save.meta.birds.includes('dowitcher'));
+    await page.reload();
+  }
   await visit('winter');
   await page.waitForSelector('#ending-new-run');
   const { run, meta } = await readSave(page);
-  assert.equal(run.endingId, 'End 02');
+  assert.equal(run.endingId, winterAt === '莫塔马湾' ? 'End 01' : 'End 02');
   assert.ok(meta.birds.includes('black_faced_spoonbill'));
   assert.equal(run.plumage, 'non_breeding');
 });

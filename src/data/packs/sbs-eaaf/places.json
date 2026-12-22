@@ -285,14 +285,15 @@
             "y": 70,
             "label": "鸟浪",
             "detailTitle": "一明一暗的秘密",
-            "detailBody": "许多滨鹬背暗腹白。整群一起转弯时，露出的羽色也跟着变了。",
-            "effects": [{"addStat": "curiosity", "by": 1}]
+            "detailBody": "许多滨鹬背暗腹白。整群一起转弯时，露出的羽色也跟着变了。老塍还记得，南边有人年年找一面亮绿的「01」。",
+            "effects": [{"setFlag": "heard_lime", "to": true}, {"addStat": "curiosity", "by": 1}]
           }
         ]
       }
     ],
     "visual": {"mode": "storybook", "scene": "loc_yalu", "pose": "idle", "weather": "clear"},
     "refs": [
+      {"citationId": "lime01"},
       {"citationId": "yalu_benthos"},
       {"citationId": "waves"},
       {"citationId": "eaafp_sbs_plan_2025"},
@@ -375,7 +376,7 @@
             "label": "木牌",
             "detailTitle": "720 亩的落脚地",
             "detailBody": "这里由鱼塘改造而来。调节水深，留下浅水和裸地，涨潮时鸟群也有地方休息。",
-            "effects": [{"addStat": "curiosity", "by": 1}]
+            "effects": [{"setFlag": "seen_roost", "to": true}, {"addStat": "curiosity", "by": 1}]
           }
         ]
       },
@@ -391,14 +392,15 @@
             "y": 70,
             "label": "旧羽毛",
             "detailTitle": "一片片换新",
-            "detailBody": "在江苏沿海，成年勺嘴鹬更换初级飞羽需要{{fact.sbs_tiaozini_molt_days.short}}。当年幼鸟第一次南迁时保留初级飞羽。",
-            "effects": [{"addStat": "curiosity", "by": 1}]
+            "detailBody": "在江苏沿海，成年勺嘴鹬更换初级飞羽需要{{fact.sbs_tiaozini_molt_days.short}}。当年幼鸟首秋保留初级飞羽。亮绿「01」曾在江苏如东换羽。",
+            "effects": [{"setFlag": "saw_lime", "to": true}, {"addStat": "curiosity", "by": 1}]
           }
         ]
       }
     ],
     "visual": {"mode": "storybook", "scene": "loc_tiaozini", "pose": "idle", "weather": "clear"},
     "refs": [
+      {"citationId": "lime01"},
       {"citationId": "roost_720"},
       {"citationId": "chang_molt_2019"},
       {"citationId": "grass"},
@@ -443,7 +445,18 @@
     "entryStoryId": "night_flight",
     "mainStoryIds": ["night_flight", "spoon", "winter"],
     "branchStoryIds": [],
-    "routes": [],
+    "routes": [
+      {
+        "id": "leizhou_south",
+        "to": "LOC-08",
+        "label": "飞向泰国湾盐田",
+        "season": "autumn",
+        "style": "main",
+        "km": 1520,
+        "when": {"all": [{"flag": "leave_leizhou"}, {"stat": "fat", "op": ">=", "value": 22}]},
+        "costs": [{"addStat": "fat", "by": -22}, {"log": "飞向泰国湾盐田"}]
+      }
+    ],
     "intro": [
       {
         "theme": "map",
@@ -492,7 +505,7 @@
             "label": "楼窗",
             "detailTitle": "给夜行的翅膀留路",
             "detailBody": "夜间灯光会干扰迁徙鸟类。迁徙季关掉不必要的灯光，能降低鸟撞风险。",
-            "effects": [{"addStat": "curiosity", "by": 1}]
+            "effects": [{"setFlag": "seen_windows", "to": true}, {"addStat": "curiosity", "by": 1}]
           }
         ]
       },
@@ -566,5 +579,196 @@
     "refs": [
       { "citationId": "sakhalin_wader_2020", "note": "萨哈林奥多普图/柴沃泻湖停歇与油气威胁" }
     ]
+  },
+  {
+    "id": "LOC-08",
+    "order": 5,
+    "kind": "main",
+    "name": "泰国湾盐田",
+    "enName": "Pak Thale",
+    "subtitle": "泰国 · 佩差汶里",
+    "coord": [13.1, 100.1],
+    "mapPos": [21, 88],
+    "badges": ["盐田", "浅池"],
+    "foods": ["crustacean", "polychaete"],
+    "threats": ["storm"],
+    "birdIds": ["sbs", "dowitcher", "curlew_sandpiper", "sand_plover"],
+    "routes": [
+      {
+        "id": "thai_west",
+        "to": "LOC-09",
+        "label": "向西飞到莫塔马湾",
+        "season": "autumn",
+        "style": "main",
+        "km": 570,
+        "when": {"all": [{"flag": "leave_salt"}, {"stat": "fat", "op": ">=", "value": 12}]},
+        "costs": [{"addStat": "fat", "by": -12}, {"log": "向西飞到莫塔马湾"}]
+      }
+    ],
+    "intro": [
+      {
+        "theme": "map",
+        "title": "海水被分成小格",
+        "text": "你飞到泰国湾内湾。海岸边，一条条窄堤把天空切成了碎片。",
+        "visual": {"mode": "storybook", "scene": "loc_thai", "pose": "fly", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-08_pin0",
+            "x": 76,
+            "y": 70,
+            "label": "盐田",
+            "detailTitle": "海水怎么上了岸？",
+            "detailBody": "盐农把海水引进一格格池塘，等阳光和风带走水分。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "nature",
+        "title": "浅浅一层水",
+        "text": "你的脚刚踩到泥底，水面就荡起一圈红点。",
+        "visual": {"mode": "storybook", "scene": "loc_thai", "pose": "eat", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-08_pin1",
+            "x": 24,
+            "y": 70,
+            "label": "浅池",
+            "detailTitle": "短腿也能站稳",
+            "detailBody": "水深不同，能来觅食的鸟也不同。浅池给短腿的小型鸻鹬留出了落脚处。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "culture",
+        "title": "堤上的白山",
+        "text": "木耙推过池底，亮晶晶的盐粒在堤上堆成一座座小山。",
+        "visual": {"mode": "storybook", "scene": "loc_thai", "pose": "idle", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-08_pin2",
+            "x": 76,
+            "y": 70,
+            "label": "木耙",
+            "detailTitle": "盐田也是湿地",
+            "detailBody": "泰国湾的传统盐田为迁徙水鸟提供了觅食和休息的地方。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "birds",
+        "title": "三种吃法",
+        "text": "长嘴的低头探泥，弯嘴的沿水边走，还有一只跑跑停停。",
+        "visual": {"mode": "storybook", "scene": "loc_thai", "pose": "roost", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-08_pin3",
+            "x": 24,
+            "y": 70,
+            "label": "三双脚",
+            "detailTitle": "跟着谁找吃的？",
+            "detailBody": "半蹼鹬把长喙探进泥里，弯嘴滨鹬的喙尖朝下，铁嘴沙鸻快跑几步就停下来啄食。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      }
+    ],
+    "entryStoryId": "salt_flat",
+    "mainStoryIds": ["salt_flat", "orange_flag", "monsoon"],
+    "branchStoryIds": [],
+    "visual": {"mode": "storybook", "scene": "loc_thai", "pose": "idle", "weather": "clear"},
+    "refs": [{"citationId": "thai_salt"}, {"citationId": "pak_thale"}]
+  },
+  {
+    "id": "LOC-09",
+    "order": 6,
+    "kind": "main",
+    "name": "莫塔马湾",
+    "enName": "Gulf of Mottama",
+    "subtitle": "缅甸 · 潮汐河口",
+    "coord": [16.9, 97],
+    "mapPos": [16, 82],
+    "badges": ["河口", "越冬地"],
+    "foods": ["crustacean", "polychaete"],
+    "threats": ["net"],
+    "birdIds": ["sbs", "great_knot"],
+    "routes": [],
+    "intro": [
+      {
+        "theme": "map",
+        "title": "海水变成了茶色",
+        "text": "绕过最后一道山脊，河流在你脚下摊开。远处有人划着一条小船。",
+        "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "fly", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-09_pin0",
+            "x": 76,
+            "y": 70,
+            "label": "河口",
+            "detailTitle": "莫塔马湾",
+            "detailBody": "{{fact.sbs_mottama}}。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "nature",
+        "title": "会搬家的沙洲",
+        "text": "浪头滚过来，刚才那条小路没了。退潮时，另一片新泥滩露出了水面。",
+        "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "eat", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-09_pin1",
+            "x": 24,
+            "y": 70,
+            "label": "潮头",
+            "detailTitle": "谁在搬运泥沙？",
+            "detailBody": "强劲的潮流不断搬运泥沙，潮沟和沙洲的位置也随之改变。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "culture",
+        "title": "船头的望远镜",
+        "text": "阿敏把船靠到滩边。他举起望远镜，一寸寸看过芦苇旁的泥滩。",
+        "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "idle", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-09_pin2",
+            "x": 76,
+            "y": 70,
+            "label": "巡护船",
+            "detailTitle": "岸边的守望者",
+            "detailBody": "当地社区参与巡护和水鸟调查。熟悉潮沟的人知道该去哪里找鸟。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "birds",
+        "title": "一片小勺子",
+        "text": "你叫了一声。泥滩上十几颗小脑袋同时抬了起来。",
+        "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "roost", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-09_pin3",
+            "x": 24,
+            "y": 70,
+            "label": "勺形喙",
+            "detailTitle": "又见同伴",
+            "detailBody": "潮水退去，泥里的小型无脊椎动物吸引了成群的水鸟。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      }
+    ],
+    "entryStoryId": "mud_feast",
+    "mainStoryIds": ["mud_feast", "alarm", "winter_home"],
+    "branchStoryIds": [],
+    "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "idle", "weather": "clear"},
+    "refs": [{"citationId": "mudflats"}, {"citationId": "mottama"}, {"citationId": "patrol"}, {"citationId": "lime01"}]
   }
 ]

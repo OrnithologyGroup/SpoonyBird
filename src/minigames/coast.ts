@@ -3,6 +3,8 @@ import { cell, clamp, createRound, type CoastFrame, type Point } from './coast-r
 import { drawCoast, readCoastPalette } from './coast-art.ts';
 
 function status(f: CoastFrame) {
+  if (f.salt) return `卤虫 ${f.points}/${f.targetScore}　${f.warning ? (f.sheltered ? '避风中' : '快躲风') + ' ' + Math.ceil(f.windIn) : '遇险 ' + f.blown + ' 次'}`;
+  if (f.patrol) return `注意力 ${f.attention}%　${f.altitude < 30 ? '按住升高！' : f.signal.called ? '听见了' : f.signal.lit ? '松开鸣叫！' : '保持高度'}`;
   if (f.flock) return `合群 ${Math.round(f.cohesion)}%　游隼 ${Math.ceil(f.falconDist)} 米`;
   if (f.steps) return f.flash ? '草太密了，试试金边泥格' : `沙蚕 ${f.points} 分　剩 ${f.steps - f.moves} 步`;
   if (f.calls) return `鸣叫 ${f.points}/${f.calls}　缠绕 ${f.hits}%`;
@@ -14,6 +16,7 @@ function status(f: CoastFrame) {
 export function launchCoast(params: LaunchForagePixelParams) {
   const { container, miniGame: game, modifiers, insightActive } = params;
   const round = createRound(game, modifiers, insightActive);
+  const patrol = game.config.engine === 'RhythmBalance' && game.config.patrol;
   const pixel = game.visual.mode === 'pixel';
   const scale = pixel ? 1 : 2;
   container.innerHTML = `
@@ -73,7 +76,7 @@ export function launchCoast(params: LaunchForagePixelParams) {
     if (!running || !event.isPrimary) return;
     const drag = game.config.engine === 'FlightLane';
     if (event.type === 'pointermove' && (!drag || !canvas.hasPointerCapture(event.pointerId))) return;
-    if (event.type === 'pointerdown' && drag) canvas.setPointerCapture(event.pointerId);
+    if (event.type === 'pointerdown' && (drag || patrol)) canvas.setPointerCapture(event.pointerId);
     if (cursor) prompt.textContent = game.tip;
     cursor = undefined;
     const box = canvas.getBoundingClientRect();
@@ -82,18 +85,29 @@ export function launchCoast(params: LaunchForagePixelParams) {
   }
   canvas.addEventListener('pointerdown', pointer, options);
   canvas.addEventListener('pointermove', pointer, options);
+  function stopClimbing(cancel: boolean) {
+    if (!running || !patrol) return;
+    round.release(cancel);
+    paint();
+  }
+  canvas.addEventListener('pointerup', e => { if (e.isPrimary) stopClimbing(false); }, options);
+  canvas.addEventListener('pointercancel', e => { if (e.isPrimary) stopClimbing(true); }, options);
+  canvas.addEventListener('blur', () => stopClimbing(true), options);
+  canvas.addEventListener('keyup', e => {
+    if (e.key === ' ' || e.key === 'Enter') stopClimbing(false);
+  }, options);
   canvas.addEventListener('keydown', e => {
     if (!running) return;
     const f = round.snapshot();
     const confirm = e.key === ' ' || e.key === 'Enter';
-    if (confirm && (f.calls || f.shells)) {
+    if (confirm && (f.calls || f.shells || f.salt || f.patrol)) {
       const target = cursor ?? f.player;
       if (!e.repeat) round.tap(target.x, target.y);
-    } else if (!f.calls && e.key.startsWith('Arrow')) {
+    } else if (!f.calls && !f.patrol && e.key.startsWith('Arrow')) {
       const dx = Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft');
       const dy = Number(e.key === 'ArrowDown') - Number(e.key === 'ArrowUp');
-      if (f.shells) {
-        if (!cursor) prompt.textContent = '方向键选格，空格或回车落脚。避开红圈。';
+      if (f.shells || f.salt) {
+        if (!cursor) prompt.textContent = f.salt ? '方向键选格，空格落脚。左上角躲风。' : '方向键选格，空格或回车落脚。避开红圈。';
         const from = cursor ?? f.player;
         const col = clamp(Math.floor(from.x * f.cols / 300) + dx, 0, f.cols - 1);
         const row = clamp(Math.floor(from.y * f.rows / 400) + dy, 0, f.rows - 1);

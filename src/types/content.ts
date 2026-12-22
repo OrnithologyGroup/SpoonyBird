@@ -176,11 +176,12 @@ export interface Story {
 export type MiniGameConfig =
   | { readonly engine: 'ForageGrid';    readonly cols: number; readonly rows: number; readonly sec: number; readonly steps?: number; readonly hazards: readonly string[]; readonly targetScore: readonly [number, number, number] }
   | { readonly engine: 'FlightLane';    readonly lanes: number; readonly sec: number; readonly drift: number; readonly hazards: readonly string[]; readonly targetScore: readonly [number, number, number] }
-  | { readonly engine: 'RhythmBalance'; readonly sec: number; readonly targets: number; readonly restraint?: boolean; readonly allowFlagCodePick?: boolean; readonly targetScore: readonly [number, number, number] }
+  | { readonly engine: 'RhythmBalance'; readonly sec: number; readonly targets: number; readonly restraint?: boolean; readonly patrol?: boolean; readonly allowFlagCodePick?: boolean; readonly targetScore: readonly [number, number, number] }
   | { readonly engine: 'DualMeter';     readonly sec: number; readonly axes: readonly [string, string]; readonly safeMin: number; readonly safeMax: number; readonly targetScore: readonly [number, number, number] }
   | { readonly engine: 'CompassPuzzle'; readonly rings: number; readonly toleranceDeg: number; readonly holdSec: number; readonly targetScore: readonly [number, number, number] };
 
 export interface MiniGameOutcome {
+  readonly failure?: 'exhausted' | 'disoriented';
   readonly grade: 'S' | 'A' | 'B' | 'F';
   readonly when?: Condition;
   readonly feedback: string;

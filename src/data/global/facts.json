@@ -29,6 +29,12 @@
     "asOfYear": 2022,
     "citationId": "clark_headstart_2022"
   },
+  "sbs_mottama": {
+    "value": "莫塔马湾是勺嘴鹬的重要越冬地，北部湿地于 2017 年列入国际重要湿地名录",
+    "shortValue": "莫塔马湾是勺嘴鹬的重要越冬地",
+    "asOfYear": 2017,
+    "citationId": "mottama"
+  },
   "btg_nonstop_record": {
     "value": "13,560 公里、约 11 天 1 小时（2022 年 10 月，编号 234684，阿拉斯加至塔斯马尼亚）",
     "shortValue": "13,560 公里，用时约 11 天 1 小时",
