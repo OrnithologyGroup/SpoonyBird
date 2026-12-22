@@ -61,7 +61,7 @@ export function renderMapOverlay(
     })
     .join('');
 
-  // 未来参考航点（淡灰印记，展现八千里全貌）
+  // 未来参考航点（淡灰印记，展现迁飞路线全貌）
   const futureNodesSvg = EAAF_FUTURE_WAYPOINTS.map(
     (wp) => `
       <g transform="translate(${wp.pos[0]}, ${wp.pos[1]})" opacity="0.62">

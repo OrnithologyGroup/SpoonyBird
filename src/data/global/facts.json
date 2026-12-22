@@ -1,7 +1,7 @@
 {
   "sbs_mature_pop": {
-    "value": "约 443 只成熟个体（95% 置信区间 331–554 只，2024 年标志重捕估算均值）",
-    "shortValue": "约 443 只成熟个体",
+    "value": "多年调查估计，繁殖季末全球平均约有 443 只成熟勺嘴鹬，95% 置信区间为 331–554 只",
+    "shortValue": "繁殖季末全球平均约有 443 只成熟勺嘴鹬",
     "asOfYear": 2024,
     "citationId": "green_pop_2021"
   },
@@ -23,9 +23,9 @@
     "asOfYear": 2019,
     "citationId": "chang_molt_2019"
   },
-  "sbs_headstart_fledge_days": {
-    "value": "约 17 日龄（自然离巢日龄放归的幼鸟首年存活率更高）",
-    "shortValue": "约 17 日龄",
+  "sbs_headstart_release_age": {
+    "value": "研究人员追踪了一群在 18–30 日龄放归的幼鸟。较早放归的幼鸟中，活到一岁的比例更高。",
+    "shortValue": "18–30 日龄",
     "asOfYear": 2022,
     "citationId": "clark_headstart_2022"
   },

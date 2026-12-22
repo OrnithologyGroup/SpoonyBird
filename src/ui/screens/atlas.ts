@@ -69,7 +69,7 @@ export function renderAtlasInto(container: HTMLElement, view: AtlasView): void {
         </div>
         <details class="sources"><summary>插画与参考资料</summary>
         ${detailItem.bird.artSimplificationNote ? `
-          <div style="margin-top:5px;font-size:11px;color:var(--sb-muted);">※ 艺术简化说明：${detailItem.bird.artSimplificationNote}</div>
+          <div style="margin-top:5px;font-size:11px;color:var(--sb-muted);">${detailItem.bird.artSimplificationNote}</div>
         ` : ''}
         <div style="margin-top:6px;font-size:11px;color:var(--sb-muted);">
           引文：${detailItem.citations.map((c) => `${c.authors} (${c.year})`).join('；')}

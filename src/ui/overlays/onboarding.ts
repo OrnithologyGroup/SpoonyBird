@@ -46,15 +46,15 @@ export function renderWelcomeOverlay(container: HTMLElement, onStart: () => void
 type Step = readonly [target: string, title: string, body: string];
 
 const camp: Step[] = [
-  ['#prop-abai', '先去认识阿白', '点戴白旗的小鸟，听听阿白的故事。'],
-  ['#prop-fledge-gate', '飞出营地', '和阿白道别后就能飞回苔原。也可以直接点放飞门。'],
+  ['#prop-abai', '先去认识阿白', '点「找阿白」，听听它的故事。'],
+  ['#prop-fledge-gate', '飞出营地', '点放飞门，展开翅膀飞向苔原。'],
 ];
 
 const tundra: Step[] = [
   ['.vital-strip', '攒足体脂，准备南飞', '左边看体脂，中间看健康。点右边的贝壳，吃东西补充体脂。'],
-  ['#prop-forage-puddle', '在浅水洼找吃的', '点浅水洼，选「扫水觅食」，拖动小勺追着涟漪找虫。'],
+  ['#prop-forage-puddle', '在浅水洼找吃的', '初次选「扫水觅食」，拖动小勺追着涟漪找虫。以后点水洼就能啄虫。'],
   ['#prop-banding-tent', '到帐篷报到', '跟着金色箭头找林博士称重、记录脚旗，再点鸟群选出发时间。'],
-  ['#prop-tutor-chen', '向老塍请教', '答对老塍的问题能获得食物，还有机会学会借顺风飞行。'],
+  ['#prop-tutor-chen', '向老塍请教', '找老塍答题赚食物，还能学会借顺风飞行。'],
   ['#open-journal-seal', '翻开野外手账', '在「旅途」看本站进度，在「图鉴」认一认遇见的鸟。'],
   ['#open-map-seal', '选一条南飞的路', '准备好后，打开地图选航线。拿不准下一步，就点左上角的地名。'],
 ];
@@ -72,7 +72,8 @@ export function renderTutorialOverlay(
 ): () => void {
   const inCamp = document.getElementById('prop-abai');
   const atStart = document.getElementById('prop-forage-puddle');
-  const steps = inCamp ? camp : atStart ? tundra : arrival;
+  const steps = inCamp ? (inCamp.classList.contains('completed') ? camp.slice(1) : camp)
+    : atStart ? tundra : arrival;
   const current = Math.min(index, steps.length - 1);
   const [selector, title, body] = steps[current];
   const target = document.querySelector<HTMLElement>(selector);

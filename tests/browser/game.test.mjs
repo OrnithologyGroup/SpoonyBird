@@ -108,6 +108,27 @@ test('首页、观察羽色、身份选择、课堂、图鉴和刷新续玩', as
   assert.equal(save.meta.quizStats.q_s1_01.correct, 1);
 });
 
+test('观察羽色在窄屏和宽屏都能加载三种景色', async (t) => {
+  const page = await newPage(t);
+  await page.goto(url + 'art/rig-showcase.html');
+  for (const [width, height] of [[360, 640], [1280, 720]]) {
+    await page.setViewportSize({ width, height });
+    const filters = new Set();
+    for (const scene of ['tundra', 'mist', 'dusk']) {
+      await page.click(`[data-key="bg"][data-val="${scene}"]`);
+      const stage = page.locator(`.main-stage[data-bg="${scene}"]`);
+      filters.add(await stage.evaluate(async (el) => {
+        const style = getComputedStyle(el, '::before');
+        const image = new Image();
+        image.src = style.backgroundImage.slice(5, -2);
+        await image.decode();
+        return style.filter;
+      }));
+    }
+    assert.equal(filters.size, 3);
+  }
+});
+
 test('从新存档完成觅食和环志，保留所选脚旗', async (t) => {
   const page = await newPage(t);
   await page.clock.install();
@@ -206,6 +227,23 @@ test('每次新建都要完成引导，刷新续看，完成后不重复弹出',
   assert.equal(await page.locator('dialog[open]').count(), 0);
 });
 
+test('演示链接只执行一次，刷新时保留引导页码和其他网址参数', async (t) => {
+  const page = await newPage(t);
+  await page.goto(url + '?demo=setup&lang=zh#intro');
+  await page.click('#start-run-btn');
+  assert.equal(page.url(), url + '?lang=zh#intro');
+  await page.click('#intro-skip');
+  await page.click('#tour-next');
+  await page.reload();
+  assert.match(await page.innerText('#tour-title'), /浅水洼/);
+  await page.goto(url + '?demo=station1_ready');
+  await page.waitForSelector('#prop-forage-puddle');
+  assert.equal(page.url(), url);
+  await page.reload();
+  await page.waitForSelector('#prop-forage-puddle');
+  assert.equal(await page.locator('dialog[open]').count(), 0);
+});
+
 test('窄屏白旗开局分营地和苔原两段引导，手账可随时重看', async (t) => {
   const page = await newPage(t);
   await page.setViewportSize({ width: 360, height: 640 });
@@ -229,8 +267,13 @@ test('窄屏白旗开局分营地和苔原两段引导，手账可随时重看',
   await page.click('[data-choice="graduate_to_tundra"]');
   await page.click('#intro-skip');
   await finishTour(page);
+  assert.match(await page.innerText('#prop-banding-tent'), /复测/);
   await page.click('#prop-forage-puddle');
-  await page.waitForSelector('[data-choice="launch_game01"]');
+  await page.click('[data-choice="quick_peck"]');
+  await page.click('#prop-banding-tent');
+  await page.click('[data-choice="white_flag_recheck"]');
+  assert.match(await page.innerText('#prop-banding-tent'), /已复测/);
+  assert.equal((await readSave(page)).run.identity.flagCode, 'W3');
 });
 
 test('桌面端宽屏可直接探索、翻阅笔记和选航线', async (t) => {

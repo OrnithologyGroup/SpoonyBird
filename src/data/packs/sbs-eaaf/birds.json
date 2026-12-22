@@ -13,7 +13,7 @@
       "雌鸟比雄鸟略重，{{fact.sbs_female_mass.short}}",
       "繁殖羽头胸亮锈红，非繁殖冬羽银灰洁白，当年幼羽呈淡黄褐鳞斑"
     ],
-    "coldFact": "据 2024 年通报，全球勺嘴鹬有{{fact.sbs_mature_pop.short}}。沿东亚—澳大利西亚迁飞区南迁，{{fact.sbs_oneway_km.short}}。",
+    "coldFact": "多年调查显示，{{fact.sbs_mature_pop.short}}。小勺沿东亚—澳大利西亚迁飞区南迁，{{fact.sbs_oneway_km.short}}。",
     "artKey": "sbs",
     "refs": [
       { "citationId": "botw_sbs_2025" },
@@ -33,7 +33,7 @@
     "traits": [
       "体型与勺嘴鹬相近，繁殖期头颈亦呈锈红色",
       "关键鉴别点：喙短直尖细，先端绝无铲状展宽",
-      "东亚沿海数量最庞大的小型滨鹬之一，常混群保护落单勺嘴鹬"
+      "常和勺嘴鹬一起在潮间带觅食"
     ],
     "coldFact": "观鸟者在滩涂找勺嘴鹬时，往往要先在成百上千只红颈滨鹬里逐一盯紧嘴巴尖！",
     "artKey": "red_necked_stint",
@@ -76,7 +76,7 @@
       "成鸟中央尾羽极度细长飘逸，飞行矫健如隼",
       "繁殖于北极苔原，旅鼠稀少年份会大量搜寻涉禽鸟卵与早成幼雏"
     ],
-    "coldFact": "长尾贼鸥与北极狐是楚科奇勺嘴鹬繁殖期最主要的自然天敌，直接催生了人工孵育保育计划。",
+    "coldFact": "在楚科奇的苔原上，长尾贼鸥会捕食小型涉禽的雏鸟。",
     "artKey": "long_tailed_jaeger",
     "refs": [
       { "citationId": "ioc_zheng_2023" },
@@ -99,7 +99,7 @@
     ],
     "coldFact": "老塍的原型是斑尾塍鹬。2022 年 10 月，编号 234684 的幼鸟从阿拉斯加直飞塔斯马尼亚，连续飞行{{fact.btg_nonstop_record.short}}。",
     "artKey": "bar_tailed_godwit",
-    "artSimplificationNote": "老塍在课堂小头像中为保持 Q 版正面构图清晰未画侧向长喙，真实野外形态具标志性超长微翘喙。",
+    "artSimplificationNote": "从正面看不清老塍的长喙，侧面看才容易发现喙尖微微上翘。",
     "refs": [
       { "citationId": "gwr_btg_2022" },
       { "citationId": "ioc_zheng_2023" }

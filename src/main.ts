@@ -330,12 +330,18 @@ api.onEvent((ev: GameEvent) => {
 });
 
 void api.init().then(async () => {
-  const params = new URLSearchParams(window.location.search);
-  const demo = params.get('demo');
-  if (demo === 'station1_ready' || demo === 'station1_post_banding') {
-    await api.dispatch({ type: 'LOAD_DEMO', preset: demo });
-  } else if (demo === 'setup') {
-    await api.dispatch({ type: 'RESET_RUN' });
+  const url = new URL(window.location.href);
+  const demo = url.searchParams.get('demo');
+  if (demo === 'station1_ready' || demo === 'station1_post_banding' || demo === 'setup') {
+    const result = await api.dispatch(demo === 'setup'
+      ? { type: 'RESET_RUN' }
+      : { type: 'LOAD_DEMO', preset: demo });
+    if (result.ok) {
+      // 演示入口只执行一次，刷新时沿用当前旅程和引导页码。
+      setOnboardingState('seen');
+      url.searchParams.delete('demo');
+      history.replaceState(history.state, '', url);
+    }
   } else {
     const totalRuns = api.getView('cabin').totalRuns;
     const stage = onboardingState();

@@ -6,7 +6,7 @@
     "tone": "warm",
     "title": "白色脚旗",
     "body": "网那头的小勺叫阿白。它在孵育营地长大，脚上戴着白色脚旗。“秋天还能见到你吗？”",
-    "footnote": "人工孵育能帮助更多雏鸟度过出壳后的危险期。野外观察证实，白旗人工孵育个体能够顺利融入野生种群、一起南迁越冬并在成年后配对繁殖。",
+    "footnote": "人工孵育的幼鸟放归后，也能和野生伙伴一起南迁。有些长大后还回到楚科奇繁殖。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear", "prop": "camp_cage" },
     "choices": [
       {
@@ -19,7 +19,7 @@
           { "setFlag": "flag_met_abai_camp", "to": true },
           { "addStat": "flock", "by": 10 },
           { "addStat": "trust", "by": 8 },
-          { "log": "在 Headstarting 营地外围结识白旗伙伴阿白，立下秋天条子泥重逢的约定。" }
+          { "log": "在孵育营地结识白旗伙伴阿白，立下秋天条子泥重逢的约定。" }
         ],
         "nextStoryId": "sub_s6_fledge_lesson"
       },
@@ -36,12 +36,12 @@
       }
     ],
     "card": {
-      "conclusion": "白旗 Headstarting 人工孵育个体与野生个体共享同一条迁飞走廊。",
+      "conclusion": "在楚科奇，研究人员用白色脚旗标记人工孵育后放归的勺嘴鹬。",
       "action": "关注并支持湿地保护公益科普，让人类善意成为极危物种的托底力量。",
       "hope": "已有放归的白旗勺嘴鹬平安往返楚科奇并成功在野外孵育出下一代！"
     },
     "refs": [
-      { "citationId": "clark_headstart_2022" },
+      { "citationId": "loktionov_headstart_2023" },
       { "citationId": "eaafp_flag_protocol" }
     ]
   },
@@ -51,8 +51,8 @@
     "role": "main",
     "tone": "nature",
     "title": "放飞日",
-    "body": "满 17 日龄了。清早，科研人员拉开放飞门。防风网外，整片苔原都在风里摇晃。",
-    "footnote": "2022 年的研究发现，幼鸟在{{fact.sbs_headstart_fledge_days.short}}时放归，比推迟放归更容易适应野外觅食，首年存活率也更高。",
+    "body": "清早，科研人员拉开放飞门。防风网外，整片苔原都在风里摇晃。",
+    "footnote": "{{fact.sbs_headstart_release_age}}",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "fly", "weather": "clear", "prop": "camp_cage" },
     "choices": [
       {
@@ -78,7 +78,7 @@
     "role": "arrival",
     "tone": "warm",
     "title": "抵达鸭绿江口",
-    "body": "飞过 3,200 公里，终于看见黄海的泥滩了！大滨鹬和斑尾塍鹬掀起一阵鸟浪。潮沟边，老塍正扶着眼镜等我。",
+    "body": "飞了这么久，终于看见黄海的泥滩了！大滨鹬和斑尾塍鹬掀起一阵鸟浪。潮沟边，老塍正扶着眼镜等我。",
     "footnote": "辽宁丹东鸭绿江口湿地是黄海北部核心停歇地，每年春秋支撑逾十万只斑尾塍鹬与大滨鹬补充迁徙能量。",
     "visual": { "mode": "storybook", "scene": "loc_yalu", "pose": "idle", "weather": "clear", "tide": "low" },
     "choices": [

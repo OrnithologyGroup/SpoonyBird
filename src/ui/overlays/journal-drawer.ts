@@ -67,7 +67,7 @@ export function renderJournalOverlay(
         ${home.hasActiveRun && home.place && id ? `
           <div class="journal-card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <strong style="font-size:13.5px;">${home.place.name.replace('Headstarting ', '')}</strong>
+              <strong style="font-size:13.5px;">${home.place.name}</strong>
               <span class="ink-stamp">${id.sex === 'female' ? '雌鸟' : '雄鸟'} · ${id.age === 'adult' ? '成鸟' : '当年幼鸟'}</span>
             </div>
             <div class="vital-list">

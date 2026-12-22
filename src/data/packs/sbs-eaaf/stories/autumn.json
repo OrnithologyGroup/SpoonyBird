@@ -6,7 +6,7 @@
     "tone": "nature",
     "title": "浅水洼里的午餐",
     "body": "肚子咕咕叫了。泥里藏着摇蚊幼虫和小虾，水面却只冒出一圈圈涟漪。我的勺形嘴能找到它们吗？",
-    "footnote": "成鸟体重很轻，{{fact.sbs_female_mass.short}}。跨海前，它们要靠滩涂上的小虫和生物膜攒足体脂。喙尖密布的赫布斯特小体让它们在浑水里也能摸到猎物。",
+    "footnote": "小勺的喙尖对触碰很敏感。它把喙探进浅水里左右扫动，摸到虫虾就能一口叼住。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "eat", "weather": "clear", "tide": "low" },
     "choices": [
       {
@@ -49,7 +49,7 @@
     "tone": "warm",
     "title": "一枚小小的脚旗",
     "body": "环志网轻轻兜住了我。林博士托住我的翅膀，准备给我称重。怦、怦、怦……心跳好快！",
-    "footnote": "在楚科奇，野生勺嘴鹬戴亮绿脚旗，人工孵育放归的幼鸟戴白色脚旗。两位编号让观察者认出同一只鸟，帮助研究人员估算种群数量。",
+    "footnote": "在楚科奇，研究人员给野生勺嘴鹬戴亮绿脚旗，给人工孵育后放归的幼鸟戴白旗。观鸟者读出编号，就能认出同一只鸟。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "prop": "banding_tent" },
     "choices": [
       {
@@ -73,13 +73,13 @@
           { "addStat": "fat", "by": 8 },
           { "setFlag": "st1_m2_done", "to": true },
           { "unlock": "postcard", "id": "pc_chukotka" },
-          { "log": "白旗毕业后再次被林博士记录到健康体况，成为 Headstarting 存活率的重要喜讯。" }
+          { "log": "林博士认出了我的白色脚旗，记下了我飞出营地后的体重。" }
         ],
         "nextStoryId": null
       }
     ],
     "card": {
-      "conclusion": "彩色刻字脚旗是候鸟的国际身份证，亮绿=楚科奇野生、白=人工孵育。",
+      "conclusion": "在楚科奇，亮绿脚旗标记野生小勺，白旗标记人工孵育后放归的小勺。",
       "action": "野外拍到带脚旗的水鸟，可向中国观鸟记录中心或 EAAFP 上报目击记录。",
       "hope": "遍布东亚海岸的志愿者目击接力，已帮科学家精准定位多处关键停歇湿地。"
     },
@@ -95,7 +95,7 @@
     "tone": "nature",
     "title": "海上起雾了",
     "body": "红颈滨鹬和黑腹滨鹬正聚在岸边，等清晨的顺风。天边已经起了雾，我要等它们一起走吗？",
-    "footnote": "顺风能让候鸟少消耗体脂。成鸟凭经验选择起飞时机，初次南迁的幼鸟靠本能辨别方向，遇到逆风或海雾容易偏航。",
+    "footnote": "顺风能让候鸟飞得更省力。第一次南迁的小勺天生就有方向感，还得在旅途中慢慢认路。",
     "when": {
       "all": [
         { "flag": "st1_m1_done", "op": "==", "value": true },
@@ -153,7 +153,7 @@
       }
     ],
     "card": {
-      "conclusion": "候鸟会主动等待顺风气流节能起飞，大群混飞可显著降低迷航与捕食风险。",
+      "conclusion": "等到顺风再启程，跨海时能省下体力。",
       "action": "支持沿海迁徙通道上的连续停歇地保护，而非只守孤立一隅。",
       "hope": "跨国卫星追踪正持续揭示候鸟精准的起飞风场与停歇走廊。"
     },
@@ -169,7 +169,7 @@
     "tone": "mystery",
     "title": "围笼里的啾啾声",
     "body": "白布后面探出几把小黑勺。我一歪头，它们也跟着歪头。咦，脚上怎么还有一抹白？",
-    "footnote": "在楚科奇梅内皮尔吉诺，由 WWT 与 Birds Russia 等机构联合开展的人工孵育放归项目已成功放归逾百只佩戴白色脚旗的勺嘴鹬幼鸟，并多次在条子泥、泰国湾与莫塔马湾被重新目击甚至返回楚科奇成功繁殖。",
+    "footnote": "白旗小勺在楚科奇的营地里长大。研究人员曾在几千公里外的越冬地认出它们。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "prop": "camp_cage" },
     "choices": [
       {
@@ -197,7 +197,7 @@
       }
     ],
     "refs": [
-      { "citationId": "clark_headstart_2022" },
+      { "citationId": "loktionov_headstart_2023" },
       { "citationId": "eaafp_flag_protocol" }
     ]
   },
@@ -208,7 +208,7 @@
     "tone": "warm",
     "title": "回望苔原",
     "body": "风吹过矮柳。离开这片浅滩前，我还想再停一会儿。",
-    "footnote": "勺嘴鹬雌雄在繁殖季分工互补：雌鸟在产下 4 枚卵并轮班孵卵后，于雏鸟出壳约 5 天后率先启程南迁以恢复体能；雄鸟留守育雏 15–20 天后晚 2–3 周启程；当年幼鸟则无亲鸟领路、在更晚的 8 月下旬独自凭遗传本能飞向未知的南方。",
+    "footnote": "勺嘴鹬一窝通常有 4 枚蛋，爸妈轮流孵。雏鸟出壳约 5 天后，妈妈先南迁，爸爸再独自照顾它们 15–20 天。等小勺第一次南飞时，爸妈都已启程。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "roost", "weather": "clear", "tide": "low" },
     "choices": [
       {
