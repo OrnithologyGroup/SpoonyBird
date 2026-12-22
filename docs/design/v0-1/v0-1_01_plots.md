@@ -1,9 +1,9 @@
 # 《小勺，一路向南》全角色、高密度多分支剧情、支线场景与美术蓝图
 
 > **文档版本**：`v0.3`（高密度四维分支网络 × 雄/雌/幼鸟视角 × 10 主站 + 9 支线场景 × 21 小挑战锚点 × 26 种独立结局 × 40 项成就）  
-> **顶层同步契约**：《[../AGENTS.md](../../AGENTS.md)》（改动本文件须按契约同步其余三份大纲）  
+> **顶层同步契约**：《[AGENTS.md](../../../AGENTS.md)》（改动本文件须按契约同步其余三份大纲）<br>
 > **联动大纲**：《[v0-0_overall_functions.md](../v0-0_overall_functions.md)》｜《[v0-1_02_games.md](./v0-1_02_games.md)》（`GAME-01` ~ `GAME-21` 一一对应）｜《[v0-1_03_scenarios.md](./v0-1_03_scenarios.md)》（`LOC-01` ~ `LOC-13` 与 `SUB-S4` ~ `SUB-S6` 地理短片对应）  
-> **视觉基线**：《[ui-kit/AGENTS.md](../../ui-kit/AGENTS.md)》与《[ui-kit/tokens.css](../../ui-kit/tokens.css)》
+> **视觉基线**：《[ui-kit/AGENTS.md](../../../ui-kit/AGENTS.md)》与《[ui-kit/tokens.css](../../../ui-kit/tokens.css)》
 
 ---
 
@@ -304,7 +304,7 @@ graph TD
 | `tr_sakhalin_warm_ranger` | `LOC-13` | 暖心 | 护林员小黄灯；远距离守护下恢复体力 |
 | `tr_sakhalin_mystery_compass` | `LOC-13` | 彩蛋 | 把勺喙误当指南针；区分触觉觅食与导航 |
 
-数据落盘：`02-data/packs/sbs-eaaf/stories/transit.json`。旅行结算只在 `03-backend/modules/travel.ts` 裁决，前端不计算概率。
+数据落盘：`src/data/packs/sbs-eaaf/stories/transit.json`。旅行结算只在 `src/game/modules/travel.ts` 裁决，前端不计算概率。
 
 ---
 

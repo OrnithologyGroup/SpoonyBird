@@ -1,87 +1,51 @@
 # 小勺，一路向南
 
-《鸟类学导论》课程大作业：以勺嘴鹬及东亚—澳大利西亚迁飞区为主题的科普剧情网页游戏。玩家作为小勺的“远方朋友、后援团团长”，通过探索、答题和小挑战陪伴它南迁。
+《鸟类学导论》课程小组制作的迁徙科普网页游戏。你会收到一只勺嘴鹬从楚科奇苔原寄来的日志，陪它在浅水洼觅食、接受环志，再根据风向和体力决定何时南飞。
 
-当前正式版采用 **TypeScript + Vite + 原生 DOM/SVG**，业务状态、静态内容和界面分层组织。现有内容包括第一站主线与支线、途中事件、56 道题、6 种图鉴鸟种、2 个小挑战和 3 个阶段结局。
+当前可玩到第一章结局。跟随鸟群可抵达鸭绿江口，冒雾独飞则可能偏航到萨哈林岛。两条路线共有 8 段途中事件，旅途中还能解锁 6 种鸟类的图鉴，在老塍课堂挑战 56 道题。
 
-> **正式游戏不是 `ui-kit/screens/01-home.html`。** 那是早期静态原型，仅保留作历史参考。请按下面的方式启动。
+## 本地运行
 
-## 立即游玩
+推荐使用 [Node.js 24](https://nodejs.org/)。在仓库根目录运行以下命令。
 
-### Windows 一键启动
-
-1. 安装 [Node.js 22 或更高版本](https://nodejs.org/)。
-2. 双击根目录的 **`启动游戏.bat`**。
-3. 首次运行会自动安装依赖。开发服务就绪后，浏览器会打开游戏。
-4. 关闭启动时出现的命令行窗口，即可停止本地服务。
-
-### 命令行启动（Windows / macOS / Linux）
-
-```bash
+```sh
 npm ci
 npm run dev
 ```
 
-终端显示地址后，打开 **http://localhost:5173/**。
+打开终端显示的地址，默认是 [http://localhost:5173/](http://localhost:5173/)。Windows 用户安装 Node.js 后也可以双击 `启动游戏.bat`。
 
-不要将 Kimi Work 的预览地址 `localhost:7100` 写进协作文档或部署配置；它只是工具转发的预览地址，普通本地开发默认使用 `5173`。
+## 开始游玩
 
-## 怎么玩
+1. 选择小勺的年龄、性别和出身。白旗幼鸟会从孵育营地开始旅程。
+2. 点击场景里的发光物件推进剧情。轻点左上角的地点印章可查看提示。
+3. 到老塍课堂答题，积攒食物和体脂。完成出发前的任务后，点右上角罗盘选择航线。
 
-- 首次进入可阅读背景简介，再选择小勺的性别、年龄和出身。
-- 点击场景里发光的浅水洼、环志帐篷、白布围笼等物件推进剧情。
-- 点击岸边老塍进入课堂；题库优先出现尚未作答的题。
-- 右上罗盘打开迁飞海图，手账印章查看旅途、图鉴、小屋和存档。
-- 背景与操作引导可在 **“野外手账 → 旅途 → 重看背景与操作引导”** 重新查看。
+浏览器会在本地自动保存进度。换设备前，可在「野外手账 → 档案」导出存档，再到新设备导入。
 
-## 给协作者
+## 开发
 
-详细教程见 **[使用与协作指南.md](./使用与协作指南.md)**，包含：
+游戏使用 TypeScript、原生 DOM 和 SVG，全部逻辑在浏览器中运行。Vite 从 [index.html](index.html) 加载 [src/main.ts](src/main.ts)。角色展示台的入口是 [art/rig-showcase.html](art/rig-showcase.html)。
 
-- 正式入口、目录职责和游玩方法；
-- 如何修改文案、添加题目、剧情与图鉴；
-- GitHub 分支协作流程；
-- 科学事实、素材版权和提交前检查要求。
-
-### 内容修改速查
-
-| 要修改的内容 | 正式来源 |
+| 想改什么 | 从哪里开始 |
 | --- | --- |
-| 题库 | `02-data/packs/sbs-eaaf/quizzes/station1.json` |
-| 主线与支线剧情 | `02-data/packs/sbs-eaaf/stories/autumn.json`、`branches.json` |
-| 途中事件 | `02-data/packs/sbs-eaaf/stories/transit.json` |
-| 图鉴文案 | `02-data/packs/sbs-eaaf/birds.json` |
-| 地点、航线、到站短片 | `02-data/packs/sbs-eaaf/places.json` |
-| 科学事实统一口径 | `02-data/global/facts.json` |
-| 引文 | `02-data/global/citations.json` |
-| 主场景与图鉴勺嘴鹬立绘 | `ui-kit/svg/birds/sbs.svg` |
+| 剧情、题库、图鉴、航线 | [src/data/packs/sbs-eaaf](src/data/packs/sbs-eaaf/) |
+| 科学事实、引文和数值平衡 | [src/data/global](src/data/global/) |
+| 迁徙规则、结算和存档 | [src/game](src/game/) · [共享类型](src/types/) |
+| 界面和小游戏 | [src/ui](src/ui/) · [src/minigames](src/minigames/) |
+| 场景渲染、插画和样式 | [src/assets](src/assets/) · [ui-kit](ui-kit/) |
+| 检查脚本和测试 | [scripts](scripts/) · [tests](tests/) |
 
-### 提交前检查
+## 测试与构建
 
-```bash
-npm run check
-npm test
-npm run typecheck
-npm run build
+```sh
+npm run check         # 校验数据引用、剧情连通性和科普规则
+npm test              # 单元测试与游戏流程测试
+npm run build         # TypeScript 类型检查并生成 dist/
+npm run test:browser  # 用本机 Google Chrome 测试构建产物
+npm run preview       # 本地试玩生产版本
 ```
 
-四条命令全部通过后再提交。生产构建输出在 `dist/`；`node_modules/`、`dist/`、本地审阅缓存和密钥文件均不应上传。
+[CI](.github/workflows/ci.yml) 在面向 `main` 的拉取请求和 `main` 的新提交上自动运行前四项检查。
 
-## 项目结构
-
-```text
-01-types/        类型、条件与效果协议
-02-data/         正式题库、剧情、图鉴、科学事实与数值（内容策划主入口）
-03-backend/      不依赖 DOM 的规则、状态、存档和测试
-04-frontend/     正式游戏界面；HTML 入口为 04-frontend/index.html
-05-tools/        数据、剧情、科学和构建检查工具
-ui-kit/          正式版复用的 Token、SVG、场景与明信片素材
-_outlines/       顶层设计与联动文档
-AGENTS.md        全仓施工与科学红线，开工前必读
-```
-
-## 素材与许可
-
-素材来源和艺术简化说明登记在 `ui-kit/ASSETS.md`。地图使用无国界自然地理表达，不绘制敏感争议边界。课程 PPT 仅作为知识点来源，不把整份课件或带水印提案图作为游戏素材上传。
-
-项目目前未添加开源许可证。公开仓库不等于授权他人自由复制；若希望他人再使用代码或素材，请团队确认第三方素材许可后，再共同选择并添加 `LICENSE`。
+更多信息见[使用与协作指南](docs/使用与协作指南.md)、[游戏设计文档](docs/)、[游戏文案索引](docs/游戏文案总索引.md)和[素材来源与许可](ui-kit/ASSETS.md)。

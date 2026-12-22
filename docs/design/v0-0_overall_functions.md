@@ -1,14 +1,14 @@
 # 《小勺，一路向南》（SpoonyBird）总体功能与系统架构设计方案
 
 > **文档版本**：`v0.3`（四文档强联动架构总纲：高密度多分支 × 雌雄/成幼身份 × 21 轻量小挑战 × 13 地 4 镜短片与地图 × 26 独立结局 × 40 成就）  
-> **顶层同步契约**：《[../AGENTS.md](../AGENTS.md)》（修改本系列文档须遵循「一动全动」同步矩阵）  
+> **顶层同步契约**：《[AGENTS.md](../../AGENTS.md)》（修改本系列文档须遵循「一动全动」同步矩阵）<br>
 > **适用对象**：全体项目成员（A 后端逻辑引擎 / B 前端与视觉 / C 内容与科普 / D 数值与测试）及课程指导教师  
 > **上下游与联动文档**：
 > - 剧情、角色身份、10 主站 + 9 支线场景、26 结局与 40 成就：《[v0-1/v0-1_01_plots.md](./v0-1/v0-1_01_plots.md)》；
 > - 21 个小挑战（`GAME-01~21`）、三层参数与 5 大微引擎：《[v0-1/v0-1_02_games.md](./v0-1/v0-1_02_games.md)》；
 > - 13 大地理地点（`LOC-01~13`）+ 3 微场景、到站短片与迁徙地图：《[v0-1/v0-1_03_scenarios.md](./v0-1/v0-1_03_scenarios.md)》；
 > - 后端精简类型系统（4 文件 CSAE 标准）与双画风 `Visual` 契约：《[v0-1/v0-1_04_type_system.md](./v0-1/v0-1_04_type_system.md)》；
-> - 兼容现有视觉地基《[ui-kit/CONTRACT.md](../ui-kit/CONTRACT.md)》与《[ui-kit/AGENTS.md](../ui-kit/AGENTS.md)》，并承接《[小勺一路向南_游戏设计说明文档与分工方案.docx](../小勺一路向南_游戏设计说明文档与分工方案.docx)》与《[Idea_draft.md](../../Idea_draft.md)》。
+> - 兼容现有视觉地基《[ui-kit/CONTRACT.md](../../ui-kit/CONTRACT.md)》与《[ui-kit/AGENTS.md](../../ui-kit/AGENTS.md)》，并承接《[小勺一路向南_游戏设计说明文档与分工方案.docx](../小勺一路向南_游戏设计说明文档与分工方案.docx)》与《Idea_draft.md（仓库外的早期草稿）》。
 
 ---
 
@@ -194,138 +194,64 @@ graph TD
 
 ---
 
-## 三、前后端分离架构与清晰文件目录设计
+## 三、浏览器游戏架构与目录
 
-### 3.1 架构原则：「大组按依赖顺序编号，小组用极简文件名直述职责」
+### 3.1 运行方式与依赖方向
 
-为了让任何人在 VS Code 左侧文件树里**从上到下一眼读懂整个工程的数据流与模块边界**，采用**「顶层大组带序号（`01` → `05`）+ 内部小组扁平简洁命名」**的结构，并恪守**单向序号依赖铁律**：**只允许大序号依赖小序号，严禁反向引用**！
+Vite 负责开发服务和生产构建。玩家的浏览器加载静态文件后，`src/main.ts` 创建本地 GameAPI。下文设计中的“逻辑后端”对应 `src/game/`，可独立在 Node.js 中测试，无需启动应用服务器。
 
 ```mermaid
 graph LR
-    T["01-types/<br/>共享类型契约<br/>rules / content / state / bridge"]
-    D["02-data/<br/>纯科学内容与数值<br/>global + packs/sbs-eaaf"]
-    B["03-backend/<br/>纯逻辑后端（零 DOM）<br/>core + modules + api"]
-    F["04-frontend/<br/>五屏视图 + 5套微引擎<br/>Style E 主绘本 × Style D 像素"]
-    U["ui-kit/<br/>既有视觉素材地基"]
-    O["05-tools/<br/>数据/剧情/科学校验脚本"]
-
-    D -->|"遵循类型"| T
-    B -->|"依赖类型"| T
-    B -->|"只读加载"| D
-    F -->|"只调 GameAPI"| T
-    F -->|"注入本地后端"| B
-    F -.->|"复用素材与 Token"| U
-    O -->|"静态体检"| D
+    Main["src/main.ts"] -->|创建 GameAPI| Game["src/game"]
+    Main -->|编排| UI["src/ui 和 src/minigames"]
+    UI -->|调用接口| Types["src/types"]
+    Game -->|共享协议| Types
+    Game -->|载入 JSON| Data["src/data"]
+    UI --> Art["src/assets 和 ui-kit"]
+    Tools["scripts 和 tests/game"] --> Game
 ```
 
-**工程红线**：
-1. **`03-backend/` 零 DOM 依赖**：所有剧情状态机、规则求值、小挑战结算、题库与双层存档均可直接在 Node.js 跑单测，不依赖浏览器。
-2. **`04-frontend/` 零业务裁决**：前端只发 `Action`、听 `GameEvent`、渲染 `getView()` 返回的只读视图，绝不在界面里写业务公式或结局判定。
-3. **既有资产零破坏**：仓库中已有的 `ui-kit/`、`_outlines/`、`trials/` 保持原路径不动，避免破坏历史文档链接与 B 同学既有资产引用。
+玩家在课堂作答时，界面派发 `ANSWER_QUIZ`。逻辑层判断答案、计算奖励并保存状态，界面收到 `UPDATED` 事件后通过 `getView()` 获取新视图。存档键仍为 `spoony_bird_save_v1`，引导偏好另存于 `spoony_bird_onboarding_v1`。
 
----
-
-### 3.2 完整文件目录展开设计
+### 3.2 当前目录
 
 ```text
 SpoonyBird/
-├─ AGENTS.md                           # 项目总控与五文档同步契约（先读）
-├─ README.md                           # 一句话启动与四人分工指南
-├─ package.json                        # 统一脚本：dev / build / test / check
-├─ tsconfig.json                       # 路径别名：@types / @data / @backend / @frontend
-├─ 小勺一路向南_游戏设计说明文档与分工方案.docx   # 初期立项文档归档
-│
-├─ 01-types/                           # 【01 · 前后端共享契约 · A/B 共守 · 仅 4 文件】
-│  ├─ rules.ts                         # Condition（条件）+ Effect（效果）
-│  ├─ content.ts                       # Ref、Visual、Place、Story、MiniGame、Quiz、Bird、Ending、Badge
-│  ├─ state.ts                         # RunState（单局）、MetaState（跨局）、SaveData（存档）
-│  ├─ bridge.ts                        # Action、GameEvent、MiniGameResult、GameAPI
-│  └─ index.ts                         # 统一出口
-│
-├─ 02-data/                            # 【02 · 纯科学内容与数值 · C/D 主责 · 零代码】
-│  ├─ global/                          # 全局权威基准（全仓唯一真源）
-│  │  ├─ citations.json                # T1-T3 权威参考文献库
-│  │  ├─ facts.json                    # 科学事实常量表（消除跨文件数字打架）
-│  │  ├─ taxonomy.json                 # IOC + 中国鸟类名录第四版学名白名单
-│  │  └─ balance.json                  # 全局数值表（初值 / 阈值 / 奖励）
-│  └─ packs/                           # 可插拔物种剧本包（第二季直接加文件夹！）
-│     └─ sbs-eaaf/                     # 勺嘴鹬 · 东亚—澳大利西亚迁飞区
-│        ├─ pack.json                  # 剧本包清单（主角 / 起点 / 开局身份选项）
-│        ├─ places.json                # 13 真实地理 + 3 微场景 + 航线 + 4 镜短片
-│        ├─ birds.json                 # 25+ 伴生鸟种图鉴
-│        ├─ endings.json               # 26 独立结局（含 10 种感人离别结局）
-│        ├─ badges.json                # 40 显性与隐藏成就
-│        ├─ minigames.json             # 21 个小挑战配置（5 套微引擎参数）
-│        ├─ stories/                   # 按篇章拆分，多人写剧情零冲突
-│        │  ├─ autumn.json             # 上篇：第 1–6 站主线与站内分支
-│        │  ├─ spring.json             # 下篇：第 7–10 站返程、求偶与育雏
-│        │  └─ branches.json           # 9 大支线场景与跨站隐藏任务剧情
-│        └─ quizzes/                   # 按主题拆分，支持无限扩充题量
-│           ├─ morphology.json         # 形态、喙形、羽色与换羽
-│           ├─ migration.json          # 迁飞区、导航、体脂与风向
-│           ├─ wetland.json            # 潮汐、高潮位与伴生生物
-│           └─ conservation.json       # 保护法、威胁、文明观鸟与科学救助
-│
-├─ 03-backend/                         # 【03 · 逻辑后端 · A 主责 · 纯 TS 零 DOM · 极简扁平】
-│  ├─ index.ts                         # 后端入口：createGameAPI()
-│  ├─ api.ts                           # LocalGameAPI（未来接真云端可平替为 remote-api.ts）
-│  ├─ core/                            # 纯内核底座（仅 4 个短文件）
-│  │  ├─ rules.ts                      # evalCondition() + applyEffects()
-│  │  ├─ store.ts                      # 状态托管 + EventBus 事件分发
-│  │  ├─ save.ts                       # localStorage 读写 + 导入导出 + 版本迁移 + 演示存档
-│  │  └─ loader.ts                     # 加载剧本包 + 渲染 {{fact.*}} 科学占位符
-│  ├─ modules/                         # 按业务切分的 6 个直观模块（看名秒懂职责）
-│  │  ├─ run.ts                        # 开新局（选雌/雄/成/幼）、结局裁决与单局归档
-│  │  ├─ story.ts                      # 剧情推进、选项过滤、知识卡与隐藏任务
-│  │  ├─ travel.ts                     # 路线分岔、4 镜短片推进、耗能与迷航检定
-│  │  ├─ minigame.ts                   # 计算性别/直觉修正 → 启动挑战 → 评级回写结算
-│  │  ├─ quiz.ts                       # 智能推题、判分、错题复习与点亮【鸟类学直觉】
-│  │  └─ views.ts                      # 五屏只读 ViewModel 投影（home/map/cabin/quiz/atlas）
-│  └─ tests/                           # Node 自动化单元测试（免浏览器秒跑）
-│     ├─ rules.test.ts                 # 条件与效果单测
-│     ├─ story-flow.test.ts            # 多分支、隐藏任务与 26 结局可达性验证
-│     ├─ minigame.test.ts              # 性别/年龄/直觉修正与生死分流单测
-│     └─ save.test.ts                  # 存档读写、迁移与跨局永久传承测试
-│
-├─ 04-frontend/                        # 【04 · 前端应用层 · B 主责 · 消费 GameAPI】
-│  ├─ index.html                       # 唯一竖屏入口（复用 ui-kit/tokens.css 与 _shell.css）
-│  ├─ main.ts                          # 绑定 GameAPI 与 Hash 路由
-│  ├─ theme.ts                         # Visual.mode 调度器（Style E 主绘本 ↔ Style D 俏皮像素）
-│  ├─ screens/                         # 五屏视图（按跳转顺序编号，直接承接 ui-kit/screens/）
-│  │  ├─ 01-home.ts                    # 主舞台：场景、小勺、轻觅食、剧情推进
-│  │  ├─ 02-map.ts                     # 迁飞地图：主/支航迹、季风、微场景气泡与出发
-│  │  ├─ 03-cabin.ts                   # 小屋：26 结局纪念馆、明信片墙、40 成就与分支脉络
-│  │  ├─ 04-quiz.ts                    # 老塍的小课堂
-│  │  └─ 05-atlas.ts                   # 滩涂鸟类图鉴（双面标本卡）
-│  ├─ overlays/                        # 弹窗与短片层（命名直观简洁）
-│  │  ├─ intro-vignette.ts             # 「一地四镜」交互式到站小短片
-│  │  ├─ story-modal.ts                # 多分支抉择卡 + 金色直觉项 + 背面学术批注
-│  │  ├─ ending-card.ts                # 结局/离别纪念全屏终章卡
-│  │  └─ settings-modal.ts             # 存档导入导出、演示存档与参考文献总览
-│  └─ engines/                         # 5 套通用轻量微引擎（含 Style D 像素公用画布）
-│     ├─ forage-grid.ts                # 驱动 GAME-01, 04, 06, 09, 20, 21
-│     ├─ flight-lane.ts                # 驱动 GAME-03, 05, 08, 12, 13, 19
-│     ├─ rhythm-balance.ts             # 驱动 GAME-02, 07, 10, 11, 14
-│     ├─ dual-meter.ts                 # 驱动 GAME-15, 16
-│     ├─ compass-puzzle.ts             # 驱动 GAME-17, 18
-│     └─ pixel-renderer.ts             # Style D 180×320 现代像素公用渲染器
-│
-├─ 05-tools/                           # 【05 · 工程与科学校验工具 · A/D 维护】
-│  ├─ check-data.ts                    # 校验引文非空、fact 占位符与 ID 存在性
-│  ├─ check-story.ts                   # 剧情图论检定：查死链、不可达结局、孤立旗标
-│  ├─ check-science.ts                 # 生态 Linter：学名/食性/地域白名单/禁用绝对词
-│  └─ export-review.ts                 # 一键导出供老师审校的《科学事实与参考文献总表》
-│
-├─ _outlines/                           # 【既有设计大纲 · 保持原路径】v0-0 ~ v0-4 顶层设计文档
-├─ ui-kit/                             # 【既有视觉地基 · 保持原路径】Style E 素材、Token 与 CONTRACT.md
-└─ trials/                             # 【既有风格实验 · 保持原路径】5 种美术风格交互实验室
+├── index.html                    游戏主入口
+├── art/rig-showcase.html         角色展示台入口
+├── src/
+│   ├── main.ts                   初始化、界面编排和事件分发
+│   ├── types/                    rules、content、state、bridge 与统一导出
+│   ├── data/
+│   │   ├── global/               引文、科学事实、物种分类和数值
+│   │   └── packs/sbs-eaaf/       地点、剧情、题库、鸟种、小游戏、成就和结局
+│   ├── game/
+│   │   ├── api.ts                LocalGameAPI
+│   │   ├── core/                 loader、rules、save、store
+│   │   └── modules/              run、story、travel、quiz、minigame、views
+│   ├── ui/
+│   │   ├── screens/              home、map、cabin、quiz、atlas
+│   │   ├── overlays/             引导、身份选择、到站短片、剧情、手账、结局
+│   │   └── styles/               游戏样式
+│   ├── minigames/                觅食与环志的交互实现
+│   └── assets/                   场景、图标、角色渲染、矢量地图数据
+├── ui-kit/                       共享 SVG、场景、明信片、样式变量与素材台账
+├── scripts/                      内容检查、审查表导出与地图生成
+├── tests/
+│   ├── game/                     单元测试和剧情流程
+│   └── browser/                  使用 Chrome 测试 dist/ 下的两个入口
+├── docs/                         设计、文案、分工与协作指南
+└── .github/workflows/ci.yml      拉取请求与主分支检查
 ```
 
-### 3.3 命名与分组规范（团队一眼对齐）
-- **何时加序号**：只给**具有严格上下游依赖或固定浏览顺序的大组/固定序列**加两位序号（`01-types` → `05-tools`，`01-home` → `05-atlas`），让文件树自带阅读与依赖顺序。
-- **何时不加序号**：`03-backend/core/`、`03-backend/modules/`、`04-frontend/overlays/`、`04-frontend/engines/` 等平级功能小组，**一律直接用 1–2 个短英文词命名**（如 `run.ts`、`story.ts`、`travel.ts`、`save.ts`），拒绝冗长的 `RunLifecycleService.ts` 式企业命名。
-- **分工如刀切**：A 管 `01-types/` + `03-backend/` + `05-tools/`；B 管 `04-frontend/` + `ui-kit/`；C 管 `02-data/packs/` 与文献；D 管 `02-data/global/balance.json`、测试与展示。
-```
+本节列出当前实现。其余章节和各分册保留完整课程设计目标，包括 21 个小挑战、5 套微引擎、26 个结局与 40 项成就。扩充内容时，按[剧情](v0-1/v0-1_01_plots.md)、[小挑战](v0-1/v0-1_02_games.md)和[地点](v0-1/v0-1_03_scenarios.md)分册中的 ID 对照数据包。新增 JSON 文件还需要在 [loader.ts](../../src/game/core/loader.ts) 注册。
+
+### 3.3 模块边界与分工
+
+- A 维护类型、游戏逻辑和脚本。逻辑层不引用 DOM 或界面模块。
+- B 维护界面、小游戏、角色渲染和素材。界面通过 Action 传递操作，结算规则由游戏逻辑统一处理。
+- C 维护内容包、物种和引文。D 维护数值平衡、测试与展示材料。
+- 源码按职责命名。设计分册、站点和挑战保留原有编号，方便对照课程计划。
 
 ---
 

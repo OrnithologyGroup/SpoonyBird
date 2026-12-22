@@ -7,24 +7,26 @@
 
 ---
 
+当前设计文档位于 [docs/design](docs/design/)。[重构前的原件](docs/archive/4c0b96b/)仅作历史存档，后续改动请更新当前文档。
+
 ## 1. 六份核心设计文档的强关联架构
 
-本项目的顶层设计拆分为 `_outlines/` 下的 **6 份高内聚、强关联文档**，它们不是彼此孤立的草稿，而是**同一系统的六个正交视图**：
+本项目的顶层设计拆分为 `docs/design/` 下的 **6 份高内聚、强关联文档**，它们不是彼此孤立的草稿，而是**同一系统的六个正交视图**：
 
 ```mermaid
 graph TD
-    V0["_outlines/v0-0_overall_functions.md<br/>【系统架构总纲】<br/>前后端分离 · 目录结构 · 科学权威防线"]
-    V1["_outlines/v0-1/v0-1_01_plots.md<br/>【剧情与角色蓝图】<br/>雌/雄/幼鸟身份 · 10主站+9支线 · 26结局 · 40成就"]
-    V2["_outlines/v0-1/v0-1_02_games.md<br/>【小挑战与数值设计】<br/>三层参数字典 · 21小挑战 GAME-01~21 · 5大微引擎"]
-    V3["_outlines/v0-1/v0-1_03_scenarios.md<br/>【地理短片与地图】<br/>13真实地理 LOC-01~13 + 3微场景 SUB-S4~S6 · 4镜短片 · 迁飞地图"]
-    V4["_outlines/v0-1/v0-1_04_type_system.md<br/>【后端精简类型系统】<br/>4文件 rules/content/state/bridge · Visual 双画风解耦"]
-    V5["_outlines/v0-1/v0-1_05_aesthetics.md<br/>【前端美学与视觉工程总方案】<br/>全屏无底栏情景交互 · 无损矢量地图 · AI 可控管线 · 定制游戏图标"]
+    V0["docs/design/v0-0_overall_functions.md<br/>【系统架构总纲】<br/>前后端分离 · 目录结构 · 科学权威防线"]
+    V1["docs/design/v0-1/v0-1_01_plots.md<br/>【剧情与角色蓝图】<br/>雌/雄/幼鸟身份 · 10主站+9支线 · 26结局 · 40成就"]
+    V2["docs/design/v0-1/v0-1_02_games.md<br/>【小挑战与数值设计】<br/>三层参数字典 · 21小挑战 GAME-01~21 · 5大微引擎"]
+    V3["docs/design/v0-1/v0-1_03_scenarios.md<br/>【地理短片与地图】<br/>13真实地理 LOC-01~13 + 3微场景 SUB-S4~S6 · 4镜短片 · 迁飞地图"]
+    V4["docs/design/v0-1/v0-1_04_type_system.md<br/>【后端精简类型系统】<br/>4文件 rules/content/state/bridge · Visual 双画风解耦"]
+    V5["docs/design/v0-1/v0-1_05_aesthetics.md<br/>【前端美学与视觉工程总方案】<br/>全屏无底栏情景交互 · 无损矢量地图 · AI 可控管线 · 定制游戏图标"]
     UI["ui-kit/tokens.css & ASSETS.md<br/>【底层视觉 Token 与素材台账】<br/>晨雾图鉴工艺参数 · 版权登记"]
 
     V0 ---|"业务边界 / 科学校验"| V1
     V0 ---|"微引擎网关架构"| V2
     V0 ---|"场景数据契约"| V3
-    V0 ---|"落盘 01-types/ 4文件规范"| V4
+    V0 ---|"落盘 src/types/ 4文件规范"| V4
     V1 ---|"GAME-01~21 双向锚点 & 结局/成就回写"| V2
     V1 ---|"10主站+9支线 ↔ LOC-01~13 & SUB-S4~S6"| V3
     V2 ---|"每个地点挂载的挑战与生态原型一致"| V3
@@ -44,13 +46,13 @@ graph TD
 
 | 实体 / 概念类别 | 唯一真源（SSOT 主控文档） | 统一 ID 命名规范 | 下游强引用文档 |
 | :--- | :--- | :--- | :--- |
-| 目录结构、前后端分离边界、科学审校防线 | `_outlines/v0-0_overall_functions.md` | 目录规范、`facts.registry`、`citations` | `v0-1`, `v0-2`, `v0-3`, `v0-4` |
-| 后端精简类型体系（`rules / content / state / bridge`）与 `Visual` / `GameAPI` 协议 | `_outlines/v0-1/v0-1_04_type_system.md` | `01-types/{rules,content,state,bridge}.ts`（4 个核心文件） | `v0-0`, `v0-1`, `v0-2`, `v0-3`, `ui-kit/CONTRACT.md` |
-| 角色身份分殊（雌/雄/成/幼）、主/支线剧情、隐藏任务、结局与成就 | `_outlines/v0-1/v0-1_01_plots.md` | `End 01` ~ `End 26`；成就 `①` ~ `㊵`；`【主/支/支站/微景 X-X】` | `v0-2`（结算跳转结局与成就）, `v0-3`（站点映射） |
-| 全局参数字典、子任务局部参数、21 个小挑战与 5 套微引擎协议 | `_outlines/v0-1/v0-1_02_games.md` | `GAME-01` ~ `GAME-21`；`RunGlobalParams` 字段名（如 `fatReserve`, `moltProgress`, `springDaysLeft`） | `v0-1`（剧情内嵌 `[小挑战：GAME-XX]`）, `v0-3`（地点关联挑战）, `v0-0`（类型同步） |
-| 真实地理地点、人文风俗、当地鸟类群落谱、4 镜到站短片、迁徙地图 | `_outlines/v0-1/v0-1_03_scenarios.md` | `LOC-01` ~ `LOC-13`；`SUB-S4` ~ `SUB-S6` | `v0-1`（站点与支线锚定）, `v0-2`（挑战生态原型）, `ui-kit/`（地图与背景图） |
+| 目录结构、前后端分离边界、科学审校防线 | `docs/design/v0-0_overall_functions.md` | 目录规范、`facts.registry`、`citations` | `v0-1`, `v0-2`, `v0-3`, `v0-4` |
+| 后端精简类型体系（`rules / content / state / bridge`）与 `Visual` / `GameAPI` 协议 | `docs/design/v0-1/v0-1_04_type_system.md` | `src/types/{rules,content,state,bridge}.ts`（4 个核心文件） | `v0-0`, `v0-1`, `v0-2`, `v0-3`, `ui-kit/CONTRACT.md` |
+| 角色身份分殊（雌/雄/成/幼）、主/支线剧情、隐藏任务、结局与成就 | `docs/design/v0-1/v0-1_01_plots.md` | `End 01` ~ `End 26`；成就 `①` ~ `㊵`；`【主/支/支站/微景 X-X】` | `v0-2`（结算跳转结局与成就）, `v0-3`（站点映射） |
+| 全局参数字典、子任务局部参数、21 个小挑战与 5 套微引擎协议 | `docs/design/v0-1/v0-1_02_games.md` | `GAME-01` ~ `GAME-21`；`RunGlobalParams` 字段名（如 `fatReserve`, `moltProgress`, `springDaysLeft`） | `v0-1`（剧情内嵌 `[小挑战：GAME-XX]`）, `v0-3`（地点关联挑战）, `v0-0`（类型同步） |
+| 真实地理地点、人文风俗、当地鸟类群落谱、4 镜到站短片、迁徙地图 | `docs/design/v0-1/v0-1_03_scenarios.md` | `LOC-01` ~ `LOC-13`；`SUB-S4` ~ `SUB-S6` | `v0-1`（站点与支线锚定）, `v0-2`（挑战生态原型）, `ui-kit/`（地图与背景图） |
 | 颜色/字号/描边/圆角/动效 Token、角色比例锁与组件 Props | `ui-kit/tokens.css` & `ui-kit/CONTRACT.md` | CSS `--*` 变量、SVG 部件 `g-*` id | `v0-0`, `v0-1`, `v0-3`, `v0-5` |
-| 全屏沉浸构图、情景交互布局、多源资产/AI 可控管线、无损矢量地图与定制图标规范 | `_outlines/v0-1/v0-1_05_aesthetics.md` | `ico_*` 图标 ID、气候光谱 `[data-climate]`、资产交付格式规范 | `04-frontend/`, `ui-kit/ASSETS.md`, `v0-3` |
+| 全屏沉浸构图、情景交互布局、多源资产/AI 可控管线、无损矢量地图与定制图标规范 | `docs/design/v0-1/v0-1_05_aesthetics.md` | `ico_*` 图标 ID、气候光谱 `[data-climate]`、资产交付格式规范 | `src/ui/`, `ui-kit/ASSETS.md`, `v0-3` |
 
 ---
 
@@ -68,7 +70,7 @@ graph TD
 | **6** | **新增当地代表鸟种 / 修改图鉴物种** | `v0-1_03_scenarios.md` | `v0-1_01_plots.md`<br>`v0-0_overall_functions.md`<br>`ui-kit/ASSETS.md` | ① `v0-3` 在对应 `LOC-XX` 鸟类群落谱补齐拉丁学名、IUCN 等级与种群意义；<br>② `v0-1` 安排该鸟种在剧情或微场景中的自然解锁点；<br>③ 核验学名符合 IOC 与《中国鸟类分类与分布名录》第四版。 |
 | **7** | **发现并修正一条鸟类学科学事实 / 统计口径** | `v0-0_overall_functions.md`（及未来 `facts.registry.json`） | **`v0-1`, `v0-2`, `v0-3` 全量核查** | 全文检索旧数字或旧表述并同步刷新，确保 4 份文档不存在任何口径打架。 |
 | **8** | **调整后端类型或前后端协议（`Visual` / `Action` / `GameEvent` / `GameAPI`）** | `v0-1_04_type_system.md` & `ui-kit/CONTRACT.md` | `v0-0_overall_functions.md`<br>`v0-1`, `v0-2`, `v0-3`, `v0-5` | 保持 4 文件精简结构，禁止新增冗余顶层类型或把业务细节写死进状态接口。 |
-| **9** | **调整空间布局、资产管线、图标清单或地图渲染工艺** | `v0-1_05_aesthetics.md` | `ui-kit/tokens.css`<br>`ui-kit/ASSETS.md`<br>`04-frontend/` | 严守全屏情景交互、全站零 Emoji、无国界无损矢量地图与受控生图 6 道防线，并在 `ASSETS.md` 同步登记新入仓位图。 |
+| **9** | **调整空间布局、资产管线、图标清单或地图渲染工艺** | `v0-1_05_aesthetics.md` | `ui-kit/tokens.css`<br>`ui-kit/ASSETS.md`<br>`src/ui/` | 严守全屏情景交互、全站零 Emoji、无国界无损矢量地图与受控生图 6 道防线，并在 `ASSETS.md` 同步登记新入仓位图。 |
 
 ---
 
@@ -93,9 +95,9 @@ graph TD
 1. **双风格视觉定案（Style E 为主 × Style D 俏皮像素点缀）**：
    - **主世界（`Visual.mode = 'storybook'`）**：沿用并升级现有 `ui-kit`「晨雾图鉴」治愈绘本风（Style E），承载主舞台、4 镜短片、迁徙地图、严肃危机与全部 10 种感人离别结局，**严禁将离别/陨落结局做成搞笑像素风**；
    - **俏皮点缀（`Visual.mode = 'pixel'`）**：精选 9 个街机/幽默感小挑战（`GAME-01, 04, 06, 08, 09, 11, 14, 20, 21`）及趣味彩蛋微演出切入精致现代像素风（Style D），通过 `Visual.mode` 数据配置驱动，后端 0 耦合。
-2. **前后端严密解耦 & 单向序号依赖铁律**：只能大序号目录依赖小序号目录（`01-types` ← `02-data` ← `03-backend` ← `04-frontend`）。`03-backend/`（逻辑后端）**零 DOM 依赖**，拥有全部业务判断与状态裁决；`04-frontend/` + `ui-kit/` 只消费只读视图与派发 `Action`，严禁在界面里硬编码业务公式或状态判定。
+2. **游戏逻辑与界面分离**：`src/game/` 依赖共享类型和静态数据，由 `src/main.ts` 创建本地 GameAPI 并交给界面。`src/game/`（逻辑后端）**零 DOM 依赖**，拥有全部业务判断与状态裁决；`src/ui/`、`src/minigames/` 和 `src/assets/` 只消费只读视图与派发 `Action`，严禁在界面里硬编码业务公式或状态判定。
 3. **地图合规红线**：迁徙地图必须采用手绘自然地理/洋流/湿地意象路线图，**严禁绘制国界线与敏感争议边界**。
-4. **Markdown 图表兼容红线**：所有 `_outlines/*.md` 文档内的 Mermaid 流程图统一采用高兼容语法（`graph TD` / `graph LR` / `classDiagram`），且跨 `subgraph` 连线必须放在对应 `subgraph` 定义之后，确保在 VS Code `Markdown Preview Enhanced` 及各类预览插件下均可正常渲染。
+4. **Markdown 图表兼容红线**：所有 `docs/design/*.md` 文档内的 Mermaid 流程图统一采用高兼容语法（`graph TD` / `graph LR` / `classDiagram`），且跨 `subgraph` 连线必须放在对应 `subgraph` 定义之后，确保在 VS Code `Markdown Preview Enhanced` 及各类预览插件下均可正常渲染。
 
 ---
 
@@ -116,7 +118,7 @@ graph TD
 
 | 成员 | 角色 | 主责目录 / 文档 |
 | :---: | :--- | :--- |
-| **A** | 后端架构与引擎 | `01-types/`、`03-backend/`、`05-tools/`、`_outlines/v0-0`、`v0-2`、`v0-4` |
-| **B** | 前端交互与视觉 | `04-frontend/`、`ui-kit/`、`_outlines/v0-1/v0-1_05_aesthetics.md`、`ui-kit/AGENTS.md`、`ui-kit/CONTRACT.md` |
-| **C** | 内容策划与科普审校 | `02-data/packs/`、`02-data/global/citations.json`、`_outlines/v0-1`、`v0-3` |
-| **D** | 数值测试与 PM | `02-data/global/balance.json`、数值模拟测试、版权台账与课程展示材料 |
+| **A** | 后端架构与引擎 | `src/types/`、`src/game/`、`scripts/`、`tests/`、`docs/design/v0-0`、`v0-2`、`v0-4` |
+| **B** | 前端交互与视觉 | `src/main.ts`、`src/ui/`、`src/minigames/`、`src/assets/`、`ui-kit/`、`docs/design/v0-1/v0-1_05_aesthetics.md`、`ui-kit/AGENTS.md`、`ui-kit/CONTRACT.md` |
+| **C** | 内容策划与科普审校 | `src/data/packs/`、`src/data/global/citations.json`、`docs/design/v0-1`、`v0-3` |
+| **D** | 数值测试与 PM | `src/data/global/balance.json`、数值模拟测试、版权台账与课程展示材料 |

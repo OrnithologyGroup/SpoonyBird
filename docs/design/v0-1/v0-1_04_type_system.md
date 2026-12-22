@@ -1,7 +1,7 @@
 # 《小勺，一路向南》后端精简上位类型系统设计（Indie Narrative Standard）
 
 > **文档版本**：`v0.2`（基于业内主流叙事独立游戏架构精简重构：4 文件 × 极简命名 × 高位通用 × 零类型体操）  
-> **顶层同步契约**：《[../AGENTS.md](../../AGENTS.md)》  
+> **顶层同步契约**：《[AGENTS.md](../../../AGENTS.md)》<br>
 > **关联大纲**：《[v0-0_overall_functions.md](../v0-0_overall_functions.md)》｜《[v0-1_01_plots.md](./v0-1_01_plots.md)》｜《[v0-1_02_games.md](./v0-1_02_games.md)》｜《[v0-1_03_scenarios.md](./v0-1_03_scenarios.md)》
 
 ---
@@ -17,7 +17,7 @@
    - **合并所有 14 个生理/社会/繁殖数值** → 统一放进 `RunState.stats: Record<string, number>`，换鸟种或加新数值零改代码；
    - **删掉过度抽象的 `Modifier` 顶层系统与 Branded ID 类型体操** → 常规字段直接用 `string` + 构建期 JSON 校验脚本保障 ID 合法，写起代码极其顺手。
 
-### 精简后的 4 文件全景图（`01-types/` 仅需 4 个文件！）
+### 精简后的 4 文件全景图（`src/types/` 仅需 4 个文件！）
 
 ```mermaid
 graph LR
@@ -75,20 +75,20 @@ export type Effect =
   ```json
   { "all": [{ "stat": "trust", "op": ">=", "value": 30 }, { "insight": "scientific_rescue" }] }
   ```
-- **哪里会用到**：后端唯一的规则求值器 `03-backend/core/rules.ts`（~60 行代码就能写完！），以及构建期剧情图检查脚本 `05-tools/check-story.ts`。
+- **哪里会用到**：后端唯一的规则求值器 `src/game/core/rules.ts`（~60 行代码就能写完！），以及构建期剧情图检查脚本 `scripts/check-story.ts`。
 
 ---
 
 ## 三、文件 2：`content.ts` —— 静态内容（只读 JSON 数据）
 
-游戏启动时从 `02-data/` 加载，全程只读。先定义 **2 个极简公共小组件**（`Ref` 科学引文 + `Visual` 视觉线索），再平铺 **7 个直观的内容类型**。
+游戏启动时从 `src/data/` 加载，全程只读。先定义 **2 个极简公共小组件**（`Ref` 科学引文 + `Visual` 视觉线索），再平铺 **7 个直观的内容类型**。
 
 ### 3.1 公共底座：`Ref`（科学防线）与 `Visual`（双画风解耦）
 
 ```ts
 /** 科学引文引用：凡科普实体均要求 refs 非空，保证零科学硬伤 */
 export interface Ref {
-  citationId: string;                        // 指向 02-data/global/citations.json
+  citationId: string;                        // 指向 src/data/global/citations.json
   note?: string;                             // 页码、年份或口径备注
 }
 
@@ -387,5 +387,5 @@ export interface GameAPI {
 | 类型文件数 | 8 个文件，45+ 复杂泛型接口 | **4 个文件（`rules / content / state / bridge`）** |
 | 命名风格 | `AuthoritativeEntity` / `ProgressionTrack` / `EphemeralSession` / `AssessmentFormat` | **`Place` / `Story` / `MiniGame` / `Quiz` / `Bird` / `Ending` / `Badge`** |
 | 状态表数量 | `stats` + `storyFlags` + `questStages` + `statusTags`（4 张表） | **`stats` + `flags`（2 张表，合并同类项！）** |
-| ID 写法 | 12 个 Branded 泛型别名（写代码满屏 `as FlagId`） | **清爽 `string` + `05-tools/check-data.ts` 构建期校验** |
+| ID 写法 | 12 个 Branded 泛型别名（写代码满屏 `as FlagId`） | **清爽 `string` + `scripts/check-data.ts` 构建期校验** |
 | 扩展能力 | 支持 13 地 / 21 挑战 / 26 结局 / 双画风 / 第二季换鸟种 | **完全等价，一行能力没少，开发维护成本直降 60%！** |
