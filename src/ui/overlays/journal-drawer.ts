@@ -26,19 +26,14 @@ export function renderJournalOverlay(
 
     container.innerHTML = `
       <div class="overlay-backdrop" id="journal-backdrop">
-        <div class="paper-sheet" style="padding:16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:8px;">
-              ${renderIcon('journal_seal', 24)}
-              <div>
-                <h3 class="sheet-title" style="margin:0;font-size:16.5px;">野外观察手账</h3>
-                <div style="font-size:11px;color:var(--sb-muted);">东亚—澳大利西亚迁飞区 · 个人田野档案</div>
-              </div>
-            </div>
-            <button class="btn btn-soft" id="journal-close" style="min-width:36px;min-height:36px;padding:6px;" aria-label="合上手账">
-              ${renderIcon('close_ink', 16)}
+        <div class="field-book">
+          <header class="panel-head">
+            ${renderIcon('journal_seal', 24)}
+            <h3 class="sheet-title">野外手账</h3>
+            <button class="panel-action" id="journal-close" aria-label="合上手账">
+              ${renderIcon('close_ink', 19)}
             </button>
-          </div>
+          </header>
 
           <div class="journal-tabs">
             <button class="journal-tab ${currentTab === 'journey' ? 'active' : ''}" data-jtab="journey">
@@ -55,7 +50,10 @@ export function renderJournalOverlay(
             </button>
           </div>
 
-          <div id="journal-tab-body"></div>
+          <div class="book-page">
+            <div class="binding-rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div id="journal-tab-body"></div>
+          </div>
         </div>
       </div>
     `;
@@ -69,10 +67,10 @@ export function renderJournalOverlay(
         ${home.hasActiveRun && home.place && id ? `
           <div class="journal-card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <strong style="font-size:13.5px;">${home.place.name} · 当前体况</strong>
+              <strong style="font-size:13.5px;">${home.place.name.replace('Headstarting ', '')}</strong>
               <span class="tag-pill">${id.sex === 'female' ? '雌鸟' : '雄鸟'} · ${id.age === 'adult' ? '成鸟' : '当年幼鸟'}</span>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:12px;">
+            <div class="vital-list">
               <div style="display:flex;align-items:center;gap:5px;">${renderIcon('fat', 16)} 体脂 <strong>${st.fat}/${st.maxFat}</strong></div>
               <div style="display:flex;align-items:center;gap:5px;">${renderIcon('health', 16)} 健康 <strong>${st.health}/100</strong></div>
               <div style="display:flex;align-items:center;gap:5px;">${renderIcon('nav', 16)} 导航 <strong>${st.nav}/100</strong></div>
@@ -85,43 +83,41 @@ export function renderJournalOverlay(
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               ${home.place.intro.length > 0 ? `
-                <button class="btn btn-soft" id="j-replay-intro" style="flex:1;font-size:12px;min-height:36px;">
-                  重温本站风物短片
+                <button class="btn btn-soft" id="j-replay-intro" style="flex:1;padding:4px;">
+                  重看短片
                 </button>
               ` : ''}
-              <button class="btn btn-soft" id="j-toggle-tide" style="flex:1;font-size:12px;min-height:36px;">
+              <button class="btn btn-soft" id="j-toggle-tide" style="flex:1;padding:4px;">
                 ${renderIcon(home.tide === 'low' ? 'tide_high' : 'tide_low', 16)}
-                切换为${home.tide === 'low' ? '涨潮' : '退潮'}
+                ${home.tide === 'low' ? '涨潮' : '退潮'}
               </button>
-              <button class="btn btn-soft" id="j-replay-guide" style="flex:1;font-size:12px;min-height:36px;">
-                ${renderIcon('insight', 16)} 重看背景与操作引导
+              <button class="btn btn-soft" id="j-replay-guide" style="flex:1;padding:4px;">
+                ${renderIcon('insight', 16)} 玩法
               </button>
             </div>
           </div>
 
           <div class="journal-card">
-            <div style="font-size:13px;font-weight:800;margin-bottom:7px;">本站探索备忘</div>
-            <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="font-size:13px;font-weight:800;margin-bottom:7px;">本站足迹</div>
+            <div>
               ${home.tasks
                 .map(
                   (t) => `
-                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 8px;border-radius:9px;background:var(--sb-paper-mid);">
+                <div class="task-line">
+                  ${renderIcon(t.completed ? 'check_ink' : t.locked ? 'lock_wax' : 'curiosity', 18)}
                   <span>${t.title}</span>
-                  <span style="display:inline-flex;align-items:center;gap:3px;font-weight:700;color:${t.completed ? 'var(--sb-moss)' : 'var(--sb-muted)'};">
-                    ${t.completed ? renderIcon('check_ink', 14) : t.locked ? renderIcon('lock_wax', 14) : ''}
-                    ${t.completed ? '已完成' : t.locked ? '未解锁' : '待探索'}
-                  </span>
+                  <span>${t.completed ? '完成' : t.locked ? '未解锁' : '待探索'}</span>
                 </div>
               `,
                 )
                 .join('')}
             </div>
-            <div style="margin-top:8px;font-size:11.5px;color:var(--sb-muted);">${home.departHint}</div>
+
           </div>
 
           <div class="journal-card" style="margin-bottom:0;">
-            <div style="font-size:13px;font-weight:800;margin-bottom:6px;">迁徙回忆录（${home.memories.length}）</div>
-            <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.6;color:var(--sb-body);">
+            <div style="font-size:13px;font-weight:800;margin-bottom:6px;">旅途记录（${home.memories.length}）</div>
+            <ul class="travel-log">
               ${[...home.memories].reverse().map((m) => `<li style="margin-bottom:4px;">${m.text}</li>`).join('')}
             </ul>
           </div>
@@ -145,32 +141,36 @@ export function renderJournalOverlay(
       const currentJson = api.exportSave();
       bodyEl.innerHTML = `
         <div class="journal-card">
-          <div style="font-size:13px;font-weight:800;margin-bottom:8px;">独立美术标本工坊</div>
           <a class="btn btn-primary" href="./art/rig-showcase.html" target="_blank" style="width:100%;text-decoration:none;">
-            ${renderIcon('storybook_mode', 17)} 打开勺嘴鹬五视图 × 四羽色展示台
+            ${renderIcon('storybook_mode', 17)} 观察勺嘴鹬羽色
           </a>
         </div>
 
         <div class="journal-card">
-          <div style="font-size:13px;font-weight:800;margin-bottom:8px;">快速演示与重置</div>
-          <div style="display:flex;flex-direction:column;gap:7px;">
-            <button class="btn btn-soft" id="demo-ready">载入预设：第 1 站楚科奇准备就绪</button>
-            <button class="btn btn-soft" id="demo-post">载入预设：已环志亮绿 E7（即刻体验起飞/偏航）</button>
-            <button class="btn btn-danger-soft" id="reset-current">结束本局重选身份（永久保留小屋与直觉）</button>
-          </div>
+          <details class="sources">
+            <summary>演示与重置</summary>
+            <div class="story-choices">
+              <button class="btn btn-soft" id="demo-ready">从楚科奇开始</button>
+              <button class="btn btn-soft" id="demo-post">从环志后开始</button>
+              <button class="btn btn-danger-soft" id="reset-current">结束本局，重新选鸟</button>
+            </div>
+          </details>
         </div>
 
         <div class="journal-card" style="margin-bottom:0;">
-          <div style="font-size:13px;font-weight:800;margin-bottom:7px;">JSON 存档备份与恢复</div>
-          <textarea id="save-json-box" rows="5" style="width:100%;font-family:ui-monospace,monospace;font-size:11px;border-radius:10px;border:1.3px solid rgba(59,50,42,0.28);padding:8px;background:var(--sb-paper);">${currentJson}</textarea>
-          <div style="display:flex;gap:8px;margin-top:8px;">
-            <button class="btn btn-soft" id="copy-save" style="flex:1;">复制存档</button>
-            <button class="btn btn-primary" id="import-save" style="flex:1;">导入 JSON</button>
-          </div>
+          <details class="sources">
+            <summary>存档备份与恢复</summary>
+            <textarea id="save-json-box" aria-label="存档 JSON" rows="5" style="width:100%;"></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button class="btn btn-soft" id="copy-save" style="flex:1;">复制存档</button>
+              <button class="btn btn-primary" id="import-save" style="flex:1;">导入存档</button>
+            </div>
+          </details>
           <div id="import-msg" style="font-size:11.5px;margin-top:6px;color:#8B3124;"></div>
         </div>
       `;
 
+      bodyEl.querySelector<HTMLTextAreaElement>('#save-json-box')!.value = currentJson;
       bodyEl.querySelector('#demo-ready')?.addEventListener('click', async () => {
         await api.dispatch({ type: 'LOAD_DEMO', preset: 'station1_ready' });
         onClose();

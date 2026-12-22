@@ -102,15 +102,15 @@ function buildDepartHint(state: SaveData, place: Place): { readonly canDepart: b
   }
 
   const missing: string[] = [];
-  if (!run.flags.st1_m1_done) missing.push('主 1-1 觅食增脂');
-  if (!run.flags.st1_m2_done) missing.push('主 1-2 环志上旗');
-  if (!run.flags.st1_m3_done) missing.push('主 1-3 起风抉择');
+  if (!run.flags.st1_m1_done) missing.push('觅食');
+  if (!run.flags.st1_m2_done) missing.push('环志');
+  if (!run.flags.st1_m3_done) missing.push('找鸟群选出发时间');
   if ((run.stats.fat ?? 0) < 45) missing.push('体脂储备 ≥ 45');
 
   return {
     canDepart: false,
     hint: missing.length > 0
-      ? `起飞尚需完成：${missing.join('、')}`
+      ? `还差${missing.join('、')}`
       : '尚未满足出站起飞条件。',
   };
 }
@@ -360,7 +360,7 @@ export function buildMapView(state: SaveData, pack: ContentPack): MapView {
       let disabledReason: string | undefined;
       if (!enabled) {
         if (r.style === 'branch') {
-          disabledReason = '需先在【主 1-3】选择「趁夜雾独自抢跑」才会开启该高风险偏航线。';
+          disabledReason = '独自穿雾时开放';
         } else {
           disabledReason = buildDepartHint(state, currentPlace).hint;
         }

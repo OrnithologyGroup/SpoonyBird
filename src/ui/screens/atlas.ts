@@ -10,8 +10,6 @@ import redNeckedStintSvg from '../../../ui-kit/svg/birds/red_necked_stint.svg';
 import dunlinSvg from '../../../ui-kit/svg/birds/dunlin.svg';
 import barTailedGodwitSvg from '../../../ui-kit/svg/birds/bar_tailed_godwit.svg';
 import greatKnotSvg from '../../../ui-kit/svg/birds/great_knot.svg';
-import silhouetteSvg from '../../../ui-kit/svg/birds/silhouette.svg';
-
 let selectedBirdId: string | null = null;
 
 const SPECIES_ART: Readonly<Record<string, { readonly src: string; readonly alt: string }>> = {
@@ -23,15 +21,12 @@ const SPECIES_ART: Readonly<Record<string, { readonly src: string; readonly alt:
 };
 
 function renderSpeciesArt(artKey: string, unlocked: boolean): string {
-  if (!unlocked) {
-    return `<img src="${silhouetteSvg}" alt="未解锁鸟种剪影" style="opacity:0.42;"/>`;
-  }
   const art = SPECIES_ART[artKey];
   if (art) {
-    return `<img src="${art.src}" alt="${art.alt}繁殖羽简笔画"/>`;
+    return `<img src="${art.src}" alt="${unlocked ? art.alt : '待发现的鸟种'}"/>`;
   }
   return `
-    <svg viewBox="0 0 120 90" width="94" height="70" aria-label="长尾贼鸥">
+    <svg viewBox="0 0 120 90" width="94" height="70" aria-label="${unlocked ? '长尾贼鸥' : '待发现的鸟种'}">
       <path d="M 76 48 L 116 42 M 76 50 L 114 48" stroke="#3B322A" stroke-width="1.7" stroke-linecap="round"/>
       <path d="M 30 46 C 46 32, 74 34, 84 48 C 68 58, 44 58, 30 46 Z" fill="#F4F2EC" stroke="#3B322A" stroke-width="1.3"/>
       <path d="M 42 42 C 56 26, 78 24, 96 34 C 82 44, 62 48, 42 42 Z" fill="#596470"/>
@@ -47,7 +42,7 @@ export function renderAtlasInto(container: HTMLElement, view: AtlasView): void {
 
   container.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
-      <span style="font-size:12px;color:var(--sb-muted);">点击已收录鸟种查看辨识特征与引文</span>
+      <span style="font-size:12px;color:var(--sb-muted);">已遇见</span>
       <span class="tag-pill">${view.unlockedCount} / ${view.totalCount}</span>
     </div>
 
@@ -64,6 +59,7 @@ export function renderAtlasInto(container: HTMLElement, view: AtlasView): void {
           </button>
         </div>
 
+        <div class="bird-art-frame">${renderSpeciesArt(detailItem.bird.artKey, true)}</div>
         <ul style="margin:8px 0;padding-left:16px;font-size:12px;line-height:1.58;">
           ${detailItem.bird.traits.map((t) => `<li>${t}</li>`).join('')}
         </ul>
@@ -71,12 +67,14 @@ export function renderAtlasInto(container: HTMLElement, view: AtlasView): void {
         <div style="background:rgba(255,253,246,0.85);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5;">
           <strong>野外笔记：</strong>${detailItem.bird.coldFact}
         </div>
+        <details class="sources"><summary>插画与参考资料</summary>
         ${detailItem.bird.artSimplificationNote ? `
           <div style="margin-top:5px;font-size:11px;color:var(--sb-muted);">※ 艺术简化说明：${detailItem.bird.artSimplificationNote}</div>
         ` : ''}
         <div style="margin-top:6px;font-size:11px;color:var(--sb-muted);">
           引文：${detailItem.citations.map((c) => `${c.authors} (${c.year})`).join('；')}
         </div>
+        </details>
       </div>
     ` : ''}
 
@@ -84,7 +82,7 @@ export function renderAtlasInto(container: HTMLElement, view: AtlasView): void {
       ${view.birds
         .map(
           (item) => `
-        <article class="bird-card ${item.unlocked ? '' : 'locked'}" data-bird-id="${item.bird.id}">
+        <button ${item.unlocked ? '' : 'disabled'} class="bird-card ${item.unlocked ? '' : 'locked'}" data-bird-id="${item.bird.id}">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span style="font-size:10px;color:var(--sb-muted);font-weight:700;">${item.bird.catalogNo}</span>
             <span class="tag-pill ${item.bird.iucn.toLowerCase()}">${item.bird.iucn}</span>
@@ -92,11 +90,8 @@ export function renderAtlasInto(container: HTMLElement, view: AtlasView): void {
           <div class="bird-art-frame">
             ${renderSpeciesArt(item.bird.artKey, item.unlocked)}
           </div>
-          <div style="font-family:var(--font-serif);font-size:13.5px;font-weight:700;">${item.unlocked ? item.bird.cnName : '未收录'}</div>
-          <div style="font-family:var(--font-latin);font-size:10.5px;font-style:italic;color:var(--sb-muted);">
-            ${item.unlocked ? item.bird.latinName : '探索湿地与热点解锁'}
-          </div>
-        </article>
+          ${item.unlocked ? `<strong>${item.bird.cnName}</strong>` : renderIcon('lock_wax', 16)}
+        </button>
       `,
         )
         .join('')}
@@ -115,6 +110,7 @@ export function renderAtlasInto(container: HTMLElement, view: AtlasView): void {
       if (!target || !target.unlocked) return;
       selectedBirdId = selectedBirdId === id ? null : id;
       renderAtlasInto(container, view);
+      container.querySelector<HTMLElement>('#close-bird-detail')?.focus();
     });
   });
 }

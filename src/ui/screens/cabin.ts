@@ -18,7 +18,7 @@ export function renderCabinContentHTML(view: CabinView): string {
     <div class="journal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
         <strong style="font-size:13.5px;display:inline-flex;align-items:center;gap:6px;">
-          ${renderIcon('cabin_nest', 18)} 迁徙纪念馆（跨局永久保留）
+          ${renderIcon('cabin_nest', 18)} 迁徙纪念馆
         </strong>
         <span class="tag-pill">累计 ${view.totalRuns} 次</span>
       </div>
@@ -48,9 +48,9 @@ export function renderCabinContentHTML(view: CabinView): string {
             (e) => `
           <div style="border:1px solid rgba(59,50,42,0.18);border-radius:12px;padding:9px 10px;background:${e.unlocked ? 'var(--sb-paper-hi)' : '#F2EFE6'};opacity:${e.unlocked ? 1 : 0.72};">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-              <strong style="font-size:12.5px;">${e.code} · ${e.title}</strong>
+              <strong style="font-size:12.5px;">${e.unlocked ? e.title : '未发现的结局'}</strong>
               <span class="tag-pill ${e.tone === 'mortality' ? 'cr' : 'gold'}">
-                ${e.unlocked ? `已达成 ×${e.count}` : '未解锁'}
+                ${e.unlocked ? `×${e.count}` : '未解锁'}
               </span>
             </div>
             ${e.epilogue ? `<p style="margin:5px 0 0;font-size:11.5px;color:var(--sb-body);line-height:1.5;">${e.epilogue}</p>` : ''}
@@ -74,10 +74,9 @@ export function renderCabinContentHTML(view: CabinView): string {
               ${renderIcon(b.unlocked ? 'badge_medal' : 'lock_wax', 18)}
               <div>
                 <div style="font-size:12.5px;font-weight:700;">${b.title}</div>
-                <div style="font-size:11px;color:var(--sb-muted);margin-top:2px;">${b.desc}</div>
+                ${b.unlocked || !b.secret ? `<div>${b.desc}</div>` : ''}
               </div>
             </div>
-            <span class="tag-pill ${b.unlocked ? 'gold' : ''}">${b.unlocked ? '已获' : b.secret ? '隐藏' : '未获'}</span>
           </div>
         `,
           )
@@ -108,7 +107,7 @@ export function renderCabinContentHTML(view: CabinView): string {
     <div class="journal-card" style="margin-bottom:0;">
       <details>
         <summary style="cursor:pointer;font-size:12.5px;font-weight:800;color:var(--sb-teal);display:flex;align-items:center;gap:5px;">
-          ${renderIcon('citation', 16)} 鸟类学权威参考文献总库（T1–T3，${view.citations.length} 篇）
+          ${renderIcon('citation', 16)} 参考资料（${view.citations.length} 篇）
         </summary>
         <ul style="margin:9px 0 0;padding-left:16px;font-size:11.5px;line-height:1.6;color:var(--sb-body);">
           ${view.citations

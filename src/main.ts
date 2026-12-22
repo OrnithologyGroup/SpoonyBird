@@ -17,15 +17,15 @@ import { renderIntroVignetteOverlay } from './ui/overlays/intro-vignette.ts';
 import { renderJournalOverlay } from './ui/overlays/journal-drawer.ts';
 import {
   clearTutorialHighlight,
-  hasSeenOnboarding,
-  markOnboardingSeen,
+  onboardingState,
+  setOnboardingState,
   renderTutorialOverlay,
   renderWelcomeOverlay,
 } from './ui/overlays/onboarding.ts';
 import { renderStoryModalOverlay } from './ui/overlays/story-modal.ts';
 import { renderHomeScreen } from './ui/screens/home.ts';
 import { renderMapOverlay } from './ui/screens/map.ts';
-import { renderQuizOverlay } from './ui/screens/quiz.ts';
+import { attachQuizReward, renderQuizOverlay } from './ui/screens/quiz.ts';
 
 type ActivePanel = 'map' | 'journal' | 'quiz' | null;
 
@@ -41,6 +41,7 @@ let activeMiniGame: {
 } | null = null;
 let cleanupMiniGame: (() => void) | null = null;
 let welcomeOpen = false;
+let firstTrip = false;
 let tutorialPending = false;
 let tutorialIndex = 0;
 
@@ -52,7 +53,7 @@ function pushWhisper(tone: 'info' | 'warm' | 'warn' | 'insight', text: string, i
   const el = document.createElement('div');
   el.className = `whisper-toast ${tone}`;
   el.innerHTML = `${renderIcon(icon, 15)}<span>${text}</span>`;
-  toastEl.appendChild(el);
+  toastEl.replaceChildren(el);
   window.setTimeout(() => {
     el.style.opacity = '0';
     el.style.transition = 'opacity 0.25s ease';
@@ -72,6 +73,7 @@ function renderWorld(): void {
     api,
     home,
     {
+      dismissTip: firstTrip && !tutorialPending ? finishOnboarding : undefined,
       onOpenMap: () => {
         activePanel = 'map';
         renderOverlays();
@@ -90,8 +92,8 @@ function renderWorld(): void {
 }
 
 function finishOnboarding(): void {
-  markOnboardingSeen();
-  welcomeOpen = false;
+  firstTrip = false;
+  setOnboardingState('seen');
   tutorialPending = false;
   clearTutorialHighlight();
   renderAll();
@@ -99,7 +101,6 @@ function finishOnboarding(): void {
 
 function replayOnboarding(): void {
   activePanel = null;
-  welcomeOpen = true;
   tutorialPending = true;
   tutorialIndex = 0;
   renderAll();
@@ -109,15 +110,14 @@ function renderOverlays(): void {
   if (activeMiniGame) return;
 
   const home = api.getView('home');
+  worldEl.inert = Boolean(welcomeOpen || home.needsIdentitySetup || home.resolvedEnding ||
+    home.activeIntro || home.activeStory || tutorialPending || activePanel);
 
   if (welcomeOpen) {
-    renderWelcomeOverlay(overlayEl, {
-      onContinue: () => {
-        welcomeOpen = false;
-        tutorialPending = true;
-        renderAll();
-      },
-      onSkip: finishOnboarding,
+    renderWelcomeOverlay(overlayEl, () => {
+      setOnboardingState('guiding');
+      welcomeOpen = false;
+      renderAll();
     });
     return;
   }
@@ -251,12 +251,14 @@ api.onEvent((ev: GameEvent) => {
         insightActive: ev.insightActive,
         flagCodePool: ev.flagCodePool,
       };
+      worldEl.inert = true;
       mountActiveMiniGame();
       break;
     case 'GAME_SETTLED':
-      pushWhisper('warm', `${ev.grade} 级结算：${ev.feedback}`, 'badge_medal');
+      pushWhisper('warm', `${ev.grade} · ${ev.feedback}`, 'badge_medal');
       break;
     case 'TRAVEL_STARTED':
+      if (firstTrip) finishOnboarding();
       pushWhisper(
         ev.drifted ? 'warn' : 'warm',
         ev.drifted
@@ -272,14 +274,15 @@ api.onEvent((ev: GameEvent) => {
       pushWhisper('info', `图鉴新收录：${ev.bird.cnName}`, 'atlas_bird');
       break;
     case 'INSIGHT_GAINED':
-      pushWhisper('insight', `点亮鸟类学直觉：${ev.label}`, 'insight');
+      if (activePanel !== 'quiz') pushWhisper('insight', ev.label, 'insight');
       break;
     case 'RUN_ENDED':
       activePanel = null;
       renderAll();
       break;
     case 'TOAST':
-      pushWhisper(ev.tone, ev.text, ev.tone === 'insight' ? 'insight' : 'storybook_mode');
+      if (activePanel === 'quiz') attachQuizReward(ev.text);
+      else pushWhisper(ev.tone, ev.text, ev.tone === 'insight' ? 'insight' : 'storybook_mode');
       break;
     default:
       break;
@@ -293,9 +296,11 @@ void api.init().then(async () => {
     await api.dispatch({ type: 'LOAD_DEMO', preset: demo });
   } else if (demo === 'setup') {
     await api.dispatch({ type: 'RESET_RUN' });
-  } else if (!api.getView('home').hasActiveRun && api.getView('cabin').totalRuns === 0 && !hasSeenOnboarding()) {
-    // 在读取存档之后判断，旧版玩家仍可从手账主动重看。
-    welcomeOpen = true;
+  } else {
+    const totalRuns = api.getView('cabin').totalRuns;
+    const stage = onboardingState();
+    welcomeOpen = !stage && !api.getView('home').hasActiveRun && totalRuns === 0;
+    firstTrip = welcomeOpen || (stage === 'guiding' && totalRuns <= 1);
   }
   renderAll();
 });

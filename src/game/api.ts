@@ -348,14 +348,12 @@ export class LocalGameAPI implements GameAPI {
         }
 
         const rewardNote = res.withinDailyQuota
-          ? `（食物 +${res.foodEarned}）`
-          : '（今日奖励额度已满，计入自由练习）';
+          ? `食物 +${res.foodEarned}`
+          : '今日奖励已领完';
         this.store.emit({
           type: 'TOAST',
           tone: res.correct ? 'insight' : 'info',
-          text: res.correct
-            ? `回答正确！${rewardNote}`
-            : `再接再厉，看看老塍的科学解析吧${rewardNote}`,
+          text: rewardNote,
         });
         this.store.emit({ type: 'UPDATED' });
         return { ok: true };
@@ -388,8 +386,8 @@ export class LocalGameAPI implements GameAPI {
           type: 'TOAST',
           tone: 'warm',
           text: action.preset === 'station1_ready'
-            ? '已载入演示预设：第 1 站楚科奇准备就绪'
-            : '已载入演示预设：已环志（亮绿 E7），可立即体验起飞与偏航分支！',
+            ? '已回到楚科奇'
+            : '已戴上脚旗 E7',
         });
         this.store.emit({ type: 'UPDATED' });
         return { ok: true };

@@ -21,12 +21,14 @@ export interface WorldCallbacks {
   readonly onOpenMap: () => void;
   readonly onOpenJournal: () => void;
   readonly onOpenQuiz: () => void;
+  readonly dismissTip?: () => void;
 }
 
 let foodPopOpen = false;
 let guideFlashUntil = 0;
 let temporaryActorOverride: { readonly view?: SpoonyView; readonly motion?: SpoonyMotion; readonly until: number } | null = null;
 let bottomWhisperText = '';
+let whisperTimer: number | undefined;
 
 function renderDiegeticTentSvg(completed: boolean): string {
   return `
@@ -177,6 +179,7 @@ export function renderHomeScreen(
 
   // 按当前地点动态组装“长在场景里的情景物件”
   let diegeticObjectsHtml = '';
+  let tip = '';
 
   if (place.id === 'LOC-01') {
     const m1Pending = Boolean(m1 && !m1.completed && !m1.locked);
@@ -185,85 +188,92 @@ export function renderHomeScreen(
     const b1Pending = Boolean(b1 && !b1.completed && !b1.locked);
     const b2Pending = Boolean(b2 && !b2.completed && !b2.locked);
 
+    if (m1Pending) tip = '我饿啦！点浅水洼，帮我找虫吃。';
+    else if (m2Pending) tip = '点帐篷，去找环志员。';
+    else if (m3Ready) tip = '点天上的鸟群，选出发时间。';
+    else if (view.canDepart) tip = '准备好啦！打开地图选航线。';
+    else tip = view.departHint;
+
     diegeticObjectsHtml = `
       <!-- 1. 天际南迁候鸟群与顺风线（主 1-3 起飞抉择 / 直接起飞南下） -->
       ${m3Ready || view.canDepart ? `
-        <button class="world-prop actionable ${guiding ? 'guide-pulse' : ''}" id="prop-sky-flock"
-                style="left:52%;top:22%;" aria-label="${view.canDepart ? '随鸟群南飞启程' : '白令海起风前夜抉择'}">
+        <button class="world-prop actionable ${view.canDepart ? '' : 'next-target'} ${guiding ? 'guide-pulse' : ''}" id="prop-sky-flock"
+                style="left:52%;top:25%;" aria-label="${view.canDepart ? '随鸟群南飞启程' : '白令海起风前夜抉择'}">
           ${renderDiegeticFlockSvg(true)}
           <span class="prop-whisper-tag">
             ${renderIcon('wind_depart', 14)}
-            <span>${view.canDepart ? '启程南飞' : '起风抉择'}</span>
+            <span>${view.canDepart ? '启程南飞' : '选出发时间'}</span>
           </span>
         </button>
       ` : `
-        <div class="world-prop" style="left:54%;top:22%;pointer-events:none;opacity:0.55;">
+        <div class="world-prop" style="left:54%;top:25%;pointer-events:none;opacity:0.55;">
           ${renderDiegeticFlockSvg(false)}
         </div>
       `}
 
       <!-- 2. 远坡白布保育围笼（支 1-A / 微场景 SUB-S6） -->
       <button class="world-prop ${b1Pending || microS6?.unlocked ? 'actionable' : ''} ${!b1Pending && !microS6?.unlocked ? 'completed' : ''} ${guiding && (b1Pending || microS6?.unlocked) ? 'guide-pulse' : ''}"
-              id="prop-camp-ridge" style="left:80%;top:37%;" aria-label="探索远坡 Headstarting 白布围笼">
+              id="prop-camp-ridge" aria-label="探索远坡 Headstarting 营地">
         ${renderDiegeticCampSvg(Boolean(microS6?.unlocked))}
         <span class="prop-whisper-tag">
           ${renderIcon('camp_tent', 13)}
-          <span>${microS6?.unlocked ? '孵育营地' : '白布围笼'}</span>
+          <span>${microS6?.unlocked ? '孵育营地' : '营地'}</span>
         </span>
       </button>
 
       <!-- 3. 矮柳丛回望（支 1-B 雌/雄/幼鸟专属身份剧情） -->
       ${b2 ? `
         <button class="world-prop ${b2Pending ? 'actionable' : 'completed'} ${guiding && b2Pending ? 'guide-pulse' : ''}"
-                id="prop-willow" style="left:21%;top:41%;" aria-label="启程前的身份回望">
+                id="prop-willow" aria-label="启程前的身份回望">
           ${renderDiegeticWillowSvg()}
           <span class="prop-whisper-tag">
             ${renderIcon('curiosity', 13)}
-            <span>${b2Pending ? '启程回望' : '已铭记'}</span>
+            <span>${b2Pending ? '回望' : '已回望'}</span>
           </span>
         </button>
       ` : ''}
 
       <!-- 4. 岸边浮木上的导师老塍（点击直接开小课堂） -->
       <button class="world-prop ${hasUnownedInsight ? 'actionable' : ''} ${guiding && hasUnownedInsight ? 'guide-pulse' : ''}"
-              id="prop-tutor-chen" style="left:16%;top:59%;" aria-label="向导师老塍请教迁徙知识">
+              id="prop-tutor-chen" aria-label="向导师老塍请教迁徙知识">
         ${renderTutorOnDriftwoodSvg(hasUnownedInsight)}
         <span class="prop-whisper-tag">
           ${renderIcon(hasUnownedInsight ? 'insight' : 'tutor_chen', 13)}
-          <span>老塍课堂</span>
+          <span>答题</span>
         </span>
       </button>
 
-      <!-- 5. 砂嘴迷彩环志帐篷（主 1-2 / 绘本 GAME-02） -->
+      <!-- 5. 砂嘴迷彩环志（主 1-2 / 绘本 GAME-02） -->
       ${m2 ? `
-        <button class="world-prop ${m2Pending ? 'actionable' : 'completed'} ${guiding && m2Pending ? 'guide-pulse' : ''}"
-                id="prop-banding-tent" style="left:82%;top:58%;" aria-label="前往环志科研帐篷">
+        <button class="world-prop ${m2Pending ? 'actionable' : 'completed'} ${m2Pending && !m1Pending ? 'next-target' : ''} ${guiding && m2Pending ? 'guide-pulse' : ''}"
+                id="prop-banding-tent" aria-label="前往环志科研帐篷">
           ${renderDiegeticTentSvg(m2.completed)}
           <span class="prop-whisper-tag">
             ${renderIcon(m2.completed ? 'check_ink' : 'banding_flag', 13)}
-            <span>${m2.completed ? '已环志' : '环志帐篷'}</span>
+            <span>${m2.completed ? '已环志' : '环志'}</span>
           </span>
         </button>
       ` : ''}
 
       <!-- 6. 前景浅水触觉洼地（主 1-1 像素 GAME-01 / 完成后点水即扫食） -->
-      <button class="world-prop ${m1Pending ? 'actionable' : ''} ${guiding && m1Pending ? 'guide-pulse' : ''}"
-              id="prop-forage-puddle" style="left:26%;top:80%;" aria-label="在浅水洼勺喙扫食">
+      <button class="world-prop ${m1Pending ? 'actionable next-target' : ''} ${guiding && m1Pending ? 'guide-pulse' : ''}"
+              id="prop-forage-puddle" aria-label="在浅水洼勺喙扫食">
         ${renderDiegeticPuddleSvg(m1Pending)}
         <span class="prop-whisper-tag">
           ${renderIcon(m1Pending ? 'pixel_mode' : 'forage_ripple', 13)}
-          <span>${m1Pending ? '扫水觅食' : '浅滩啄虫'}</span>
+          <span>${m1Pending ? '觅食' : '啄虫'}</span>
         </span>
       </button>
     `;
   } else if (place.id === 'SUB-S6') {
     const meetPending = Boolean(s6Meet && !s6Meet.completed);
     const gradPending = Boolean(s6Grad && !s6Grad.completed);
+    tip = meetPending ? '点白旗小鸟，和阿白打个招呼。' : '点放飞门，一起飞回苔原。';
 
     diegeticObjectsHtml = `
-      <!-- 微景 S6：隔网相望的白旗伙伴阿白 -->
-      <button class="world-prop ${meetPending ? 'actionable' : 'completed'} ${guiding && meetPending ? 'guide-pulse' : ''}"
-              id="prop-abai" style="left:75%;top:59%;" aria-label="与白旗伙伴阿白打招呼">
+      <!-- 微景 S6：隔网相望的找阿白 -->
+      <button class="world-prop ${meetPending ? 'actionable next-target' : 'completed'} ${guiding && meetPending ? 'guide-pulse' : ''}"
+              id="prop-abai" aria-label="和阿白打招呼">
         <div style="width:104px;height:100px;">
           ${renderSpoonyRigHTML({
             view: 'side_standing',
@@ -277,17 +287,17 @@ export function renderHomeScreen(
         </div>
         <span class="prop-whisper-tag">
           ${renderIcon('banding_flag', 13)}
-          <span>${meetPending ? '白旗伙伴阿白' : '已立约定'}</span>
+          <span>${meetPending ? '找阿白' : '已立约定'}</span>
         </span>
       </button>
 
       <!-- 微景 S6：面向极昼天空的 17 日龄放飞网门 -->
-      <button class="world-prop ${gradPending ? 'actionable' : ''} ${guiding && gradPending ? 'guide-pulse' : ''}"
+      <button class="world-prop ${gradPending && !meetPending ? 'actionable next-target' : ''} ${guiding && gradPending ? 'guide-pulse' : ''}"
               id="prop-fledge-gate" style="left:25%;top:43%;" aria-label="推开放飞网门飞向苔原">
         ${renderDiegeticCampSvg(true)}
         <span class="prop-whisper-tag">
           ${renderIcon('wind_depart', 13)}
-          <span>${gradPending ? '17日龄放飞门' : '飞回大苔原'}</span>
+          <span>${gradPending ? '放飞门' : '飞回大苔原'}</span>
         </span>
       </button>
     `;
@@ -296,9 +306,9 @@ export function renderHomeScreen(
     const firstOpen = view.tasks.find((t) => !t.completed && !t.locked);
     if (firstOpen) {
       diegeticObjectsHtml = `
-        <button class="world-prop actionable" id="prop-arrival-beacon" style="left:50%;top:36%;">
+        <button class="world-prop actionable next-target" id="prop-arrival-beacon" style="left:50%;top:36%;">
           ${renderDiegeticFlockSvg(true)}
-          <span class="prop-whisper-tag">${renderIcon('insight', 13)}<span>继续本章剧情</span></span>
+          <span class="prop-whisper-tag">${renderIcon('insight', 13)}<span>继续旅程</span></span>
         </button>
       `;
     }
@@ -315,8 +325,8 @@ export function renderHomeScreen(
 
       <!-- 左上：极简地点印章 + 3 枚去文字核心生理微标 -->
       <div class="corner-hud-left">
-        <button class="place-stamp-btn" id="place-guide-btn" title="轻点轻柔提示当前可探索景物">
-          <span class="place-stamp-name">${place.name}</span>
+        <button class="place-stamp-btn" id="place-guide-btn" title="查看下一步">
+          <span class="place-stamp-name">${place.name.replace('Headstarting ', '')}</span>
           <span class="place-stamp-coord">${place.coord[0].toFixed(1)}°N</span>
           ${flagBadge}
         </button>
@@ -341,9 +351,9 @@ export function renderHomeScreen(
         ${foodPopOpen ? `
           <div class="food-popover">
             <span>食物 <strong>${st.food}</strong></span>
-            <button class="btn btn-warm" id="quick-convert-fat" style="min-height:30px;padding:4px 10px;font-size:11.5px;"
+            <button class="btn btn-warm" id="quick-convert-fat" style="min-height:44px;"
                     ${st.food < 6 || st.fat >= st.maxFat ? 'disabled' : ''}>
-              ${st.fat >= st.maxFat ? '体脂已满' : '消化转脂 +9'}
+              ${st.fat >= st.maxFat ? '体脂已满' : '吃 6 份，体脂 +9'}
             </button>
           </div>
         ` : ''}
@@ -352,10 +362,10 @@ export function renderHomeScreen(
       <!-- 右上：仅 2 枚手绘印章（迁飞海图罗盘 + 野外观察手账） -->
       <div class="corner-hud-right">
         <button class="seal-btn ${view.canDepart ? 'ready-glow' : ''}" id="open-map-seal" title="东亚—澳大利西亚迁飞海图" aria-label="打开迁飞海图">
-          ${renderIcon('map_seal', 23)}
+          <span class="compass-dial" aria-hidden="true"></span>地图
         </button>
         <button class="seal-btn" id="open-journal-seal" title="野外手账（图鉴 / 小屋 / 旅途 / 设置）" aria-label="打开野外手账">
-          ${renderIcon('journal_seal', 23)}
+          ${renderIcon('journal_seal', 30)}手账
           ${view.unlockedInsights.length > 0 ? '<span class="seal-dot" title="已点亮知识直觉"></span>' : ''}
         </button>
       </div>
@@ -378,6 +388,12 @@ export function renderHomeScreen(
         </svg>
       </button>
 
+      ${callbacks.dismissTip && tip ? `
+        <aside class="trip-tip" role="status">
+          <span>${tip}</span>
+          <button class="panel-action" id="skip-tip" aria-label="跳过新手引导">跳过</button>
+        </aside>
+      ` : ''}
       ${view.canReturnFromMicro ? `
         <button class="micro-return-pill" id="leave-micro-pill">
           ${renderIcon('wind_depart', 15)}
@@ -391,12 +407,16 @@ export function renderHomeScreen(
     </div>
   `;
 
+  if (callbacks.dismissTip) container.querySelector('#skip-tip')?.addEventListener('click', callbacks.dismissTip);
+  bottomWhisperText = '';
+  window.clearTimeout(whisperTimer);
+  const whisper = container.querySelector('.bottom-whisper');
+  if (whisper) whisperTimer = window.setTimeout(() => whisper.remove(), 3000);
+
   // 地点印章：轻点柔和提示场上可交互景物
   container.querySelector('#place-guide-btn')?.addEventListener('click', () => {
     guideFlashUntil = Date.now() + 2400;
-    bottomWhisperText = view.canDepart
-      ? '候鸟已集结天际，轻点鸟群或右上罗盘启程南飞。'
-      : '轻点泛着暖光的浅水洼、帐篷、围笼或岸边老塍，探索楚科奇。';
+    bottomWhisperText = view.canDepart ? '打开地图，选择航线。' : view.departHint;
     renderHomeScreen(container, api, view, callbacks, hasUnownedInsight);
   });
 
@@ -462,7 +482,7 @@ export function renderHomeScreen(
     }
   });
 
-  // 情景物件 3：远坡白布围笼 / 进入 SUB-S6
+  // 情景物件 3：远坡营地 / 进入 SUB-S6
   container.querySelector('#prop-camp-ridge')?.addEventListener('click', async () => {
     if (b1 && !b1.completed && !b1.locked) {
       await api.dispatch({ type: 'OPEN_STORY', storyId: 'st1_b1_camp_glimpse' });
@@ -481,7 +501,7 @@ export function renderHomeScreen(
   // 情景物件 5：浮木上的导师老塍
   container.querySelector('#prop-tutor-chen')?.addEventListener('click', callbacks.onOpenQuiz);
 
-  // 情景物件 6：天际候鸟群（主 1-3 起风抉择 / 起飞开海图）
+  // 情景物件 6：天际候鸟群（主 1-3 选出发时间 / 起飞开海图）
   container.querySelector('#prop-sky-flock')?.addEventListener('click', async () => {
     if (m3 && !m3.completed && !m3.locked) {
       await api.dispatch({ type: 'OPEN_STORY', storyId: 'st1_m3_wind_depart' });

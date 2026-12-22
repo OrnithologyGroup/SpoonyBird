@@ -9,11 +9,16 @@ import tutorChenSvg from '../../../ui-kit/svg/tutor-chen.svg';
 
 interface PendingExplain {
   readonly quiz: Quiz & { readonly citations: readonly Citation[] };
-  readonly chosen: string | boolean;
   readonly correct: boolean;
+  reward?: string;
 }
 
 let pendingExplain: PendingExplain | null = null;
+
+// The API emits the reward before UPDATED redraws the question.
+export function attachQuizReward(text: string): void {
+  if (pendingExplain) pendingExplain.reward = text;
+}
 
 export function renderQuizOverlay(
   container: HTMLElement,
@@ -21,112 +26,54 @@ export function renderQuizOverlay(
   view: QuizView,
   onClose: () => void,
 ): void {
-  const activeQ = pendingExplain ? pendingExplain.quiz : view.question;
+  const activeQ = pendingExplain?.quiz ?? view.question;
 
-  const renderOptions = (q: Quiz) => {
-    if (q.format.kind === 'boolean') {
-      const opts: readonly { readonly val: boolean; readonly label: string }[] = [
-        { val: true, label: '正确（符合鸟类学事实）' },
-        { val: false, label: '错误（存在科学误区）' },
-      ];
-      return opts
-        .map((o) => {
-          const isChosen = pendingExplain && pendingExplain.chosen === o.val;
-          const isRight = pendingExplain && q.format.answer === o.val;
-          const bg = pendingExplain
-            ? isRight
-              ? '#EBF5EC'
-              : isChosen
-                ? '#FCECE9'
-                : 'var(--sb-paper-hi)'
-            : 'var(--sb-paper-hi)';
-          return `
-            <button class="choice-btn" data-bool="${String(o.val)}" ${pendingExplain ? 'disabled' : ''} style="background:${bg};">
-              ${o.label}
-            </button>
-          `;
-        })
-        .join('');
-    }
-    return q.format.options
-      .map((o) => {
-        const isChosen = pendingExplain && pendingExplain.chosen === o.key;
-        const isRight = pendingExplain && q.format.answer === o.key;
-        const bg = pendingExplain
-          ? isRight
-            ? '#EBF5EC'
-            : isChosen
-              ? '#FCECE9'
-              : 'var(--sb-paper-hi)'
-          : 'var(--sb-paper-hi)';
-        return `
-          <button class="choice-btn" data-opt="${o.key}" ${pendingExplain ? 'disabled' : ''} style="background:${bg};">
-            <strong>${o.key}.</strong> ${o.text}
-          </button>
-        `;
-      })
-      .join('');
-  };
+  const options = activeQ?.format.kind === 'boolean'
+    ? [{ key: '对', value: true, text: '正确' }, { key: '错', value: false, text: '错误' }]
+    : activeQ?.format.options.map((o) => ({ ...o, value: o.key })) ?? [];
+  const result = pendingExplain;
+  const answer = options.find((o) => o.value === activeQ?.format.answer);
+  const insight = view.unlockedInsights.find((item) => item.id === activeQ?.grantsInsight);
 
   container.innerHTML = `
     <div class="overlay-backdrop" id="quiz-backdrop">
-      <div class="paper-sheet has-tape">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <img src="${tutorChenSvg}" alt="导师老塍" style="width:48px;height:48px;flex-shrink:0;"/>
-            <div>
-              <h3 class="sheet-title" style="margin:0;font-size:16px;">导师老塍的小课堂</h3>
-              <div style="font-size:11px;color:var(--sb-muted);">
-                今日有奖 ${view.rewardedToday}/${view.dailyLimit} · 连对 ${view.streak} · 已掌握 ${view.masteredCount}/${view.totalQuestions}
-              </div>
-              <div style="margin-top:3px;font-size:10.5px;color:var(--sb-teal);">${view.totalQuestions} 题轮换练习 · 未作答题优先</div>
-            </div>
+      <section class="paper-sheet quiz-sheet" aria-label="老塍课堂">
+        <header class="panel-head">
+          <img src="${tutorChenSvg}" alt="老塍" width="52" height="52"/>
+          <div>
+            <h3 class="sheet-title">老塍课堂</h3>
+            <span class="quiz-score">已掌握 ${view.masteredCount} / ${view.totalQuestions}　连对 ${view.streak}</span>
           </div>
-          <button class="btn btn-soft" id="quiz-close" style="min-width:36px;min-height:36px;padding:6px;" aria-label="关闭课堂">
-            ${renderIcon('close_ink', 16)}
-          </button>
-        </div>
-
-        ${view.unlockedInsights.length > 0 ? `
-          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">
-            ${view.unlockedInsights
-              .map((ins) => `<span class="tag-pill gold">${renderIcon('insight', 13)} ${ins.label}</span>`)
-              .join('')}
-          </div>
-        ` : ''}
-
+          <button class="panel-action" id="quiz-close" aria-label="关闭课堂">${renderIcon('close_ink', 19)}</button>
+        </header>
         ${activeQ ? `
-          <div class="journal-card" style="margin-bottom:0;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
-              <span class="tag-pill">${activeQ.topicLabel}</span>
-              ${activeQ.grantsInsight ? `<span class="tag-pill gold">${renderIcon('insight', 13)} 答对点亮直觉</span>` : ''}
-            </div>
-            <h4 style="margin:0 0 11px;font-size:14.5px;line-height:1.55;color:var(--sb-ink);">${activeQ.stem}</h4>
-
-            <div class="story-choices" style="margin-top:0;">
-              ${renderOptions(activeQ)}
-            </div>
-
-            ${pendingExplain ? `
-              <div class="grid-notebook-panel" style="margin-top:11px;">
-                <div style="font-size:13px;font-weight:800;margin-bottom:4px;color:${pendingExplain.correct ? '#2F6C49' : '#963C29'};display:flex;align-items:center;gap:5px;">
-                  ${renderIcon(pendingExplain.correct ? 'check_ink' : 'citation', 16)}
-                  <span>${pendingExplain.correct ? '回答正确' : '老塍的野外解析'}</span>
-                </div>
-                <p style="margin:0 0 6px;font-size:12.5px;line-height:1.58;">${activeQ.explain}</p>
-                <div style="font-size:11px;color:var(--sb-muted);">
-                  参考文献：${activeQ.citations.map((c) => `${c.authors} (${c.year})`).join('；')}
-                </div>
-                <button class="btn btn-primary" id="quiz-next-btn" style="width:100%;margin-top:9px;">
-                  继续下一题 →
-                </button>
-              </div>
-            ` : activeQ.tip ? `
-              <p style="margin:10px 0 0;font-size:11.5px;color:var(--sb-muted);">${activeQ.tip}</p>
-            ` : ''}
+          <div class="quiz-meter" aria-label="今日奖励 ${view.rewardedToday} / ${view.dailyLimit}">今日奖励
+            ${Array.from({ length: view.dailyLimit }, (_, i) => `<i class="${i < view.rewardedToday ? 'filled' : ''}"></i>`).join('')}
           </div>
-        ` : ''}
-      </div>
+          <h4>${activeQ.stem}</h4>
+          ${result ? `
+            <div class="quiz-answer" role="status">
+              <strong>${result.correct ? '答对了！' : `正确答案是「${answer?.key}」`}</strong>
+              ${result.reward ? `<span class="quiz-reward">${result.reward}</span>` : ''}
+              ${activeQ.format.kind !== 'boolean' ? `<p>${answer?.text}</p>` : ''}
+            </div>
+            <p class="story-text">${activeQ.explain}</p>
+            ${insight ? `<div class="quiz-insight">${renderIcon('insight', 18)} ${insight.label}</div>` : ''}
+            <details class="sources">
+              <summary>参考资料</summary>
+              ${activeQ.citations.map((c) => `<p>${c.authors} (${c.year}). <i>${c.title}</i></p>`).join('')}
+            </details>
+            <button class="btn btn-primary" id="quiz-next-btn">下一题 →</button>
+          ` : `
+            <div class="story-choices">
+              ${options.map((o) => `
+                <button class="choice-btn" ${typeof o.value === 'boolean' ? 'data-bool' : 'data-opt'}="${o.value}">
+                  ${typeof o.value === 'boolean' ? '' : `<b>${o.key}</b>`}${o.text}
+                </button>`).join('')}
+            </div>
+          `}
+        ` : '<p>暂时没有题目</p>'}
+      </section>
     </div>
   `;
 
@@ -146,7 +93,7 @@ export function renderQuizOverlay(
       btn.addEventListener('click', async () => {
         const chosen = btn.dataset.opt!;
         const correct = activeQ.format.kind !== 'boolean' && chosen === activeQ.format.answer;
-        pendingExplain = { quiz: activeQ, chosen, correct };
+        pendingExplain = { quiz: activeQ, correct };
         await api.dispatch({ type: 'ANSWER_QUIZ', quizId: activeQ.id, answer: chosen });
       });
     });
@@ -155,7 +102,7 @@ export function renderQuizOverlay(
       btn.addEventListener('click', async () => {
         const chosen = btn.dataset.bool === 'true';
         const correct = activeQ.format.kind === 'boolean' && chosen === activeQ.format.answer;
-        pendingExplain = { quiz: activeQ, chosen, correct };
+        pendingExplain = { quiz: activeQ, correct };
         await api.dispatch({ type: 'ANSWER_QUIZ', quizId: activeQ.id, answer: chosen });
       });
     });

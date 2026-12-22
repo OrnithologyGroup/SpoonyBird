@@ -105,20 +105,12 @@ export function renderMapOverlay(
   container.innerHTML = `
     <div class="overlay-backdrop" id="map-backdrop">
       <div class="paper-sheet" style="padding:16px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            ${renderIcon('map_seal', 24)}
-            <div>
-              <h3 class="sheet-title" style="margin:0;font-size:16.5px;">东亚—澳大利西亚迁飞海图</h3>
-              <div style="font-size:11px;color:var(--sb-muted);">
-                当前：${view.currentPlaceName} · 本局航程 ${view.distanceKm.toLocaleString()} km
-              </div>
-            </div>
-          </div>
-          <button class="btn btn-soft" id="map-close" style="min-width:36px;min-height:36px;padding:6px;" aria-label="关闭海图">
-            ${renderIcon('close_ink', 16)}
-          </button>
-        </div>
+        <header class="panel-head">
+          ${renderIcon('map_seal', 24)}
+          <h3 class="sheet-title">迁飞地图</h3>
+          <span>${view.distanceKm.toLocaleString()} km</span>
+          <button class="panel-action" id="map-close" aria-label="关闭地图">${renderIcon('close_ink', 18)}</button>
+        </header>
 
         <div class="eaaf-map-frame">
           <svg class="eaaf-map-svg" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
@@ -158,51 +150,26 @@ export function renderMapOverlay(
               <text x="0" y="-27" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3B322A">N</text>
             </g>
 
-            <text x="10" y="490" font-size="8" fill="#4E6D7A" opacity="0.85">
-              无国界自然海陆底图 · Natural Earth 50m Physical (CC0)
-            </text>
+            <desc>Natural Earth 50m Physical (CC0)</desc>
           </svg>
         </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong style="font-size:13px;">当前可飞航线</strong>
-          <span style="font-size:11px;color:var(--sb-muted);">实线主航道 · 橙虚高风险 · 灰点偏航</span>
-        </div>
-
-        ${view.outboundOptions.length === 0 ? `
-          <div class="journal-card" style="font-size:12.5px;color:var(--sb-muted);margin-bottom:0;">
-            当前位置暂无跨站航线（如在营地微场景中，请先返回楚科奇主滩涂再启程）。
-          </div>
-        ` : view.outboundOptions
-          .map(
-            (opt) => `
-            <div class="route-card ${opt.style === 'branch' || opt.driftWarning ? 'risky' : ''}">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <strong style="font-size:13px;">${opt.label}</strong>
-                <span class="tag-pill">${opt.km.toLocaleString()} km</span>
-              </div>
-              ${opt.driftWarning ? `
-                <div class="drift-alert">
-                  ${renderIcon('threat_fog', 16)}
-                  <span><strong>偏航预警：</strong>${opt.driftWarning}</span>
-                </div>
-              ` : ''}
-              ${!opt.enabled && opt.disabledReason ? `
-                <div style="margin-top:6px;font-size:11.5px;color:#8B3124;display:flex;align-items:center;gap:5px;">
-                  ${renderIcon('lock_wax', 15)}
-                  <span>${opt.disabledReason}</span>
-                </div>
-              ` : ''}
-              <button class="btn ${opt.enabled ? (opt.driftWarning || opt.style === 'branch' ? 'btn-warm' : 'btn-primary') : 'btn-soft'}"
-                      data-travel="${opt.routeId}" ${opt.enabled ? '' : 'disabled'}
-                      style="width:100%;margin-top:8px;">
-                ${renderIcon('wind_depart', 16)}
-                <span>${opt.enabled ? `振翅启程 → ${opt.toName}` : '尚未满足起飞条件'}</span>
+        <section class="map-routes" aria-label="可选航线">
+          <h4>从${view.currentPlaceName}出发</h4>
+          ${view.outboundOptions.length === 0 ? '<p>这里没有出发航线。</p>' :
+          view.outboundOptions.map((opt) => `
+            <div class="route-option">
+              <button class="btn ${!opt.enabled ? 'btn-soft' : opt.driftWarning || opt.style === 'branch' ? 'btn-warm' : 'btn-primary'}"
+                      data-travel="${opt.routeId}" ${opt.enabled ? '' : 'disabled'}>
+                ${renderIcon(opt.enabled ? 'wind_depart' : 'lock_wax', 19)}
+                <span>${opt.enabled ? '飞往' : ''}${opt.toName}</span>
+                <span>${opt.km.toLocaleString()} km</span>
               </button>
-            </div>
-          `,
-          )
-          .join('')}
+              ${opt.enabled && opt.driftWarning ? `<div class="drift-alert">${renderIcon('threat_fog', 18)} ${opt.driftWarning}</div>` : ''}
+              ${opt.enabled && opt.style === 'branch' ? '<p>独自穿雾，风险较高</p>' : ''}
+              ${!opt.enabled && opt.disabledReason ? `<p>${opt.disabledReason}</p>` : ''}
+            </div>`).join('')}
+        </section>
       </div>
     </div>
   `;
