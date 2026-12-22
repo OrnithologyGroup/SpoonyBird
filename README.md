@@ -1,5 +1,7 @@
 # 小勺，一路向南
 
+[在线游玩](https://ornithologygroup.github.io/SpoonyBird/)
+
 《鸟类学导论》课程小组制作的迁徙科普网页游戏。陪一只勺嘴鹬从楚科奇出发，在浅水洼觅食、接受环志，再根据风向和体力决定何时南飞。
 
 当前可玩到第一章结局。跟随鸟群可抵达鸭绿江口，冒雾独飞则可能偏航到萨哈林岛。两条路线共有 8 段途中事件，旅途中还能解锁 6 种鸟类的图鉴，在老塍课堂挑战 56 道题。
@@ -47,6 +49,6 @@ npm run test:browser  # 用本机 Google Chrome 测试构建产物
 npm run preview       # 本地试玩生产版本
 ```
 
-[CI](.github/workflows/ci.yml) 在面向 `main` 的拉取请求和 `main` 的新提交上自动运行前四项检查。
+[CI](.github/workflows/ci.yml) 在面向 `main` 的拉取请求和 `main` 的新提交上自动运行前四项检查。只有 `main` 通过全部检查后，才会将经过浏览器测试的 `dist/` 发布到 GitHub Pages。
 
 更多信息见[使用与协作指南](docs/使用与协作指南.md)、[游戏设计文档](docs/)、[游戏文案索引](docs/游戏文案总索引.md)和[素材来源与许可](ui-kit/ASSETS.md)。

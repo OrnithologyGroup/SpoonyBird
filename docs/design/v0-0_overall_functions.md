@@ -241,7 +241,7 @@ SpoonyBird/
 │   ├── game/                     单元测试和剧情流程
 │   └── browser/                  使用 Chrome 测试 dist/ 下的两个入口
 ├── docs/                         设计、文案、分工与协作指南
-└── .github/workflows/ci.yml      拉取请求与主分支检查
+└── .github/workflows/ci.yml      测试与构建，主分支通过后发布到 GitHub Pages
 ```
 
 本节列出当前实现。其余章节和各分册保留完整课程设计目标，包括 21 个小挑战、5 套微引擎、26 个结局与 40 项成就。扩充内容时，按[剧情](v0-1/v0-1_01_plots.md)、[小挑战](v0-1/v0-1_02_games.md)和[地点](v0-1/v0-1_03_scenarios.md)分册中的 ID 对照数据包。新增 JSON 文件还需要在 [loader.ts](../../src/game/core/loader.ts) 注册。
