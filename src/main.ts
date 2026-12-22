@@ -90,6 +90,8 @@ function showWhispers(): void {
 
 function renderWorld(): void {
   const home = api.getView('home');
+  // 调查和换镜头期间保持背景静止，合上短片时再同步场景状态。
+  if (home.activeIntro && overlayEl.querySelector('.intro-sheet')) return;
   const quiz = api.getView('quiz');
   const hasUnownedInsight = Boolean(
     quiz.question?.grantsInsight && !home.unlockedInsights.includes(quiz.question.grantsInsight),

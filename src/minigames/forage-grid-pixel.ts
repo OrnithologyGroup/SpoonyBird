@@ -43,6 +43,7 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
   const cfg = miniGame.config;
   const durationSec = cfg.engine === 'ForageGrid' ? cfg.sec : 22;
   const targetsThresh = cfg.targetScore;
+  const points = { larva: 2, golden_shrimp: 5, gravel: -2 } as const;
 
   const scanRadiusMod = Number(modifiers.scanRadiusMod ?? 1.0);
   const rippleExtendSec = Number(modifiers.rippleExtendSec ?? 0);
@@ -250,12 +251,12 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
       if (dist <= scoopRadius) {
         if (ent.kind === 'gravel') {
           combo = 0;
-          score = Math.max(0, score - 2);
-          floaters.push({ x: ent.x, y: ent.y - 6, text: '邦! -2', color: '#FF7D73', ttl: 0.7 });
+          score = Math.max(0, score + points.gravel);
+          floaters.push({ x: ent.x, y: ent.y - 6, text: `邦! ${points.gravel}`, color: '#FF7D73', ttl: 0.7 });
         } else {
           combo += 1;
           const bonus = combo >= 4 ? 1 : 0;
-          const pts = (ent.kind === 'golden_shrimp' ? 5 : 2) + bonus;
+          const pts = points[ent.kind] + bonus;
           score += pts;
           floaters.push({
             x: ent.x,
@@ -334,13 +335,11 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
 
   // 先让玩家看到实际猎物和砾石。预览不生成目标，不消耗挑战时间。
   renderFrame(0);
-  drawTarget('larva', 40, 78, 1);
-  drawTarget('golden_shrimp', 94, 68, 1);
-  drawTarget('gravel', 143, 78, 0);
-  ctx.fillStyle = '#FFF5CC';
-  ctx.fillText('+2', 40, 96);
-  ctx.fillText('+5', 94, 86);
-  ctx.fillText('−2', 143, 96);
+  for (const [kind, x, y] of [['larva', 40, 78], ['golden_shrimp', 94, 68], ['gravel', 143, 78]] as const) {
+    drawTarget(kind, x, y, 1);
+    ctx.fillStyle = '#FFF5CC';
+    ctx.fillText(`${points[kind] > 0 ? '+' : ''}${points[kind]}`, x, y + 18);
+  }
   const start = container.querySelector<HTMLButtonElement>('#px-start')!;
   start.addEventListener('click', () => {
     start.remove();

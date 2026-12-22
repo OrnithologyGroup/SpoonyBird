@@ -65,6 +65,7 @@ test('调查箭头和红签同属一个按钮，原位翻看四镜且只结算�
   await page.click('#welcome-start');
   await page.click('#start-run-btn');
   const initial = (await readSave(page)).run.stats;
+  const world = await page.waitForSelector('#living-world');
   for (let i = 0; i < 4; i++) {
     const pin = await page.waitForSelector('.hotspot-pin');
     for (const [width, height] of [[320, 568], [568, 320], [1280, 720]]) {
@@ -84,6 +85,7 @@ test('调查箭头和红签同属一个按钮，原位翻看四镜且只结算�
     await page.waitForSelector('.intro-note[aria-hidden=false]');
     assert.equal(await page.locator('.investigate').count(), 0);
     assert.deepEqual(await sheet.boundingBox(), before);
+    assert.ok(await world.evaluate(el => el.isConnected));
     const save = await readSave(page);
     assert.equal(save.run.inspectedHotspots.length, i + 1);
     await pin.click();
@@ -221,7 +223,9 @@ test('从新存档完成觅食和环志，保留所选脚旗', async (t) => {
   await page.click('#prop-banding-tent');
   await page.click('[data-choice="launch_game02"]');
   for (let round = 0; round < 4; round++) await page.click('#rh-tap');
+  await page.setViewportSize({ width: 568, height: 320 });
   const code = await page.waitForSelector('[data-flag-code="C2"]');
+  assert.ok(await page.locator('.flag-sheet').evaluate(el => el.scrollHeight <= el.clientHeight));
   await code.click();
   await code.click();
   assert.equal(await code.getAttribute('aria-pressed'), 'true');

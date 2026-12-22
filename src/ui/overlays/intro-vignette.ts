@@ -28,7 +28,8 @@ export function renderIntroVignetteOverlay(container: HTMLElement, api: GameAPI,
             })}
           </div>
           ${frame.hotspots.map(hs => `
-            <button class="hotspot-pin" data-hs="${hs.id}" aria-label="调查${hs.label}" aria-expanded="false" aria-controls="intro-copy"
+            <button class="hotspot-pin" data-hs="${hs.id}" aria-label="调查${hs.label}"
+                    aria-expanded="false" aria-controls="intro-copy"
                     style="--pin-x:${hs.x}%;--pin-y:${hs.y}%">
               ${renderIcon(inspectedIds.includes(hs.id) ? 'check_ink' : 'curiosity', 18)}
               <span>${hs.label}</span>
@@ -60,10 +61,10 @@ export function renderIntroVignetteOverlay(container: HTMLElement, api: GameAPI,
 
   const pins = container.querySelectorAll<HTMLButtonElement>('[data-hs]');
   const pages = container.querySelectorAll<HTMLElement>('.intro-pages > div');
-  const feedback = container.querySelector('#intro-feedback');
+  const feedback = container.querySelector('#intro-feedback')!;
   const explored = new Set(inspectedIds);
   function showPage(page: number): void {
-    feedback?.replaceChildren();
+    feedback.replaceChildren();
     pages.forEach((p, i) => p.setAttribute('aria-hidden', String(i !== page)));
     pins.forEach((pin, i) => pin.setAttribute('aria-expanded', String(i + 1 === page)));
   }

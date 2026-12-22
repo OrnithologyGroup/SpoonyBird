@@ -771,12 +771,6 @@ html, body {
   line-height: 1.35;
 }
 
-.stitch-divider {
-  height: 1.5px;
-  background: var(--stitch);
-  margin: 12px 0;
-}
-
 /* 按钮体系（暖墨细边 + 贴地纸影） */
 .btn {
   border: 1.5px solid var(--sb-line);
@@ -1604,7 +1598,7 @@ button:focus-visible, a:focus-visible {
   transition: opacity 0.25s ease;
   animation: pop-in 0.22s var(--ease-pop);
 }
-.paper-sheet .whisper-group, .field-book .whisper-group {
+.paper-sheet .whisper-group {
   margin-bottom: 10px;
   box-shadow: none;
   background: var(--sb-paper-hi);
@@ -1864,7 +1858,6 @@ button:focus-visible, a:focus-visible {
   #prop-abai { top: 56%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hotspot-pin[aria-expanded=false]::after,
   .investigate,
   .next-target::before,
   .seal-btn.ready-glow::after,

@@ -62,7 +62,7 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
             ? 'B'
             : 'F';
 
-    const drawPicker = () => {
+    if (allowPick) {
       container.innerHTML = `
         <div class="overlay-backdrop">
           <div class="paper-sheet flag-sheet">
@@ -120,10 +120,6 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
           chosenFlagCode: chosenCode,
         });
       });
-    };
-
-    if (allowPick) {
-      drawPicker();
     } else {
       container.innerHTML = '';
       onFinish({ miniGameId: miniGame.id, grade, score: avgScore });
