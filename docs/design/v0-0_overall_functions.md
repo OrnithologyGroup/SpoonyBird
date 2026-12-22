@@ -220,7 +220,7 @@ graph LR
     Tools["scripts 和 tests/game"] --> Game
 ```
 
-玩家在课堂作答时，界面派发 `ANSWER_QUIZ`。逻辑层判断答案、计算奖励并保存状态，界面收到 `UPDATED` 事件后通过 `getView()` 获取新视图。存档键仍为 `spoony_bird_save_v1`，引导偏好另存于 `spoony_bird_onboarding_v1`。
+玩家在课堂作答时，界面派发 `ANSWER_QUIZ`。逻辑层判断答案、计算奖励并保存状态，界面收到 `UPDATED` 事件后通过 `getView()` 获取新视图。南迁上篇使用独立存档键 `spoony_bird_save_v2`，旧试玩存档不参与加载或导入，引导偏好另存于 `spoony_bird_onboarding_v2`。
 
 ### 3.2 当前目录
 

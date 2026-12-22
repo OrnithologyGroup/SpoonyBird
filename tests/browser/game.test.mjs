@@ -37,7 +37,7 @@ async function newPage(t) {
 }
 
 function readSave(page) {
-  return page.evaluate(() => JSON.parse(localStorage.getItem('spoony_bird_save_v1')));
+  return page.evaluate(() => JSON.parse(localStorage.getItem('spoony_bird_save_v2')));
 }
 
 async function finishTour(page, count = 8) {
@@ -134,6 +134,10 @@ test('手账切页保留装订和焦点，重复点页签保留输入，啄虫�
 
 test('首页、观察羽色、身份选择、课堂、图鉴和刷新续玩', async (t) => {
   const page = await newPage(t);
+  await page.addInitScript(() => {
+    localStorage.setItem('spoony_bird_onboarding_v1', 'seen');
+    localStorage.setItem('spoony_bird_save_v1', JSON.stringify({ version: 1 }));
+  });
   await page.goto(url);
   assert.equal(await page.locator('.cover small').evaluate(el => getComputedStyle(el).textShadow), 'none');
   await page.click('#welcome-start');
@@ -456,7 +460,19 @@ test('沿海三站 · 挑战暂退和重试、高地、救护站与雷州越冬'
         await tap((i % 6 + .5) * 50, (Math.floor(i / 6) + .5) * 50);
       }
     } else {
-      if (id === 'GAME-04') await tap(90, 33);
+      if (id === 'GAME-04') {
+        await page.keyboard.press('ArrowLeft');
+        assert.match(await page.innerText('.coast-prompt'), /方向键/);
+        await page.keyboard.press('Enter');
+        assert.match(await page.innerText('.coast-score'), /贝壳 1/);
+        await page.keyboard.press('ArrowRight');
+        await page.keyboard.press('ArrowUp');
+        await page.keyboard.press('Space');
+        assert.match(await page.innerText('.coast-score'), /贝壳 2/);
+        await tap(90, 33);
+        assert.match(await page.innerText('.coast-prompt'), /点贝壳/);
+        assert.match(await page.innerText('.coast-score'), /贝壳 3/);
+      }
       // 只加速浏览器时钟，操作和结算始终走正式入口。
       for (let i = 0; i < (seconds + 1) * 4 && await page.isVisible('.coast-sheet'); i++) {
         await page.clock.fastForward(250);

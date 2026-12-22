@@ -331,7 +331,7 @@ export interface MetaState {
 
 /** 3. 存档外壳（SaveData）：直接落盘 localStorage 或导入导出 */
 export interface SaveData {
-  version: number;                           // 当前为 1，改结构时用于旧档迁移
+  version: number;                           // 当前为 2，加载和导入只接受同版本存档
   meta: MetaState;
   run: RunState | null;
 }

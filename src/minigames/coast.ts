@@ -1,6 +1,6 @@
 import type { LaunchForagePixelParams } from './forage-grid-pixel.ts';
-import { createRound, type CoastFrame } from './coast-round.ts';
-import { drawCoast } from './coast-art.ts';
+import { cell, clamp, createRound, type CoastFrame, type Point } from './coast-round.ts';
+import { drawCoast, readCoastPalette } from './coast-art.ts';
 
 function status(f: CoastFrame) {
   if (f.flock) return `合群 ${Math.round(f.cohesion)}%　游隼 ${Math.ceil(f.falconDist)} 米`;
@@ -30,9 +30,12 @@ export function launchCoast(params: LaunchForagePixelParams) {
   const canvas = container.querySelector('canvas')!;
   const ctx = canvas.getContext('2d')!;
   ctx.scale(scale, scale);
+  const palette = readCoastPalette(canvas);
+  let cursor: Point | undefined;
   const start = container.querySelector<HTMLButtonElement>('#coast-start')!;
   const score = container.querySelector<HTMLElement>('.coast-score span')!;
   const time = container.querySelector('time')!;
+  const prompt = container.querySelector<HTMLElement>('.coast-prompt')!;
   let running = false;
   let frame = 0;
   let previous = 0;
@@ -54,7 +57,7 @@ export function launchCoast(params: LaunchForagePixelParams) {
     if (score.textContent !== label) score.textContent = label;
     const left = state.duration ? Math.ceil(state.duration - state.elapsed) + ' 秒' : '';
     if (time.textContent !== left) time.textContent = left;
-    drawCoast(ctx, state, !running);
+    drawCoast(ctx, state, !running, palette, cursor);
   }
   function update(now: number) {
     // 切换标签页时停表，避免恢复后直接错过整段飞行。
@@ -71,6 +74,8 @@ export function launchCoast(params: LaunchForagePixelParams) {
     const drag = game.config.engine === 'FlightLane';
     if (event.type === 'pointermove' && (!drag || !canvas.hasPointerCapture(event.pointerId))) return;
     if (event.type === 'pointerdown' && drag) canvas.setPointerCapture(event.pointerId);
+    if (cursor) prompt.textContent = game.tip;
+    cursor = undefined;
     const box = canvas.getBoundingClientRect();
     round.tap((event.clientX - box.left) * 300 / box.width, (event.clientY - box.top) * 400 / box.height);
     paint();
@@ -80,11 +85,20 @@ export function launchCoast(params: LaunchForagePixelParams) {
   canvas.addEventListener('keydown', e => {
     if (!running) return;
     const f = round.snapshot();
-    if (f.calls && (e.key === ' ' || e.key === 'Enter') && !e.repeat) round.tap(150, 205);
-    else if (!f.shells && !f.calls && e.key.startsWith('Arrow')) {
+    const confirm = e.key === ' ' || e.key === 'Enter';
+    if (confirm && (f.calls || f.shells)) {
+      const target = cursor ?? f.player;
+      if (!e.repeat) round.tap(target.x, target.y);
+    } else if (!f.calls && e.key.startsWith('Arrow')) {
       const dx = Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft');
       const dy = Number(e.key === 'ArrowDown') - Number(e.key === 'ArrowUp');
-      round.tap(f.player.x + dx * 50, f.player.y + dy * 50);
+      if (f.shells) {
+        if (!cursor) prompt.textContent = '方向键选格，空格或回车落脚。避开红圈。';
+        const from = cursor ?? f.player;
+        const col = clamp(Math.floor(from.x * f.cols / 300) + dx, 0, f.cols - 1);
+        const row = clamp(Math.floor(from.y * f.rows / 400) + dy, 0, f.rows - 1);
+        cursor = cell(row * f.cols + col, f.cols, f.rows);
+      } else round.tap(f.player.x + dx * 50, f.player.y + dy * 50);
     } else return;
     e.preventDefault();
     paint();

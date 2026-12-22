@@ -127,6 +127,53 @@
   --sc3-ridge:#DCBE84; --sc3-film:#CFE0DA; --sc3-suaeda:#B4523F;
   --sc3-suaeda-lit:#D0705A; --sc3-suaeda-deep:#8E3E2E; --sc3-fore:#A8823F;
 
+  /* 沿海挑战画布。打开挑战时从画布读取一次。 */
+  --coast-night: #171830;
+  --coast-silhouette: #272231;
+  --coast-wingtip: var(--coast-silhouette);
+  --coast-net: #31333b80;
+  --coast-dusk: #344450a8;
+  --coast-ink: var(--line);
+  --coast-shadow: #3b4649;
+  --coast-grass: #3e6344;
+  --coast-falcon: #424355;
+  --coast-coat: #42526a;
+  --coast-swell: #457584;
+  --coast-horizon: #55557c;
+  --coast-wall: #676758;
+  --coast-water: #6e9ea9;
+  --coast-blades: #74934a;
+  --coast-primaries: #817665;
+  --coast-island: #88a95a;
+  --coast-mast: #89869c;
+  --coast-sky: #91bbc5;
+  --coast-hat: #93513b;
+  --coast-feathers: #988676;
+  --coast-grid: #a3885d;
+  --coast-stone: #a69d8c;
+  --coast-shoots: #a8ba5c;
+  --coast-danger: #af372c;
+  --coast-sand-shadow: #b38c64;
+  --coast-alert: #bf382c52;
+  --coast-rust: var(--accent);
+  --coast-crown: #cb744c;
+  --coast-rotor: #cc544046;
+  --coast-skin: #d79873;
+  --coast-sand: #d7ae7b;
+  --coast-mud: #dfbd8b;
+  --coast-shell-shade: #eda754;
+  --coast-bib: #ee9659;
+  --coast-warning: #f48365;
+  --coast-glint: #f6d69d;
+  --coast-haze: #f8e2b6;
+  --coast-light: #f9e3a8cf;
+  --coast-glass: #ffce6a50;
+  --coast-gold: #ffd567;
+  --coast-halo: #ffd56751;
+  --coast-beam: #ffebad88;
+  --coast-paper: #fff9e9;
+  --coast-streak: #fff9e97a;
+
   /* 地图卷轴 */
   --map-paper-top:#FBF1DA; --map-paper:#F6E9CE; --map-paper-deep:#EBD9B6;
   --map-ink:#8A7350; --map-locked:#DACDB4;

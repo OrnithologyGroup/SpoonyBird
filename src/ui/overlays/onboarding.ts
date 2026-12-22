@@ -5,7 +5,7 @@
 
 import sbsSvg from '../../../ui-kit/svg/birds/sbs.svg';
 
-export const ONBOARDING_STORAGE_KEY = 'spoony_bird_onboarding_v1';
+export const ONBOARDING_STORAGE_KEY = 'spoony_bird_onboarding_v2';
 
 export function onboardingState(): string | null {
   try {

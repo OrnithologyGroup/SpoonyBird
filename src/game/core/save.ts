@@ -1,13 +1,13 @@
 /**
  * src/game/core/save.ts
- * 双层存档（MetaState + RunState）的持久化适配器、严格结构校验与版本迁移。
+ * 双层存档（MetaState + RunState）的持久化适配器、结构与版本校验。
  * 纯逻辑运行，浏览器外自动降级为 MemoryStorage。
  */
 
 import type { MetaState, RunState, SaveData } from '../../types/index.ts';
 
-export const SAVE_VERSION = 1;
-export const DEFAULT_STORAGE_KEY = 'spoony_bird_save_v1';
+export const SAVE_VERSION = 2;
+export const DEFAULT_STORAGE_KEY = `spoony_bird_save_v${SAVE_VERSION}`;
 
 export interface StorageAdapter {
   getItem(key: string): string | null;
@@ -158,7 +158,7 @@ export function validateSaveData(
   if (!isPlainObject(raw)) {
     return { ok: false, error: '存档根节点必须为 JSON 对象。' };
   }
-  if (typeof raw.version !== 'number' || raw.version < 1 || raw.version > SAVE_VERSION) {
+  if (raw.version !== SAVE_VERSION) {
     return { ok: false, error: `不支持的存档版本：${String(raw.version)}。` };
   }
   if (typeof raw.savedAt !== 'number' || !Number.isFinite(raw.savedAt)) {
@@ -173,15 +173,6 @@ export function validateSaveData(
   return { ok: true, data: raw as unknown as SaveData };
 }
 
-export function migrateSave(data: SaveData): SaveData {
-  // 原鸭绿江口试玩终点已成为第二站。保留旅程数值，从新短片接上。
-  const run = data.run;
-  if (run?.placeId === 'LOC-03' && (run.endingId === 'END-DEMO-01' || run.activeStoryId === 'st2_preview_arrival')) {
-    return { ...data, run: { ...run, activeStoryId: null, endingId: null, introFrameIndex: 0 } };
-  }
-  return data.version === SAVE_VERSION ? data : { ...data, version: SAVE_VERSION };
-}
-
 export function parseSaveJson(
   rawJson: string,
 ): { readonly ok: true; readonly data: SaveData } | { readonly ok: false; readonly error: string } {
@@ -191,9 +182,7 @@ export function parseSaveJson(
   } catch {
     return { ok: false, error: '存档不是合法的 JSON 文本。' };
   }
-  const checked = validateSaveData(parsed);
-  if (!checked.ok) return checked;
-  return { ok: true, data: migrateSave(checked.data) };
+  return validateSaveData(parsed);
 }
 
 export function serializeSave(data: SaveData): string {
