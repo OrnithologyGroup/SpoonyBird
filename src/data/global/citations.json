@@ -11,19 +11,20 @@
   "botw_sbs_2025": {
     "id": "botw_sbs_2025",
     "tier": "T1",
-    "authors": "Zöckler, C. & Chowdhury, S. U.",
+    "authors": "Chowdhury, S. U. & Zöckler, C.",
     "year": 2025,
     "title": "Spoon-billed Sandpiper (Calidris pygmaea), version 2.0",
     "publisher": "Birds of the World, Cornell Lab of Ornithology",
-    "url": "https://birdsoftheworld.org/"
+    "url": "https://doi.org/10.2173/bow.spbsan1.02"
   },
   "green_pop_2021": {
     "id": "green_pop_2021",
     "tier": "T2",
-    "authors": "Green, R. E., Syroechkovskiy, E. E., Anderson, G. Q. A., et al.",
-    "year": 2021,
-    "title": "New estimates of the size and trend of the world population of the Spoon-billed Sandpiper using three independent statistical models",
-    "publisher": "Wader Study / Cambridge (updated 2024 global mature estimate ~443, 95% CI 331–554)"
+    "authors": "Green, R. E., Leung, K. K. S., Clark, N. A., et al.",
+    "year": 2024,
+    "title": "New estimate of the trend in world population size of the Spoon-billed Sandpiper suggests continuing decline",
+    "publisher": "Wader Study 131(2), 122–131",
+    "url": "https://doi.org/10.18194/ws.00344"
   },
   "eaafp_flag_protocol": {
     "id": "eaafp_flag_protocol",
@@ -36,10 +37,11 @@
   "clark_headstart_2022": {
     "id": "clark_headstart_2022",
     "tier": "T2",
-    "authors": "Clark, N. A., Pain, D. J., Green, R. E., et al.",
+    "authors": "Clements, J., Loktionov, E. Y., Yakushev, N., et al.",
     "year": 2022,
-    "title": "Headstarting the Critically Endangered Spoon-billed Sandpiper: post-release survival and replacement clutch productivity",
-    "publisher": "WWT / Bird Conservation International"
+    "title": "Effect of age at release on the post-release survival of head-started Spoon-billed Sandpipers",
+    "publisher": "Wader Study 129(2), 100–104",
+    "url": "https://doi.org/10.18194/ws.00276"
   },
   "herbst_biofilm_2012": {
     "id": "herbst_biofilm_2012",
@@ -204,5 +206,14 @@
     "title": "Sediment in Stomach Contents of Western Sandpipers and Dunlin Provide Evidence of Biofilm Feeding",
     "publisher": "Waterbirds 33(3): 300–306",
     "url": "https://www.sfu.ca/biology/wildberg/NewCWEPage/papers/MathotetalWaterbirds2010.pdf"
+  },
+  "loktionov_headstart_2023": {
+    "id": "loktionov_headstart_2023",
+    "tier": "T2",
+    "authors": "Loktionov, E. Y., Digby, R., Yakushev, N., et al.",
+    "year": 2023,
+    "title": "Evaluating the Impact of Headstarting on the Critically Endangered Spoon-Billed Sandpiper Calidris pygmaea",
+    "publisher": "Diversity 15(4), 584",
+    "url": "https://doi.org/10.3390/d15040584"
   }
 }

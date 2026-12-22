@@ -199,45 +199,24 @@ function renderWingFeatherLayers(pal: PlumagePalette, uid: string): string {
   `;
 }
 
-/** 渲染解剖学标注叠加层（仅在独立美术展示台开启） */
-function renderAnnotations(view: SpoonyView): string {
-  if (view === 'portrait_front') {
-    return `
-      <g class="rig-annotations" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#2A4452">
-        <line x1="130" y1="158" x2="212" y2="168" stroke="#2D6A7E" stroke-dasharray="3 2" stroke-width="1.1"/>
-        <circle cx="130" cy="158" r="2.6" fill="#2D6A7E"/>
-        <text x="215" y="171">宽扁铲状勺喙 (赫布斯特小体)</text>
-        <line x1="94" y1="95" x2="36" y2="74" stroke="#2D6A7E" stroke-dasharray="3 2" stroke-width="1.1"/>
-        <circle cx="94" cy="95" r="2.6" fill="#2D6A7E"/>
-        <text x="8" y="70">可动眼睑</text>
-      </g>
-    `;
-  }
-  if (view === 'flight_glide') {
-    return `
-      <g class="rig-annotations" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#2A4452">
-        <line x1="140" y1="92" x2="205" y2="54" stroke="#2D6A7E" stroke-dasharray="3 2" stroke-width="1.1"/>
-        <circle cx="140" cy="92" r="2.6" fill="#2D6A7E"/>
-        <text x="190" y="48">明显白色翼带</text>
-        <line x1="218" y1="156" x2="225" y2="196" stroke="#2D6A7E" stroke-dasharray="3 2" stroke-width="1.1"/>
-        <circle cx="218" cy="156" r="2.6" fill="#2D6A7E"/>
-        <text x="180" y="208">收拢尾后脚旗</text>
-      </g>
-    `;
-  }
-  return `
-    <g class="rig-annotations" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#2A4452">
-      <line x1="48" y1="108" x2="22" y2="66" stroke="#2D6A7E" stroke-dasharray="3 2" stroke-width="1.1"/>
-      <circle cx="48" cy="108" r="2.5" fill="#2D6A7E"/>
-      <text x="6" y="61">勺状宽喙尖</text>
-      <line x1="158" y1="130" x2="205" y2="86" stroke="#2D6A7E" stroke-dasharray="3 2" stroke-width="1.1"/>
-      <circle cx="158" cy="130" r="2.5" fill="#2D6A7E"/>
-      <text x="192" y="80">分层扇贝覆羽</text>
-      <line x1="132" y1="184" x2="192" y2="196" stroke="#2D6A7E" stroke-dasharray="3 2" stroke-width="1.1"/>
-      <circle cx="132" cy="184" r="2.5" fill="#2D6A7E"/>
-      <text x="195" y="199">上胫部 EAAFP 脚旗</text>
-    </g>
-  `;
+/** 标注坐标随姿态和朝向变化，文字始终正读。 */
+function renderAnnotations(view: SpoonyView, flip: boolean, hasFlag: boolean): string {
+  type Note = [text: string, x: number, y: number, tx: number, ty: number];
+  const notes: Record<SpoonyView, Note[]> = {
+    side_standing: [['勺状喙尖', 30, 108, 30, 66], ['覆羽', 158, 130, 216, 76], ['脚旗', 150, 183, 212, 198]],
+    forage_sweep: [['勺状喙尖', 47, 219, 30, 161], ['覆羽', 162, 124, 211, 67], ['脚旗', 154, 177, 216, 195]],
+    flight_glide: [['白色翼带', 140, 92, 215, 54], ['脚旗', 222, 154, 217, 202]],
+    roost_sleep: [['头部', 112, 108, 55, 66], ['脚旗', 155, 184, 214, 198]],
+    portrait_front: [['勺状喙尖', 130, 158, 225, 168], ['眼睛', 94, 95, 42, 67], ['脚旗', 168, 206, 215, 212]],
+  };
+  const orient = (x: number) => flip ? 260 - x : x;
+  return notes[view].filter(([label]) => label !== '脚旗' || hasFlag)
+    .map(([label, x, y, tx, ty]) => `
+      <g class="rig-annotations">
+        <line x1="${orient(x)}" y1="${y}" x2="${orient(tx)}" y2="${ty}" stroke="currentColor" stroke-dasharray="3 2"/>
+        <circle cx="${orient(x)}" cy="${y}" r="2.2" fill="currentColor"/>
+        <text x="${orient(tx)}" y="${ty}" text-anchor="middle" fill="currentColor">${label}</text>
+      </g>`).join('');
 }
 
 /** 1. 经典侧站视图（站立/警觉/迈步） */
@@ -641,7 +620,7 @@ export function renderSpoonyRigHTML(props: SpoonyRigProps = {}): string {
   }
 
   const label = escapeXml(
-    props.ariaLabel ?? `勺嘴鹬（${view} · ${plumage} · ${sex === 'female' ? '雌鸟' : '雄鸟'}）`,
+    props.ariaLabel ?? `勺嘴鹬 · ${sex === 'female' ? '雌鸟' : '雄鸟'}`,
   );
 
   return `
@@ -675,7 +654,7 @@ export function renderSpoonyRigHTML(props: SpoonyRigProps = {}): string {
         <g transform="${flipTransform} ${scaleTransform}">
           ${bodySvg}
         </g>
-        ${props.showAnnotations ? renderAnnotations(view) : ''}
+        ${props.showAnnotations ? renderAnnotations(view, !!props.flipX, !!flagColor) : ''}
       </svg>
     </div>
   `;

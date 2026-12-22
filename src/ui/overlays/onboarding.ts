@@ -1,5 +1,5 @@
 /**
- * 游戏封面与手账内的操作引导。
+ * 游戏封面、开局引导与手账重看。
  * 只管理界面偏好，不参与迁徙数值、剧情概率或业务存档裁决。
  */
 
@@ -15,7 +15,7 @@ export function onboardingState(): string | null {
   }
 }
 
-export function setOnboardingState(stage: 'guiding' | 'seen'): void {
+export function setOnboardingState(stage: string): void {
   try {
     globalThis.localStorage?.setItem(ONBOARDING_STORAGE_KEY, stage);
   } catch {
@@ -37,124 +37,110 @@ export function renderWelcomeOverlay(container: HTMLElement, onStart: () => void
       </svg>
       <h1 id="welcome-title">小勺，<small>勺嘴鹬</small><span>一路向南</span></h1>
       <img class="cover-bird" src="${sbsSvg}" alt="勺嘴鹬"/>
-      <button class="btn btn-primary" id="welcome-skip">开始迁徙 <span aria-hidden="true">→</span></button>
+      <button class="btn btn-primary" id="welcome-start">开始迁徙</button>
     </section>
   `;
-  container.querySelector('#welcome-skip')!.addEventListener('click', onStart);
+  container.querySelector('#welcome-start')!.addEventListener('click', onStart);
 }
 
-interface TutorialStep {
-  readonly title: string;
-  readonly body: string;
-  readonly targetSelector: string;
-}
+type Step = readonly [target: string, title: string, body: string];
 
-const TUTORIAL_STEPS: readonly TutorialStep[] = [
-  {
-    title: '体脂、健康、食物',
-    body: '点贝壳把食物换成体脂，飞得更远。',
-    targetSelector: '.corner-hud-left',
-  },
-  {
-    title: '在浅水洼收集食物',
-    body: '在浅水洼找虫。涨潮时，可以去手账切换潮汐。',
-    targetSelector: '#prop-forage-puddle',
-  },
-  {
-    title: '去老塍课堂答题',
-    body: '答对问题，攒下路上的食物。',
-    targetSelector: '#prop-tutor-chen',
-  },
-  {
-    title: '认识白旗伙伴阿白',
-    body: '和阿白聊聊它的白色脚旗。',
-    targetSelector: '#prop-abai',
-  },
-  {
-    title: '从放飞门回到苔原',
-    body: '和阿白告别后，去网门准备放飞。',
-    targetSelector: '#prop-fledge-gate',
-  },
-  {
-    title: '继续这一段旅程',
-    body: '点鸟群，继续上次的故事。',
-    targetSelector: '#prop-arrival-beacon',
-  },
-  {
-    title: '野外手账',
-    body: '这里能查图鉴、看进度和管理存档。',
-    targetSelector: '#open-journal-seal',
-  },
-  {
-    title: '迁飞地图',
-    body: '准备好后，在地图上选航线。',
-    targetSelector: '#open-map-seal',
-  },
+const camp: Step[] = [
+  ['#prop-abai', '先去认识阿白', '点「找阿白」，听听它的故事。'],
+  ['#prop-fledge-gate', '飞出营地', '点放飞门，展开翅膀飞向苔原。'],
 ];
 
-export function clearTutorialHighlight(): void {
-  document.querySelectorAll('.tour-highlight').forEach((el) => el.classList.remove('tour-highlight'));
-}
+const tundra: Step[] = [
+  ['.vital-strip', '攒足体脂，准备南飞', '左边看体脂，中间看健康。点右边的贝壳，吃东西补充体脂。'],
+  ['#prop-forage-puddle', '在浅水洼找吃的', '初次选「扫水觅食」，拖动小勺追着涟漪找虫。以后点水洼就能啄虫。'],
+  ['#prop-banding-tent', '到帐篷报到', '跟着金色箭头找林博士称重、记录脚旗，再点鸟群选出发时间。'],
+  ['#prop-tutor-chen', '向老塍请教', '找老塍答题赚食物，还能学会借顺风飞行。'],
+  ['#open-journal-seal', '翻开野外手账', '在「旅途」看本站进度，在「图鉴」认一认遇见的鸟。'],
+  ['#open-map-seal', '选一条南飞的路', '准备好后，打开地图选航线。拿不准下一步，就点左上角的地名。'],
+];
 
-export interface TutorialCallbacks {
-  readonly onChange: (index: number) => void;
-  readonly onFinish: () => void;
-}
+const arrival: Step[] = [
+  ['#prop-arrival-beacon', '接着飞', '点鸟群，继续刚才的故事。'],
+];
 
 export function renderTutorialOverlay(
   container: HTMLElement,
   index: number,
-  callbacks: TutorialCallbacks,
-): void {
-  clearTutorialHighlight();
-  const steps = TUTORIAL_STEPS.filter((s) => document.querySelector(s.targetSelector));
-  if (!steps.length) {
-    callbacks.onFinish();
-    return;
-  }
-  const safeIndex = Math.max(0, Math.min(steps.length - 1, index));
-  const step = steps[safeIndex];
-  const target = document.querySelector(step.targetSelector)!;
-  target.classList.add('tour-highlight');
+  replay: boolean,
+  onChange: (index: number) => void,
+  onFinish: () => void,
+): () => void {
+  const inCamp = document.getElementById('prop-abai');
+  const atStart = document.getElementById('prop-forage-puddle');
+  const steps = inCamp ? (inCamp.classList.contains('completed') ? camp.slice(1) : camp)
+    : atStart ? tundra : arrival;
+  const current = Math.min(index, steps.length - 1);
+  const [selector, title, body] = steps[current];
+  const target = document.querySelector<HTMLElement>(selector);
+  const last = current === steps.length - 1;
 
   container.innerHTML = `
-    <div class="tour-backdrop">
-      <section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title" tabindex="-1">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span class="welcome-kicker">${safeIndex + 1} / ${steps.length}</span>
-          <button class="tour-skip" id="tour-skip">跳过</button>
-        </div>
-        <h3 class="sheet-title" id="tour-title">${step.title}</h3>
-        <p class="tour-copy">${step.body}</p>
-        <div class="tour-progress" aria-label="引导进度 ${safeIndex + 1} / ${steps.length}">
-          ${steps.map((_, i) => `<span class="tour-dot ${i === safeIndex ? 'active' : ''}"></span>`).join('')}
-        </div>
-        <div class="onboarding-actions" style="margin-top:10px;">
-          ${safeIndex > 0 ? '<button class="btn btn-soft" id="tour-prev">上一步</button>' : ''}
-          <button class="btn btn-primary" id="tour-next">${safeIndex === steps.length - 1 ? '知道了' : '下一步'}</button>
-        </div>
+    <dialog class="tour-backdrop" aria-labelledby="tour-title" aria-describedby="tour-copy">
+      <div class="tour-light"></div>
+      <section class="tour-card">
+        <header>
+          <span>迁徙手记　${current + 1} / ${steps.length}</span>
+          ${replay && !last ? '<button class="panel-action" id="tour-close">合上</button>' : ''}
+        </header>
+        <h3 id="tour-title">${title}</h3>
+        <p id="tour-copy">${body}</p>
+        <footer>
+          ${current ? '<button class="btn btn-soft" id="tour-prev">上一步</button>' : ''}
+          <button class="btn btn-primary" id="tour-next" autofocus>${last ? (replay ? '合上手记' : '开始探索') : '下一步'}</button>
+        </footer>
       </section>
-    </div>
+    </dialog>
   `;
 
-  // 把说明卡放在目标另一侧，窄屏或大字号时让卡片内部滚动。
-  const card = container.querySelector<HTMLElement>('.tour-card')!;
-  const bounds = target.getBoundingClientRect();
-  const stage = container.parentElement!.getBoundingClientRect();
-  const above = bounds.top - stage.top;
-  const below = stage.bottom - bounds.bottom;
-  card.style.alignSelf = above > below ? 'flex-start' : 'flex-end';
-  card.style.maxHeight = `calc(${Math.max(above, below)}px - 32px - var(--safe-t) - var(--safe-b))`;
-  container.querySelector('#tour-skip')?.addEventListener('click', callbacks.onFinish);
-  container.querySelector('#tour-prev')?.addEventListener('click', () => callbacks.onChange(safeIndex - 1));
-  container.querySelector('#tour-next')?.addEventListener('click', () => {
-    if (safeIndex === steps.length - 1) callbacks.onFinish();
-    else callbacks.onChange(safeIndex + 1);
+  const dialog = container.querySelector('dialog')!;
+  const card = dialog.querySelector<HTMLElement>('.tour-card')!;
+  const light = dialog.querySelector<HTMLElement>('.tour-light')!;
+  const position = () => {
+    const { clientWidth: w, clientHeight: h } = dialog;
+    const rect = target?.getBoundingClientRect() ?? new DOMRect(w / 2, h / 4, 0, 0);
+    Object.assign(light.style, {
+      left: `${rect.left - 5}px`, top: `${rect.top - 5}px`,
+      width: `${rect.width + 10}px`, height: `${rect.height + 10}px`,
+    });
+    const right = w - rect.right;
+    const side = Math.max(rect.left, right) >= Math.max(300, Math.min(420, w * .5));
+    card.style.width = `${Math.min(372, side ? Math.max(rect.left, right) - 42 : w - 32)}px`;
+    const above = rect.top > h - rect.bottom;
+    card.style.maxHeight = `${(side ? h : Math.max(rect.top, h - rect.bottom)) - 40}px`;
+    const x = side ? (rect.left > right ? rect.left - card.offsetWidth - 24 : rect.right + 24)
+      : rect.left + (rect.width - card.offsetWidth) / 2;
+    const y = side ? rect.top + (rect.height - card.offsetHeight) / 2
+      : above ? rect.top - card.offsetHeight - 24 : rect.bottom + 24;
+    card.style.left = `${Math.max(16, Math.min(x, w - card.offsetWidth - 16))}px`;
+    card.style.top = `${Math.max(16, Math.min(y, h - card.offsetHeight - 16))}px`;
+  };
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    if (replay) onFinish();
   });
-  card.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') callbacks.onFinish();
-    if (event.key === 'ArrowRight' && safeIndex < steps.length - 1) callbacks.onChange(safeIndex + 1);
-    if (event.key === 'ArrowLeft' && safeIndex > 0) callbacks.onChange(safeIndex - 1);
+  dialog.querySelector('#tour-close')?.addEventListener('click', onFinish);
+  dialog.querySelector('#tour-prev')?.addEventListener('click', () => onChange(current - 1));
+  dialog.querySelector('#tour-next')!.addEventListener('click', () => last ? onFinish() : onChange(current + 1));
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' && !last) onChange(current + 1);
+    if (event.key === 'ArrowLeft' && current > 0) onChange(current - 1);
   });
-  card.focus();
+  dialog.showModal();
+  position();
+  const observer = new ResizeObserver(position);
+  observer.observe(dialog);
+  observer.observe(card);
+  if (target) observer.observe(target);
+  // 旋转时场景画框会在视口之后重新居中。
+  const shell = container.closest('.app-shell');
+  if (shell) observer.observe(shell);
+  return () => {
+    observer.disconnect();
+    dialog.close();
+  };
 }

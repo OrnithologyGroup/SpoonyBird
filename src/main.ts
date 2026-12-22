@@ -16,7 +16,6 @@ import { renderIdentitySetupOverlay } from './ui/overlays/identity-setup.ts';
 import { renderIntroVignetteOverlay } from './ui/overlays/intro-vignette.ts';
 import { renderJournalOverlay } from './ui/overlays/journal-drawer.ts';
 import {
-  clearTutorialHighlight,
   onboardingState,
   setOnboardingState,
   renderTutorialOverlay,
@@ -41,8 +40,9 @@ let activeMiniGame: {
 } | null = null;
 let cleanupMiniGame: (() => void) | null = null;
 let welcomeOpen = false;
-let firstTrip = false;
-let tutorialPending = false;
+let tutorialMode: 'new' | 'replay' | null = null;
+let pendingTundraTour = false;
+let closeTutorial: (() => void) | undefined;
 let tutorialIndex = 0;
 
 const worldEl = document.getElementById('world-viewport')!;
@@ -96,7 +96,6 @@ function renderWorld(): void {
     api,
     home,
     {
-      dismissTip: firstTrip && !tutorialPending ? finishOnboarding : undefined,
       onOpenMap: () => {
         activePanel = 'map';
         renderOverlays();
@@ -114,35 +113,51 @@ function renderWorld(): void {
   );
 }
 
-function markOnboardingSeen(): void {
-  firstTrip = false;
-  setOnboardingState('seen');
+function startTutorial(index = 0): void {
+  pendingTundraTour = false;
+  tutorialMode = 'new';
+  tutorialIndex = index;
+  setOnboardingState(`tour:${api.getView('cabin').totalRuns}:${index}`);
 }
 
 function finishOnboarding(): void {
-  markOnboardingSeen();
-  tutorialPending = false;
-  clearTutorialHighlight();
+  if (tutorialMode === 'new') {
+    pendingTundraTour = api.getView('home').place?.id === 'SUB-S6';
+    setOnboardingState(pendingTundraTour ? `camp:${api.getView('cabin').totalRuns}` : 'seen');
+  }
+  tutorialMode = null;
   renderAll();
+  const next = worldEl.querySelector<HTMLElement>('.next-target') ?? document.getElementById('place-guide-btn');
+  next?.focus({ preventScroll: true });
 }
 
 function replayOnboarding(): void {
   activePanel = null;
-  tutorialPending = true;
+  tutorialMode = 'replay';
   tutorialIndex = 0;
   renderAll();
 }
 
 function renderOverlays(): void {
   if (activeMiniGame) return;
-
+  closeTutorial?.();
+  closeTutorial = undefined;
   const home = api.getView('home');
+  if (pendingTundraTour && home.place?.id !== 'SUB-S6') {
+    // 从档案载入演示或存档时，不沿用上一局的营地进度。
+    if (home.place?.id === 'LOC-01' && activePanel !== 'journal') startTutorial();
+    else {
+      pendingTundraTour = false;
+      setOnboardingState('seen');
+    }
+  }
+  const tutorialPending = tutorialMode === 'new' || tutorialMode === 'replay';
   worldEl.inert = Boolean(welcomeOpen || home.needsIdentitySetup || home.resolvedEnding ||
     home.activeIntro || home.activeStory || tutorialPending || activePanel);
 
   if (welcomeOpen) {
     renderWelcomeOverlay(overlayEl, () => {
-      setOnboardingState('guiding');
+      setOnboardingState('seen');
       welcomeOpen = false;
       renderAll();
     });
@@ -150,7 +165,7 @@ function renderOverlays(): void {
   }
 
   if (home.needsIdentitySetup) {
-    renderIdentitySetupOverlay(overlayEl, api);
+    renderIdentitySetupOverlay(overlayEl, api, startTutorial);
     return;
   }
 
@@ -174,13 +189,11 @@ function renderOverlays(): void {
 
   if (tutorialPending && home.hasActiveRun) {
     activePanel = null;
-    renderTutorialOverlay(overlayEl, tutorialIndex, {
-      onChange: (index) => {
-        tutorialIndex = index;
-        renderOverlays();
-      },
-      onFinish: finishOnboarding,
-    });
+    closeTutorial = renderTutorialOverlay(overlayEl, tutorialIndex, tutorialMode === 'replay', (index) => {
+      if (tutorialMode === 'new') startTutorial(index);
+      else tutorialIndex = index;
+      renderOverlays();
+    }, finishOnboarding);
     return;
   }
 
@@ -268,7 +281,6 @@ function renderAll(): void {
 api.onEvent((ev: GameEvent) => {
   switch (ev.type) {
     case 'UPDATED':
-      if (firstTrip && api.getView('cabin').totalRuns > 1) markOnboardingSeen();
       renderAll();
       showWhispers();
       break;
@@ -288,7 +300,6 @@ api.onEvent((ev: GameEvent) => {
       break;
     case 'TRAVEL_STARTED':
       activePanel = null;
-      if (firstTrip) markOnboardingSeen();
       pushWhisper(
         ev.drifted ? 'warn' : 'warm',
         ev.drifted
@@ -319,17 +330,27 @@ api.onEvent((ev: GameEvent) => {
 });
 
 void api.init().then(async () => {
-  const params = new URLSearchParams(window.location.search);
-  const demo = params.get('demo');
-  if (demo === 'station1_ready' || demo === 'station1_post_banding') {
-    await api.dispatch({ type: 'LOAD_DEMO', preset: demo });
-  } else if (demo === 'setup') {
-    await api.dispatch({ type: 'RESET_RUN' });
+  const url = new URL(window.location.href);
+  const demo = url.searchParams.get('demo');
+  if (demo === 'station1_ready' || demo === 'station1_post_banding' || demo === 'setup') {
+    const result = await api.dispatch(demo === 'setup'
+      ? { type: 'RESET_RUN' }
+      : { type: 'LOAD_DEMO', preset: demo });
+    if (result.ok) {
+      // 演示入口只执行一次，刷新时沿用当前旅程和引导页码。
+      setOnboardingState('seen');
+      url.searchParams.delete('demo');
+      history.replaceState(history.state, '', url);
+    }
   } else {
     const totalRuns = api.getView('cabin').totalRuns;
     const stage = onboardingState();
     welcomeOpen = !stage && !api.getView('home').hasActiveRun && totalRuns === 0;
-    firstTrip = welcomeOpen || (stage === 'guiding' && totalRuns <= 1);
+    const [mode, run, step] = stage?.split(':') ?? [];
+    if (Number(run) === totalRuns && api.getView('home').hasActiveRun) {
+      if (mode === 'tour' && /^\d+$/.test(step)) startTutorial(Number(step));
+      if (mode === 'camp') pendingTundraTour = api.getView('home').place?.id === 'SUB-S6';
+    }
   }
   renderAll();
 });

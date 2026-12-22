@@ -1,9 +1,10 @@
 /**
  * src/assets/rig-showcase.ts
- * 独立勺嘴鹬多视图美术工坊逻辑（零后端依赖）。
+ * 观察羽色。选项仅作用于本页的勺嘴鹬。
  */
 
 import '../../ui-kit/tokens.css';
+import './rig-showcase.css';
 import {
   renderSpoonyRigHTML,
   type SpoonyFlagColor,
@@ -26,36 +27,36 @@ interface StudioState {
 }
 
 const VIEWS: readonly { readonly id: SpoonyView; readonly label: string }[] = [
-  { id: 'side_standing', label: '侧站主视图' },
-  { id: 'forage_sweep', label: '浅水扫食图' },
-  { id: 'flight_glide', label: '展翅迁飞图' },
-  { id: 'roost_sleep', label: '单腿栖息图' },
-  { id: 'portrait_front', label: '正脸勺喙特写' },
+  { id: 'side_standing', label: '侧身' },
+  { id: 'forage_sweep', label: '扫食' },
+  { id: 'flight_glide', label: '展翅' },
+  { id: 'roost_sleep', label: '栖息' },
+  { id: 'portrait_front', label: '正面' },
 ];
 
 const PLUMAGES: readonly { readonly id: SpoonyPlumage; readonly label: string }[] = [
-  { id: 'breeding', label: '繁殖羽（锈红头）' },
-  { id: 'molting', label: '换羽过渡（斑驳）' },
-  { id: 'non_breeding', label: '冬羽（银灰白）' },
-  { id: 'juvenile', label: '当年幼羽（扇贝鳞纹）' },
+  { id: 'breeding', label: '繁殖羽' },
+  { id: 'molting', label: '换羽期' },
+  { id: 'non_breeding', label: '冬羽' },
+  { id: 'juvenile', label: '幼羽' },
 ];
 
 const MOTIONS: readonly { readonly id: SpoonyMotion; readonly label: string }[] = [
-  { id: 'idle', label: '自然呼吸眨眼' },
-  { id: 'alert', label: '警觉张望' },
-  { id: 'step', label: '泥滩迈步' },
-  { id: 'sweep', label: '扫水律动' },
-  { id: 'flap', label: '振翅滑翔' },
-  { id: 'breath_calm', label: '环志稳态呼吸' },
-  { id: 'happy', label: '开心雀跃' },
+  { id: 'idle', label: '呼吸' },
+  { id: 'alert', label: '张望' },
+  { id: 'step', label: '迈步' },
+  { id: 'sweep', label: '扫水' },
+  { id: 'flap', label: '振翅' },
+  { id: 'breath_calm', label: '平静' },
+  { id: 'happy', label: '雀跃' },
 ];
 
 const FLAGS: readonly { readonly id: SpoonyFlagColor; readonly label: string }[] = [
-  { id: null, label: '未上旗' },
-  { id: 'lime_green', label: '亮绿（楚科奇野生）' },
-  { id: 'white', label: '白色（人工孵育）' },
-  { id: 'yellow', label: '黄色（停歇地）' },
-  { id: 'orange', label: '橙色（越冬地）' },
+  { id: null, label: '无脚旗' },
+  { id: 'lime_green', label: '亮绿 · 楚科奇野生' },
+  { id: 'white', label: '白色 · 人工孵育' },
+  { id: 'yellow', label: '黄色 · 停歇地' },
+  { id: 'orange', label: '橙色 · 越冬地' },
 ];
 
 const state: StudioState = {
@@ -70,138 +71,100 @@ const state: StudioState = {
   showAnnotations: true,
 };
 
-function render(): void {
-  const root = document.getElementById('rig-studio');
-  if (!root) return;
+const root = document.getElementById('rig-studio')!;
+const groups = {
+  plumage: PLUMAGES,
+  sex: [{ id: 'female', label: '雌鸟 · 约 34 g' }, { id: 'male', label: '雄鸟 · 约 29.5 g' }],
+  motion: MOTIONS,
+  flagColor: FLAGS,
+  bg: [{ id: 'tundra', label: '苔原' }, { id: 'mist', label: '晨雾' }, { id: 'dusk', label: '暮色' }],
+} as const;
 
-  const pillGroup = <T extends string | null>(
-    key: string,
-    items: readonly { readonly id: T; readonly label: string }[],
-    current: T,
-  ) =>
-    items
-      .map(
-        (it) =>
-          `<button class="pill-btn ${it.id === current ? 'active' : ''}" data-key="${key}" data-val="${it.id === null ? '__null__' : it.id}">${it.label}</button>`,
-      )
-      .join('');
-
-  root.innerHTML = `
-    <header class="studio-header">
-      <div>
-        <h1>勺嘴鹬（<i>Calidris pygmaea</i>）多视图可动骨骼美术台</h1>
-        <p>独立于后端的前端纯美术组件验证：5 大解剖视图 × 4 套真实羽色 × 反向性二态 × 上胫部 EAAFP 彩色刻字脚旗</p>
-      </div>
-      <a class="back-link" href="../index.html">← 返回《小勺，一路向南》主游戏</a>
-    </header>
-
-    <section class="studio-grid">
-      <div class="stage-card">
-        <div class="main-stage bg-${state.bg}">
-          ${renderSpoonyRigHTML({
-            view: state.view,
-            plumage: state.plumage,
-            sex: state.sex,
-            flagColor: state.flagColor,
-            flagCode: state.flagCode,
-            motion: state.motion,
-            flipX: state.flipX,
-            showAnnotations: state.showAnnotations,
-          })}
-        </div>
-      </div>
-
-      <div class="control-card">
-        <div class="control-group">
-          <label>1. 解剖视图（5 Views）</label>
-          <div class="pill-row">${pillGroup('view', VIEWS, state.view)}</div>
-        </div>
-        <div class="control-group">
-          <label>2. 真实羽色（4 Plumages）</label>
-          <div class="pill-row">${pillGroup('plumage', PLUMAGES, state.plumage)}</div>
-        </div>
-        <div class="control-group">
-          <label>3. 反向性二态（雌略丰满 / 雄略轻盈）</label>
-          <div class="pill-row">
-            ${pillGroup('sex', [{ id: 'female', label: '♀ 雌鸟 (~34g)' }, { id: 'male', label: '♂ 雄鸟 (~29.5g)' }], state.sex)}
-          </div>
-        </div>
-        <div class="control-group">
-          <label>4. EAAFP 上胫部脚旗与刻字码</label>
-          <div class="pill-row">
-            ${pillGroup('flagColor', FLAGS, state.flagColor)}
-            <input class="code-input" id="flag-code-input" maxlength="2" value="${state.flagCode}" aria-label="两位脚旗编码" />
-          </div>
-        </div>
-        <div class="control-group">
-          <label>5. 骨骼可动姿态</label>
-          <div class="pill-row">${pillGroup('motion', MOTIONS, state.motion)}</div>
-        </div>
-        <div class="control-group">
-          <label>6. 展示选项</label>
-          <div class="pill-row">
-            ${pillGroup('bg', [{ id: 'tundra', label: '苔原滩涂' }, { id: 'mist', label: '极地晨雾' }, { id: 'dusk', label: '冷海暮色' }], state.bg)}
-            <button class="pill-btn ${state.showAnnotations ? 'active' : ''}" id="toggle-ann">解剖标注：${state.showAnnotations ? '开' : '关'}</button>
-            <button class="pill-btn ${state.flipX ? 'active' : ''}" id="toggle-flip">水平翻转</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sheet-card">
-      <h2 class="sheet-title">五视图同步巡检（点击任意视图切换主舞台）</h2>
-      <div class="five-view-sheet">
-        ${VIEWS.map(
-          (v) => `
-          <div class="view-tile" data-pick-view="${v.id}">
-            ${renderSpoonyRigHTML({
-              view: v.id,
-              plumage: state.plumage,
-              sex: state.sex,
-              flagColor: state.flagColor,
-              flagCode: state.flagCode,
-              motion: v.id === 'flight_glide' ? 'flap' : v.id === 'forage_sweep' ? 'sweep' : 'idle',
-            })}
-            <span>${v.label}</span>
-          </div>
-        `,
-        ).join('')}
-      </div>
-    </section>
-  `;
-
-  root.querySelectorAll<HTMLButtonElement>('[data-key]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const k = btn.dataset.key as keyof StudioState;
-      const v = btn.dataset.val === '__null__' ? null : btn.dataset.val;
-      (state as unknown as Record<string, unknown>)[k] = v;
-      render();
-    });
-  });
-
-  root.querySelectorAll<HTMLElement>('[data-pick-view]').forEach((tile) => {
-    tile.addEventListener('click', () => {
-      state.view = tile.dataset.pickView as SpoonyView;
-      render();
-    });
-  });
-
-  const codeInput = root.querySelector<HTMLInputElement>('#flag-code-input');
-  codeInput?.addEventListener('input', () => {
-    const clean = codeInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 2);
-    state.flagCode = clean || 'E7';
-    render();
-  });
-
-  root.querySelector('#toggle-ann')?.addEventListener('click', () => {
-    state.showAnnotations = !state.showAnnotations;
-    render();
-  });
-
-  root.querySelector('#toggle-flip')?.addEventListener('click', () => {
-    state.flipX = !state.flipX;
-    render();
-  });
+function choices(key: keyof typeof groups, title: string): string {
+  return `<fieldset class="${key}"><legend>${title}</legend><div class="keys">
+    ${groups[key].map(({ id, label }) => `
+      <button data-key="${key}" data-val="${id ?? ''}">${label}</button>`).join('')}
+  </div></fieldset>`;
 }
 
-render();
+root.innerHTML = `
+  <header>
+    <a class="back-link" href="../index.html">回到旅程</a>
+    <h1>观察羽色</h1>
+    <i>Calidris pygmaea</i>
+  </header>
+  <section class="studio-grid">
+    <div class="folio">
+      <div class="main-stage">
+        <div class="specimen"></div>
+        <div class="tools">
+          <button id="toggle-ann">标注</button>
+          <button id="toggle-flip">转身</button>
+        </div>
+      </div>
+      <div class="five-view-sheet" role="group" aria-label="观察角度">
+        ${VIEWS.map(v => `<button class="view-tile" data-pick-view="${v.id}"><span></span>${v.label}</button>`).join('')}
+      </div>
+    </div>
+    <div class="notes">
+      ${choices('plumage', '羽色')}
+      ${choices('sex', '体型')}
+      ${choices('motion', '动作')}
+      ${choices('flagColor', '脚旗')}
+      <label class="code">脚旗编号 <input id="flag-code-input" maxlength="2" value="${state.flagCode}" autocomplete="off" /></label>
+      ${choices('bg', '景色')}
+    </div>
+  </section>
+`;
+
+const stage = root.querySelector<HTMLElement>('.main-stage')!;
+const code = root.querySelector<HTMLInputElement>('#flag-code-input')!;
+const annotations = root.querySelector<HTMLButtonElement>('#toggle-ann')!;
+const flip = root.querySelector<HTMLButtonElement>('#toggle-flip')!;
+
+function update(): void {
+  stage.dataset.bg = state.bg;
+  stage.querySelector('.specimen')!.innerHTML = renderSpoonyRigHTML({
+    ...state, ariaLabel: `勺嘴鹬 · ${PLUMAGES.find(p => p.id === state.plumage)?.label}`,
+  });
+  code.disabled = !state.flagColor;
+  annotations.setAttribute('aria-pressed', String(state.showAnnotations));
+  flip.setAttribute('aria-pressed', String(state.flipX));
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-key]')) {
+    const key = button.dataset.key as keyof typeof groups;
+    button.setAttribute('aria-pressed', String((state[key] ?? '') === button.dataset.val));
+  }
+  for (const tile of root.querySelectorAll<HTMLButtonElement>('[data-pick-view]')) {
+    const view = tile.dataset.pickView as SpoonyView;
+    tile.setAttribute('aria-pressed', String(view === state.view));
+    tile.querySelector('span')!.innerHTML = renderSpoonyRigHTML({
+      view, plumage: state.plumage, sex: state.sex, flagColor: state.flagColor, flagCode: state.flagCode,
+      motion: view === 'flight_glide' ? 'flap' : view === 'forage_sweep' ? 'sweep' : 'idle',
+    });
+  }
+}
+
+root.addEventListener('click', (event) => {
+  const button = (event.target as Element).closest('button');
+  if (!button) return;
+  if (button === annotations) state.showAnnotations = !state.showAnnotations;
+  else if (button === flip) state.flipX = !state.flipX;
+  else if (button.dataset.pickView) state.view = button.dataset.pickView as SpoonyView;
+  else if (button.dataset.key) {
+    const key = button.dataset.key as keyof typeof groups;
+    const item = groups[key].find(({ id }) => (id ?? '') === button.dataset.val);
+    if (item) Object.assign(state, { [key]: item.id });
+  }
+  update();
+});
+
+code.addEventListener('input', () => {
+  code.value = code.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.value.length === 2) {
+    state.flagCode = code.value;
+    update();
+  }
+});
+code.addEventListener('blur', () => { code.value = state.flagCode; });
+
+update();

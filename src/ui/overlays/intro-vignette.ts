@@ -77,7 +77,7 @@ export function renderIntroVignetteOverlay(
             ${frameIndex + 1} / ${totalFrames}
           </span>
           <button class="btn btn-primary" id="intro-next" style="flex:1;">
-            ${isLast ? '开始探索' : '继续 →'}
+            ${isLast ? '进入场景' : '继续'}
           </button>
         </div>
       </div>

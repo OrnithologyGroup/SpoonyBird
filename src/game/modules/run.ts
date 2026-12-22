@@ -47,15 +47,15 @@ function isValidFlagCode(code: string | undefined): code is string {
 
 function buildOriginMemory(identity: Identity, headstarted: boolean): string {
   if (headstarted) {
-    return `在楚科奇 Headstarting 孵育营地破壳长大，戴上白色脚旗 ${identity.flagCode ?? 'W3'}，等待满 17 日龄放飞极地天空。`;
+    return `我在楚科奇孵育营地长大，戴上白色脚旗 ${identity.flagCode ?? 'W3'}，等着飞向苔原。`;
   }
   if (identity.age === 'adult' && identity.sex === 'female') {
-    return '【雌性成鸟】产卵并共同孵育后，在雏鸟出壳第 5 天将宝宝托付给伴侣，率先踏上恢复体能的南迁长路。';
+    return '雏鸟出壳五天了。我把它们留给伴侣照顾，先一步向南飞。';
   }
   if (identity.age === 'adult' && identity.sex === 'male') {
-    return '【雄性成鸟】独自完成 15–20 天极地育雏值班，目送四雏独立后，抓紧追赶前往黄海的换羽窗口。';
+    return '独自照顾了半个多月，孩子们终于能自己飞了。我也该赶去黄海换羽了。';
   }
-  return '【当年幼鸟】没有亲鸟领路，仅凭基因里刻下的南方矢量直觉，准备迎接人生第一次八千里迁徙。';
+  return '第一次南迁，没有亲鸟领路。我要自己认准南方。';
 }
 
 export function startRun(
@@ -71,7 +71,7 @@ export function startRun(
     return {
       ok: false,
       errorCode: 'HEADSTART_REQUIRES_JUVENILE',
-      error: '科学约束：Headstarting 人工孵育白旗放归仅适用于当年幼鸟（1CY），成鸟无法选择人工孵育开局。',
+      error: '只有当年幼鸟可以从人工孵育营地出发。',
     };
   }
 

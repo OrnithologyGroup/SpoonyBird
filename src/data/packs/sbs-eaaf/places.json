@@ -52,7 +52,7 @@
       {
         "id": "route_chukotka_to_sakhalin",
         "to": "LOC-13",
-        "label": "趁冷锋夜雾独自抢跑 · 切往萨哈林雾岸（高风险支线）",
+        "label": "独自穿雾飞往萨哈林岛",
         "season": "autumn",
         "style": "branch",
         "km": 2100,
@@ -73,7 +73,7 @@
       {
         "theme": "map",
         "title": "北纬 62.5° · 世界的东北尽头",
-        "text": "这里是俄罗斯楚科奇半岛梅内皮尔吉诺沿岸苔原，全球已知最集中的勺嘴鹬野生繁殖区。极昼正在退去，一场{{fact.sbs_oneway_km}}的漫长远行即将从这里起飞。",
+        "text": "这里是俄罗斯楚科奇的梅内皮尔吉诺，勺嘴鹬的重要繁殖地。夏天快结束了，小勺即将踏上{{fact.sbs_oneway_km.short}}的南迁之旅。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear", "tide": "low" },
         "hotspots": [
           {
@@ -81,15 +81,15 @@
             "x": 72,
             "y": 32,
             "label": "梅内皮尔吉诺砂嘴",
-            "detailTitle": "为什么只在这里繁殖？",
-            "detailBody": "勺嘴鹬对繁殖地要求极挑剔：必须同时拥有临海砾石砂嘴、低矮极地柳灌丛和浅水苔原洼地。无雪繁殖窗每年仅约 60–70 天。"
+            "detailTitle": "小勺喜欢什么样的繁殖地？",
+            "detailBody": "沿海的砂砾地和低矮的植被适合筑巢，附近的浅水洼还能让刚出壳的小勺找虫吃。"
           }
         ]
       },
       {
         "theme": "nature",
         "title": "短暂丰饶的极地浅水洼",
-        "text": "融雪灌满砾石滩旁的浅水洼，摇蚊幼虫与小型甲壳在冰凉浅水里悄悄苏醒。趁着冻土再次冰封前，每只小勺都要抓紧用小黑勺攒足第一桶体脂。",
+        "text": "融雪灌满了浅水洼。摇蚊幼虫和小小的甲壳动物藏在水底，正好让小勺饱餐一顿。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "eat", "weather": "clear", "tide": "low" },
         "hotspots": [
           {
@@ -98,7 +98,7 @@
             "y": 64,
             "label": "浅水洼涟漪",
             "detailTitle": "勺子嘴里的黑科技",
-            "detailBody": "勺嘴鹬宽扁的喙尖密布赫布斯特小体（Herbst corpuscles）机械感受器，在浑浊浅水中左右横扫就能“摸”出泥下的小虫和生物膜。",
+            "detailBody": "小勺把宽扁的喙尖探进浅水，左右扫动。哪怕水很浑，也能靠触觉找到小虫。",
             "effects": [{ "addStat": "curiosity", "by": 5 }]
           }
         ]
@@ -114,8 +114,8 @@
             "x": 66,
             "y": 54,
             "label": "白布科研围笼",
-            "detailTitle": "Headstarting 人工孵育计划",
-            "detailBody": "科学家会在安全评估后收集高危窝卵人工恒温孵育，待约{{fact.sbs_headstart_fledge_days}}放归，戴上白色脚旗，同时刺激亲鸟自然补窝，大幅提升成活率。",
+            "detailTitle": "为什么把鸟蛋带到营地？",
+            "detailBody": "研究人员把部分首窝卵带到营地孵育。繁殖季还早，留在苔原上的亲鸟有机会再下一窝蛋。",
             "effects": [{ "setFlag": "noticed_camp_in_intro", "to": true }, { "addStat": "trust", "by": 4 }]
           }
         ]
@@ -123,7 +123,7 @@
       {
         "theme": "birds",
         "title": "北极苔原邻居谱",
-        "text": "全球勺嘴鹬仅存{{fact.sbs_mature_pop}}。启程之前，你的身边还聚着红颈滨鹬、黑腹滨鹬等极地邻居，以及盘旋高空的掠食者长尾贼鸥。",
+        "text": "多年调查显示，{{fact.sbs_mature_pop.short}}。仔细看看，你能在红颈滨鹬和黑腹滨鹬之间找出那把小勺子吗？",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear", "tide": "low" },
         "hotspots": [
           {
@@ -132,7 +132,7 @@
             "y": 58,
             "label": "红颈滨鹬",
             "detailTitle": "最容易混淆的苔原近亲",
-            "detailBody": "红颈滨鹬（Calidris ruficollis）繁殖期同样长着锈红头颈，但它的喙尖细直尖锐，没有勺嘴鹬独一无二的铲状宽喙尖！",
+            "detailBody": "红颈滨鹬也有锈红的头颈。看喙尖就能分清，红颈滨鹬的喙尖细，勺嘴鹬的喙尖宽扁。",
             "effects": [{ "unlock": "bird", "id": "red_necked_stint" }]
           }
         ]
@@ -142,7 +142,8 @@
     "refs": [
       { "citationId": "botw_sbs_2025", "note": "繁殖地分布、体重性二态与生活史" },
       { "citationId": "eaafp_sbs_plan_2025", "note": "楚科奇核心繁殖区保护行动" },
-      { "citationId": "green_pop_2021", "note": "443 成熟个体估算口径" }
+      { "citationId": "loktionov_headstart_2023", "note": "人工孵育与补窝" },
+      { "citationId": "green_pop_2021", "note": "全球成熟个体数量的多年估计" }
     ]
   },
   {
@@ -150,9 +151,9 @@
     "order": 1.5,
     "kind": "micro",
     "parentId": "LOC-01",
-    "name": "Headstarting 孵育营地外围",
+    "name": "孵育营地",
     "enName": "Headstarting Camp Outskirts",
-    "subtitle": "楚科奇保育微场景 · 白旗的生命接力",
+    "subtitle": "楚科奇 · 白旗小勺的家",
     "coord": [62.52, 177.04],
     "mapPos": [82, 13],
     "badges": ["WWT / Birds Russia 联合保育"],
@@ -166,29 +167,29 @@
     "intro": [
       {
         "theme": "nature",
-        "title": "防风白布下的极地育婴室",
+        "title": "苔原上的育婴室",
         "text": "几顶防风帐篷围出一片半自然苔原浅水池，细密的顶网替刚刚破壳的幼雏挡住了北极狐与长尾贼鸥。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "prop": "camp_cage" },
         "hotspots": []
       },
       {
         "theme": "culture",
-        "title": "17 日龄的科学放飞窗口",
-        "text": "研究发现，在约{{fact.sbs_headstart_fledge_days}}（恰逢自然离巢学飞日龄）打开网笼放飞的幼鸟，比圈养过久的个体拥有更高的首年野外存活率。",
+        "title": "什么时候放飞？",
+        "text": "小勺长出了飞羽，正迎着风练习扇动翅膀。等它能飞了，研究人员就会打开放飞门。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "fly", "weather": "clear" },
         "hotspots": []
       },
       {
         "theme": "birds",
         "title": "白色脚旗的暗号",
-        "text": "每一只从这里毕业的小勺，脚踝上都会戴着一枚醒目的白色脚旗——那是它们与亮绿野生同族在八千里外彼此相认的密码。",
+        "text": "营地放归的小勺腿上戴着白色脚旗。哪怕远隔千里，观鸟者也能从旗上的编号认出它。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear" },
         "hotspots": []
       }
     ],
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "prop": "camp_cage" },
     "refs": [
-      { "citationId": "clark_headstart_2022", "note": "人工孵育 17 日龄最佳放飞与补窝机制" },
+      { "citationId": "clark_headstart_2022", "note": "放归日龄与幼鸟存活率" },
       { "citationId": "eaafp_flag_protocol", "note": "白色脚旗专用于 Headstarting 个体" }
     ]
   },
@@ -198,7 +199,7 @@
     "kind": "main",
     "name": "鸭绿江口湿地",
     "enName": "Yalu Jiang Estuary",
-    "subtitle": "北纬 39.8° · 下一站（黄海鸟浪加油站）",
+    "subtitle": "北纬 39.8° · 黄海停歇地",
     "coord": [39.8, 124.1],
     "mapPos": [56, 36],
     "badges": ["国家级自然保护区", "EAAFP"],
@@ -221,7 +222,7 @@
     "kind": "branch",
     "name": "萨哈林岛雾岸",
     "enName": "Sakhalin Lagoons",
-    "subtitle": "北纬 52.9° · 高纬偏航支线（油气海岸雾海）",
+    "subtitle": "北纬 52.9° · 雾中的油气海岸",
     "coord": [52.9, 143.2],
     "mapPos": [66, 22],
     "badges": ["俄远东关键泻湖", "溢油警戒区"],

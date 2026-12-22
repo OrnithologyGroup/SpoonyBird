@@ -86,7 +86,7 @@ function buildDepartHint(state: SaveData, place: Place): { readonly canDepart: b
   if (!run) return { canDepart: false, hint: '尚未开启迁徙' };
   if (run.endingId) return { canDepart: false, hint: '本局迁徙已归档' };
   if (place.kind === 'micro') {
-    return { canDepart: false, hint: '当前位于营地微场景，请先返回楚科奇苔原主滩涂再启程南下。' };
+    return { canDepart: false, hint: '先飞回苔原，再启程南下。' };
   }
   if (place.routes.length === 0) {
     return { canDepart: false, hint: '当前站点无继续启程航线。' };
@@ -103,7 +103,7 @@ function buildDepartHint(state: SaveData, place: Place): { readonly canDepart: b
 
   const missing: string[] = [];
   if (!run.flags.st1_m1_done) missing.push('觅食');
-  if (!run.flags.st1_m2_done) missing.push('环志');
+  if (!run.flags.st1_m2_done) missing.push(run.identity.flagColor === 'white' ? '复测体重' : '环志');
   if (!run.flags.st1_m3_done) missing.push('找鸟群选出发时间');
   if ((run.stats.fat ?? 0) < 45) missing.push('体脂储备 ≥ 45');
 

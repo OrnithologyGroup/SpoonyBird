@@ -6,85 +6,85 @@
 
 | 键名 | 权威口径 | 数据年份 | 对应引文 |
 | :--- | :--- | :---: | :--- |
-| `sbs_mature_pop` | 约 443 只成熟个体（95% 置信区间 331–554 只，2024 年标志重捕估算均值） | 2024 | `green_pop_2021` |
+| `sbs_mature_pop` | 多年调查估计，繁殖季末全球平均约有 443 只成熟勺嘴鹬，95% 置信区间为 331–554 只 | 2024 | `green_pop_2021` |
 | `sbs_oneway_km` | 单程约 8,000 公里（每年往返约 16,000 公里） | 2025 | `botw_sbs_2025` |
 | `sbs_female_mass` | 雌鸟平均约 34 克，略重于雄鸟的约 29.5 克（反向体型二态） | 2025 | `botw_sbs_2025` |
 | `sbs_tiaozini_molt_days` | 约 72 天（成鸟多自 8 月初在条子泥/如东完成初级飞羽全换羽） | 2019 | `chang_molt_2019` |
-| `sbs_headstart_fledge_days` | 约 17 日龄（自然离巢日龄放归的幼鸟首年存活率更高） | 2022 | `clark_headstart_2022` |
+| `sbs_headstart_release_age` | 研究人员追踪了一群在 18–30 日龄放归的幼鸟。较早放归的幼鸟中，活到一岁的比例更高。 | 2022 | `clark_headstart_2022` |
 | `btg_nonstop_record` | 13,560 公里、约 11 天 1 小时（2022 年 10 月，编号 234684，阿拉斯加至塔斯马尼亚） | 2022 | `gwr_btg_2022` |
 
 ## 2. 物种分类与生态档案（`birds.json` × `taxonomy.json`）
 
 | 编号 | 中文名 | 拉丁学名 | IUCN | 食性标签 | 核心辨识与冷知识 | 引文 |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| No.01 | 勺嘴鹬 | *Calidris pygmaea* | CR | tundra_insect_larvae, polychaete, crustacean, bivalve, intertidal_biofilm | 全球现存仅约 443 只成熟个体（95% 置信区间 331–554 只，2024 年标志重捕估算均值），每年沿东亚—澳大利西亚迁飞区迁徙单程约 8,000 公里（每年往返约 16,000 公里）。 | `botw_sbs_2025`, `green_pop_2021`, `ioc_zheng_2023` |
+| No.01 | 勺嘴鹬 | *Calidris pygmaea* | CR | tundra_insect_larvae, polychaete, crustacean, bivalve, intertidal_biofilm | 多年调查显示，繁殖季末全球平均约有 443 只成熟勺嘴鹬。小勺沿东亚—澳大利西亚迁飞区南迁，单程约 8,000 公里。 | `botw_sbs_2025`, `green_pop_2021`, `ioc_zheng_2023` |
 | No.02 | 红颈滨鹬 | *Calidris ruficollis* | NT | tundra_insect_larvae, crustacean, intertidal_biofilm | 观鸟者在滩涂找勺嘴鹬时，往往要先在成百上千只红颈滨鹬里逐一盯紧嘴巴尖！ | `ioc_zheng_2023`, `botw_sbs_2025` |
 | No.03 | 黑腹滨鹬 | *Calidris alpina* | LC | tundra_insect_larvae, polychaete, bivalve, intertidal_biofilm | 它细长略下弯的喙尖同样密布赫布斯特小体，擅长像缝纫机一样在软泥里快速探食。 | `ioc_zheng_2023`, `herbst_biofilm_2012` |
-| No.04 | 长尾贼鸥 | *Stercorarius longicaudus* | LC | tundra_insect_larvae | 长尾贼鸥与北极狐是楚科奇勺嘴鹬繁殖期最主要的自然天敌，直接催生了人工孵育保育计划。 | `ioc_zheng_2023`, `clark_headstart_2022` |
-| No.05 | 斑尾塍鹬 | *Limosa lapponica* | NT | polychaete, bivalve, crustacean | 导师老塍的真实原型！2022 年编号 234684 的幼鸟创下13,560 公里、约 11 天 1 小时（2022 年 10 月，编号 234684，阿拉斯加至塔斯马尼亚）的世界纪录。 | `gwr_btg_2022`, `ioc_zheng_2023` |
+| No.04 | 长尾贼鸥 | *Stercorarius longicaudus* | LC | tundra_insect_larvae | 在楚科奇的苔原上，长尾贼鸥会捕食小型涉禽的雏鸟。 | `ioc_zheng_2023`, `clark_headstart_2022` |
+| No.05 | 斑尾塍鹬 | *Limosa lapponica* | NT | polychaete, bivalve, crustacean | 老塍的原型是斑尾塍鹬。2022 年 10 月，编号 234684 的幼鸟从阿拉斯加直飞塔斯马尼亚，连续飞行13,560 公里，用时约 11 天 1 小时。 | `gwr_btg_2022`, `ioc_zheng_2023` |
 | No.06 | 大滨鹬 | *Calidris tenuirostris* | EN | bivalve, polychaete | 大滨鹬喜欢把整颗小贝壳吞下，靠极其发达的肌胃把贝壳碾碎消化！ | `ioc_zheng_2023`, `sakhalin_wader_2020` |
 
 ## 3. 站点风物与交互短片（`places.json`）
 
 ### LOC-01 · 楚科奇苔原（Meinypilgyno, Chukotka）
 - 定位：北纬 62.5° · 极地苔原起点（坐标 62.5°N, 177°E）
-- 引文：`botw_sbs_2025`（繁殖地分布、体重性二态与生活史）；`eaafp_sbs_plan_2025`（楚科奇核心繁殖区保护行动）；`green_pop_2021`（443 成熟个体估算口径）
-  - [map] **北纬 62.5° · 世界的东北尽头**：这里是俄罗斯楚科奇半岛梅内皮尔吉诺沿岸苔原，全球已知最集中的勺嘴鹬野生繁殖区。极昼正在退去，一场单程约 8,000 公里（每年往返约 16,000 公里）的漫长远行即将从这里起飞。
-  - [nature] **短暂丰饶的极地浅水洼**：融雪灌满砾石滩旁的浅水洼，摇蚊幼虫与小型甲壳在冰凉浅水里悄悄苏醒。趁着冻土再次冰封前，每只小勺都要抓紧用小黑勺攒足第一桶体脂。
+- 引文：`botw_sbs_2025`（繁殖地分布、体重性二态与生活史）；`eaafp_sbs_plan_2025`（楚科奇核心繁殖区保护行动）；`loktionov_headstart_2023`（人工孵育与补窝）；`green_pop_2021`（全球成熟个体数量的多年估计）
+  - [map] **北纬 62.5° · 世界的东北尽头**：这里是俄罗斯楚科奇的梅内皮尔吉诺，勺嘴鹬的重要繁殖地。夏天快结束了，小勺即将踏上单程约 8,000 公里的南迁之旅。
+  - [nature] **短暂丰饶的极地浅水洼**：融雪灌满了浅水洼。摇蚊幼虫和小小的甲壳动物藏在水底，正好让小勺饱餐一顿。
   - [culture] **苔原木屋与守护者营地**：世代与白令海和驯鹿相伴的楚科奇原住民，如今正与国际科考队并肩守护这片繁殖地——拴好散养村犬、记录巢址、为小鸟戴上跨越国界的彩色脚旗。
-  - [birds] **北极苔原邻居谱**：全球勺嘴鹬仅存约 443 只成熟个体（95% 置信区间 331–554 只，2024 年标志重捕估算均值）。启程之前，你的身边还聚着红颈滨鹬、黑腹滨鹬等极地邻居，以及盘旋高空的掠食者长尾贼鸥。
+  - [birds] **北极苔原邻居谱**：多年调查显示，繁殖季末全球平均约有 443 只成熟勺嘴鹬。仔细看看，你能在红颈滨鹬和黑腹滨鹬之间找出那把小勺子吗？
 
-### SUB-S6 · Headstarting 孵育营地外围（Headstarting Camp Outskirts）
-- 定位：楚科奇保育微场景 · 白旗的生命接力（坐标 62.52°N, 177.04°E）
-- 引文：`clark_headstart_2022`（人工孵育 17 日龄最佳放飞与补窝机制）；`eaafp_flag_protocol`（白色脚旗专用于 Headstarting 个体）
-  - [nature] **防风白布下的极地育婴室**：几顶防风帐篷围出一片半自然苔原浅水池，细密的顶网替刚刚破壳的幼雏挡住了北极狐与长尾贼鸥。
-  - [culture] **17 日龄的科学放飞窗口**：研究发现，在约约 17 日龄（自然离巢日龄放归的幼鸟首年存活率更高）（恰逢自然离巢学飞日龄）打开网笼放飞的幼鸟，比圈养过久的个体拥有更高的首年野外存活率。
-  - [birds] **白色脚旗的暗号**：每一只从这里毕业的小勺，脚踝上都会戴着一枚醒目的白色脚旗——那是它们与亮绿野生同族在八千里外彼此相认的密码。
+### SUB-S6 · 孵育营地（Headstarting Camp Outskirts）
+- 定位：楚科奇 · 白旗小勺的家（坐标 62.52°N, 177.04°E）
+- 引文：`clark_headstart_2022`（放归日龄与幼鸟存活率）；`eaafp_flag_protocol`（白色脚旗专用于 Headstarting 个体）
+  - [nature] **苔原上的育婴室**：几顶防风帐篷围出一片半自然苔原浅水池，细密的顶网替刚刚破壳的幼雏挡住了北极狐与长尾贼鸥。
+  - [culture] **什么时候放飞？**：小勺长出了飞羽，正迎着风练习扇动翅膀。等它能飞了，研究人员就会打开放飞门。
+  - [birds] **白色脚旗的暗号**：营地放归的小勺腿上戴着白色脚旗。哪怕远隔千里，观鸟者也能从旗上的编号认出它。
 
 ### LOC-03 · 鸭绿江口湿地（Yalu Jiang Estuary）
-- 定位：北纬 39.8° · 下一站（黄海鸟浪加油站）（坐标 39.8°N, 124.1°E）
+- 定位：北纬 39.8° · 黄海停歇地（坐标 39.8°N, 124.1°E）
 - 引文：`gwr_btg_2022`（黄海鸭绿江口与斑尾塍鹬补给）
 
 ### LOC-13 · 萨哈林岛雾岸（Sakhalin Lagoons）
-- 定位：北纬 52.9° · 高纬偏航支线（油气海岸雾海）（坐标 52.9°N, 143.2°E）
+- 定位：北纬 52.9° · 雾中的油气海岸（坐标 52.9°N, 143.2°E）
 - 引文：`sakhalin_wader_2020`（萨哈林奥多普图/柴沃泻湖停歇与油气威胁）
 
 ## 4. 剧情科普脚注与知识卡片（`stories`）
 
 ### st1_m1_forage · 浅水洼里的午餐
-- **学术脚注**：勺嘴鹬成鸟体重仅约 29.5–34 克（雌鸟平均约 34 克，略重于雄鸟的约 29.5 克（反向体型二态）），长途跨海前必须依赖苔原与潮间带无脊椎动物及泥表生物膜迅速增脂。其铲状喙尖密集分布赫布斯特小体（Herbst corpuscles），能在浑水中靠触觉横扫探测猎物。
+- **学术脚注**：小勺的喙尖对触碰很敏感。它把喙探进浅水里左右扫动，摸到虫虾就能一口叼住。
 - **科普结论**：勺嘴鹬靠喙尖触觉感受器在浅水左右横扫觅食，迁徙前须大量增脂。
 - **公众行动**：保护浅水湿地与泥滩底栖生物，拒绝向河口滩涂倾倒垃圾。
 - **引文**：`herbst_biofilm_2012`, `botw_sbs_2025`
 
 ### st1_m2_banding · 一枚小小的脚旗
-- **学术脚注**：遵循 EAAFP 勺嘴鹬色标协议：亮绿色刻字两位码脚旗专用于楚科奇繁殖地野生个体（如传奇雄鸟 Lime 01），白色脚旗专用于 Headstarting 人工孵育放归个体。环志几乎不增加飞行负担，却是拼出全球种群估算（约 443 只成熟个体（95% 置信区间 331–554 只，2024 年标志重捕估算均值））与保护区规划的关键依据。
-- **科普结论**：彩色刻字脚旗是候鸟的国际身份证，亮绿=楚科奇野生、白=人工孵育。
+- **学术脚注**：在楚科奇，研究人员给野生勺嘴鹬戴亮绿脚旗，给人工孵育后放归的幼鸟戴白旗。观鸟者读出编号，就能认出同一只鸟。
+- **科普结论**：在楚科奇，亮绿脚旗标记野生小勺，白旗标记人工孵育后放归的小勺。
 - **公众行动**：野外拍到带脚旗的水鸟，可向中国观鸟记录中心或 EAAFP 上报目击记录。
 - **引文**：`eaafp_flag_protocol`, `green_pop_2021`
 
 ### st1_m3_wind_depart · 海上起雾了
-- **学术脚注**：候鸟迁徙高度依赖天气系统与顺风（tailwind）节能。成鸟凭地理记忆与经验选择最佳起飞窗口；当年幼鸟缺乏老鸟带路，仅凭先天矢量导航（clock-and-compass）启程，遇逆风或海雾时极易偏航至萨哈林岛或日本外围海岸。
-- **科普结论**：候鸟会主动等待顺风气流节能起飞，大群混飞可显著降低迷航与捕食风险。
+- **学术脚注**：顺风能让候鸟飞得更省力。第一次南迁的小勺天生就有方向感，还得在旅途中慢慢认路。
+- **科普结论**：等到顺风再启程，跨海时能省下体力。
 - **公众行动**：支持沿海迁徙通道上的连续停歇地保护，而非只守孤立一隅。
 - **引文**：`botw_sbs_2025`, `sakhalin_wader_2020`
 
 ### st1_b1_camp_glimpse · 围笼里的啾啾声
-- **学术脚注**：在楚科奇梅内皮尔吉诺，由 WWT 与 Birds Russia 等机构联合开展的 Headstarting（人工孵育放归）项目已成功放归逾百只佩戴白色脚旗的勺嘴鹬幼鸟，并多次在条子泥、泰国湾与莫塔马湾被重新目击甚至返回楚科奇成功繁殖。
-- **引文**：`clark_headstart_2022`, `eaafp_flag_protocol`
+- **学术脚注**：白旗小勺在楚科奇的营地里长大。研究人员曾在几千公里外的越冬地认出它们。
+- **引文**：`loktionov_headstart_2023`, `eaafp_flag_protocol`
 
 ### st1_b2_identity_echo · 回望苔原
-- **学术脚注**：勺嘴鹬雌雄在繁殖季分工互补：雌鸟在产下 4 枚卵并轮班孵卵后，于雏鸟出壳约 5 天后率先启程南迁以恢复体能；雄鸟留守育雏 15–20 天后晚 2–3 周启程；当年幼鸟则无亲鸟领路、在更晚的 8 月下旬独自凭遗传本能飞向未知的南方。
+- **学术脚注**：勺嘴鹬一窝通常有 4 枚蛋，爸妈轮流孵。雏鸟出壳约 5 天后，妈妈先南迁，爸爸再独自照顾它们 15–20 天。等小勺第一次南飞时，爸妈都已启程。
 - **引文**：`botw_sbs_2025`
 
 ### sub_s6_abai_meet · 白色脚旗
-- **学术脚注**：人工孵育放归（Headstarting）通过提高卵和早成雏期的存活率来为极危种群“输血”。野外观察证实，白旗人工孵育个体能够顺利融入野生种群、一起南迁越冬并在成年后配对繁殖。
-- **科普结论**：白旗 Headstarting 人工孵育个体与野生个体共享同一条迁飞走廊。
+- **学术脚注**：人工孵育的幼鸟放归后，也能和野生伙伴一起南迁。有些长大后还回到楚科奇繁殖。
+- **科普结论**：在楚科奇，研究人员用白色脚旗标记人工孵育后放归的勺嘴鹬。
 - **公众行动**：关注并支持湿地保护公益科普，让人类善意成为极危物种的托底力量。
-- **引文**：`clark_headstart_2022`, `eaafp_flag_protocol`
+- **引文**：`loktionov_headstart_2023`, `eaafp_flag_protocol`
 
 ### sub_s6_fledge_lesson · 放飞日
-- **学术脚注**：Clark et al. (2022) 对 Headstarting 放归存活率的评估表明，接近自然离巢日龄（约 17 天）放归的幼鸟在野外觅食适应与首年存活表现显著优于延迟放归个体。
+- **学术脚注**：研究人员追踪了一群在 18–30 日龄放归的幼鸟。较早放归的幼鸟中，活到一岁的比例更高。
 - **引文**：`clark_headstart_2022`
 
 ### st2_preview_arrival · 抵达鸭绿江口
@@ -92,7 +92,7 @@
 - **引文**：`gwr_btg_2022`, `eaafp_sbs_plan_2025`
 
 ### st_s9_preview_arrival · 萨哈林岛的雾岸
-- **学术脚注**：卫星追踪证实，萨哈林岛东北海岸奥多普图与柴沃泻湖是勺嘴鹬与濒危小青脚鹬的重要停歇地，但毗邻近海油气开发带，存在工业干扰与海洋溢油污染风险（IUCN 9.2）。
+- **学术脚注**：卫星追踪证实，萨哈林岛东北海岸奥多普图与柴沃泻湖是勺嘴鹬与濒危小青脚鹬的重要停歇地，但毗邻近海油气开发带，存在工业干扰与海洋溢油污染风险。
 - **引文**：`sakhalin_wader_2020`
 
 ### tr_yalu_nature_birdwave · 途中日志 · 云下忽然开出一朵花
@@ -145,24 +145,24 @@
 
 ## 5. 老塍小课堂题库核查（`quizzes`）
 
-- **q_s1_01（形态与触觉觅食）**：关于勺嘴鹬（Calidris pygmaea）独特的勺形喙，以下哪项表述最科学严谨？
-  - 正确答案：**A**；解析：黑脸琵鹭（鹮科）和琵嘴鸭（鸭科）也具勺状喙，因此勺嘴鹬是唯一具铲状喙的鹬科鸟类；而且刚破壳的早成雏鸟就天生自带迷你勺形喙，喙尖密布赫布斯特小体用于浅水触觉扫食。
+- **q_s1_01（形态与触觉觅食）**：勺嘴鹬的喙有什么特别之处？
+  - 正确答案：**A**；解析：黑脸琵鹭和琵嘴鸭也有勺状喙，分别属于鹮科和鸭科。鹬科里只有勺嘴鹬有这样的喙。雏鸟一出壳就有小勺喙，能靠触觉在浅水找食。
   - 引文：`herbst_biofilm_2012`, `botw_sbs_2025`
 - **q_s1_02（迁徙风场与导航）**：候鸟在楚科奇苔原启程南迁前，为什么常常会等待特定天气系统再集体起飞？
-  - 正确答案：**B**；解析：跨海长途迁徙能耗极大，候鸟会敏锐感知气压与风向，优先选择顺风窗口起飞；集结混群还能通过稀释效应降低游隼等天敌捕食风险。
+  - 正确答案：**B**；解析：顺风能推着候鸟向前飞。飞同样远的路，小勺就能省下更多体脂。
   - 引文：`botw_sbs_2025`, `eaafp_sbs_plan_2025`
-- **q_s1_03（环志脚旗与保育）**：按照 EAAFP 勺嘴鹬色标协议，在楚科奇繁殖地佩戴「亮绿色脚旗」与「白色脚旗」分别代表什么个体？
-  - 正确答案：**B**；解析：EAAFP 脚旗颜色与环志地/保育来源严格对应：亮绿=楚科奇野生，白=Headstarting 人工孵育，黄=停歇地，橙=越冬地，刻有两位字母数字编码供远程望远镜读号。
-  - 引文：`eaafp_flag_protocol`, `clark_headstart_2022`
+- **q_s1_03（环志脚旗与保育）**：在楚科奇的勺嘴鹬保育项目中，亮绿色和白色脚旗分别标记哪些鸟？
+  - 正确答案：**B**；解析：在楚科奇，野生勺嘴鹬戴亮绿脚旗，人工孵育后放归的伙伴戴白旗。用望远镜读出编号，就能认出同一只鸟。
+  - 引文：`eaafp_flag_protocol`, `loktionov_headstart_2023`
 - **q_s1_04（性二态与育雏分工）**：以下关于勺嘴鹬雌鸟、雄鸟与当年幼鸟的生理与迁徙差异，哪一项是正确的？
-  - 正确答案：**A**；解析：勺嘴鹬具反向体型二态（雌鸟平均约 34 克，略重于雄鸟的约 29.5 克（反向体型二态）），雌雄繁殖期同披锈红婚羽；雌鸟早迁恢复体能，雄鸟独担后期育雏，当年幼鸟则无亲鸟带路且首秋不进行初级飞羽全换羽。
+  - 正确答案：**A**；解析：成鸟的平均体重为雌约 34g / 雄约 29.5g。雌雄都有锈红色的繁殖羽。雌鸟先南迁，雄鸟留下育雏。当年幼鸟第一次南迁时不换初级飞羽。
   - 引文：`botw_sbs_2025`, `chang_molt_2019`
-- **q_s1_05（迁飞距离与种群现状）**：判断：勺嘴鹬每年沿东亚—澳大利西亚迁飞区迁徙，从楚科奇繁殖地到东南亚越冬地单程约 8,000 公里（年往返约 16,000 公里）。
-  - 正确答案：**正确**；解析：正确！很多非专业资料容易把单程 8,000 公里误写成往返 8,000 公里。体长仅约 15 厘米的小勺每年往返总航程约 16,000 公里，目前全球成熟个体估算仅约 443 只成熟个体（95% 置信区间 331–554 只，2024 年标志重捕估算均值）。
+- **q_s1_05（南迁有多远）**：判断：勺嘴鹬从楚科奇飞往东南亚越冬，单程约 8,000 公里，往返约 16,000 公里。
+  - 正确答案：**正确**；解析：从楚科奇飞到东南亚，单程约 8,000 公里，再飞回繁殖地，全年往返约 16,000 公里。
   - 引文：`botw_sbs_2025`, `green_pop_2021`
-- **q_s1_06（人工孵育与补窝机制）**：楚科奇 Headstarting 项目在繁殖早期安全收集高危窝卵人工孵育，为什么能令野外亲鸟当季繁殖产出接近翻倍？
-  - 正确答案：**B**；解析：野生勺嘴鹬早期失卵后具备自然补窝能力。科学家收集高危首窝卵进行恒温保护，同时亲鸟在野外再产第二窝，使单对亲鸟一个夏天的后代成活潜力显著倍增。
-  - 引文：`clark_headstart_2022`
+- **q_s1_06（人工孵育与补窝机制）**：在繁殖季早期，研究人员把勺嘴鹬的首窝卵带去人工孵育。为什么这有机会让一对亲鸟养大更多后代？
+  - 正确答案：**B**；解析：失去首窝卵后，有些勺嘴鹬会再产一窝，这叫补窝。这样，营地里和苔原上都可能有雏鸟长大。
+  - 引文：`loktionov_headstart_2023`
 - **q_s1_07（羽毛的起源）**：如果把羽毛送进“材料检测所”，最符合鸟类羽毛本质的报告是哪一份？
   - 正确答案：**A**；解析：羽毛是表皮的角质化衍生物，与爬行类鳞片具有同源关系，主要含 β 角蛋白。它既不是骨头，也不是肌肉。
   - 引文：`course_2_1`
@@ -268,9 +268,9 @@
 - **q_s1_41（翻卵）**：判断：亲鸟翻卵不仅能让卵受热更均匀，也有助于防止胚膜与卵壳粘连。
   - 正确答案：**正确**；解析：巢中央和边缘、卵上部和下部的温度可能不同。翻卵能让受热更均匀，并防止胚膜与卵壳粘连。
   - 引文：`course_4_4`
-- **q_s1_42（超长距离迁徙）**：2022 年，编号 234684／B6 的斑尾塍鹬创下了项目采用的连续飞行纪录。它的成绩单是：
-  - 正确答案：**D**；解析：项目统一采用 2022 年编号 234684／B6 个体的纪录：连续飞行约 13,560 公里、约 11 天 1 小时，从阿拉斯加至塔斯马尼亚。
-  - 引文：`gwr_btg_2022`
+- **q_s1_42（超长距离迁徙）**：2022 年，编号 234684／B6 的斑尾塍鹬创下了怎样的连续飞行纪录？
+  - 正确答案：**D**；解析：2022 年 10 月，这只斑尾塍鹬从阿拉斯加直飞塔斯马尼亚，连续飞行13,560 公里，用时约 11 天 1 小时。
+  - 引文：`gwr_btg_2022`, `botw_sbs_2025`
 - **q_s1_43（迁徙燃料）**：小勺在迁徙前努力“贴膘”，这些脂肪储备最主要的用途是什么？
   - 正确答案：**A**；解析：迁徙前脂肪积累是重要生理准备，脂肪是主要能量来源，其氧化产生的代谢水也有助于维持水分平衡。
   - 引文：`course_4_5`
@@ -317,10 +317,10 @@
 ## 6. 参考文献清单（`citations.json`）
 
 - `[T1] eaafp_sbs_plan_2025`：EAAFP Spoon-billed Sandpiper Task Force (2025). *International Single Species Action Plan for the Conservation of the Spoon-billed Sandpiper (Calidris pygmaea) 2025–2035*. East Asian–Australasian Flyway Partnership (EAAFP). https://www.eaaflyway.net/
-- `[T1] botw_sbs_2025`：Zöckler, C. & Chowdhury, S. U. (2025). *Spoon-billed Sandpiper (Calidris pygmaea), version 2.0*. Birds of the World, Cornell Lab of Ornithology. https://birdsoftheworld.org/
-- `[T2] green_pop_2021`：Green, R. E., Syroechkovskiy, E. E., Anderson, G. Q. A., et al. (2021). *New estimates of the size and trend of the world population of the Spoon-billed Sandpiper using three independent statistical models*. Wader Study / Cambridge (updated 2024 global mature estimate ~443, 95% CI 331–554).
+- `[T1] botw_sbs_2025`：Chowdhury, S. U. & Zöckler, C. (2025). *Spoon-billed Sandpiper (Calidris pygmaea), version 2.0*. Birds of the World, Cornell Lab of Ornithology. https://doi.org/10.2173/bow.spbsan1.02
+- `[T2] green_pop_2021`：Green, R. E., Leung, K. K. S., Clark, N. A., et al. (2024). *New estimate of the trend in world population size of the Spoon-billed Sandpiper suggests continuing decline*. Wader Study 131(2), 122–131. https://doi.org/10.18194/ws.00344
 - `[T1] eaafp_flag_protocol`：EAAFP Shorebird Working Group & SBS Task Force (2023). *Leg Flagging Protocol for Spoon-billed Sandpiper in the East Asian–Australasian Flyway*. EAAFP.
-- `[T2] clark_headstart_2022`：Clark, N. A., Pain, D. J., Green, R. E., et al. (2022). *Headstarting the Critically Endangered Spoon-billed Sandpiper: post-release survival and replacement clutch productivity*. WWT / Bird Conservation International.
+- `[T2] clark_headstart_2022`：Clements, J., Loktionov, E. Y., Yakushev, N., et al. (2022). *Effect of age at release on the post-release survival of head-started Spoon-billed Sandpipers*. Wader Study 129(2), 100–104. https://doi.org/10.18194/ws.00276
 - `[T2] herbst_biofilm_2012`：Kuwae, T., Miyoshi, E., Hosokawa, S., et al. / Elner, R. W., et al. (2012). *Variable and complex food web structures revealed by exploring missing trophic links between birds and biofilm; mechanoreceptors (Herbst corpuscles) in calidrid bills*. Ecology Letters / Functional Morphology.
 - `[T2] chang_molt_2019`：Chang, Q., Anderson, G. Q. A., Brides, K., et al. (2019). *A high proportion of the world population of the Spoon-billed Sandpiper occurs at Tiaozini, China, during the post-breeding moult*. Wader Study, 126(3).
 - `[T1] ioc_zheng_2023`：郑光美（主编） / IOC World Bird List v14 (2023). *中国鸟类分类与分布名录（第四版）*. 科学出版社 / International Ornithologists' Union.
@@ -341,3 +341,4 @@
 - `[T1] eaafp_colour_protocol_2025`：EAAFP Shorebird Working Group (2025). *Shorebird Colour Marking Protocol for the East Asian-Australasian Flyway*. East Asian–Australasian Flyway Partnership (EAAFP). https://eaaflyway.org/wp-content/uploads/2025/12/EAAF-Shorebird-Colour-Marking-Colour-Chart.pdf
 - `[T3] ramsar_kooragang_2010`：Brereton, R. & Taylor-Wood, E. (2010). *Ecological Character Description of the Kooragang Component of the Hunter Estuary Wetlands Ramsar Site*. Ramsar Sites Information Service / Australian Government. https://rsis.ramsar.org/RISapp/files/33474857/documents/AU287ECD2012.pdf
 - `[T2] mathot_biofilm_2010`：Mathot, K. J. M., Lund, D. R. & Elner, R. W. (2010). *Sediment in Stomach Contents of Western Sandpipers and Dunlin Provide Evidence of Biofilm Feeding*. Waterbirds 33(3): 300–306. https://www.sfu.ca/biology/wildberg/NewCWEPage/papers/MathotetalWaterbirds2010.pdf
+- `[T2] loktionov_headstart_2023`：Loktionov, E. Y., Digby, R., Yakushev, N., et al. (2023). *Evaluating the Impact of Headstarting on the Critically Endangered Spoon-Billed Sandpiper Calidris pygmaea*. Diversity 15(4), 584. https://doi.org/10.3390/d15040584

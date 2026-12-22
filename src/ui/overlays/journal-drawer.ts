@@ -67,8 +67,8 @@ export function renderJournalOverlay(
         ${home.hasActiveRun && home.place && id ? `
           <div class="journal-card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <strong style="font-size:13.5px;">${home.place.name.replace('Headstarting ', '')}</strong>
-              <span class="tag-pill">${id.sex === 'female' ? '雌鸟' : '雄鸟'} · ${id.age === 'adult' ? '成鸟' : '当年幼鸟'}</span>
+              <strong style="font-size:13.5px;">${home.place.name}</strong>
+              <span class="ink-stamp">${id.sex === 'female' ? '雌鸟' : '雄鸟'} · ${id.age === 'adult' ? '成鸟' : '当年幼鸟'}</span>
             </div>
             <div class="vital-list">
               <div style="display:flex;align-items:center;gap:5px;">${renderIcon('fat', 16)} 体脂 <strong>${st.fat}/${st.maxFat}</strong></div>
@@ -116,7 +116,7 @@ export function renderJournalOverlay(
           </div>
 
           <div class="journal-card" style="margin-bottom:0;">
-            <div style="font-size:13px;font-weight:800;margin-bottom:6px;">旅途记录（${home.memories.length}）</div>
+            <div style="font-size:13px;font-weight:800;margin-bottom:6px;">旅途记录 · ${home.memories.length} 条</div>
             <ul class="travel-log">
               ${[...home.memories].reverse().map((m) => `<li style="margin-bottom:4px;">${m.text}</li>`).join('')}
             </ul>

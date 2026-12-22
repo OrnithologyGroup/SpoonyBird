@@ -21,7 +21,7 @@ export function renderEndingOverlay(
     <div class="overlay-backdrop">
       <div class="paper-sheet ending-sheet tone-${ending.tone}">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
-          <span class="tag-pill ${isMortality ? 'cr' : 'gold'}">
+          <span class="ink-stamp ${isMortality ? 'cr' : 'gold'}">
             ${renderIcon(isMortality ? 'silver_feather' : 'badge_medal', 14)}
             <span>${isMortality ? '离别' : '第一章完'}</span>
           </span>
@@ -61,7 +61,7 @@ export function renderEndingOverlay(
         </div>
 
         <details style="margin-bottom:14px;font-size:12px;color:var(--sb-muted);">
-          <summary style="cursor:pointer;font-weight:700;">旅途记录（${view.memories.length} 条）</summary>
+          <summary style="cursor:pointer;font-weight:700;">旅途记录 · ${view.memories.length} 条</summary>
           <ul style="margin:6px 0 0;padding-left:16px;line-height:1.58;">
             ${view.memories.map((m) => `<li>${m.text}</li>`).join('')}
           </ul>

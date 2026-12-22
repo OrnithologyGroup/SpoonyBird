@@ -3,7 +3,7 @@
 ## 开发与内容维护
 
 - [使用与协作指南](使用与协作指南.md)涵盖本地运行、存档、内容编辑、测试与提交流程。
-- [游戏文案总索引](游戏文案总索引.md)可按剧情 ID 和字段名检索。游戏实际读取 [src/data](../src/data/)。
+- [游戏文案总索引](游戏文案总索引.md)保留历史审阅快照，可按剧情 ID 和字段名检索。游戏实际读取 [src/data](../src/data/)。
 - [科学内容审查总表](design/scientific_review_sheet.md)供课程审阅，运行 `npm run export:review` 可按当前数据重新导出。
 - [素材台账](../ui-kit/ASSETS.md)记录来源、授权与美术简化说明。
 
@@ -23,7 +23,7 @@
 
 ## 历史原件
 
-[重构前的仓库](https://github.com/OrnithologyGroup/SpoonyBird/tree/4c0b96bf9d85ccb33dd4c8cc96b526a0a471ed1b)保留了全部 16 份原件及当时的目录结构，包括[六份设计文档与科学审查表](https://github.com/OrnithologyGroup/SpoonyBird/tree/4c0b96bf9d85ccb33dd4c8cc96b526a0a471ed1b/_outlines)。Word 原件、[素材台账](../ui-kit/ASSETS.md)和[组件契约](../ui-kit/CONTRACT.md)在当前版本中也保持原样。
+[重构前的仓库](https://github.com/OrnithologyGroup/SpoonyBird/tree/4c0b96bf9d85ccb33dd4c8cc96b526a0a471ed1b)保留了全部 16 份原件及当时的目录结构，包括[六份设计文档与科学审查表](https://github.com/OrnithologyGroup/SpoonyBird/tree/4c0b96bf9d85ccb33dd4c8cc96b526a0a471ed1b/_outlines)。当前版本保留了 Word 原件，[素材台账](../ui-kit/ASSETS.md)和[组件契约](../ui-kit/CONTRACT.md)随界面迭代更新。
 
 在包含该提交的仓库根目录运行以下命令，可一次导出全部原件。
 

@@ -8,7 +8,7 @@ import type { AgeClass, GameAPI, Sex } from '../../types/index.ts';
 import { renderIcon } from '../../assets/icons.ts';
 import { renderSpoonyRigHTML } from '../../assets/spoony-rig.ts';
 
-export function renderIdentitySetupOverlay(container: HTMLElement, api: GameAPI): void {
+export function renderIdentitySetupOverlay(container: HTMLElement, api: GameAPI, onStarted: () => void): void {
   let sex: Sex = 'female';
   let age: AgeClass = 'adult';
   let headstarted = false;
@@ -30,7 +30,7 @@ export function renderIdentitySetupOverlay(container: HTMLElement, api: GameAPI)
       <section class="identity" aria-labelledby="identity-title">
         <header class="panel-head">
           <h2 id="identity-title">选一只小勺</h2>
-          <a href="./art/rig-showcase.html" target="_blank">${renderIcon('storybook_mode', 19)} 看羽色</a>
+          <a href="./art/rig-showcase.html" target="_blank">${renderIcon('storybook_mode', 19)} 观察羽色</a>
         </header>
         <div class="identity-preview-stage">
           ${renderSpoonyRigHTML({
@@ -54,7 +54,7 @@ export function renderIdentitySetupOverlay(container: HTMLElement, api: GameAPI)
             </button>
           ` : ''}
           <button class="btn btn-primary" id="start-run-btn">
-            前往${headstarted ? '孵育营地' : '楚科奇苔原'} <span aria-hidden="true">→</span>
+            前往${headstarted ? '孵育营地' : '楚科奇苔原'}
           </button>
         </div>
       </section>
@@ -78,7 +78,7 @@ export function renderIdentitySetupOverlay(container: HTMLElement, api: GameAPI)
     });
 
     container.querySelector('#start-run-btn')?.addEventListener('click', async () => {
-      await api.dispatch({
+      const result = await api.dispatch({
         type: 'START_RUN',
         packId: 'sbs-eaaf',
         sex,
@@ -86,6 +86,7 @@ export function renderIdentitySetupOverlay(container: HTMLElement, api: GameAPI)
         headstarted,
         flagCode: headstarted ? 'W3' : undefined,
       });
+      if (result.ok) onStarted();
     });
   };
 

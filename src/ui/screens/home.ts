@@ -21,7 +21,6 @@ export interface WorldCallbacks {
   readonly onOpenMap: () => void;
   readonly onOpenJournal: () => void;
   readonly onOpenQuiz: () => void;
-  readonly dismissTip?: () => void;
 }
 
 let foodPopOpen = false;
@@ -143,6 +142,7 @@ export function renderHomeScreen(
 
   const place = view.place;
   const id = view.identity;
+  const recheck = id.flagColor === 'white';
   const st = view.stats;
   const now = Date.now();
   const guiding = now < guideFlashUntil;
@@ -189,7 +189,7 @@ export function renderHomeScreen(
     const b2Pending = Boolean(b2 && !b2.completed && !b2.locked);
 
     if (m1Pending) tip = '我饿啦！点浅水洼，帮我找虫吃。';
-    else if (m2Pending) tip = '点帐篷，去找环志员。';
+    else if (m2Pending) tip = recheck ? '点帐篷，找林博士复测体重。' : '点帐篷，去找环志员。';
     else if (m3Ready) tip = '点天上的鸟群，选出发时间。';
     else if (view.canDepart) tip = '准备好啦！打开地图选航线。';
     else tip = view.departHint;
@@ -213,7 +213,7 @@ export function renderHomeScreen(
 
       <!-- 2. 远坡白布保育围笼（支 1-A / 微场景 SUB-S6） -->
       <button class="world-prop ${b1Pending || microS6?.unlocked ? 'actionable' : ''} ${!b1Pending && !microS6?.unlocked ? 'completed' : ''} ${guiding && (b1Pending || microS6?.unlocked) ? 'guide-pulse' : ''}"
-              id="prop-camp-ridge" aria-label="探索远坡 Headstarting 营地">
+              id="prop-camp-ridge" aria-label="探索远坡孵育营地">
         ${renderDiegeticCampSvg(Boolean(microS6?.unlocked))}
         <span class="prop-whisper-tag">
           ${renderIcon('camp_tent', 13)}
@@ -246,11 +246,11 @@ export function renderHomeScreen(
       <!-- 5. 砂嘴迷彩环志（主 1-2 / 绘本 GAME-02） -->
       ${m2 ? `
         <button class="world-prop ${m2Pending ? 'actionable' : 'completed'} ${m2Pending && !m1Pending ? 'next-target' : ''} ${guiding && m2Pending ? 'guide-pulse' : ''}"
-                id="prop-banding-tent" aria-label="前往环志科研帐篷">
+                id="prop-banding-tent" aria-label="${recheck ? '复测体重' : '前往环志帐篷'}">
           ${renderDiegeticTentSvg(m2.completed)}
           <span class="prop-whisper-tag">
             ${renderIcon(m2.completed ? 'check_ink' : 'banding_flag', 13)}
-            <span>${m2.completed ? '已环志' : '环志'}</span>
+            <span>${m2.completed ? '已' : ''}${recheck ? '复测' : '环志'}</span>
           </span>
         </button>
       ` : ''}
@@ -268,7 +268,7 @@ export function renderHomeScreen(
   } else if (place.id === 'SUB-S6') {
     const meetPending = Boolean(s6Meet && !s6Meet.completed);
     const gradPending = Boolean(s6Grad && !s6Grad.completed);
-    tip = meetPending ? '点白旗小鸟，和阿白打个招呼。' : '点放飞门，一起飞回苔原。';
+    tip = meetPending ? '点「找阿白」，和它打个招呼。' : '点放飞门，一起飞回苔原。';
 
     diegeticObjectsHtml = `
       <!-- 微景 S6：隔网相望的找阿白 -->
@@ -287,11 +287,11 @@ export function renderHomeScreen(
         </div>
         <span class="prop-whisper-tag">
           ${renderIcon('banding_flag', 13)}
-          <span>${meetPending ? '找阿白' : '已立约定'}</span>
+          <span>${meetPending ? '找阿白' : '见过阿白'}</span>
         </span>
       </button>
 
-      <!-- 微景 S6：面向极昼天空的 17 日龄放飞网门 -->
+      <!-- 微景 S6：孵育营地放飞门 -->
       <button class="world-prop ${gradPending && !meetPending ? 'actionable next-target' : ''} ${guiding && gradPending ? 'guide-pulse' : ''}"
               id="prop-fledge-gate" style="left:25%;top:43%;" aria-label="推开放飞网门飞向苔原">
         ${renderDiegeticCampSvg(true)}
@@ -327,7 +327,7 @@ export function renderHomeScreen(
       <!-- 左上：极简地点印章 + 3 枚去文字核心生理微标 -->
       <div class="corner-hud-left">
         <button class="place-stamp-btn" id="place-guide-btn" title="查看下一步">
-          <span class="place-stamp-name">${place.name.replace('Headstarting ', '')}</span>
+          <span class="place-stamp-name">${place.name}</span>
           <span class="place-stamp-coord">${place.coord[0].toFixed(1)}°N</span>
           ${flagBadge}
         </button>
@@ -365,7 +365,7 @@ export function renderHomeScreen(
         <button class="seal-btn ${view.canDepart ? 'ready-glow' : ''}" id="open-map-seal" title="东亚—澳大利西亚迁飞海图" aria-label="打开迁飞海图">
           <span class="compass-dial" aria-hidden="true"></span>地图
         </button>
-        <button class="seal-btn" id="open-journal-seal" title="野外手账（图鉴 / 小屋 / 旅途 / 设置）" aria-label="打开野外手账">
+        <button class="seal-btn" id="open-journal-seal" title="野外手账" aria-label="打开野外手账">
           ${renderIcon('journal_seal', 30)}手账
           ${view.unlockedInsights.length > 0 ? '<span class="seal-dot" title="已点亮知识直觉"></span>' : ''}
         </button>
@@ -378,7 +378,7 @@ export function renderHomeScreen(
 
       <!-- 主角与图鉴共用同一幅侧视简笔立绘，避免两套画风造成割裂 -->
       <div class="actor-reflection" aria-hidden="true"></div>
-      <button class="hero-actor-anchor" id="hero-actor-btn" aria-label="与小勺互动（${PLUMAGE_LABEL[view.plumage]}）">
+      <button class="hero-actor-anchor" id="hero-actor-btn" aria-label="与小勺互动 · ${PLUMAGE_LABEL[view.plumage]}">
         <svg class="hero-actor-art motion-${rigMotion}" data-view="${rigView}"
              data-plumage="${view.plumage}" viewBox="0 0 260 220" aria-hidden="true">
           <image href="${sbsSvg}" width="260" height="220"/>
@@ -389,12 +389,6 @@ export function renderHomeScreen(
         </svg>
       </button>
 
-      ${callbacks.dismissTip && tip ? `
-        <aside class="trip-tip" role="status">
-          <span>${tip}</span>
-          <button class="panel-action" id="skip-tip" aria-label="跳过新手引导">跳过</button>
-        </aside>
-      ` : ''}
       ${view.canReturnFromMicro ? `
         <button class="micro-return-pill" id="leave-micro-pill">
           ${renderIcon('wind_depart', 15)}
@@ -408,7 +402,6 @@ export function renderHomeScreen(
     </div>
   `;
 
-  if (callbacks.dismissTip) container.querySelector('#skip-tip')?.addEventListener('click', callbacks.dismissTip);
   bottomWhisperText = '';
   window.clearTimeout(whisperTimer);
   const whisper = container.querySelector('.bottom-whisper');
@@ -439,7 +432,7 @@ export function renderHomeScreen(
     temporaryActorOverride = { view: 'side_standing', motion: 'happy', until: Date.now() + 1200 };
     bottomWhisperText =
       id.flagCode
-        ? `脚踝上的 ${id.flagColor === 'white' ? '白色' : '亮绿'}脚旗「${id.flagCode}」在极地微光里轻轻一闪。`
+        ? `腿上的 ${id.flagColor === 'white' ? '白色' : '亮绿'}脚旗「${id.flagCode}」在极地微光里轻轻一闪。`
         : id.age === 'juvenile'
           ? '第一次独自望向南方，小黑勺跃跃欲试地抖了抖羽毛。'
           : '白令海的冷风渐起，该为八千公里的南迁攒足体脂了。';
@@ -478,7 +471,7 @@ export function renderHomeScreen(
     if (m2 && !m2.completed && !m2.locked) {
       await api.dispatch({ type: 'OPEN_STORY', storyId: 'st1_m2_banding' });
     } else {
-      bottomWhisperText = '林博士已把你的环志档案传向东亚迁飞区网络。';
+      bottomWhisperText = m2?.completed ? '林博士记下了我的体重和脚旗编号。' : '先去浅水洼找点吃的吧。';
       renderHomeScreen(container, api, view, callbacks, hasUnownedInsight);
     }
   });

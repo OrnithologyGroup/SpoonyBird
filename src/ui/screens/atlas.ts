@@ -43,14 +43,14 @@ export function renderAtlasInto(container: HTMLElement, view: AtlasView): void {
   container.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
       <span style="font-size:12px;color:var(--sb-muted);">已遇见</span>
-      <span class="tag-pill">${view.unlockedCount} / ${view.totalCount}</span>
+      <span class="ink-stamp">${view.unlockedCount} / ${view.totalCount}</span>
     </div>
 
     ${detailItem && detailItem.unlocked ? `
       <div class="grid-notebook-panel" style="margin-bottom:10px;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;">
           <div>
-            <span class="tag-pill ${detailItem.bird.iucn.toLowerCase()}">IUCN ${detailItem.bird.iucn}</span>
+            <span class="ink-stamp ${detailItem.bird.iucn.toLowerCase()}">IUCN ${detailItem.bird.iucn}</span>
             <h4 style="margin:5px 0 2px;font-family:var(--font-serif);font-size:16px;">${detailItem.bird.cnName} <span style="font-size:11.5px;font-weight:500;color:var(--sb-muted);">${detailItem.bird.enName}</span></h4>
             <div style="font-family:var(--font-latin);font-style:italic;font-size:12px;color:#47606E;">${detailItem.bird.latinName}</div>
           </div>
@@ -69,7 +69,7 @@ export function renderAtlasInto(container: HTMLElement, view: AtlasView): void {
         </div>
         <details class="sources"><summary>插画与参考资料</summary>
         ${detailItem.bird.artSimplificationNote ? `
-          <div style="margin-top:5px;font-size:11px;color:var(--sb-muted);">※ 艺术简化说明：${detailItem.bird.artSimplificationNote}</div>
+          <div style="margin-top:5px;font-size:11px;color:var(--sb-muted);">${detailItem.bird.artSimplificationNote}</div>
         ` : ''}
         <div style="margin-top:6px;font-size:11px;color:var(--sb-muted);">
           引文：${detailItem.citations.map((c) => `${c.authors} (${c.year})`).join('；')}
@@ -85,7 +85,7 @@ export function renderAtlasInto(container: HTMLElement, view: AtlasView): void {
         <button ${item.unlocked ? '' : 'disabled'} class="bird-card ${item.unlocked ? '' : 'locked'}" data-bird-id="${item.bird.id}">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span style="font-size:10px;color:var(--sb-muted);font-weight:700;">${item.bird.catalogNo}</span>
-            <span class="tag-pill ${item.bird.iucn.toLowerCase()}">${item.bird.iucn}</span>
+            <span class="ink-stamp ${item.bird.iucn.toLowerCase()}">${item.bird.iucn}</span>
           </div>
           <div class="bird-art-frame">
             ${renderSpeciesArt(item.bird.artKey, item.unlocked)}

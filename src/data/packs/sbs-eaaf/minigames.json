@@ -3,7 +3,7 @@
     "id": "GAME-01",
     "placeId": "LOC-01",
     "title": "苔原勺喙扫食",
-    "tip": "在浅水泥面匀速左右滑动！靠勺喙触觉（赫布斯特小体）探出隐藏涟漪并啄起虫虾，避开灰石保持连击！",
+    "tip": "在浅水泥面匀速左右滑动！靠勺喙的触觉探出隐藏涟漪并啄起虫虾，避开灰石保持连击！",
     "config": {
       "engine": "ForageGrid",
       "cols": 6,
@@ -13,7 +13,7 @@
       "targetScore": [34, 22, 12]
     },
     "insightId": "insight_tactile_bill",
-    "insightHint": "已点亮【勺喙触觉直觉】：金色双倍沙虫涟漪将延长显影 0.7 秒！",
+    "insightHint": "勺喙感知更灵敏，金色涟漪多停留 0.7 秒。",
     "visual": { "mode": "pixel", "scene": "loc_chukotka", "pose": "eat", "weather": "clear", "tide": "low" },
     "outcomes": [
       {
@@ -56,7 +56,7 @@
       },
       {
         "grade": "F",
-        "feedback": "水太凉有点手忙脚乱，好在顺手吃下了一点泥表生物膜垫底，不妨再练习或先继续下一件事。",
+        "feedback": "水好凉！只吃了几口，再点浅水洼找点虫吃吧。",
         "effects": [
           { "addStat": "fat", "by": 8 },
           { "addStat": "food", "by": 3 },
@@ -84,12 +84,12 @@
       "targetScore": [90, 68, 45]
     },
     "insightId": "insight_flag_protocol",
-    "insightHint": "已点亮【环志色标直觉】：绿色舒缓区宽度 +25%，稳态容错更高！",
+    "insightHint": "认出了脚旗色标，绿环变宽了。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "prop": "banding_tent" },
     "outcomes": [
       {
         "grade": "S",
-        "feedback": "全程零惊慌！林博士轻轻赞叹你的沉着，为你戴上了轻盈的亮绿色脚旗，并把你的信息录入全球追踪网。",
+        "feedback": "心跳稳下来了！林博士给你戴上亮绿脚旗，记下了编号。",
         "effects": [
           { "addStat": "trust", "by": 20 },
           { "addStat": "health", "by": 5 },
@@ -103,7 +103,7 @@
       },
       {
         "grade": "A",
-        "feedback": "稍微扑腾了两下就安静下来了，脚踝上多了一抹醒目的标志——这可比任何勋章都轻巧！",
+        "feedback": "稍微扑腾了两下就安静下来了，腿上多了一抹醒目的标志——这可比任何勋章都轻巧！",
         "effects": [
           { "addStat": "trust", "by": 14 },
           { "setFlag": "st1_m2_done", "to": true },
