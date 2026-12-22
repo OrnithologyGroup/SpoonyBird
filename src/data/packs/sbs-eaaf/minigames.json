@@ -519,6 +519,16 @@
       },
       {
         "grade": "A",
+        "feedback": "你撑着受伤的翅膀，落在海湾边。",
+        "when": {"stat": "health", "op": "<=", "value": 10},
+        "effects": [
+          {"addStat": "fat", "by": -15},
+          {"setStat": "health", "to": 1},
+          {"setFlag": "night_done", "to": true}
+        ]
+      },
+      {
+        "grade": "A",
         "feedback": "翅尖擦了一下，终于看见海湾了。",
         "effects": [
           {"addStat": "fat", "by": -15},

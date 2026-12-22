@@ -15,7 +15,6 @@
         "style": "normal",
         "outcome": "阿白开心地拍拍翅膀，把一颗鲜嫩的水生小虫从网缝边推给你。",
         "effects": [
-          { "setFlag": "quest_abai", "to": 1 },
           { "setFlag": "flag_met_abai_camp", "to": true },
           { "addStat": "flock", "by": 10 },
           { "addStat": "trust", "by": 8 },
@@ -29,7 +28,6 @@
         "style": "normal",
         "outcome": "你记住这枚特别的白色脚旗，转身飞回开阔的楚科奇苔原。",
         "effects": [
-          { "setFlag": "quest_abai", "to": 1 },
           { "moveTo": "LOC-01" }
         ],
         "nextStoryId": null

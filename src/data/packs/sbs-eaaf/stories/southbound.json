@@ -169,7 +169,7 @@
           {"log": "在条子泥和阿白重逢。"}
         ],
         "style": "normal",
-        "visibleWhen": {"flag": "quest_abai"}
+        "visibleWhen": {"flag": "flag_met_abai_camp"}
       },
       {
         "id": "look",

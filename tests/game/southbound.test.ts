@@ -95,6 +95,27 @@ test('旁白和旅程回顾用第二人称，选项不把玩家写成旁观者',
   for (const ending of Object.values(pack.endings)) assert.doesNotMatch(ending.epilogue, /我|咱/);
 });
 
+test('720 高地只向约好再见的小勺展示阿白重逢选项', () => {
+  for (const promised of [false, true]) {
+    const run = startRun(createInitialSave(now), pack, {
+      age: 'juvenile', sex: 'female', headstarted: true, packId: pack.manifest.id,
+    }, now);
+    assert.ok(run.ok && run.state.run);
+    const camp = openStory({ ...run.state, run: { ...run.state.run, introFrameIndex: null } }, pack, 'sub_s6_abai_meet', now);
+    assert.ok(camp.ok);
+    const reply = pickChoice(camp.state, pack, 'sub_s6_abai_meet', promised ? 'promise_abai' : 'return_tundra_now', now);
+    assert.ok(reply.ok && reply.state.run);
+    const roost = ready('GAME-05', 'juvenile');
+    const friend = openStory({ ...roost, run: { ...roost.run, placeId: 'SUB-S4',
+      flags: { ...reply.state.run.flags, rested: true },
+    } }, pack, 'roost_friend', now);
+    assert.ok(friend.ok);
+    const options = buildHomeView(friend.state, pack).activeStory?.choices.map(c => c.id);
+    assert.deepEqual(options, promised ? ['abai', 'look'] : ['look']);
+    assert.equal(pickChoice(friend.state, pack, 'roost_friend', 'abai', now).ok, promised);
+  }
+});
+
 test('危险阈值和救护分流按体脂、健康、年龄、信任与直觉裁决', () => {
   const lose = (num: number, stats: Record<string, number>, age: AgeClass = 'adult', skills: string[] = []) => {
     const id = `GAME-0${num}`;
@@ -106,6 +127,11 @@ test('危险阈值和救护分流按体脂、健康、年龄、信任与直觉�
   assert.equal(lose(5, { fat: 16 }).placeId, 'SUB-S4');
   assert.equal(lose(7, { health: 30 }).endingId, 'End 20');
   assert.equal(lose(7, { health: 31 }).stats.health, 1);
+  for (const health of [1, 10, 11, 12]) {
+    const arrival = settle('GAME-08', ready('GAME-08', 'adult', { health }), 'A').run!;
+    assert.equal(arrival.stats.health, Math.max(1, health - 10));
+    assert.equal(arrival.flags.night_done, true);
+  }
   assert.equal(lose(8, { health: 35, trust: 29 }).endingId, 'End 19');
   assert.equal(lose(8, { health: 35, trust: 30 }).placeId, 'SUB-S5');
   assert.equal(lose(8, { health: 35, trust: 15 }, 'adult', ['insight_rescue']).flags.balcony, true);
