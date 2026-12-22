@@ -169,6 +169,12 @@ export function buildHomeView(state: SaveData, pack: ContentPack): HomeView {
 
   const tasks: TaskPinView[] = [];
   if (place && !run.endingId) {
+    // 暂退的途中事件优先于到站剧情，沿用“继续本章剧情”入口。
+    const pausedId = run.flags.paused_transit_story;
+    const paused = typeof pausedId === 'string' ? pack.stories[pausedId] : undefined;
+    if (paused?.role === 'transit' && paused.placeId === place.id) {
+      tasks.push({ storyId: paused.id, title: paused.title, role: 'branch', completed: false, locked: false });
+    }
     const orderedIds: readonly { readonly id: string; readonly role: 'main' | 'branch' }[] = [
       ...place.mainStoryIds.map((id) => ({ id, role: 'main' as const })),
       ...place.branchStoryIds.map((id) => ({ id, role: 'branch' as const })),

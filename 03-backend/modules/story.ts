@@ -53,6 +53,10 @@ export function openStory(
   if (story.placeId !== run.placeId) {
     return { ok: false, errorCode: 'WRONG_PLACE', error: `当前位于 ${run.placeId}，无法打开 ${story.placeId} 的剧情。` };
   }
+  // 途中事件只能从航线抽取或从暂退处恢复，不能反复手动开启领奖。
+  if (story.role === 'transit' && run.flags.paused_transit_story !== storyId) {
+    return { ok: false, errorCode: 'STORY_LOCKED', error: '这段途中事件尚未触发或已结束。' };
+  }
   if (!story.repeatable && run.completedStories.includes(storyId)) {
     return { ok: false, errorCode: 'STORY_COMPLETED', error: '该剧情节点本局已完成。' };
   }
@@ -73,20 +77,25 @@ export function openStory(
         ...run,
         updatedAt: now,
         activeStoryId: storyId,
+        flags: story.role === 'transit' ? { ...run.flags, paused_transit_story: false } : run.flags,
         introFrameIndex: null,
       },
     },
   };
 }
 
-export function closeStory(state: SaveData, now: number): SaveData {
+export function closeStory(state: SaveData, pack: ContentPack, now: number): SaveData {
   if (!state.run || state.run.activeStoryId === null) return state;
+  const story = pack.stories[state.run.activeStoryId];
   return {
     ...state,
     savedAt: now,
     run: {
       ...state.run,
       updatedAt: now,
+      flags: story?.role === 'transit'
+        ? { ...state.run.flags, paused_transit_story: story.id }
+        : state.run.flags,
       activeStoryId: null,
     },
   };

@@ -322,13 +322,13 @@ export function planTransitEvent(
     (story.repeatable || !run.completedStories.includes(story.id)) &&
     (!story.when || evalCondition(story.when, state)),
   );
-  const pinned = route.transitStoryId
-    ? eligible.find((story) => story.id === route.transitStoryId)
-    : undefined;
-  const roll = stableRoll(`${run.runId}|${route.id}|${segmentCount}`);
-  const shouldTrigger = Boolean(pinned) || (eligible.length > 0 && (emptySegments >= 2 || roll < 8500));
   const crisisAllowed = run.flags.last_event_crisis !== true;
   const pool = eligible.filter((story) => crisisAllowed || story.tone !== 'crisis');
+  const pinned = route.transitStoryId
+    ? pool.find((story) => story.id === route.transitStoryId)
+    : undefined;
+  const roll = stableRoll(`${run.runId}|${route.id}|${segmentCount}`);
+  const shouldTrigger = emptySegments >= 2 || roll < 8500;
 
   let selected: Story | undefined = pinned;
   if (!selected && shouldTrigger && pool.length > 0) {

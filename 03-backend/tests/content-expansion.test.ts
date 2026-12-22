@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import type { RunState, SaveData } from '../../01-types/index.ts';
-import { createInitialSave, loadPack } from '../index.ts';
+import { createGameAPI, createInitialSave, loadPack, MemoryStorage } from '../index.ts';
 import { answerQuiz, selectNextQuiz } from '../modules/quiz.ts';
 import { startRun } from '../modules/run.ts';
 import { planTransitEvent } from '../modules/travel.ts';
@@ -81,7 +81,7 @@ describe('扩充后的课堂与旅程事件', () => {
     assert.equal(guaranteed.flags.segments_without_event, 0);
 
     const crisisBase = makeRunState('no_back_to_back_crisis');
-    const afterCrisis = planTransitEvent({
+    const coolingDown = {
       ...crisisBase,
       run: crisisBase.run
         ? {
@@ -93,9 +93,40 @@ describe('扩充后的课堂与旅程事件', () => {
             },
           }
         : null,
-    }, pack, route, 'LOC-03');
+    };
+    const afterCrisis = planTransitEvent(coolingDown, pack, route, 'LOC-03');
     assert.ok(afterCrisis.storyId);
     assert.notEqual(pack.stories[afterCrisis.storyId].tone, 'crisis');
+
+    const pinned = { ...route, transitStoryId: 'tr_yalu_crisis_disturbance' };
+    assert.equal(planTransitEvent(crisisBase, pack, pinned, 'LOC-03').storyId, pinned.transitStoryId);
+    assert.equal(planTransitEvent(coolingDown, pack, pinned, 'LOC-03').storyId, afterCrisis.storyId);
+  });
+
+  it('途中暂退并刷新后，继续原事件，结算一次后再进入到站剧情', async () => {
+    const storage = new MemoryStorage();
+    const options = { storage, now: () => NOW + 1 };
+    const api = createGameAPI(options);
+    await api.init();
+    await api.dispatch({ type: 'LOAD_DEMO', preset: 'station1_post_banding' });
+    await api.dispatch({ type: 'OPEN_STORY', storyId: 'st1_m3_wind_depart' });
+    await api.dispatch({ type: 'PICK_CHOICE', storyId: 'st1_m3_wind_depart', choiceId: 'opt_join_flock' });
+    await api.dispatch({ type: 'TRAVEL', routeId: 'route_chukotka_to_yalu' });
+    const event = api.getView('home').activeStory;
+    assert.ok(event && pack.stories[event.id].role === 'transit');
+    await api.dispatch({ type: 'CLOSE_STORY' });
+
+    const restored = createGameAPI(options);
+    await restored.init();
+    const task = restored.getView('home').tasks.find((t) => !t.locked && !t.completed);
+    assert.equal(task?.storyId, event.id);
+    await restored.dispatch({ type: 'OPEN_STORY', storyId: event.id });
+    assert.equal(restored.getView('home').activeStory?.id, event.id);
+    await restored.dispatch({ type: 'PICK_CHOICE', storyId: event.id, choiceId: event.choices[0].id });
+    assert.equal(restored.getView('home').activeStory?.id, 'st2_preview_arrival');
+    await restored.dispatch({ type: 'CLOSE_STORY' });
+    assert.equal(restored.getView('home').tasks[0].storyId, 'st2_preview_arrival');
+    assert.equal((await restored.dispatch({ type: 'OPEN_STORY', storyId: event.id })).ok, false);
   });
 
   it('大量确定性种子下四类事件均可出现，基础触发保持高频', () => {
