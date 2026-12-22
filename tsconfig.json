@@ -3,7 +3,11 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
@@ -13,21 +17,12 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "baseUrl": ".",
-    "paths": {
-      "@types/*": ["01-types/*"],
-      "@data/*": ["02-data/*"],
-      "@backend/*": ["03-backend/*"],
-      "@frontend/*": ["04-frontend/*"]
-    }
+    "allowImportingTsExtensions": true
   },
   "include": [
-    "01-types/**/*.ts",
-    "03-backend/**/*.ts",
-    "04-frontend/**/*.ts",
-    "05-tools/**/*.ts",
+    "src/**/*.ts",
+    "tests/**/*.ts",
+    "scripts/**/*.ts",
     "vite.config.ts"
-  ],
-  "exclude": ["node_modules", "dist", "ui-kit", "trials"]
+  ]
 }
