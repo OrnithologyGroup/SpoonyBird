@@ -1,71 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 大滨鹬 Calidris tenuirostris · 图鉴标本插画 v2（生成器 _dev/make_bird_art.py） -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"
-     role="img" aria-label="大滨鹬">
-  <title>大滨鹬 · Calidris tenuirostris</title>
-  <defs>
-    <linearGradient id="bp-no04" x1="0.28" y1="0.05" x2="0.7" y2="1">
-      <stop offset="0"   stop-color="#7B6748"/>
-      <stop offset="0.5" stop-color="#66553C"/>
-      <stop offset="1"   stop-color="#66553C"/>
-    </linearGradient>
-    <linearGradient id="bw-no04" x1="0.2" y1="0" x2="0.9" y2="1">
-      <stop offset="0" stop-color="#8C7754"/>
-      <stop offset="1" stop-color="#6E5C42"/>
-    </linearGradient>
-    <radialGradient id="bl-no04" cx="0.42" cy="0.3" r="0.75">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.42"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="bc-no04"><path d="M28,95 C38,85 52,74 64,67 C74,61 84,52 92,46 C96,38 102,33.5 108,35.5 C116,38 121,44 122,50 C123,56 121,60 118,62.5 C112,66.5 108,72 108,78 C112,86 118,94 118,102 C118,118 104,128 84,128 C64,128 46,120 36,110 C31,105 28,100 28,95 Z"/></clipPath>
-  </defs>
-
-  <ellipse cx="78" cy="140" rx="31" ry="4.6" fill="#33291F" opacity=".12"/>
-
-  <!-- 腿：墨线包色线 -->
-  <g fill="none" stroke-linecap="round">
-    <g stroke="#33291F" stroke-width="5.6">
-      <path d="M72,122 L70,138"/><path d="M88,122 L90,138"/>
-    </g>
-    <g stroke="#3A332B" stroke-width="2.6">
-      <path d="M72,122 L70,138"/><path d="M88,122 L90,138"/>
-    </g>
-    <g stroke="#33291F" stroke-width="4.2">
-      <path d="M61,140 L70,140 L78,140"/><path d="M82,140 L90,140 L98,140"/>
-    </g>
-    <g stroke="#3A332B" stroke-width="1.9">
-      <path d="M61,140 L70,140 L78,140"/><path d="M82,140 L90,140 L98,140"/>
-    </g>
-  </g>
-
-  <!-- 尾羽（先画，根部被身体压住） -->
-  <path d="M46,116 C36,110 30,100 27,93 C36,97 45,99 52,100 Z"
-        fill="#66553C" stroke="#33291F" stroke-width="2" stroke-linejoin="round"/>
-
-  <!-- 主体 -->
-  <path d="M28,95 C38,85 52,74 64,67 C74,61 84,52 92,46 C96,38 102,33.5 108,35.5 C116,38 121,44 122,50 C123,56 121,60 118,62.5 C112,66.5 108,72 108,78 C112,86 118,94 118,102 C118,118 104,128 84,128 C64,128 46,120 36,110 C31,105 28,100 28,95 Z" fill="url(#bp-no04)" stroke="#33291F" stroke-width="2.2"
-        stroke-linejoin="round"/>
-
-  <g clip-path="url(#bc-no04)">
-    <ellipse cx="90" cy="120" rx="27" ry="10" fill="#3B332B"/>
-    <circle cx="58.0" cy="78.0" r="1.5" fill="#000" opacity=".16"/><circle cx="66.0" cy="72.0" r="1.5" fill="#000" opacity=".16"/><circle cx="74.0" cy="68.0" r="1.5" fill="#000" opacity=".16"/><circle cx="82.0" cy="64.0" r="1.5" fill="#000" opacity=".16"/><circle cx="90.0" cy="60.0" r="1.5" fill="#000" opacity=".16"/><circle cx="98.0" cy="56.0" r="1.5" fill="#000" opacity=".16"/><circle cx="62.0" cy="88.0" r="1.5" fill="#000" opacity=".16"/><circle cx="70.0" cy="82.0" r="1.5" fill="#000" opacity=".16"/>
-    <path d="M104,42 C118,50 123,64 119,80 L130,74 L130,36 Z" fill="#000" opacity=".10"/>
-    <ellipse cx="72" cy="100" rx="28" ry="20" fill="url(#bl-no04)"/>
-  </g>
-
-  <!-- 翅膀 -->
-  <path d="M60,79 C75,73 91,82 96,95 C96,107 86,115 74,113 C62,110 56,97 60,79 Z" fill="url(#bw-no04)" stroke="#33291F" stroke-width="2.2"
-        stroke-linejoin="round"/>
-  <g fill="none" stroke="#33291F" stroke-width="1.3" opacity=".22" stroke-linecap="round">
-    <path d="M64,84 C74,90 82,100 86,112"/>
-    <path d="M71,80 C81,87 89,97 92,108"/>
-    <path d="M58,90 C67,95 74,104 77,114"/>
-  </g>
-
-  <!-- 喙 -->
-  <path d="M118,54.0 C131.02,54.72 147.4,57.46 149,58.1 C148.04,59.86 131.02,59.48 118,59.0 Z" fill="#2B2622" stroke="#33291F" stroke-width="2" stroke-linejoin="round"/>
-
-  <!-- 眼 -->
-  <circle cx="110" cy="49.5" r="5.4" fill="#161311"/>
-  <circle cx="108.2" cy="47.6" r="1.8" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="260" height="220" role="img" aria-label="大滨鹬繁殖羽简笔画">
+<title>大滨鹬 · Calidris tenuirostris</title>
+<desc>晨雾图鉴风格繁殖羽侧视简笔画。壮硕体态 · 粗直略长喙 · 栗色肩羽与胸腹粗斑。形态为科普辨识而作适度简化，非比例尺。</desc>
+<defs>
+  <linearGradient id="back-great_knot" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#8B7C68"/><stop offset="1" stop-color="#5D554B"/></linearGradient>
+  <linearGradient id="wing-great_knot" x1=".15" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#AC8864"/><stop offset="1" stop-color="#756557"/></linearGradient>
+  <radialGradient id="light-great_knot" cx=".42" cy=".25" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <clipPath id="body-great_knot"><path d="M30 133 C54 115 76 93 102 79 C129 65 158 70 179 91 C192 105 196 126 188 143 C180 166 150 177 111 173 C73 169 47 153 30 133 Z"/><circle cx="174" cy="59" r="30"/></clipPath>
+</defs>
+<ellipse cx="124" cy="191" rx="63" ry="5.5" fill="#514334" opacity=".12"/>
+<!-- 尖尾与墨线包色腿 -->
+<path d="M67 145 C49 141 36 134 23 122 C40 128 57 124 75 118 L80 143 Z" fill="#5D554B" stroke="#3B3127" stroke-width="2.3" stroke-linejoin="round"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#3B3127" stroke-width="5.2"><path d="M108 164 L105 186"/><path d="M139 164 L144 186"/></g>
+  <g stroke="#535247" stroke-width="2.5"><path d="M108 164 L105 186"/><path d="M139 164 L144 186"/></g>
+  <g stroke="#3B3127" stroke-width="3.8"><path d="M94 188 L105 188 L115 187"/><path d="M133 188 L144 188 L155 186"/></g>
+  <g stroke="#535247" stroke-width="1.7"><path d="M94 188 L105 188 L115 187"/><path d="M133 188 L144 188 L155 186"/></g>
+</g>
+<path d="M30 133 C54 115 76 93 102 79 C129 65 158 70 179 91 C192 105 196 126 188 143 C180 166 150 177 111 173 C73 169 47 153 30 133 Z" fill="url(#back-great_knot)" stroke="#3B3127" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="174" cy="59" r="30" fill="url(#back-great_knot)" stroke="#3B3127" stroke-width="2.4"/>
+<g clip-path="url(#body-great_knot)"><circle cx="174" cy="59" r="30" fill="#B5AE9E"/>
+<path d="M132 65 C148 43 169 31 187 40 C201 49 202 63 192 76 C184 87 177 94 177 107 C159 103 143 87 132 65 Z" fill="#B5AE9E"/>
+<path d="M99 98 C118 110 147 114 177 103 C190 123 192 143 176 157 C157 174 123 178 92 167 C71 160 56 150 45 138 C70 142 87 125 99 98 Z" fill="#F7F2E6"/>
+<path d="M78 91 C106 73 143 77 169 96 L160 111 C133 98 105 98 82 110 Z" fill="#B56F4C" opacity=".95"/><ellipse cx="118" cy="111" rx="62" ry="54" fill="url(#light-great_knot)"/></g>
+<path d="M79 99 C105 83 144 91 160 118 C162 137 143 154 116 154 C92 153 76 131 79 99 Z" fill="url(#wing-great_knot)" stroke="#3B3127" stroke-width="2.3" stroke-linejoin="round"/>
+<g clip-path="url(#body-great_knot)"><g fill="none" stroke="#3B3127" stroke-width="1.5" opacity=".34" stroke-linecap="round"><path d="M86 103 C107 111 127 128 135 149"/>
+<path d="M99 94 C121 105 141 121 149 142"/>
+<path d="M77 116 C94 125 108 139 113 152"/></g>
+<g fill="none" stroke="#C17B50" stroke-width="3.1" opacity=".8" stroke-linecap="round"><path d="M91 101 Q98 94 105 101 Q112 94 119 102 Q126 96 133 105"/>
+<path d="M88 113 Q96 106 104 114 Q112 107 120 116 Q128 110 137 119"/>
+<path d="M91 126 Q99 119 107 128 Q115 121 124 131 Q132 125 141 134"/></g><path d="M83 96 C104 83 137 87 156 103 C135 99 110 102 88 115 Z" fill="#BD7650" opacity=".95"/></g>
+<g><ellipse cx="146" cy="54" rx="1.4" ry="2.2" fill="#49453F" opacity=".88" transform="rotate(-18 146 54)"/><ellipse cx="157" cy="47" rx="1.4" ry="2.2" fill="#49453F" opacity=".88" transform="rotate(-18 157 47)"/><ellipse cx="169" cy="43" rx="1.4" ry="2.2" fill="#49453F" opacity=".88" transform="rotate(-18 169 43)"/><ellipse cx="181" cy="47" rx="1.5" ry="2.3" fill="#49453F" opacity=".88" transform="rotate(-18 181 47)"/><ellipse cx="139" cy="67" rx="1.5" ry="2.3" fill="#49453F" opacity=".88" transform="rotate(-18 139 67)"/><ellipse cx="150" cy="72" rx="1.6" ry="2.5" fill="#49453F" opacity=".88" transform="rotate(-18 150 72)"/><ellipse cx="162" cy="78" rx="1.6" ry="2.5" fill="#49453F" opacity=".88" transform="rotate(-18 162 78)"/><ellipse cx="174" cy="84" rx="1.7" ry="2.6" fill="#49453F" opacity=".88" transform="rotate(-18 174 84)"/><ellipse cx="122" cy="104" rx="2.0" ry="3.1" fill="#49453F" opacity=".88" transform="rotate(-18 122 104)"/><ellipse cx="136" cy="109" rx="1.8" ry="2.8" fill="#49453F" opacity=".88" transform="rotate(-18 136 109)"/><ellipse cx="151" cy="112" rx="2.1" ry="3.3" fill="#49453F" opacity=".88" transform="rotate(-18 151 112)"/><ellipse cx="166" cy="113" rx="1.8" ry="2.8" fill="#49453F" opacity=".88" transform="rotate(-18 166 113)"/><ellipse cx="108" cy="119" rx="2.0" ry="3.1" fill="#49453F" opacity=".88" transform="rotate(-18 108 119)"/><ellipse cx="124" cy="126" rx="2.1" ry="3.3" fill="#49453F" opacity=".88" transform="rotate(-18 124 126)"/><ellipse cx="142" cy="129" rx="2.0" ry="3.1" fill="#49453F" opacity=".88" transform="rotate(-18 142 129)"/><ellipse cx="159" cy="132" rx="2.1" ry="3.3" fill="#49453F" opacity=".88" transform="rotate(-18 159 132)"/><ellipse cx="94" cy="134" rx="1.8" ry="2.8" fill="#49453F" opacity=".88" transform="rotate(-18 94 134)"/><ellipse cx="111" cy="143" rx="2.0" ry="3.1" fill="#49453F" opacity=".88" transform="rotate(-18 111 143)"/><ellipse cx="130" cy="148" rx="2.1" ry="3.3" fill="#49453F" opacity=".88" transform="rotate(-18 130 148)"/><ellipse cx="151" cy="150" rx="1.9" ry="2.9" fill="#49453F" opacity=".88" transform="rotate(-18 151 150)"/><ellipse cx="168" cy="145" rx="1.8" ry="2.8" fill="#49453F" opacity=".88" transform="rotate(-18 168 145)"/><ellipse cx="84" cy="148" rx="1.7" ry="2.6" fill="#49453F" opacity=".88" transform="rotate(-18 84 148)"/></g>
+<path d="M196 60 C211 59 226 61 237 65 C226 67 211 68 195 68 Z" fill="#3B3B35" stroke="#3B3127" stroke-width="2.1" stroke-linejoin="round"/>
+<circle cx="179" cy="51" r="6.1" fill="#211D19"/>
+<circle cx="177.1" cy="48.9" r="2.05" fill="#FFFFFF"/>
+<circle cx="181.4" cy="53.4" r=".9" fill="#FFFFFF" opacity=".72"/>
+<path d="M170 59 Q179 62 187 58" fill="none" stroke="#5A4639" stroke-width="1.1" opacity=".45" stroke-linecap="round"/>
 </svg>
