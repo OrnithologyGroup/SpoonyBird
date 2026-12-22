@@ -15,13 +15,15 @@
     "check:science": "node --experimental-strip-types 05-tools/check-science.ts",
     "check": "npm run check:data && npm run check:story && npm run check:science",
     "export:review": "node --experimental-strip-types 05-tools/export-review.ts",
-    "build:map": "node --experimental-strip-types 05-tools/build-eaaf-map.ts"
+    "build:map": "node --experimental-strip-types 05-tools/build-eaaf-map.ts",
+    "test:browser": "node --test tests/browser/*.test.mjs"
   },
   "devDependencies": {
     "@types/d3-geo": "^3.1.1",
     "@types/node": "^26.6.11",
     "@types/topojson-client": "^3.1.5",
     "d3-geo": "^3.1.2",
+    "playwright-core": "1.62.1",
     "topojson-client": "^3.1.0",
     "typescript": "^5.7.3",
     "vite": "^6.1.0",
