@@ -26,12 +26,10 @@ if not exist "node_modules" (
 
 echo.
 echo 正在启动《小勺，一路向南》……
-echo 游戏地址：http://localhost:5173/
-echo 若浏览器尚未显示游戏，请等待两秒后刷新。
+echo 服务就绪后将自动打开浏览器，游戏地址以终端输出为准。
 echo 关闭本窗口即可停止游戏服务。
 echo.
-start "" "http://localhost:5173/"
-call npm run dev -- --host 127.0.0.1 --port 5173
+call npm run dev -- --host 127.0.0.1 --port 5173 --open
 
 echo.
 echo 游戏服务已停止。

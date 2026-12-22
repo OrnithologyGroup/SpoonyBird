@@ -16,9 +16,6 @@ export default defineConfig({
     port: 5173,
     fs: {
       allow: [resolve(__dirname)],
-      // Windows + 非 ASCII 项目路径在 Vite 6 中可能被错误转码并误判为越界。
-      // 本配置仅用于本机课程项目预览；生产构建不经过开发服务器文件门禁。
-      strict: false,
     },
   },
   build: {
