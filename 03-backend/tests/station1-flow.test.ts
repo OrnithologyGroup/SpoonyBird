@@ -102,6 +102,14 @@ describe('03-backend Station 1 end-to-end flows', () => {
     assert.equal(travelRes.ok, true);
     assert.equal(api.getView('home').place?.id, 'LOC-03');
     assert.equal(api.getView('map').distanceKm, 3200);
+    const yaluTransit = api.getView('home').activeStory;
+    if (yaluTransit?.id.startsWith('tr_')) {
+      await api.dispatch({
+        type: 'PICK_CHOICE',
+        storyId: yaluTransit.id,
+        choiceId: yaluTransit.choices[0].id,
+      });
+    }
     assert.equal(api.getView('home').activeStory?.id, 'st2_preview_arrival');
 
     // Finish demo ending END-DEMO-01
@@ -187,6 +195,14 @@ describe('03-backend Station 1 end-to-end flows', () => {
 
     await api.dispatch({ type: 'TRAVEL', routeId: 'route_chukotka_to_yalu' });
     assert.equal(api.getView('home').place?.id, 'LOC-13');
+    const sakhalinTransit = api.getView('home').activeStory;
+    if (sakhalinTransit?.id.startsWith('tr_')) {
+      await api.dispatch({
+        type: 'PICK_CHOICE',
+        storyId: sakhalinTransit.id,
+        choiceId: sakhalinTransit.choices[0].id,
+      });
+    }
     assert.equal(api.getView('home').activeStory?.id, 'st_s9_preview_arrival');
 
     // Trigger End 26 mortality ending

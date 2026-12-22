@@ -79,6 +79,7 @@ export function renderQuizOverlay(
               <div style="font-size:11px;color:var(--sb-muted);">
                 今日有奖 ${view.rewardedToday}/${view.dailyLimit} · 连对 ${view.streak} · 已掌握 ${view.masteredCount}/${view.totalQuestions}
               </div>
+              <div style="margin-top:3px;font-size:10.5px;color:var(--sb-teal);">${view.totalQuestions} 题轮换练习 · 未作答题优先</div>
             </div>
           </div>
           <button class="btn btn-soft" id="quiz-close" style="min-width:36px;min-height:36px;padding:6px;" aria-label="关闭课堂">

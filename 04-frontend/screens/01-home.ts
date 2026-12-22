@@ -11,6 +11,7 @@ import { renderSceneBackdropHTML } from '../art/chukotka-scene.ts';
 import { renderIcon } from '../art/icons.ts';
 import { mapPoseToRig, renderSpoonyRigHTML, type SpoonyMotion, type SpoonyView } from '../art/spoony-rig.ts';
 import tutorChenSvg from '../../ui-kit/svg/tutor-chen.svg';
+import sbsSvg from '../../ui-kit/svg/birds/sbs.svg';
 
 export interface WorldCallbacks {
   readonly onOpenMap: () => void;
@@ -360,17 +361,15 @@ export function renderHomeScreen(
         ${diegeticObjectsHtml}
       </div>
 
-      <!-- 主角精绘多视图活态勺嘴鹬（居中立于湿滩） -->
+      <!-- 主角与图鉴共用同一幅侧视简笔立绘，避免两套画风造成割裂 -->
       <div class="actor-reflection" aria-hidden="true"></div>
       <button class="hero-actor-anchor" id="hero-actor-btn" aria-label="与小勺互动">
-        ${renderSpoonyRigHTML({
-          view: rigView,
-          motion: rigMotion,
-          plumage: view.plumage,
-          sex: id.sex,
-          flagColor: id.flagColor,
-          flagCode: id.flagCode,
-        })}
+        <img
+          class="hero-actor-art motion-${rigMotion}"
+          data-view="${rigView}"
+          src="${sbsSvg}"
+          alt="勺嘴鹬繁殖羽简笔画"
+        />
       </button>
 
       ${view.canReturnFromMicro ? `

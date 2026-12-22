@@ -80,5 +80,129 @@
     "year": 2022,
     "title": "Bar-tailed Godwit (tag 234684 / B6) non-stop flight record of 13,560 km in 11 days 1 hour from Alaska to Tasmania",
     "publisher": "Guinness World Records / USGS Tracking Archive"
+  },
+  "course_2_1": {
+    "id": "course_2_1",
+    "tier": "T3",
+    "authors": "陈功",
+    "year": 2026,
+    "title": "《鸟类学导论》第二章课件：龙之后裔",
+    "publisher": "清华大学《鸟类学导论》课程课件（课程资料，非同行评议论文）"
+  },
+  "course_2_2a": {
+    "id": "course_2_2a",
+    "tier": "T3",
+    "authors": "陈功",
+    "year": 2026,
+    "title": "《鸟类学导论》第二章课件：缤纷多样（一）",
+    "publisher": "清华大学《鸟类学导论》课程课件（课程资料，非同行评议论文）"
+  },
+  "course_2_2b": {
+    "id": "course_2_2b",
+    "tier": "T3",
+    "authors": "陈功",
+    "year": 2026,
+    "title": "《鸟类学导论》第二章课件：缤纷多样（二）",
+    "publisher": "清华大学《鸟类学导论》课程课件（课程资料，非同行评议论文）"
+  },
+  "course_3_1": {
+    "id": "course_3_1",
+    "tier": "T3",
+    "authors": "陈功",
+    "year": 2026,
+    "title": "《鸟类学导论》第三章课件：鸿衣羽裳",
+    "publisher": "清华大学《鸟类学导论》课程课件（课程资料，非同行评议论文）"
+  },
+  "course_3_2": {
+    "id": "course_3_2",
+    "tier": "T3",
+    "authors": "陈功",
+    "year": 2026,
+    "title": "《鸟类学导论》第三章课件：绚丽多彩",
+    "publisher": "清华大学《鸟类学导论》课程课件（课程资料，非同行评议论文）"
+  },
+  "course_3_4": {
+    "id": "course_3_4",
+    "tier": "T3",
+    "authors": "陈功",
+    "year": 2026,
+    "title": "《鸟类学导论》第三章课件：龙之呼吸",
+    "publisher": "清华大学《鸟类学导论》课程课件（课程资料，非同行评议论文）"
+  },
+  "course_4_1": {
+    "id": "course_4_1",
+    "tier": "T3",
+    "authors": "陈功",
+    "year": 2026,
+    "title": "《鸟类学导论》第四章课件：百啭千声",
+    "publisher": "清华大学《鸟类学导论》课程课件（课程资料，非同行评议论文）"
+  },
+  "course_4_2": {
+    "id": "course_4_2",
+    "tier": "T3",
+    "authors": "陈功",
+    "year": 2026,
+    "title": "《鸟类学导论》第四章课件：君子好逑",
+    "publisher": "清华大学《鸟类学导论》课程课件（课程资料，非同行评议论文）"
+  },
+  "course_4_3": {
+    "id": "course_4_3",
+    "tier": "T3",
+    "authors": "陈功",
+    "year": 2026,
+    "title": "《鸟类学导论》第四章课件：共筑爱巢",
+    "publisher": "清华大学《鸟类学导论》课程课件（课程资料，非同行评议论文）"
+  },
+  "course_4_4": {
+    "id": "course_4_4",
+    "tier": "T3",
+    "authors": "陈功",
+    "year": 2026,
+    "title": "《鸟类学导论》第四章课件：卵翼之恩",
+    "publisher": "清华大学《鸟类学导论》课程课件（课程资料，非同行评议论文）"
+  },
+  "course_4_5": {
+    "id": "course_4_5",
+    "tier": "T3",
+    "authors": "陈功",
+    "year": 2026,
+    "title": "《鸟类学导论》第四章课件：冬去春来",
+    "publisher": "清华大学《鸟类学导论》课程课件（课程资料，非同行评议论文）"
+  },
+  "eaafp_sbs_bulletin_31_2024": {
+    "id": "eaafp_sbs_bulletin_31_2024",
+    "tier": "T1",
+    "authors": "EAAFP Spoon-billed Sandpiper Task Force",
+    "year": 2024,
+    "title": "Spoon-billed Sandpiper Task Force News Bulletin No. 31",
+    "publisher": "East Asian–Australasian Flyway Partnership (EAAFP)",
+    "url": "https://eaaflyway.org/wp-content/uploads/2024/11/SBS-Newsletter-No-31-final.pdf"
+  },
+  "eaafp_colour_protocol_2025": {
+    "id": "eaafp_colour_protocol_2025",
+    "tier": "T1",
+    "authors": "EAAFP Shorebird Working Group",
+    "year": 2025,
+    "title": "Shorebird Colour Marking Protocol for the East Asian-Australasian Flyway",
+    "publisher": "East Asian–Australasian Flyway Partnership (EAAFP)",
+    "url": "https://eaaflyway.org/wp-content/uploads/2025/12/EAAF-Shorebird-Colour-Marking-Colour-Chart.pdf"
+  },
+  "ramsar_kooragang_2010": {
+    "id": "ramsar_kooragang_2010",
+    "tier": "T3",
+    "authors": "Brereton, R. & Taylor-Wood, E.",
+    "year": 2010,
+    "title": "Ecological Character Description of the Kooragang Component of the Hunter Estuary Wetlands Ramsar Site",
+    "publisher": "Ramsar Sites Information Service / Australian Government",
+    "url": "https://rsis.ramsar.org/RISapp/files/33474857/documents/AU287ECD2012.pdf"
+  },
+  "mathot_biofilm_2010": {
+    "id": "mathot_biofilm_2010",
+    "tier": "T2",
+    "authors": "Mathot, K. J. M., Lund, D. R. & Elner, R. W.",
+    "year": 2010,
+    "title": "Sediment in Stomach Contents of Western Sandpipers and Dunlin Provide Evidence of Biofilm Feeding",
+    "publisher": "Waterbirds 33(3): 300–306",
+    "url": "https://www.sfu.ca/biology/wildberg/NewCWEPage/papers/MathotetalWaterbirds2010.pdf"
   }
 }

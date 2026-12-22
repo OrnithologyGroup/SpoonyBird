@@ -79,10 +79,13 @@ while (placeQueue.length > 0) {
     placeQueue.push(place.parentId);
   }
 
-  // 地点内全部剧情
+  // 地点内全部剧情与可由旅行结算动态抽取的途中事件
   visitStory(place.entryStoryId);
   for (const sid of [...place.mainStoryIds, ...place.branchStoryIds]) {
     visitStory(sid);
+  }
+  for (const story of Object.values(pack.stories)) {
+    if (story.role === 'transit' && story.placeId === pid) visitStory(story.id);
   }
 
   // 出站航线与偏航边

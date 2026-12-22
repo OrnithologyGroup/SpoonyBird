@@ -5,6 +5,7 @@
  * - 主画布始终保持 100% 活态自然湿地场景，按需弹出迁飞海图 / 野外手账 / 老塍课堂 / 剧情 / 双画风小挑战。
  */
 
+import '../ui-kit/tokens.css';
 import type { GameEvent, IntroHotspot, MiniGame, MiniGameResult } from '../01-types/index.ts';
 import { createGameAPI } from '../03-backend/index.ts';
 import { renderIcon, type GameIconName } from './art/icons.ts';
@@ -14,6 +15,13 @@ import { renderEndingOverlay } from './overlays/ending-card.ts';
 import { renderIdentitySetupOverlay } from './overlays/identity-setup.ts';
 import { renderIntroVignetteOverlay } from './overlays/intro-vignette.ts';
 import { renderJournalOverlay } from './overlays/journal-drawer.ts';
+import {
+  clearTutorialHighlight,
+  hasSeenOnboarding,
+  markOnboardingSeen,
+  renderTutorialOverlay,
+  renderWelcomeOverlay,
+} from './overlays/onboarding.ts';
 import { renderStoryModalOverlay } from './overlays/story-modal.ts';
 import { renderHomeScreen } from './screens/01-home.ts';
 import { renderMapOverlay } from './screens/02-map.ts';
@@ -32,6 +40,9 @@ let activeMiniGame: {
   readonly flagCodePool: readonly string[];
 } | null = null;
 let cleanupMiniGame: (() => void) | null = null;
+let welcomeOpen = !hasSeenOnboarding();
+let tutorialPending = !hasSeenOnboarding();
+let tutorialIndex = 0;
 
 const worldEl = document.getElementById('world-viewport')!;
 const overlayEl = document.getElementById('overlay-root')!;
@@ -78,10 +89,38 @@ function renderWorld(): void {
   );
 }
 
+function finishOnboarding(): void {
+  markOnboardingSeen();
+  welcomeOpen = false;
+  tutorialPending = false;
+  clearTutorialHighlight();
+  renderAll();
+}
+
+function replayOnboarding(): void {
+  activePanel = null;
+  welcomeOpen = true;
+  tutorialPending = true;
+  tutorialIndex = 0;
+  renderAll();
+}
+
 function renderOverlays(): void {
   if (activeMiniGame) return;
 
   const home = api.getView('home');
+
+  if (welcomeOpen) {
+    renderWelcomeOverlay(overlayEl, {
+      onContinue: () => {
+        welcomeOpen = false;
+        tutorialPending = true;
+        renderAll();
+      },
+      onSkip: finishOnboarding,
+    });
+    return;
+  }
 
   if (home.needsIdentitySetup) {
     renderIdentitySetupOverlay(overlayEl, api);
@@ -106,6 +145,18 @@ function renderOverlays(): void {
     return;
   }
 
+  if (tutorialPending && home.hasActiveRun) {
+    activePanel = null;
+    renderTutorialOverlay(overlayEl, tutorialIndex, {
+      onChange: (index) => {
+        tutorialIndex = index;
+        renderOverlays();
+      },
+      onFinish: finishOnboarding,
+    });
+    return;
+  }
+
   if (activePanel === 'map') {
     renderMapOverlay(overlayEl, api, api.getView('map'), () => {
       activePanel = null;
@@ -118,7 +169,7 @@ function renderOverlays(): void {
     renderJournalOverlay(overlayEl, api, () => {
       activePanel = null;
       renderOverlays();
-    });
+    }, replayOnboarding);
     return;
   }
 
