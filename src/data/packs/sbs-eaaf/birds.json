@@ -152,7 +152,7 @@
     "traits": ["长直的喙从头到尾都是黑色", "长腿也接近黑色", "探泥时头一起一落"],
     "coldFact": "半蹼鹬把长喙反复插进泥里，像一台忙个不停的缝纫机。",
     "artKey": "dowitcher",
-    "refs": [{"citationId": "ioc_zheng_2023"}, {"citationId": "shorebird_status"}, {"citationId": "thai_salt"}]
+    "refs": [{"citationId": "ioc_zheng_2023"}, {"citationId": "hk_dowitcher"}, {"citationId": "thai_salt"}]
   },
   {
     "id": "curlew_sandpiper",
@@ -166,7 +166,7 @@
     "traits": ["细长的黑喙向下弯", "冬羽上灰下白", "起飞时露出白腰"],
     "coldFact": "弯嘴滨鹬飞起来时，白腰在灰色的背和尾巴之间闪了一下。",
     "artKey": "curlew_sandpiper",
-    "refs": [{"citationId": "ioc_zheng_2023"}, {"citationId": "shorebird_status"}, {"citationId": "thai_salt"}]
+    "refs": [{"citationId": "ioc_zheng_2023"}, {"citationId": "hk_curlew"}, {"citationId": "thai_salt"}]
   },
   {
     "id": "sand_plover",
@@ -180,6 +180,6 @@
     "traits": ["黑喙粗壮，末端稍鼓", "腿长，黄绿或灰绿色", "常跑几步，停下来啄食"],
     "coldFact": "铁嘴沙鸻会突然停下来盯住泥面，再向前啄一口。",
     "artKey": "sand_plover",
-    "refs": [{"citationId": "ioc_zheng_2023"}, {"citationId": "shorebird_status"}, {"citationId": "thai_salt"}]
+    "refs": [{"citationId": "ioc_zheng_2023"}, {"citationId": "hk_plover"}, {"citationId": "thai_salt"}]
   }
 ]

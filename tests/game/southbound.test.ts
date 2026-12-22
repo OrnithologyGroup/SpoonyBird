@@ -232,6 +232,7 @@ test('泰国湾按实际失误分流，气压计不算误踩，低健康也能�
     const end = finishMiniGame(tired, pack, id, result, now);
     assert.ok(end.ok);
     assert.equal(end.resolvedEnding?.id, exhausted ? 'End 25' : 'End 26');
+    assert.ok(end.state.meta.badges.includes('badge_tide_remembers'));
     if (exhausted) assert.equal(finishMiniGame(state, pack, id, result, now).ok, false);
   }
   for (const eat of [true, false]) {

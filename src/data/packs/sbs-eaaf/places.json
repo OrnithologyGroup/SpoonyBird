@@ -679,7 +679,7 @@
     "mainStoryIds": ["salt_flat", "orange_flag", "monsoon"],
     "branchStoryIds": [],
     "visual": {"mode": "storybook", "scene": "loc_thai", "pose": "idle", "weather": "clear"},
-    "refs": [{"citationId": "thai_salt"}, {"citationId": "eaafp_sbs_plan_2025"}]
+    "refs": [{"citationId": "thai_salt"}, {"citationId": "pak_thale"}]
   },
   {
     "id": "LOC-09",

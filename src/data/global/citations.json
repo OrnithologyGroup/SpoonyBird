@@ -345,11 +345,11 @@
   "mottama": {
     "id": "mottama",
     "tier": "T3",
-    "authors": "Ramsar Sites Information Service",
+    "authors": "Convention on Wetlands",
     "year": 2017,
-    "title": "Gulf of Mottama",
+    "title": "Myanmar designates the Gulf of Mottama as a Ramsar Site",
     "publisher": "Convention on Wetlands",
-    "url": "https://rsis.ramsar.org/ris/2299"
+    "url": "https://www.ramsar.org/news/myanmar-designates-gulf-mottama-ramsar-site"
   },
   "mudflats": {
     "id": "mudflats",
@@ -378,13 +378,40 @@
     "publisher": "EAAFP",
     "url": "https://eaaflyway.org/the-monument-spoon-billed-sandpiper-01-returns-to-rudong/"
   },
-  "shorebird_status": {
-    "id": "shorebird_status",
+  "hk_dowitcher": {
+    "id": "hk_dowitcher",
+    "tier": "T3",
+    "authors": "G. J. Carey and C. C. Pang",
+    "year": 2023,
+    "title": "The Avifauna of Hong Kong — Asian Dowitcher",
+    "publisher": "HKBWS",
+    "url": "https://avifauna.hkbws.org.hk/species/0100/013700"
+  },
+  "hk_curlew": {
+    "id": "hk_curlew",
+    "tier": "T3",
+    "authors": "G. J. Carey and C. C. Pang",
+    "year": 2023,
+    "title": "The Avifauna of Hong Kong — Curlew Sandpiper",
+    "publisher": "HKBWS",
+    "url": "https://avifauna.hkbws.org.hk/species/0090/012700"
+  },
+  "hk_plover": {
+    "id": "hk_plover",
+    "tier": "T3",
+    "authors": "G. J. Carey and C. C. Pang",
+    "year": 2023,
+    "title": "The Avifauna of Hong Kong — Greater Sand Plover",
+    "publisher": "HKBWS",
+    "url": "https://avifauna.hkbws.org.hk/species/0080/011100"
+  },
+  "pak_thale": {
+    "id": "pak_thale",
     "tier": "T1",
-    "authors": "BirdLife International",
-    "year": 2025,
-    "title": "East Asian–Australasian Flyway — species and Red List categories",
-    "publisher": "BirdLife DataZone",
-    "url": "https://datazone.birdlife.org/flyway/factsheet/east-asian-australasian"
+    "authors": "Bird Conservation Society of Thailand",
+    "year": 2023,
+    "title": "Young Shorebird Ambassador Course at Pak Thale-Laem Phak Bia Flyway Network Site, Thailand 2021–2022",
+    "publisher": "EAAFP",
+    "url": "https://eaaflyway.org/young-shorebird-ambassador-thailand/"
   }
 }

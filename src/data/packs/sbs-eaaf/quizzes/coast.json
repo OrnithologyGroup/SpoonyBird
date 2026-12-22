@@ -112,7 +112,7 @@
     "stem": "喙细长、明显向下弯的那一只，是弯嘴滨鹬吗？",
     "format": {"kind": "boolean", "answer": true},
     "explain": "弯嘴滨鹬的黑喙细长下弯，半蹼鹬的长喙更直。",
-    "refs": [{"citationId": "shorebird_status"}]
+    "refs": [{"citationId": "hk_curlew"}, {"citationId": "hk_dowitcher"}]
   },
   {
     "id": "q_coast_tide",

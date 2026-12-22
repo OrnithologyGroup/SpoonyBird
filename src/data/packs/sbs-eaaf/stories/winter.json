@@ -65,7 +65,7 @@
     ],
     "refs": [
       {"citationId": "eaafp_colour_protocol_2025"},
-      {"citationId": "shorebird_status"},
+      {"citationId": "hk_dowitcher"}, {"citationId": "hk_curlew"}, {"citationId": "hk_plover"},
       {"citationId": "lime01"}
     ],
     "when": {"flag": "salt_done"}
