@@ -119,7 +119,6 @@ export function startRun(
     season: 'autumn',
     placeId: startPlaceId,
     plumage: preset.initialPlumage,
-    tide: 'low',
     distanceKm: 0,
     identity,
     activeStoryId: null,

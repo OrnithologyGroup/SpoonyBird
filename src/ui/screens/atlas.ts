@@ -10,7 +10,6 @@ import redNeckedStintSvg from '../../../ui-kit/svg/birds/red_necked_stint.svg';
 import dunlinSvg from '../../../ui-kit/svg/birds/dunlin.svg';
 import barTailedGodwitSvg from '../../../ui-kit/svg/birds/bar_tailed_godwit.svg';
 import greatKnotSvg from '../../../ui-kit/svg/birds/great_knot.svg';
-let selectedBirdId: string | null = null;
 
 const SPECIES_ART: Readonly<Record<string, { readonly src: string; readonly alt: string }>> = {
   sbs: { src: sbsSvg, alt: '勺嘴鹬' },
@@ -37,7 +36,7 @@ function renderSpeciesArt(artKey: string, unlocked: boolean): string {
   `;
 }
 
-export function renderAtlasInto(container: HTMLElement, view: AtlasView): void {
+export function renderAtlasInto(container: HTMLElement, view: AtlasView, selectedBirdId?: string): void {
   const detailItem = selectedBirdId ? view.birds.find((b) => b.bird.id === selectedBirdId) ?? null : null;
 
   container.innerHTML = `
@@ -54,7 +53,7 @@ export function renderAtlasInto(container: HTMLElement, view: AtlasView): void {
             <h4 style="margin:5px 0 2px;font-family:var(--font-serif);font-size:16px;">${detailItem.bird.cnName} <span style="font-size:11.5px;font-weight:500;color:var(--sb-muted);">${detailItem.bird.enName}</span></h4>
             <div style="font-family:var(--font-latin);font-style:italic;font-size:12px;color:#47606E;">${detailItem.bird.latinName}</div>
           </div>
-          <button class="btn btn-soft" id="close-bird-detail" style="min-width:32px;min-height:32px;padding:4px;">
+          <button class="btn btn-soft" id="close-bird-detail" aria-label="合上鸟种卡" style="min-width:32px;min-height:32px;padding:4px;">
             ${renderIcon('close_ink', 14)}
           </button>
         </div>
@@ -99,17 +98,16 @@ export function renderAtlasInto(container: HTMLElement, view: AtlasView): void {
   `;
 
   container.querySelector('#close-bird-detail')?.addEventListener('click', () => {
-    selectedBirdId = null;
     renderAtlasInto(container, view);
+    container.querySelector<HTMLElement>(`[data-bird-id="${selectedBirdId}"]`)?.focus();
   });
 
   container.querySelectorAll<HTMLElement>('[data-bird-id]').forEach((card) => {
     card.addEventListener('click', () => {
       const id = card.dataset.birdId!;
-      const target = view.birds.find((b) => b.bird.id === id);
-      if (!target || !target.unlocked) return;
-      selectedBirdId = selectedBirdId === id ? null : id;
-      renderAtlasInto(container, view);
+      if (id === selectedBirdId) return;
+      renderAtlasInto(container, view, id);
+      container.scrollTop = 0;
       container.querySelector<HTMLElement>('#close-bird-detail')?.focus();
     });
   });

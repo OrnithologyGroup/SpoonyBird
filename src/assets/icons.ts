@@ -27,8 +27,6 @@ export type GameIconName =
   | 'citation'
   | 'pixel_mode'
   | 'storybook_mode'
-  | 'tide_low'
-  | 'tide_high'
   | 'silver_feather'
   | 'badge_medal'
   | 'threat_fog'
@@ -181,19 +179,6 @@ const ICON_PATHS: Readonly<Record<GameIconName, string>> = {
   storybook_mode: `
     <path d="M7.5 23.5 C8.5 13 15 7.5 25 7.2 C24.2 17 18.2 23.8 7.5 23.5 Z" fill="#9BB585" stroke="${INK}" stroke-width="1.55" stroke-linejoin="round"/>
     <path d="M7.8 23.2 C13.5 18 18.5 13.2 24.2 7.8" fill="none" stroke="${INK}" stroke-width="1.35" stroke-linecap="round"/>
-  `,
-
-  // 退潮弯月浅滩
-  tide_low: `
-    <path d="M19 6.5 C14.5 7.2 12 11 12.8 15.2 C13.5 18.6 16.5 20.8 20.5 20.4 C16.2 22.8 10.6 20.4 9.5 15.2 C8.5 10.2 12.6 5.6 19 6.5 Z" fill="#F0C877" stroke="${INK}" stroke-width="1.45" stroke-linejoin="round"/>
-    <path d="M6 25.5 Q11 23.5 16 25.5 T26 25.5" fill="none" stroke="#2C677A" stroke-width="1.8" stroke-linecap="round"/>
-  `,
-
-  // 涨潮满月浪纹
-  tide_high: `
-    <circle cx="16.4" cy="12" r="5.6" fill="#F8E2B2" stroke="${INK}" stroke-width="1.45"/>
-    <path d="M5 22 Q10.5 18.8 16 22 T27 22" fill="none" stroke="#2C677A" stroke-width="1.9" stroke-linecap="round"/>
-    <path d="M7 26.5 Q11.5 24.2 16 26.5 T25 26.5" fill="none" stroke="#6FA8B4" stroke-width="1.6" stroke-linecap="round"/>
   `,
 
   // 压花银色纪念羽毛（离别结局专属）

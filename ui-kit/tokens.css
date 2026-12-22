@@ -202,6 +202,7 @@
   --key-pressed: inset 0 2px 5px #3D28175C, 0 1px 0 #FFF9;
   --paper-stack: 0 1px 0 #C3AD87, 0 3px 0 #F6E9CE, 0 4px 0 #987955,
     0 6px 0 #ECDCB9, var(--sh-3);
+  --observation-tag: linear-gradient(var(--t-rust), var(--t-rust-lo));
   --page-rule: rgba(85, 133, 154, .19);
   --grad-paper: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 46%, var(--surface-sand) 100%);
   --grad-paper-flat: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);

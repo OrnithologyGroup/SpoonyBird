@@ -30,7 +30,6 @@ import {
   leaveMicro,
   nextIntro,
   openIntro,
-  toggleTide,
   travelRoute,
 } from './modules/travel.ts';
 import {
@@ -123,13 +122,6 @@ export class LocalGameAPI implements GameAPI {
         }
         for (const badge of res.unlockedBadges) {
           this.store.emit({ type: 'BADGE_UNLOCKED', badge });
-        }
-        if (res.firstInspect) {
-          this.store.emit({
-            type: 'TOAST',
-            tone: 'info',
-            text: `已探索：${res.hotspot.detailTitle}`,
-          });
         }
         this.store.emit({ type: 'UPDATED' });
         return { ok: true };
@@ -270,19 +262,6 @@ export class LocalGameAPI implements GameAPI {
           type: 'TOAST',
           tone: 'warm',
           text: `消化储能：食物 -${res.spentFood} → 体脂 +${res.gainedFat}`,
-        });
-        this.store.emit({ type: 'UPDATED' });
-        return { ok: true };
-      }
-
-      case 'TOGGLE_TIDE': {
-        const res = toggleTide(state, now);
-        if (!res.ok) return { ok: false, errorCode: res.errorCode, error: res.error };
-        this.store.setState(res.state);
-        this.store.emit({
-          type: 'TOAST',
-          tone: 'info',
-          text: res.tide === 'low' ? '潮水退去，浅水泥滩重新露出！' : '海水涨潮，鸟群移往高潮栖息沙洲。',
         });
         this.store.emit({ type: 'UPDATED' });
         return { ok: true };

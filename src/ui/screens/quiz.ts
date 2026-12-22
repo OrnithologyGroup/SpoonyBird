@@ -49,10 +49,10 @@ export function renderQuizOverlay(
           <button class="panel-action" id="quiz-close" aria-label="关闭课堂">${renderIcon('close_ink', 19)}</button>
         </header>
         ${activeQ ? `
-          <div class="quiz-meter" aria-label="今日奖励 ${view.rewardedToday} / ${view.dailyLimit}">今日奖励
+          <div class="quiz-meter" aria-label="今日食物奖励 ${view.rewardedToday} / ${view.dailyLimit}">今日食物奖励
             ${Array.from({ length: view.dailyLimit }, (_, i) => `<i class="${i < view.rewardedToday ? 'filled' : ''}"></i>`).join('')}
           </div>
-          <h4>${activeQ.stem}</h4>
+          <h4>${!result && activeQ.grantsInsight && !insight ? renderIcon('insight', 20) : ''}${activeQ.stem}</h4>
           ${result ? `
             <div class="quiz-answer" role="status">
               <strong>${result.correct ? '答对了！' : `你选了「${chosen?.key}」，答案是「${answer?.key}」`}</strong>
