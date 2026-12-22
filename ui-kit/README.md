@@ -11,9 +11,9 @@ npm ci
 npm run dev
 ```
 
-或双击根目录 `启动游戏.bat`。详细说明见根目录 `使用与协作指南.md`。
+或双击根目录 `启动游戏.bat`。详细说明见[使用与协作指南](../docs/使用与协作指南.md)。
 
-早期 `screens/01-home.html` 静态原型和 `serve.bat` 已退役，不再维护。正式界面位于 `04-frontend/`，业务内容位于 `02-data/`。
+界面位于 [src/ui](../src/ui/)，场景与角色渲染位于 [src/assets](../src/assets/)，游戏内容位于 [src/data](../src/data/)。
 
 ## 当前正式版使用的素材
 
@@ -26,7 +26,7 @@ npm run dev
 | `scenes/*.jpg` | 主场景背景 |
 | `postcards/*.jpg` | 小屋收藏 |
 
-更换主场景勺嘴鹬时，只需替换 `svg/birds/sbs.svg`，并保持 260×220 视框，核对 `01-home.ts` 中眉纹与脚旗的位置；不要在前端另复制一份图片。
+更换主场景勺嘴鹬时，只需替换 `svg/birds/sbs.svg`，并保持 260×220 视框，核对 `home.ts` 中眉纹与脚旗的位置；不要在前端另复制一份图片。
 
 ## 维护规则
 
