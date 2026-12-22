@@ -272,6 +272,7 @@
         "grade": "F",
         "feedback": "潮水回来了，先去浅水洼补给吧。",
         "effects": [
+          {"setFlag": "stressed", "to": true},
           {"addStat": "fat", "by": -8},
           {"addStat": "health", "by": -12},
           {"setFlag": "yalu_ready", "to": true},
@@ -555,6 +556,138 @@
         "when": {"stat": "health", "op": "<=", "value": 35}
       },
       {"grade": "F", "feedback": "你落在路边。有人停下了脚步。", "effects": [{"moveTo": "SUB-S5"}]}
+    ]
+  },
+  {
+    "id": "GAME-09",
+    "placeId": "LOC-08",
+    "title": "盐田寻食与避风",
+    "tip": "点红虾，风起时躲进左上树丛。",
+    "config": {
+      "engine": "ForageGrid",
+      "cols": 4,
+      "rows": 4,
+      "sec": 30,
+      "hazards": ["storm"],
+      "targetScore": [15, 2, 4]
+    },
+    "refs": [{"citationId": "thai_salt"}, {"citationId": "disturbance"}],
+    "visual": {"mode": "pixel", "scene": "loc_thai", "pose": "idle", "weather": "clear"},
+    "outcomes": [
+      {
+        "grade": "S",
+        "feedback": "你吃饱了，两场风暴也都躲过了。",
+        "effects": [
+          {"addStat": "fat", "by": 26},
+          {"addStat": "curiosity", "by": 10},
+          {"unlock": "badge", "id": "salt"},
+          {"setFlag": "salt_done", "to": true},
+          {"unlock": "postcard", "id": "pc_thai"}
+        ]
+      },
+      {
+        "grade": "A",
+        "feedback": "你赶在风暴前躲进了树丛。",
+        "effects": [
+          {"addStat": "fat", "by": 16},
+          {"setFlag": "salt_done", "to": true},
+          {"unlock": "postcard", "id": "pc_thai"}
+        ]
+      },
+      {
+        "grade": "B",
+        "feedback": "你用最后一点力气攀上盐堤。",
+        "effects": [
+          {"addStat": "fat", "by": -12},
+          {"setStat": "health", "to": 1},
+          {"setFlag": "salt_done", "to": true},
+          {"unlock": "postcard", "id": "pc_thai"}
+        ],
+        "when": {"stat": "health", "op": "<=", "value": 16}
+      },
+      {
+        "grade": "B",
+        "feedback": "风停了，你还饿着肚子。去堤边找点吃的吧。",
+        "effects": [
+          {"addStat": "fat", "by": -12},
+          {"addStat": "health", "by": -16},
+          {"setFlag": "salt_done", "to": true},
+          {"unlock": "postcard", "id": "pc_thai"}
+        ]
+      },
+      {
+        "grade": "F",
+        "failure": "disoriented",
+        "feedback": "云层里，岸线消失了。",
+        "effects": [{"endRun": "End 26"}],
+        "when": {"stat": "nav", "op": "<", "value": 35}
+      },
+      {
+        "grade": "F",
+        "failure": "exhausted",
+        "feedback": "你再也飞不动了。",
+        "effects": [{"endRun": "End 25"}],
+        "when": {"all": [{"flag": "stressed"}, {"stat": "fat", "op": "<=", "value": 5}]}
+      }
+    ],
+    "insightId": "insight_salt",
+    "insightHint": "云来之前，气压计会提前晃动。"
+  },
+  {
+    "id": "GAME-10",
+    "placeId": "LOC-09",
+    "title": "黎明鸣警",
+    "tip": "按住升高，金圈亮起就松开鸣叫。",
+    "config": {"engine": "RhythmBalance", "sec": 25, "targets": 3, "patrol": true, "targetScore": [100, 35, 30]},
+    "refs": [{"citationId": "patrol"}, {"citationId": "net"}],
+    "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "idle", "weather": "clear"},
+    "outcomes": [
+      {
+        "grade": "S",
+        "feedback": "阿敏听见了！他靠岸收起了网。",
+        "effects": [
+          {"addStat": "trust", "by": 20},
+          {"setFlag": "boat_help", "to": true},
+          {"log": "阿敏循声靠岸，收起滩上的捕鸟网。"},
+          {"setFlag": "bay_safe", "to": true},
+          {"unlock": "postcard", "id": "pc_mottama"}
+        ]
+      },
+      {
+        "grade": "A",
+        "feedback": "小船掉头了，滩上的网被收走了。",
+        "effects": [
+          {"addStat": "trust", "by": 20},
+          {"setFlag": "boat_help", "to": true},
+          {"log": "阿敏循声靠岸，收起滩上的捕鸟网。"},
+          {"setFlag": "bay_safe", "to": true},
+          {"unlock": "postcard", "id": "pc_mottama"}
+        ]
+      },
+      {
+        "grade": "B",
+        "feedback": "你绕开了网，和鸟群落在另一条潮沟。",
+        "effects": [
+          {"log": "绕开雾网，在另一处浅滩落脚。"},
+          {"setFlag": "bay_safe", "to": true},
+          {"unlock": "postcard", "id": "pc_mottama"}
+        ]
+      },
+      {
+        "grade": "F",
+        "feedback": "雾网缠住了翅膀。",
+        "effects": [{"endRun": "End 20"}],
+        "when": {"stat": "trust", "op": "<", "value": 25}
+      },
+      {
+        "grade": "F",
+        "feedback": "巡护员发现了你，解开了缠住翅膀的细线。",
+        "effects": [
+          {"log": "阿敏把你从网中救了出来。"},
+          {"setFlag": "bay_safe", "to": true},
+          {"unlock": "postcard", "id": "pc_mottama"}
+        ]
+      }
     ]
   }
 ]

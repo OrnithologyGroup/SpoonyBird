@@ -7,9 +7,9 @@
    · 喙收细、沙锥类略下弯，塍鹬单独上翘
    · 背羽加细斑点，胸腹加柔光，整体更像标本插画而不是图标
 """
-import io, os
+import io, os, sys
 
-ROOT = r"D:\小勺一路向南\ui-kit\svg\birds"
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'svg', 'birds')
 INK = "#33291F"
 
 SIL = ("M28,95 C38,85 52,74 64,67 C74,61 84,52 92,46 "
@@ -22,6 +22,21 @@ WING = ("M60,79 C75,73 91,82 96,95 C96,107 86,115 74,113 "
         "C62,110 56,97 60,79 Z")
 
 SPECIES = {
+    "dowitcher": dict(
+        sid="no08", cn="半蹼鹬", en="Limnodromus semipalmatus",
+        bill=(39, 4.5, 1.6, 0, "#2B2622"), head="#8A7554", back="#8A7355", back2="#66553C",
+        belly="#FBF6EA", wing="#6E5C42", winghi="#9C8460", legs="#2B2622", patch="winter", eye="#161311",
+    ),
+    "curlew_sandpiper": dict(
+        sid="no09", cn="弯嘴滨鹬", en="Calidris ferruginea",
+        bill=(31, 3.1, 1.4, -11, "#2B2622"), head="#8A7554", back="#A89F94", back2="#847D74",
+        belly="#FBF6EA", wing="#776E65", winghi="#BEB7A9", legs="#3A332B", patch="winter", eye="#161311",
+    ),
+    "sand_plover": dict(
+        sid="no10", cn="铁嘴沙鸻", en="Anarhynchus leschenaultii",
+        bill=(22, 6.8, 4.5, -1.5, "#2B2622"), head="#8A7554", back="#BAA37D", back2="#927F5F",
+        belly="#FBF6EA", wing="#8A7355", winghi="#BDA87D", legs="#A9AB63", patch="winter", eye="#161311",
+    ),
     "great_knot": dict(
         sid="no04", cn="大滨鹬", en="Calidris tenuirostris",
         bill=(31, 5.0, 1.6, -1.6, "#2B2622"),
@@ -118,7 +133,12 @@ def build(name, p):
 
     belly_patch = ""
     pc = p.get("patch_color", "#3B332B")
-    if p["patch"] == "belly":
+    if p["patch"] == "winter":
+        belly_patch = ('<path d="M99 57Q110 54 122 53L132 135H45Q96 128 99 85Z" fill="%s"/>' % p['belly']
+                       + '<path d="M94 51Q105 38 120 45L121 48Q109 44 94 51" fill="%s"/>' % p['belly'])
+        if name == "sand_plover":
+            belly_patch += '<path d="M96 53L111 47 115 53 102 60ZM96 75L110 80 105 91 92 86Z" fill="#66553C"/>'
+    elif p["patch"] == "belly":
         belly_patch = '<ellipse cx="90" cy="120" rx="27" ry="10" fill="%s"/>' % pc
     elif p["patch"] == "bands":
         # 环颈鸻：胸前的两道横带
@@ -235,5 +255,6 @@ def build(name, p):
     return len(svg)
 
 
-for k, v in SPECIES.items():
-    print(k, build(k, v))
+if __name__ == "__main__":
+    for k in sys.argv[1:] or SPECIES:
+        print(k, build(k, SPECIES[k]))

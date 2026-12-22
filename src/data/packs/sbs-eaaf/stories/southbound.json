@@ -496,10 +496,17 @@
       },
       {
         "id": "south",
-        "label": "随鸟群南飞，结束本章",
-        "outcome": "",
-        "effects": [{"endRun": "CH-04"}],
+        "label": "随鸟群飞往泰国湾",
+        "outcome": "你跟上滨滨，朝西南方的海岸飞去。",
+        "effects": [{"setFlag": "leave_leizhou", "to": true}],
         "style": "normal"
+      },
+      {
+        "id": "shortcut",
+        "label": "独自抄近路，容易迷航",
+        "outcome": "你先一步离开鸟群。云层越来越厚，海岸也快看不清了。",
+        "effects": [{"setFlag": "leave_leizhou", "to": true}, {"addStat": "nav", "by": -30}, {"addStat": "fat", "by": 6}],
+        "style": "risky"
       }
     ],
     "refs": [{"citationId": "leizhou"}],

@@ -12,18 +12,6 @@
     "refs": [{"citationId": "leizhou"}]
   },
   {
-    "id": "CH-04",
-    "code": "CH-04",
-    "tone": "safe",
-    "priority": 20,
-    "title": "向着更南的海",
-    "subtitle": "南迁上篇 · 雷州半岛",
-    "epilogue": "最后一盏渔灯退到身后。滨滨朝你叫了一声，前方是东南亚的海岸。",
-    "hope": "一片片河口、滩涂和浅湾，连起了跨越万里的迁飞路。",
-    "visual": {"mode": "storybook", "scene": "loc_huanan", "pose": "fly", "weather": "clear"},
-    "refs": [{"citationId": "eaafp_sbs_plan_2025"}]
-  },
-  {
     "id": "End 11",
     "code": "End 11",
     "tone": "special",
@@ -89,8 +77,8 @@
     "tone": "mortality",
     "priority": 100,
     "title": "黑色的雾",
-    "subtitle": "江苏 · 雾网",
-    "epilogue": "手电光终于穿过晨雾，网边却再也听不到你的声音。",
+    "subtitle": "潮滩 · 雾网",
+    "epilogue": "一束光终于穿过晨雾，网边却再也听不到你的声音。",
     "hope": "居民及时报告非法捕鸟网，巡护员就能尽早赶到。",
     "visual": {"mode": "storybook", "scene": "loc_tiaozini", "pose": "roost", "weather": "clear"},
     "refs": [{"citationId": "net"}]
@@ -125,11 +113,83 @@
     "tone": "mortality",
     "priority": 100,
     "title": "白茫茫的坐标",
-    "subtitle": "离别结局 · 高纬浓雾迷航",
-    "epilogue": "鄂霍次克海的秋雾合拢了。你又叫了一声，远处没有回应。星光和海岸线一起隐没在灰白的水天之间。",
-    "archiveNote": "旅途记录停在楚科奇。这个冬天，南方的观鸟人没能再读到你的旗号。",
+    "subtitle": "海上 · 迷航",
+    "epilogue": "云雾遮住了海面。你又叫了一声，远处没有回应。星光和海岸线一起隐没在灰白的水天之间。",
+    "archiveNote": "最后一页停在起飞那天。这个冬天，南方的观鸟人没能再读到你的旗号。",
     "hope": "沿途多一片安全的停歇地，迷途的候鸟就多一处落脚点。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "roost", "weather": "blizzard" },
     "refs": [{ "citationId": "clark_headstart_2022" }, { "citationId": "botw_sbs_2025" }]
+  },
+  {
+    "id": "End 01",
+    "code": "End 01",
+    "tone": "safe",
+    "priority": 10,
+    "title": "莫塔马湾的第一个暖冬",
+    "subtitle": "缅甸 · 莫塔马湾",
+    "epilogue": "潮水没过最后一枚脚印，滨滨在你身边睡着了。从楚科奇到这里，你飞了约八千公里。明天醒来，不用再赶路了。",
+    "hope": "给越冬的鸟群留一片安静的泥滩。",
+    "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "roost", "weather": "clear"},
+    "refs": [{"citationId": "mottama"}]
+  },
+  {
+    "id": "End 06",
+    "code": "End 06",
+    "tone": "special",
+    "priority": 10,
+    "title": "八千里外，有人为你留了一片潮汐",
+    "subtitle": "缅甸 · 莫塔马湾",
+    "epilogue": "苔原上的帐篷、涨潮时的小岛、熄了灯的高楼，还有阿敏靠岸的船。你把四段记忆拼成了一条回家的路。",
+    "hope": "从繁殖地到越冬地，每一站的守护都算数。",
+    "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "roost", "weather": "clear"},
+    "refs": [{"citationId": "patrol"}]
+  },
+  {
+    "id": "End 07",
+    "code": "End 07",
+    "tone": "special",
+    "priority": 10,
+    "title": "两面旗帜的重逢",
+    "subtitle": "缅甸 · 莫塔马湾",
+    "epilogue": "阿白把脚藏进腹羽，白旗不见了。你闭上眼睛，听见它轻轻叫了一声，和苔原上告别那天一样。",
+    "hope": "一枚小小的脚旗，能把几千公里外的两次相遇连起来。",
+    "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "roost", "weather": "clear"},
+    "refs": [{"citationId": "eaafp_colour_protocol_2025"}]
+  },
+  {
+    "id": "End 08",
+    "code": "End 08",
+    "tone": "special",
+    "priority": 10,
+    "title": "飞越十年的信标",
+    "subtitle": "缅甸 · 莫塔马湾",
+    "epilogue": "十多年前，观鸟人在如东读到了亮绿 01。你在莫塔马湾的旧记录里，找到了它的孩子 EA。两行小字，连起了两代鸟的旅程。",
+    "hope": "把日期、地点和旗号一起记下来，交给研究人员。",
+    "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "roost", "weather": "clear"},
+    "refs": [{"citationId": "lime01"}]
+  },
+  {
+    "id": "End 16",
+    "code": "End 16",
+    "tone": "special",
+    "priority": 10,
+    "title": "慢长大的第一年",
+    "subtitle": "缅甸 · 莫塔马湾",
+    "epilogue": "春天，大群向北飞去。你留在熟悉的潮沟边。等下一个春天吹来，你已经认得这片海的每一条浅沟。",
+    "hope": "有些年轻的勺嘴鹬会在南方越夏。",
+    "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "roost", "weather": "clear"},
+    "refs": [{"citationId": "eaafp_sbs_plan_2025"}]
+  },
+  {
+    "id": "End 25",
+    "code": "End 25",
+    "tone": "mortality",
+    "priority": 100,
+    "title": "无人听见的呼救",
+    "subtitle": "泰国湾 · 盐田",
+    "epilogue": "又一次，脚刚沾水就得起飞。这回你落在盐堤背面，没能再跟上鸟群。",
+    "hope": "观鸟时多退几步，让鸟群安心吃完一顿饭。",
+    "visual": {"mode": "storybook", "scene": "loc_thai", "pose": "roost", "weather": "clear"},
+    "refs": [{"citationId": "disturbance"}]
   }
 ]

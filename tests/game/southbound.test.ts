@@ -18,7 +18,7 @@ function ready(id: string, age: AgeClass, stats: Record<string, number> = {}, in
   const placeId = pack.minigames[id].placeId;
   return { ...first.state, meta: { ...first.state.meta, insights }, run: {
     ...run, placeId, introFrameIndex: null, stats: { ...run.stats, ...stats },
-    flags: { fed_yalu: true, evaded: true, landed: true, feather_ready: true },
+    flags: { fed_yalu: true, evaded: true, landed: true, feather_ready: true, feast: true },
   } };
 }
 
@@ -28,8 +28,8 @@ function settle(id: string, state: ReturnType<typeof ready>, grade: ChallengeGra
   return result.state;
 }
 
-test('六个挑战的最高档都能用实际操作取得，重复结算不发奖', () => {
-  for (const id of ['GAME-03', 'GAME-04', 'GAME-05', 'GAME-06', 'GAME-07', 'GAME-08']) {
+test('沿海挑战的最高档都能用实际操作取得，重复结算不发奖', () => {
+  for (const id of ['GAME-03', 'GAME-04', 'GAME-05', 'GAME-06', 'GAME-07', 'GAME-08', 'GAME-09', 'GAME-10']) {
     const state = ready(id, 'adult');
     const start = startMiniGame(state, pack, id);
     assert.ok(start.ok);
@@ -40,6 +40,14 @@ test('六个挑战的最高档都能用实际操作取得，重复结算不发�
       if (f.flock) round.tap(f.center, 0);
       if (f.lane) round.tap(f.obstacle.gap, 0);
       if (f.calls && f.light.lit) round.tap(150, 205);
+      if (f.salt && i % 20 === 0) {
+        const target = cell(f.warning ? 0 : [...f.shrimp][0] ?? 0, f.cols, f.rows);
+        round.tap(target.x, target.y);
+      }
+      if (f.patrol) {
+        round.tap(150, 120);
+        if (f.signal.lit && !f.signal.called) round.release();
+      }
       if (f.steps) {
         const to = cell(path[i], f.cols, f.rows);
         round.tap(to.x, to.y);
@@ -138,7 +146,7 @@ test('危险阈值和救护分流按体脂、健康、年龄、信任与直觉�
   assert.equal(lose(8, { health: 35, trust: 14 }, 'adult', ['insight_rescue']).endingId, 'End 19');
 });
 
-test('幼鸟从苔原飞抵雷州，首秋保留飞羽，课堂解锁绕网，沿海继续南飞', async () => {
+test('幼鸟从苔原飞抵莫塔马湾，首秋保留飞羽，课堂解锁绕网，沿海继续南飞', async () => {
   const api = createGameAPI({ storage: new MemoryStorage(), now: () => now });
   await api.init();
   const send = async (action: Action) => assert.ok((await api.dispatch(action)).ok, JSON.stringify(action));
@@ -188,7 +196,75 @@ test('幼鸟从苔原飞抵雷州，首秋保留飞羽，课堂解锁绕网，�
   await skip();
   await game('GAME-08');
   await choose('spoon', 'same'); await choose('winter', 'south');
-  assert.equal(home().resolvedEnding?.id, 'CH-04');
-  assert.equal(api.getView('map').distanceKm, 5910);
+  assert.equal(home().resolvedEnding, null);
+  await send({ type: 'TRAVEL', routeId: 'leizhou_south' });
+  await skip();
+  assert.equal((await api.dispatch({ type: 'TRAVEL', routeId: 'thai_west' })).ok, false);
+  await game('GAME-09');
+  await choose('orange_flag', 'probe');
+  await choose('monsoon', 'rest');
+  await send({ type: 'TRAVEL', routeId: 'thai_west' });
+  await skip();
+  await choose('mud_feast', 'flock');
+  await game('GAME-10');
+  await choose('winter_home', 'summer');
+  assert.equal(home().resolvedEnding?.id, 'End 16');
+  assert.equal(api.getView('map').distanceKm, 8000);
   assert.ok(api.getView('cabin').postcards.every(p => p.unlocked));
+});
+
+test('泰国湾按实际失误分流，气压计不算误踩，低健康也能从盐堤恢复', () => {
+  const id = 'GAME-09';
+  const state = ready(id, 'juvenile', { nav: 34, fat: 5, health: 1 });
+  const tired = { ...state, run: { ...state.run, flags: { ...state.run.flags, stressed: true } } };
+  for (const exhausted of [true, false]) {
+    const start = startMiniGame(tired, pack, id);
+    assert.ok(start.ok);
+    const round = createRound(start.miniGame, start.modifiers, false);
+    round.tap(187, 47);
+    assert.equal(round.snapshot().hits, 0);
+    round.tap(110, 150);
+    round.tick(1);
+    if (exhausted) round.tap(110, 150);
+    else for (let i = 0; i < 30; i++) round.tick(1);
+    const result = round.snapshot().result;
+    assert.ok(result);
+    const end = finishMiniGame(tired, pack, id, result, now);
+    assert.ok(end.ok);
+    assert.equal(end.resolvedEnding?.id, exhausted ? 'End 25' : 'End 26');
+    if (exhausted) assert.equal(finishMiniGame(state, pack, id, result, now).ok, false);
+  }
+  for (const eat of [true, false]) {
+    const round = createRound(pack.minigames[id], {}, false);
+    if (eat) round.tap(110, 50);
+    round.tap(37, 50);
+    for (let i = 0; i < 30; i++) round.tick(1);
+    assert.equal(round.snapshot().result?.grade, eat ? 'A' : 'B');
+  }
+  assert.equal(settle(id, state, 'B').run?.stats.health, 1);
+});
+
+test('鸣警每艘船只能响应一次，取消不鸣叫，贴网失手按信任值救护', () => {
+  const id = 'GAME-10';
+  const state = ready(id, 'adult', { trust: 35 });
+  const start = startMiniGame(state, pack, id);
+  assert.ok(start.ok);
+  const boat = createRound(start.miniGame, start.modifiers, false);
+  boat.tap(150, 100); boat.release(); // 提前松开
+  boat.tap(150, 100); boat.tick(5.5); boat.release(true);
+  assert.equal(boat.snapshot().attention, 30);
+  for (let i = 0; i < 3; i++) { boat.tap(150, 100); boat.release(); }
+  assert.equal(boat.snapshot().attention, 65);
+  boat.tap(150, 100); boat.tick(8.3); boat.release();
+  assert.equal(boat.snapshot().result?.grade, 'A');
+  const miss = createRound(start.miniGame, {}, false);
+  miss.tap(150, 100); miss.tick(25);
+  assert.equal(miss.snapshot().result?.grade, 'B');
+  const low = createRound(start.miniGame, { lowPass: true }, false);
+  low.tick(2.1);
+  assert.equal(low.snapshot().result?.grade, 'F');
+  assert.equal(settle(id, ready(id, 'adult', { trust: 24 })).run?.endingId, 'End 20');
+  const saved = settle(id, ready(id, 'adult', { trust: 25 })).run!;
+  assert.equal(saved.flags.bay_safe, true);
+  assert.equal(saved.flags.boat_help, undefined);
 });

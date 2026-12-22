@@ -332,5 +332,59 @@
     "title": "Beyond Recovery: New 10-Year Plan Targets Emerging Threats to the Black-faced Spoonbill",
     "publisher": "EAAFP",
     "url": "https://eaaflyway.org/beyond-recovery-new-10-year-plan-targets-emerging-threats-to-the-black-faced-spoonbill/"
+  },
+  "thai_salt": {
+    "id": "thai_salt",
+    "tier": "T2",
+    "authors": "Jonathan Green et al.",
+    "year": 2015,
+    "title": "The ecology and economics of shorebird conservation in a tropical human-modified landscape",
+    "publisher": "Journal of Applied Ecology",
+    "url": "https://doi.org/10.1111/1365-2664.12508"
+  },
+  "mottama": {
+    "id": "mottama",
+    "tier": "T3",
+    "authors": "Ramsar Sites Information Service",
+    "year": 2017,
+    "title": "Gulf of Mottama",
+    "publisher": "Convention on Wetlands",
+    "url": "https://rsis.ramsar.org/ris/2299"
+  },
+  "mudflats": {
+    "id": "mudflats",
+    "tier": "T2",
+    "authors": "Pyae Phyo Aung et al.",
+    "year": 2022,
+    "title": "Foraging microhabitat selection of Spoon-billed Sandpiper in the Upper Gulf of Mottama, Myanmar",
+    "publisher": "Global Ecology and Conservation",
+    "url": "https://doi.org/10.1016/j.gecco.2022.e02077"
+  },
+  "patrol": {
+    "id": "patrol",
+    "tier": "T1",
+    "authors": "EAAFP",
+    "year": 2025,
+    "title": "Conservation on Gulf of Mottama and the Role of Local People",
+    "publisher": "EAAFP",
+    "url": "https://eaaflyway.org/conservation-on-gulf-of-mottama-and-the-role-of-local-people/"
+  },
+  "lime01": {
+    "id": "lime01",
+    "tier": "T1",
+    "authors": "EAAFP",
+    "year": 2014,
+    "title": "The ‘Monument’ Spoon-billed Sandpiper ‘01’ returns to Rudong",
+    "publisher": "EAAFP",
+    "url": "https://eaaflyway.org/the-monument-spoon-billed-sandpiper-01-returns-to-rudong/"
+  },
+  "shorebird_status": {
+    "id": "shorebird_status",
+    "tier": "T1",
+    "authors": "BirdLife International",
+    "year": 2025,
+    "title": "East Asian–Australasian Flyway — species and Red List categories",
+    "publisher": "BirdLife DataZone",
+    "url": "https://datazone.birdlife.org/flyway/factsheet/east-asian-australasian"
   }
 }

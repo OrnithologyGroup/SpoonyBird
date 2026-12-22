@@ -1,0 +1,215 @@
+[
+  {
+    "id": "salt_flat",
+    "placeId": "LOC-08",
+    "role": "main",
+    "tone": "nature",
+    "marker": "探盐池",
+    "title": "风从哪边来",
+    "body": "阿泰从浅池里探出头来。“看那些红点！云一压低，就来左上角的树丛躲风。”",
+    "footnote": "传统盐田里的浅水池能为小型水鸟提供觅食地。",
+    "visual": {"mode": "storybook", "scene": "loc_thai", "pose": "idle", "weather": "clear", "prop": "salt"},
+    "choices": [{"id": "play", "label": "跳进浅池", "outcome": "", "effects": [], "miniGameId": "GAME-09"}],
+    "refs": [{"citationId": "thai_salt"}]
+  },
+  {
+    "id": "orange_flag",
+    "placeId": "LOC-08",
+    "role": "main",
+    "tone": "nature",
+    "marker": "认旅伴",
+    "title": "橙旗下的脚印",
+    "body": "阿泰抖了抖腿上的橙旗。身后有三串脚印，一串直通深泥，一串沿着池边，还有一串时断时续。",
+    "footnote": "在勺嘴鹬的环志记录里，旗色和编号一起帮助人们辨认个体。阿泰的橙旗来自越冬地。",
+    "visual": {"mode": "storybook", "scene": "loc_thai", "pose": "idle", "weather": "clear", "prop": "orange"},
+    "choices": [
+      {
+        "id": "probe",
+        "label": "沿长喙留下的小孔找",
+        "outcome": "半蹼鹬的长直喙正在探泥。旁边是弯嘴滨鹬和跑跑停停的铁嘴沙鸻。",
+        "effects": [
+          {"unlock": "bird", "id": "dowitcher"},
+          {"unlock": "bird", "id": "curlew_sandpiper"},
+          {"unlock": "bird", "id": "sand_plover"},
+          {"setFlag": "thai_friends", "to": true},
+          {"addStat": "food", "by": 8}
+        ]
+      },
+      {
+        "id": "run",
+        "label": "跟着跑跑停停的脚印",
+        "outcome": "铁嘴沙鸻停下来啄了一口。你还认出了长嘴的半蹼鹬和弯嘴滨鹬。",
+        "effects": [
+          {"unlock": "bird", "id": "dowitcher"},
+          {"unlock": "bird", "id": "curlew_sandpiper"},
+          {"unlock": "bird", "id": "sand_plover"},
+          {"setFlag": "thai_friends", "to": true},
+          {"addStat": "curiosity", "by": 8}
+        ]
+      },
+      {
+        "id": "archive",
+        "label": "问起亮绿「01」",
+        "outcome": "阿泰认得这个编号。“到了莫塔马湾，记得翻翻旧手账，它的孩子戴着 EA 号脚旗。”",
+        "effects": [
+          {"unlock": "bird", "id": "dowitcher"},
+          {"unlock": "bird", "id": "curlew_sandpiper"},
+          {"unlock": "bird", "id": "sand_plover"},
+          {"setFlag": "thai_friends", "to": true},
+          {"setFlag": "lime_trail", "to": true},
+          {"log": "从如东的亮绿 01 追到莫塔马湾的 EA。"}
+        ],
+        "visibleWhen": {"all": [{"flag": "heard_lime"}, {"flag": "saw_lime"}, {"insight": "insight_flag_protocol"}]},
+        "style": "insight"
+      }
+    ],
+    "refs": [
+      {"citationId": "eaafp_colour_protocol_2025"},
+      {"citationId": "shorebird_status"},
+      {"citationId": "lime01"}
+    ],
+    "when": {"flag": "salt_done"}
+  },
+  {
+    "id": "monsoon",
+    "placeId": "LOC-08",
+    "role": "main",
+    "tone": "nature",
+    "marker": "听季风",
+    "title": "吹向西边的风",
+    "body": "阿泰指向云缝。山的那一边就是莫塔马湾。滨滨已经张开翅膀，堤下还有一小群鸟在等风。",
+    "footnote": "沿途的浅池和泥滩让迁徙的水鸟有机会补充能量。",
+    "visual": {"mode": "storybook", "scene": "loc_thai", "pose": "idle", "weather": "clear", "prop": "flock"},
+    "choices": [
+      {
+        "id": "rest",
+        "label": "在盐堤下多吃一顿",
+        "outcome": "你把喙伸进浅水。再抬头时，云已经散了。",
+        "effects": [{"addStat": "fat", "by": 18}, {"setFlag": "leave_salt", "to": true}]
+      },
+      {
+        "id": "follow",
+        "label": "跟紧滨滨，向西出发",
+        "outcome": "你贴着队伍飞，没再丢掉方向。",
+        "effects": [{"addStat": "nav", "by": 16}, {"addStat": "flock", "by": 12}, {"setFlag": "leave_salt", "to": true}]
+      }
+    ],
+    "refs": [{"citationId": "thai_salt"}],
+    "when": {"flag": "thai_friends"}
+  },
+  {
+    "id": "mud_feast",
+    "placeId": "LOC-09",
+    "role": "main",
+    "tone": "nature",
+    "marker": "找同伴",
+    "title": "潮沟边的晚餐",
+    "body": "潮水退出长长一条浅沟。几十把小勺子一起往左，又一起往右。你认出了谁？",
+    "footnote": "莫塔马湾潮沟边的浅水和软泥，是勺嘴鹬觅食的好地方。",
+    "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "idle", "weather": "clear", "prop": "shell"},
+    "choices": [
+      {
+        "id": "abai",
+        "label": "朝阿白的白旗跑去",
+        "outcome": "你们碰了碰喙尖。上一次并肩等潮退，还是在条子泥。",
+        "effects": [{"setFlag": "with_abai", "to": true}, {"setFlag": "feast", "to": true}, {"addStat": "fat", "by": 12}],
+        "visibleWhen": {"flag": "flag_bonded_abai"}
+      },
+      {
+        "id": "ea",
+        "label": "找找旗号 EA 的记录",
+        "outcome": "老塍翻开旧手账。亮绿 01 在江苏如东换过羽，它的孩子 EA 在这里被人认了出来。",
+        "effects": [{"setFlag": "found_ea", "to": true}, {"setFlag": "feast", "to": true}, {"addStat": "fat", "by": 12}],
+        "visibleWhen": {"flag": "lime_trail"}
+      },
+      {
+        "id": "flock",
+        "label": "和滨滨一起扫食",
+        "outcome": "你们沿着水线一路吃到天黑。",
+        "effects": [{"setFlag": "feast", "to": true}, {"addStat": "fat", "by": 18}]
+      }
+    ],
+    "refs": [{"citationId": "mudflats"}, {"citationId": "lime01"}]
+  },
+  {
+    "id": "alarm",
+    "placeId": "LOC-09",
+    "role": "main",
+    "tone": "nature",
+    "marker": "引巡护船",
+    "title": "雾里有一张网",
+    "body": "天刚亮，滩上绷着几根细线。滨滨险些撞上去。阿敏的小船还在远处，你要从哪儿起飞？",
+    "footnote": "潮滩上的捕鸟网会缠住水鸟。当地巡护员会沿着河口寻找并清理这些网。",
+    "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "idle", "weather": "clear", "prop": "boat"},
+    "choices": [
+      {
+        "id": "high",
+        "label": "升高盘旋，鸣叫示警",
+        "outcome": "",
+        "effects": [{"setFlag": "low_pass", "to": false}],
+        "miniGameId": "GAME-10"
+      },
+      {
+        "id": "low",
+        "label": "贴网起飞，容易被缠住",
+        "outcome": "",
+        "effects": [{"setFlag": "low_pass", "to": true}],
+        "miniGameId": "GAME-10",
+        "style": "risky"
+      }
+    ],
+    "refs": [{"citationId": "patrol"}, {"citationId": "net"}],
+    "when": {"flag": "feast"}
+  },
+  {
+    "id": "winter_home",
+    "placeId": "LOC-09",
+    "role": "main",
+    "tone": "nature",
+    "marker": "过冬",
+    "title": "潮声里的最后一页",
+    "body": "暮色里，你把喙藏进肩羽。一路飞过的海岸，哪一幕最让你惦记？",
+    "footnote": "一些年轻的勺嘴鹬会在南方度过第一个夏天。",
+    "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "idle", "weather": "clear", "prop": "sunset"},
+    "choices": [
+      {"id": "winter", "label": "留在河口过冬", "outcome": "", "effects": [{"endRun": "End 01"}]},
+      {
+        "id": "friends",
+        "label": "挨着阿白等潮来",
+        "outcome": "",
+        "effects": [{"unlock": "badge", "id": "two_flags"}, {"endRun": "End 07"}],
+        "visibleWhen": {"flag": "with_abai"}
+      },
+      {
+        "id": "records",
+        "label": "记下两代鸟的旗号",
+        "outcome": "",
+        "effects": [{"unlock": "badge", "id": "witness"}, {"endRun": "End 08"}],
+        "visibleWhen": {"flag": "found_ea"}
+      },
+      {
+        "id": "keepers",
+        "label": "拼起四处守护的记忆",
+        "outcome": "",
+        "effects": [{"unlock": "badge", "id": "guardians"}, {"endRun": "End 06"}],
+        "visibleWhen": {
+          "all": [
+            {"flag": "noticed_camp_in_intro"},
+            {"flag": "seen_roost"},
+            {"flag": "seen_windows"},
+            {"flag": "boat_help"}
+          ]
+        }
+      },
+      {
+        "id": "summer",
+        "label": "来年留在南方越夏",
+        "outcome": "",
+        "effects": [{"unlock": "badge", "id": "summer"}, {"endRun": "End 16"}],
+        "visibleWhen": {"identity": "age", "is": "juvenile"}
+      }
+    ],
+    "refs": [{"citationId": "eaafp_sbs_plan_2025"}, {"citationId": "patrol"}, {"citationId": "lime01"}],
+    "when": {"flag": "bay_safe"}
+  }
+]

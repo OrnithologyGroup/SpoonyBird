@@ -75,28 +75,13 @@ export const EAAF_PLACE_POS: Readonly<Record<string, readonly [number, number]>>
   "LOC-13": [
     308.1,
     175
+  ],
+  "LOC-08": [
+    72.2,
+    401.4
+  ],
+  "LOC-09": [
+    61.9,
+    373.3
   ]
 };
-
-export const EAAF_FUTURE_WAYPOINTS: readonly {
-  readonly id: string;
-  readonly name: string;
-  readonly pos: readonly [number, number];
-}[] = [
-  {
-    "id": "LOC-08",
-    "name": "泰国湾盐田",
-    "pos": [
-      72.2,
-      401.4
-    ]
-  },
-  {
-    "id": "LOC-09",
-    "name": "缅甸莫塔马湾",
-    "pos": [
-      61.9,
-      373.3
-    ]
-  }
-];

@@ -32,6 +32,8 @@ const POSTCARD_CATALOG: readonly { readonly id: string; readonly placeName: stri
   { id: 'pc_yalu', placeName: '辽宁鸭绿江口 · 黄海鸟浪' },
   { id: 'pc_tiaozini', placeName: '江苏条子泥 · 高潮位栖息地' },
   { id: 'pc_huanan', placeName: '广东雷州半岛 · 越冬海湾' },
+  { id: 'pc_thai', placeName: '泰国湾 · 晒盐人家' },
+  { id: 'pc_mottama', placeName: '莫塔马湾 · 暖冬潮声' },
 ];
 
 function resolveCitations(refs: readonly Ref[], pack: ContentPack): readonly Citation[] {

@@ -10,6 +10,7 @@ import type {
   Ending,
   IntroFrame,
   MiniGame,
+  MiniGameOutcome,
   Place,
   PlumageKey,
   Quiz,
@@ -25,6 +26,7 @@ export interface MiniGameResult {
   readonly miniGameId: string;
   readonly grade: ChallengeGrade;
   readonly score: number;
+  readonly failure?: MiniGameOutcome['failure'];
   readonly perfectTags?: readonly string[];
   readonly chosenFlagCode?: string;        // 仅 GAME-02 环志上旗允许玩家选两位编码
 }

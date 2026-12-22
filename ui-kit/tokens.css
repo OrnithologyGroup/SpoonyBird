@@ -128,6 +128,7 @@
   --sc3-suaeda-lit:#D0705A; --sc3-suaeda-deep:#8E3E2E; --sc3-fore:#A8823F;
 
   /* 沿海挑战画布。打开挑战时从画布读取一次。 */
+  --coast-brine: color-mix(in srgb, var(--st5-a) 68%, var(--t-rust-hi));
   --coast-night: #171830;
   --coast-silhouette: #272231;
   --coast-wingtip: var(--coast-silhouette);

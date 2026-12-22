@@ -71,5 +71,29 @@
   {"id": "quiet", "category": "challenge", "title": "雾中静默", "desc": "没有挣扎，成功呼唤巡护员三次。"},
   {"id": "neon", "category": "challenge", "title": "零伤霓虹", "desc": "毫发无伤地飞过夜色中的海岸。"},
   {"id": "big_spoon", "category": "explore", "title": "大勺遇小勺", "desc": "认出两把勺嘴分属不同的科。"},
-  {"id": "released", "secret": true, "category": "explore", "title": "窗台重生", "desc": "从救护站重返海湾。"}
+  {"id": "released", "secret": true, "category": "explore", "title": "窗台重生", "desc": "从救护站重返海湾。"},
+  {
+    "id": "salt",
+    "title": "盐田美食家",
+    "category": "challenge",
+    "secret": false,
+    "desc": "吃到 15 只卤虫，避开所有硬池和风暴。"
+  },
+  {"id": "two_flags", "title": "两面旗帜的重逢", "category": "bond", "secret": true, "desc": "和阿白一起在莫塔马湾过冬。"},
+  {
+    "id": "witness",
+    "title": "传奇见证者",
+    "category": "explore",
+    "secret": true,
+    "desc": "从亮绿 01 追到 EA 的越冬记录。"
+  },
+  {"id": "guardians", "title": "温柔的远方", "category": "journey", "secret": true, "desc": "在河口拼起四处守护的记忆。"},
+  {"id": "summer", "title": "慢长大的哲学", "category": "journey", "secret": true, "desc": "第一次南迁后留在南方越夏。"},
+  {
+    "id": "first_trip",
+    "title": "雏鸟第一飞",
+    "category": "journey",
+    "desc": "以幼鸟身份平安抵达莫塔马湾。",
+    "when": {"all": [{"identity": "age", "is": "juvenile"}, {"place": "LOC-09"}]}
+  }
 ]

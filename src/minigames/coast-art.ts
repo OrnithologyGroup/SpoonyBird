@@ -4,6 +4,7 @@ export function readCoastPalette(canvas: HTMLCanvasElement) {
   const style = getComputedStyle(canvas);
   const read = (token: string) => style.getPropertyValue(token).trim();
   return {
+    brine: read('--coast-brine'),
     night: read('--coast-night'),
     silhouette: read('--coast-silhouette'),
     wingtip: read('--coast-wingtip'),
@@ -100,7 +101,90 @@ export function drawCoast(ctx: CanvasRenderingContext2D, f: CoastFrame, preview:
   sky.addColorStop(0, f.night ? colors.night : colors.sky);
   sky.addColorStop(1, f.night ? colors.horizon : colors.haze);
   ctx.fillStyle = sky; ctx.fillRect(0, 0, 300, 400);
-  if (f.lane || f.flock) {
+  if (f.salt) {
+    rect(0, 0, 300, 400, colors.sandShadow);
+    for (let i = 0; i < f.cols * f.rows; i++) {
+      const { x, y } = cell(i, f.cols, f.rows);
+      const soft = f.shallow.includes(i);
+      rect(x - 35, y - 46, 70, 92, ink);
+      rect(x - 33, y - 44, 66, 88, soft ? colors.brine : colors.stone);
+      rect(x - 33, y - 44, 66, 6, soft ? colors.rust : colors.wall);
+      if (!i) {
+        rect(4, 12, 66, 82, colors.water);
+        for (const dx of [-15, 12, -2]) {
+          const top = dx === -2 ? 12 : 24;
+          rect(x + dx - 4, top + 25, 7, 32, colors.hat);
+          rect(x + dx - 15, top + 7, 30, 24, colors.grass);
+          rect(x + dx - 10, top, 20, 23, colors.blades);
+          rect(x + dx - 7, top + 3, 9, 6, colors.shoots);
+        }
+      } else if (soft) {
+        for (let j = 0; j < 5; j++) rect(x - 26 + (j * 7 + i * 17) % 40, y - 28 + j * 15, 11, 3, colors.streak);
+        if (f.shrimp.has(i)) {
+          const dy = Math.round(3 * Math.sin(t * 4 + i));
+          circle(x, y + dy, 23, colors.light, paper);
+          at(x, y + dy, () => {
+            path('M-14 -2V-9H-8V-13H6V-10H12V-3H15V5H10V10H1L-5 15V3H3V-2Z', rust, ink);
+            rect(-10, -8, 4, 4, ink); rect(5, -8, 4, 5, colors.bib);
+          });
+        }
+      } else {
+        for (let j = 0; j < 3; j++) {
+          rect(x - 31, y - 31 + j * 26, 62, 3, colors.wall);
+          rect(x + (j % 2 ? 14 : -13), y - 29 + j * 26, 3, 25, colors.wall);
+        }
+        rect(x - 19, y - 25, 21, 3, colors.streak);
+      }
+    }
+    pixelBird(f.player.x, f.player.y + 11);
+    if (f.warning) {
+      rect(0, 0, 300, 400, colors.dusk);
+      for (let i = 0; i < 42; i++) rect(76 + (i * 43 + Math.floor(t * 88)) % 225, (i * 69 + t * 152) % 400, 3, 12, colors.streak);
+      ctx.strokeStyle = gold; ctx.lineWidth = 5; ctx.strokeRect(4, 5, 67, 90);
+      at(90 + 5 * Math.sin(t * 6), 51, () => path('M-24 0L-2 -20V-9H42V9H-2V20Z', gold, ink, 3));
+    }
+    at(187, 47, () => {
+      circle(0, 0, 29, ink, colors.sand); circle(0, 0, 24, paper);
+      for (let j = -3; j <= 3; j++) at(0, 0, () => {
+        ctx.rotate(j * .4); rect(-1.5, -22, 3, 6, j < 0 ? rust : colors.grass);
+      });
+      const angle = f.warning ? -1.1 : f.forecast ? .25 + .7 * Math.sin(t * 18) : 1;
+      at(0, 0, () => { ctx.rotate(angle); rect(-2, -19, 4, 22, rust); });
+      circle(0, 0, 4, ink);
+    });
+    if (cursor) {
+      ctx.lineWidth = 5; ctx.strokeStyle = gold; ctx.strokeRect(cursor.x - 31, cursor.y - 42, 62, 84);
+    }
+  } else if (f.patrol) {
+    circle(220, 88, 56, colors.streak); circle(220, 88, 41, colors.haze);
+    path('M0 215Q65 194 125 211T300 194V400H0Z', colors.mud);
+    path('M0 224Q78 209 158 221T300 207V310H0Z', colors.water);
+    for (let i = 0; i < 20; i++) rect((72 * i + t * 9) % 300, 230 + (i * 17 % 78), 22, 2, colors.streak);
+    for (const x of [30, 269]) rect(x, 294, 6, 104, colors.hat);
+    ctx.save(); ctx.beginPath(); ctx.rect(33, 305, 239, 94); ctx.clip();
+    for (let i = -72; i < 402; i += 18) path(`M${i} 305l90 94M${i} 305l-90 94`, '', colors.net, 1.4);
+    ctx.restore();
+    path('M33 305H272', '', rust, 4);
+    const x = preview ? 150 : 150 + f.signal.offset * 49;
+    const y = 281 - f.altitude * 2.3;
+    const lit = preview || (f.signal.lit && !f.signal.called);
+    if (lit) {
+      circle(150, y, 45, colors.halo, paper); circle(150, y, 40, 'transparent', gold);
+      ctx.setLineDash([4, 6]); path(`M150 ${y+45}L${x} 245`, '', gold, 3); ctx.setLineDash([]);
+    }
+    at(x, 262 + 2 * Math.sin(t * 3), () => {
+      path('M-54 -9Q-7 3 54 -12L34 9H-29Z', colors.hat, ink);
+      rect(-21, -27, 32, 21, colors.sand); rect(-18, -23, 24, 9, colors.coat);
+      path('M-30 -26L-20 -34H9L20 -26Z', rust, ink);
+      rect(23, -21, 9, 14, colors.coat); circle(27, -26, 6, colors.skin, ink);
+      path('M15 -29L27 -38L39 -29Z', gold, ink);
+    });
+    wing(150, y, 1.12, false);
+    if (f.signal.called) for (const r of [14, 25, 36]) circle(150, y + 16, r, 'transparent', paper);
+    ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.font = 'bold 19px sans-serif';
+    rect(46, 342, 208, 38, colors.light);
+    ctx.fillStyle = ink; ctx.fillText(lit && !preview ? '松开鸣叫' : f.held ? '等金圈亮起' : '按住升高', 150, 369);
+  } else if (f.lane || f.flock) {
     for (let i = 0; i < 36; i++) {
       const x = (i * 67) % 300, y = (i * 39 + 24 * t) % 420 - 10;
       if (f.night) rect(x, y, 2, 2, i % 2 ? paper : gold);

@@ -61,5 +61,32 @@
     "iucn": "VU",
     "order": "鹈形目 Pelecaniformes",
     "family": "鹮科 Threskiornithidae"
+  },
+  "dowitcher": {
+    "id": "dowitcher",
+    "cnName": "半蹼鹬",
+    "enName": "Asian Dowitcher",
+    "latinName": "Limnodromus semipalmatus",
+    "iucn": "NT",
+    "order": "鸻形目 Charadriiformes",
+    "family": "鹬科 Scolopacidae"
+  },
+  "curlew_sandpiper": {
+    "id": "curlew_sandpiper",
+    "cnName": "弯嘴滨鹬",
+    "enName": "Curlew Sandpiper",
+    "latinName": "Calidris ferruginea",
+    "iucn": "VU",
+    "order": "鸻形目 Charadriiformes",
+    "family": "鹬科 Scolopacidae"
+  },
+  "sand_plover": {
+    "id": "sand_plover",
+    "cnName": "铁嘴沙鸻",
+    "enName": "Greater Sand Plover",
+    "latinName": "Anarhynchus leschenaultii",
+    "iucn": "LC",
+    "order": "鸻形目 Charadriiformes",
+    "family": "鸻科 Charadriidae"
   }
 }

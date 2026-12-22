@@ -6,7 +6,7 @@
 
 import type { MetaState, RunState, SaveData } from '../../types/index.ts';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 export const DEFAULT_STORAGE_KEY = `spoony_bird_save_v${SAVE_VERSION}`;
 
 export interface StorageAdapter {

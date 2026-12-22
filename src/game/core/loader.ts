@@ -32,6 +32,7 @@ import rawBirds from '../../data/packs/sbs-eaaf/birds.json' with { type: 'json' 
 import rawMiniGames from '../../data/packs/sbs-eaaf/minigames.json' with { type: 'json' };
 import rawStoriesAutumn from '../../data/packs/sbs-eaaf/stories/autumn.json' with { type: 'json' };
 import rawStoriesBranches from '../../data/packs/sbs-eaaf/stories/branches.json' with { type: 'json' };
+import rawWinter from '../../data/packs/sbs-eaaf/stories/winter.json' with { type: 'json' };
 import rawSouthbound from '../../data/packs/sbs-eaaf/stories/southbound.json' with { type: 'json' };
 import rawCoastQuizzes from '../../data/packs/sbs-eaaf/quizzes/coast.json' with { type: 'json' };
 import rawStoriesTransit from '../../data/packs/sbs-eaaf/stories/transit.json' with { type: 'json' };
@@ -105,6 +106,7 @@ export function loadPack(packId = 'sbs-eaaf'): ContentPack {
       ...(rawStoriesAutumn as unknown as readonly Story[]),
       ...(rawStoriesBranches as unknown as readonly Story[]),
       ...(rawSouthbound as unknown as readonly Story[]),
+      ...(rawWinter as unknown as readonly Story[]),
       ...(rawStoriesTransit as unknown as readonly Story[]),
     ],
     facts,

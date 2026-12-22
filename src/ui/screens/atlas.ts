@@ -5,6 +5,9 @@
 
 import type { AtlasView } from '../../types/index.ts';
 import { renderIcon } from '../../assets/icons.ts';
+import dowitcher from '../../../ui-kit/svg/birds/dowitcher.svg';
+import curlewSandpiper from '../../../ui-kit/svg/birds/curlew_sandpiper.svg';
+import sandPlover from '../../../ui-kit/svg/birds/sand_plover.svg';
 import spoonbillSvg from '../../../ui-kit/svg/birds/black_faced_spoonbill.svg';
 import sbsSvg from '../../../ui-kit/svg/birds/sbs.svg';
 import redNeckedStintSvg from '../../../ui-kit/svg/birds/red_necked_stint.svg';
@@ -13,6 +16,9 @@ import barTailedGodwitSvg from '../../../ui-kit/svg/birds/bar_tailed_godwit.svg'
 import greatKnotSvg from '../../../ui-kit/svg/birds/great_knot.svg';
 
 const SPECIES_ART: Readonly<Record<string, { readonly src: string; readonly alt: string }>> = {
+  dowitcher: { src: dowitcher, alt: '半蹼鹬' },
+  curlew_sandpiper: { src: curlewSandpiper, alt: '弯嘴滨鹬' },
+  sand_plover: { src: sandPlover, alt: '铁嘴沙鸻' },
   black_faced_spoonbill: { src: spoonbillSvg, alt: '黑脸琵鹭' },
   sbs: { src: sbsSvg, alt: '勺嘴鹬' },
   red_necked_stint: { src: redNeckedStintSvg, alt: '红颈滨鹬' },

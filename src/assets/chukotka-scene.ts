@@ -5,6 +5,8 @@
  */
 
 import chukotkaImg from '../../ui-kit/scenes/01-chukotka.jpg';
+import thaiImg from '../../ui-kit/scenes/05-thaigulf.jpg';
+import mottamaImg from '../../ui-kit/scenes/06-mottama.jpg';
 import huananImg from '../../ui-kit/scenes/04-huanan.jpg';
 import yaluImg from '../../ui-kit/scenes/03-yalu.jpg';
 import tiaoziniImg from '../../ui-kit/scenes/02-tiaozini.jpg';
@@ -20,6 +22,8 @@ export interface SceneBackdropProps {
 const SCENE_IMAGE_MAP: Readonly<Record<string, string>> = {
   loc_chukotka: chukotkaImg,
   loc_huanan: huananImg,
+  loc_thai: thaiImg,
+  loc_mottama: mottamaImg,
   loc_rescue: huananImg,
   loc_roost: tiaoziniImg,
   loc_yalu: yaluImg,

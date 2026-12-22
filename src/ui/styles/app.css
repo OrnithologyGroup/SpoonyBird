@@ -1910,7 +1910,7 @@ button:focus-visible, a:focus-visible {
 
 }
 
-/* 三站共用一张纸面。预览和操作时画布位置固定。 */
+/* 沿海挑战共用一张纸面。预览和操作时画布位置固定。 */
 .coast-sheet {
   display: grid;
   gap: 8px;
