@@ -166,7 +166,7 @@ export function renderHomeScreen(
   const fatPct = Math.min(100, Math.round((st.fat / Math.max(1, st.maxFat)) * 100));
   const defaultPose = mapPoseToRig(view.visual.pose);
   const activeOverride = temporaryActorOverride && now < temporaryActorOverride.until ? temporaryActorOverride : null;
-  const rigView: SpoonyView = activeOverride?.view ?? (view.tide === 'high' ? 'roost_sleep' : defaultPose.view);
+  const rigView: SpoonyView = activeOverride?.view ?? defaultPose.view;
   const rigMotion: SpoonyMotion =
     activeOverride?.motion ??
     (rigView === 'flight_glide' ? 'flap' : rigView === 'forage_sweep' ? 'sweep' : 'idle');
@@ -320,7 +320,7 @@ export function renderHomeScreen(
       ${renderSceneBackdropHTML({
         scene: view.visual.scene,
         weather: view.visual.weather,
-        tide: view.tide,
+        tide: view.visual.tide,
         showForegroundGrass: true,
       })}
 
@@ -446,24 +446,14 @@ export function renderHomeScreen(
   });
 
   // 情景物件 1：浅水洼（未完成主 1-1 -> 开剧情/像素 GAME-01；已完成 -> 点水即扫食 + 水波特效）
-  container.querySelector('#prop-forage-puddle')?.addEventListener('click', async (ev) => {
+  container.querySelector('#prop-forage-puddle')?.addEventListener('click', async () => {
     if (m1 && !m1.completed && !m1.locked) {
       await api.dispatch({ type: 'OPEN_STORY', storyId: 'st1_m1_forage' });
       return;
     }
-    const rect = container.getBoundingClientRect();
-    const clickX = (ev as MouseEvent).clientX - rect.left;
-    const clickY = (ev as MouseEvent).clientY - rect.top;
-    const fx = document.createElement('div');
-    fx.className = 'water-tap-fx';
-    fx.style.left = `${clickX}px`;
-    fx.style.top = `${clickY}px`;
-    fx.textContent = '+3';
-    container.querySelector('#living-world')?.appendChild(fx);
-    window.setTimeout(() => fx.remove(), 1100);
-
     temporaryActorOverride = { view: 'forage_sweep', motion: 'sweep', until: Date.now() + 1300 };
-    await api.dispatch({ type: 'FORAGE_TAP' });
+    const result = await api.dispatch({ type: 'FORAGE_TAP' });
+    if (!result.ok) temporaryActorOverride = null;
   });
 
   // 情景物件 2：环志科研帐篷

@@ -101,7 +101,7 @@ export interface Visual {
   scene?: string;                            // 场景键，如 'loc_tiaozini'
   pose?: 'idle' | 'eat' | 'fly' | 'roost' | 'trapped' | 'dance' | 'brood' | 'broken_wing';
   weather?: 'clear' | 'mist' | 'storm' | 'blizzard' | 'neon_rain' | 'oil_haze';
-  tide?: 'low' | 'high';
+  tide?: 'low' | 'high';  // 场景水面表现，随地点、短片或剧情指定
   prop?: string;                             // 局部道具键，如 'four_eggs' | 'four_chicks' | 'mistnet'
 }
 ```
@@ -332,6 +332,8 @@ export interface SaveData {
 ---
 
 ## 五、文件 4：`bridge.ts` —— 前后端唯一通信协议
+
+当前实现中，潮位只保留在 `Visual.tide`。`RunState` 与 `HomeView` 不再单列潮位，也没有切换潮位的动作。首餐后点水洼直接派发 `FORAGE_TAP`。短片首次调查派发 `INSPECT_HOTSPOT`，重读笔记由界面完成，游戏层同时防止重复结算。
 
 严格落实前后端分离：前端只发 **`Action`**、听 **`Event`**、拿只读屏幕数据；后端只跑逻辑、绝不碰 DOM。
 

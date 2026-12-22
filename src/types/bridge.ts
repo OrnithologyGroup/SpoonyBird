@@ -42,7 +42,6 @@ export type Action =
   | { readonly type: 'FINISH_MINIGAME'; readonly result: MiniGameResult }
   | { readonly type: 'FORAGE_TAP';      readonly spotId?: string }
   | { readonly type: 'CONVERT_FOOD_TO_FAT'; readonly foodAmount: number }
-  | { readonly type: 'TOGGLE_TIDE' }
   | { readonly type: 'TRAVEL';          readonly routeId: string }
   | { readonly type: 'ENTER_MICRO';     readonly microPlaceId: string }
   | { readonly type: 'LEAVE_MICRO' }
@@ -102,7 +101,6 @@ export interface HomeView {
   readonly needsIdentitySetup: boolean;
   readonly place: Place | null;
   readonly season: 'autumn' | 'spring';
-  readonly tide: 'low' | 'high';
   readonly identity: Identity | null;
   readonly plumage: PlumageKey;
   readonly stats: {

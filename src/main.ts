@@ -6,7 +6,7 @@
  */
 
 import '../ui-kit/tokens.css';
-import type { GameEvent, IntroHotspot, MiniGame, MiniGameResult } from './types/index.ts';
+import type { GameEvent, MiniGame, MiniGameResult } from './types/index.ts';
 import { createGameAPI } from './game/index.ts';
 import { renderIcon, type GameIconName } from './assets/icons.ts';
 import { launchForageGridPixel } from './minigames/forage-grid-pixel.ts';
@@ -31,7 +31,6 @@ type ActivePanel = 'map' | 'journal' | 'quiz' | null;
 const api = createGameAPI();
 
 let activePanel: ActivePanel = null;
-let activeHotspot: IntroHotspot | null = null;
 let activeMiniGame: {
   readonly miniGame: MiniGame;
   readonly modifiers: Readonly<Record<string, number | boolean>>;
@@ -63,6 +62,11 @@ function showWhispers(): void {
   const messages = pendingWhispers.splice(0);
   toastEl.replaceChildren();
   if (!messages.length) return;
+  const introFeedback = overlayEl.querySelector('#intro-feedback');
+  if (introFeedback) {
+    introFeedback.replaceChildren(...messages);
+    return;
+  }
   const group = document.createElement('div');
   group.className = 'whisper-group';
   group.append(...messages);
@@ -71,7 +75,7 @@ function showWhispers(): void {
     overlayEl.querySelector('.pixel-modal, .paper-sheet')?.append(group);
     return;
   }
-  const anchor = overlayEl.querySelector('.paper-sheet .panel-head, .ending-sheet .sheet-title, .journal-card:has(#j-toggle-tide)');
+  const anchor = overlayEl.querySelector('.paper-sheet .panel-head, .ending-sheet .sheet-title');
   if (anchor) {
     group.setAttribute('role', 'status');
     anchor.after(group);
@@ -176,9 +180,7 @@ function renderOverlays(): void {
   }
 
   if (home.activeIntro) {
-    renderIntroVignetteOverlay(overlayEl, api, home, activeHotspot, (hs) => {
-      activeHotspot = hs;
-    });
+    renderIntroVignetteOverlay(overlayEl, api, home);
     return;
   }
 

@@ -63,6 +63,7 @@ export function renderIdentitySetupOverlay(container: HTMLElement, api: GameAPI,
     container.querySelectorAll<HTMLButtonElement>('[data-sex], [data-age]').forEach((button) => {
       button.addEventListener('click', () => {
         const { sex: nextSex, age: nextAge } = button.dataset;
+        if (nextSex === sex || nextAge === age) return;
         if (nextSex) sex = nextSex as Sex;
         if (nextAge) age = nextAge as AgeClass;
         draw();

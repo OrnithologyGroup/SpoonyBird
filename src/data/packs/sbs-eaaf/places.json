@@ -78,9 +78,9 @@
         "hotspots": [
           {
             "id": "hs_loc1_coord",
-            "x": 72,
-            "y": 32,
-            "label": "梅内皮尔吉诺砂嘴",
+            "x": 76,
+            "y": 70,
+            "label": "苔原砂嘴",
             "detailTitle": "小勺喜欢什么样的繁殖地？",
             "detailBody": "沿海的砂砾地和低矮的植被适合筑巢，附近的浅水洼还能让刚出壳的小勺找虫吃。"
           }
@@ -88,16 +88,16 @@
       },
       {
         "theme": "nature",
-        "title": "短暂丰饶的极地浅水洼",
+        "title": "浅水洼里的午餐",
         "text": "融雪灌满了浅水洼。摇蚊幼虫和小小的甲壳动物藏在水底，正好让小勺饱餐一顿。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "eat", "weather": "clear", "tide": "low" },
         "hotspots": [
           {
             "id": "hs_loc1_water",
-            "x": 38,
-            "y": 64,
-            "label": "浅水洼涟漪",
-            "detailTitle": "勺子嘴里的黑科技",
+            "x": 24,
+            "y": 70,
+            "label": "水洼涟漪",
+            "detailTitle": "小勺怎么在浑水里找虫？",
             "detailBody": "小勺把宽扁的喙尖探进浅水，左右扫动。哪怕水很浑，也能靠触觉找到小虫。",
             "effects": [{ "addStat": "curiosity", "by": 5 }]
           }
@@ -111,9 +111,9 @@
         "hotspots": [
           {
             "id": "hs_loc1_camp",
-            "x": 66,
-            "y": 54,
-            "label": "白布科研围笼",
+            "x": 76,
+            "y": 70,
+            "label": "科研围笼",
             "detailTitle": "为什么把鸟蛋带到营地？",
             "detailBody": "研究人员把部分首窝卵带到营地孵育。繁殖季还早，留在苔原上的亲鸟有机会再下一窝蛋。",
             "effects": [{ "setFlag": "noticed_camp_in_intro", "to": true }, { "addStat": "trust", "by": 4 }]
@@ -128,8 +128,8 @@
         "hotspots": [
           {
             "id": "hs_loc1_stint",
-            "x": 28,
-            "y": 58,
+            "x": 24,
+            "y": 70,
             "label": "红颈滨鹬",
             "detailTitle": "最容易混淆的苔原近亲",
             "detailBody": "红颈滨鹬也有锈红的头颈。看喙尖就能分清，红颈滨鹬的喙尖细，勺嘴鹬的喙尖宽扁。",

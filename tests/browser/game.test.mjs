@@ -40,7 +40,7 @@ function readSave(page) {
   return page.evaluate(() => JSON.parse(localStorage.getItem('spoony_bird_save_v1')));
 }
 
-async function finishTour(page, count = 6) {
+async function finishTour(page, count = 8) {
   const save = await readSave(page);
   for (let i = 0; i < count; i++) {
     await page.waitForSelector('dialog[open] #tour-title');
@@ -58,6 +58,77 @@ async function finishTour(page, count = 6) {
   assert.equal(await page.locator('dialog[open]').count(), 0);
   assert.deepEqual(await readSave(page), save);
 }
+
+test('调查箭头和红签同属一个按钮，原位翻看四镜且只结算一次', async (t) => {
+  const page = await newPage(t);
+  await page.goto(url);
+  await page.click('#welcome-start');
+  await page.click('#start-run-btn');
+  const initial = (await readSave(page)).run.stats;
+  for (let i = 0; i < 4; i++) {
+    const pin = await page.waitForSelector('.hotspot-pin');
+    for (const [width, height] of [[320, 568], [568, 320], [1280, 720]]) {
+      await page.setViewportSize({ width, height });
+      assert.ok(await pin.evaluate(el => {
+        const stage = el.parentElement.getBoundingClientRect();
+        const arrow = el.querySelector('.investigate').getBoundingClientRect();
+        const button = el.getBoundingClientRect();
+        const label = el.querySelector('span');
+        return arrow.top >= stage.top && button.left > stage.left && button.right < stage.right &&
+          getComputedStyle(label).whiteSpace === 'nowrap' && el.scrollWidth <= el.clientWidth + 1;
+      }));
+    }
+    const sheet = await page.waitForSelector('.intro-sheet');
+    const before = await sheet.boundingBox();
+    await page.click('.investigate');
+    await page.waitForSelector('.intro-note[aria-hidden=false]');
+    assert.equal(await page.locator('.investigate').count(), 0);
+    assert.deepEqual(await sheet.boundingBox(), before);
+    const save = await readSave(page);
+    assert.equal(save.run.inspectedHotspots.length, i + 1);
+    await pin.click();
+    if (i === 3) assert.match(await page.innerText('#intro-feedback'), /红颈滨鹬/);
+    await page.click('#intro-back');
+    await page.keyboard.press('Enter');
+    assert.equal(await pin.getAttribute('aria-expanded'), 'true');
+    assert.deepEqual(await readSave(page), save);
+    await page.click('#intro-next');
+  }
+  await finishTour(page);
+  const { run } = await readSave(page);
+  assert.equal(run.stats.curiosity, initial.curiosity + 5);
+  assert.equal(run.stats.trust, initial.trust + 4);
+  await page.click('#open-journal-seal');
+  await page.click('#j-replay-intro');
+  await page.click('#intro-next');
+  assert.equal(await page.locator('.investigate').count(), 0);
+  await page.click('.hotspot-pin');
+  assert.deepEqual((await readSave(page)).run.stats, run.stats);
+});
+
+test('手账切页保留装订和焦点，重复点页签保留输入，啄虫无需切换潮位', async (t) => {
+  const page = await newPage(t);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(url + '?demo=station1_post_banding');
+  const before = (await readSave(page)).run.stats.food;
+  await page.click('#prop-forage-puddle');
+  assert.ok((await readSave(page)).run.stats.food > before);
+  await page.click('#open-journal-seal');
+  const book = await page.waitForSelector('.field-book');
+  const bounds = await book.boundingBox();
+  for (const tab of ['atlas', 'cabin', 'journey', 'archive']) {
+    const button = await page.waitForSelector(`[data-jtab=${tab}]`);
+    await button.click();
+    assert.equal(await button.getAttribute('aria-current'), 'page');
+    assert.ok(await button.evaluate(el => document.activeElement === el));
+    assert.deepEqual(await book.boundingBox(), bounds);
+    assert.ok(await book.evaluate(el => el.scrollWidth <= el.clientWidth));
+  }
+  await page.click('details:has(#save-json-box) summary');
+  await page.fill('#save-json-box', '未导入的存档');
+  await page.click('[data-jtab=archive]');
+  assert.equal(await page.inputValue('#save-json-box'), '未导入的存档');
+});
 
 test('首页、观察羽色、身份选择、课堂、图鉴和刷新续玩', async (t) => {
   const page = await newPage(t);
@@ -141,12 +212,21 @@ test('从新存档完成觅食和环志，保留所选脚旗', async (t) => {
   await page.click('[data-choice="launch_game01"]');
   await page.waitForSelector('#px-time');
   assert.match(await page.innerText('.pixel-targets'), /S ≥ 34.*A ≥ 22.*B ≥ 12/);
+  const duration = await page.innerText('#px-time');
+  await page.clock.runFor(3_000);
+  assert.equal(await page.innerText('#px-time'), duration);
+  await page.click('#px-start');
   await page.clock.runFor(23_000);
   await page.waitForSelector('#prop-banding-tent.next-target');
   await page.click('#prop-banding-tent');
   await page.click('[data-choice="launch_game02"]');
   for (let round = 0; round < 4; round++) await page.click('#rh-tap');
-  await page.click('[data-flag-code="C2"]');
+  const code = await page.waitForSelector('[data-flag-code="C2"]');
+  await code.click();
+  await code.click();
+  assert.equal(await code.getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.innerText('#rh-confirm-flag'), '戴上 C2');
+  assert.equal(await page.textContent('.paper-sheet [data-part="leg-flag"] text'), 'C2');
   await page.click('#rh-confirm-flag');
   await page.reload();
   const { run } = await readSave(page);
@@ -198,8 +278,7 @@ test('每次新建都要完成引导，刷新续看，完成后不重复弹出',
   await page.click('#intro-skip');
   await finishTour(page);
   await page.click('#open-journal-seal');
-  await page.click('#j-toggle-tide');
-  await page.waitForSelector('.field-book .whisper-group');
+  assert.equal(await page.locator('#j-toggle-tide').count(), 0);
   await page.click('[data-jtab="archive"]');
   await page.click('details:has(#reset-current) summary');
   await page.click('#reset-current');
@@ -288,9 +367,12 @@ test('桌面端宽屏可直接探索、翻阅笔记和选航线', async (t) => {
   await page.click('#place-guide-btn');
   assert.match(await page.innerText('.bottom-whisper'), /浅水洼/);
   await page.click('#prop-forage-puddle.next-target');
-  await page.click('#story-flip');
+  const flip = await page.waitForSelector('#story-flip');
+  await flip.click();
   await page.waitForSelector('.grid-notebook-panel li');
-  await page.click('#story-flip');
+  assert.equal(await page.isVisible('#story-front'), false);
+  await flip.click();
+  assert.equal(await page.isVisible('#story-front'), true);
   await page.click('[data-choice="quick_peck"]');
   await page.click('#place-guide-btn');
   assert.match(await page.innerText('.bottom-whisper'), /环志/);

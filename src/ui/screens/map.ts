@@ -155,7 +155,7 @@ export function renderMapOverlay(
         </div>
 
         <section class="map-routes" aria-label="可选航线">
-          <h4>从${view.currentPlaceName}出发</h4>
+          <h4>${view.outboundOptions.some(opt => opt.enabled) ? '选一条航线出发' : `从${view.currentPlaceName}出发`}</h4>
           ${view.outboundOptions.length === 0 ? '<p>这里没有出发航线。</p>' :
           view.outboundOptions.map((opt) => `
             <div class="route-option">

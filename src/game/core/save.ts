@@ -124,7 +124,6 @@ function validateRun(raw: unknown): raw is RunState {
   ) {
     return false;
   }
-  if (raw.tide !== 'low' && raw.tide !== 'high') return false;
   if (typeof raw.distanceKm !== 'number') return false;
   if (!isPlainObject(raw.identity)) return false;
   if (raw.identity.sex !== 'female' && raw.identity.sex !== 'male') return false;

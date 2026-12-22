@@ -66,9 +66,10 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
         </div>
         <div class="pixel-canvas-wrap">
           <canvas class="pixel-canvas" id="px-canvas" width="${W}" height="${H}"></canvas>
+          <button class="btn btn-warm" id="px-start">开始觅食</button>
         </div>
 
-        <p>点按或拖动小勺追涟漪，避开石头</p>
+        <p>拖动小勺追涟漪，避开石头</p>
         <span class="pixel-targets">S ≥ ${targetsThresh[0]}　A ≥ ${targetsThresh[1]}　B ≥ ${targetsThresh[2]}</span>
         ${insightActive ? '<span>金色涟漪停留更久</span>' : ''}
         ${fatiguePenalty ? '<span>体脂偏低，游速减慢</span>' : ''}
@@ -89,7 +90,7 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
   let remaining = durationSec;
   let running = true;
   let rafId = 0;
-  let lastTs = performance.now();
+  let lastTs = 0;
   let spawnTimer = 0;
   let nextId = 1;
 
@@ -113,8 +114,6 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
     });
   };
 
-  for (let i = 0; i < 5; i += 1) spawnEntity();
-
   const updatePointer = (clientX: number, clientY: number) => {
     const rect = canvas.getBoundingClientRect();
     const nx = ((clientX - rect.left) / rect.width) * W;
@@ -132,9 +131,6 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
     canvas.setPointerCapture(e.pointerId);
     updatePointer(e.clientX, e.clientY);
   };
-
-  canvas.addEventListener('pointerdown', onPointerDown);
-  canvas.addEventListener('pointermove', onPointerMove);
 
   const cleanup = () => {
     running = false;
@@ -182,6 +178,25 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
     ctx.fillStyle = '#14171C';
     ctx.fillRect(billX - 2, billY - 1, 6, 2);
     ctx.fillRect(billX + (facing > 0 ? 2 : -4), billY - 2, 4, 4);
+  };
+
+  const drawTarget = (kind: PixelTarget['kind'], ex: number, ey: number, pulse: number) => {
+    if (kind === 'gravel') {
+      ctx.fillStyle = '#535D66';
+      ctx.fillRect(ex - 5, ey - 3, 10, 6);
+      ctx.fillStyle = '#7E8A94';
+      ctx.fillRect(ex - 4, ey - 3, 6, 2);
+    } else {
+      const ringR = 5 + Math.round((Math.sin(pulse) + 1) * 2.5);
+      ctx.strokeStyle = kind === 'golden_shrimp' ? '#FFE164' : '#B5ECFF';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(ex - ringR, ey - Math.round(ringR * 0.6), ringR * 2, Math.round(ringR * 1.2));
+
+      ctx.fillStyle = kind === 'golden_shrimp' ? '#FFB833' : '#F27D65';
+      ctx.fillRect(ex - 3, ey - 2, 6, 3);
+      ctx.fillStyle = '#FFF5CC';
+      ctx.fillRect(ex - 2, ey - 2, 2, 1);
+    }
   };
 
   const renderFrame = (dt: number) => {
@@ -254,25 +269,7 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
         continue;
       }
 
-      // 绘制像素实体
-      const ex = Math.round(ent.x);
-      const ey = Math.round(ent.y);
-      if (ent.kind === 'gravel') {
-        ctx.fillStyle = '#535D66';
-        ctx.fillRect(ex - 5, ey - 3, 10, 6);
-        ctx.fillStyle = '#7E8A94';
-        ctx.fillRect(ex - 4, ey - 3, 6, 2);
-      } else {
-        const ringR = 5 + Math.round((Math.sin(ent.pulse) + 1) * 2.5);
-        ctx.strokeStyle = ent.kind === 'golden_shrimp' ? '#FFE164' : '#B5ECFF';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(ex - ringR, ey - Math.round(ringR * 0.6), ringR * 2, Math.round(ringR * 1.2));
-
-        ctx.fillStyle = ent.kind === 'golden_shrimp' ? '#FFB833' : '#F27D65';
-        ctx.fillRect(ex - 3, ey - 2, 6, 3);
-        ctx.fillStyle = '#FFF5CC';
-        ctx.fillRect(ex - 2, ey - 2, 2, 1);
-      }
+      drawTarget(ent.kind, Math.round(ent.x), Math.round(ent.y), ent.pulse);
     }
 
     // 4. 绘制小勺本体 + 触觉扫描光圈
@@ -335,6 +332,23 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
     rafId = requestAnimationFrame(loop);
   };
 
-  rafId = requestAnimationFrame(loop);
+  // 先让玩家看到实际猎物和砾石。预览不生成目标，不消耗挑战时间。
+  renderFrame(0);
+  drawTarget('larva', 40, 78, 1);
+  drawTarget('golden_shrimp', 94, 68, 1);
+  drawTarget('gravel', 143, 78, 0);
+  ctx.fillStyle = '#FFF5CC';
+  ctx.fillText('+2', 40, 96);
+  ctx.fillText('+5', 94, 86);
+  ctx.fillText('−2', 143, 96);
+  const start = container.querySelector<HTMLButtonElement>('#px-start')!;
+  start.addEventListener('click', () => {
+    start.remove();
+    for (let i = 0; i < 5; i += 1) spawnEntity();
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointermove', onPointerMove);
+    lastTs = performance.now();
+    rafId = requestAnimationFrame(loop);
+  });
   return cleanup;
 }

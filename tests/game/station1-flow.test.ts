@@ -218,7 +218,7 @@ describe('src/game Station 1 end-to-end flows', () => {
     assert.equal(api.getView('cabin').badges.find((b) => b.id === 'badge_tide_remembers')?.unlocked, true);
   });
 
-  it('enforces daily quiz reward quota and tide/forage/fat conversion constraints', async () => {
+  it('enforces daily quiz reward quota and forage/fat conversion constraints', async () => {
     let clock = 1_735_689_600_000;
     const api = createGameAPI({ storage: new MemoryStorage(), now: () => clock });
     await api.init();
@@ -240,14 +240,6 @@ describe('src/game Station 1 end-to-end flows', () => {
     assert.equal(api.getView('home').stats.food, foodStart + 24);
     assert.equal(api.getView('quiz').rewardedToday, 1);
 
-    // High tide blocks forage tap
-    await api.dispatch({ type: 'TOGGLE_TIDE' });
-    const highTap = await api.dispatch({ type: 'FORAGE_TAP' });
-    assert.equal(highTap.ok, false);
-    assert.equal(highTap.errorCode, 'HIGH_TIDE_NO_FORAGE');
-
-    // Low tide allows forage & food-to-fat conversion
-    await api.dispatch({ type: 'TOGGLE_TIDE' });
     assert.equal((await api.dispatch({ type: 'FORAGE_TAP' })).ok, true);
     const fatBefore = api.getView('home').stats.fat;
     assert.equal((await api.dispatch({ type: 'CONVERT_FOOD_TO_FAT', foodAmount: 10 })).ok, true);

@@ -123,7 +123,6 @@ export function buildHomeView(state: SaveData, pack: ContentPack): HomeView {
       needsIdentitySetup: true,
       place: null,
       season: 'autumn',
-      tide: 'low',
       identity: null,
       plumage: 'breeding',
       stats: {
@@ -210,17 +209,12 @@ export function buildHomeView(state: SaveData, pack: ContentPack): HomeView {
   const depart = place ? buildDepartHint(state, place) : { canDepart: false, hint: '' };
   const resolvedEnding = run.endingId ? (pack.endings[run.endingId] ?? null) : null;
 
-  const baseVisual: Visual =
+  const visual: Visual =
     resolvedEnding?.visual ??
     activeStory?.visual ??
     activeIntroFrame?.frame.visual ??
     place?.visual ??
     { mode: 'storybook', scene: 'loc_chukotka', pose: 'idle', weather: 'clear' };
-
-  const visual: Visual = {
-    ...baseVisual,
-    tide: run.tide,
-  };
 
   const showMolt = run.identity.age === 'adult' && (run.stats.molt ?? 0) > 0;
   const primaryProgressLabel = showMolt
@@ -235,7 +229,6 @@ export function buildHomeView(state: SaveData, pack: ContentPack): HomeView {
     needsIdentitySetup: false,
     place,
     season: run.season,
-    tide: run.tide,
     identity: run.identity,
     plumage: run.plumage,
     stats: {

@@ -46,7 +46,7 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
   let phase = 0;
   let rafId = 0;
   let running = true;
-  let stageFeedback = '两圈重合时按下按钮';
+  let stageFeedback = '两圈重合时按下';
 
   const renderFlagPickStep = () => {
     running = false;
@@ -65,12 +65,12 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
     const drawPicker = () => {
       container.innerHTML = `
         <div class="overlay-backdrop">
-          <div class="paper-sheet">
+          <div class="paper-sheet flag-sheet">
             <header class="panel-head">
               <h3 class="sheet-title">选一枚脚旗</h3>
               <strong>${avgScore} 分 · ${grade}</strong>
             </header>
-            <div style="height:176px;display:flex;align-items:center;justify-content:center;background:#EEF5F7;border-radius:16px;margin-bottom:10px;">
+            <div class="flag-preview">
               <div style="width:166px;height:162px;">
                 ${renderSpoonyRigHTML({
                   view: 'portrait_front',
@@ -86,7 +86,7 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
               ${flagCodePool
                 .map(
                   (code) =>
-                    `<button class="flag-code-btn ${code === chosenCode ? 'active' : ''}" data-flag-code="${code}">${code}</button>`,
+                    `<button class="flag-code-btn ${code === chosenCode ? 'active' : ''}" data-flag-code="${code}" aria-pressed="${code === chosenCode}">${code}</button>`,
                 )
                 .join('')}
             </div>
@@ -99,8 +99,15 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
 
       container.querySelectorAll<HTMLButtonElement>('[data-flag-code]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          chosenCode = btn.dataset.flagCode ?? chosenCode;
-          drawPicker();
+          if (btn.dataset.flagCode === chosenCode) return;
+          chosenCode = btn.dataset.flagCode!;
+          const previous = container.querySelector('.flag-code-btn.active');
+          previous?.classList.remove('active');
+          previous?.setAttribute('aria-pressed', 'false');
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('active');
+          container.querySelector('[data-part="leg-flag"] text')!.textContent = chosenCode;
+          container.querySelector('#rh-confirm-flag')!.textContent = `戴上 ${chosenCode}`;
         });
       });
 
@@ -125,7 +132,7 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
 
   container.innerHTML = `
     <div class="overlay-backdrop">
-      <div class="paper-sheet">
+      <div class="paper-sheet rhythm-sheet">
         <header class="panel-head">
           <h3 class="sheet-title">${miniGame.title}</h3>
           ${insightActive ? `<span>${renderIcon('insight', 17)} 绿环加宽</span>` : ''}
@@ -151,7 +158,7 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
           </div>
         </div>
 
-        <p id="rh-feedback" style="text-align:center;font-size:var(--fs-lead);font-weight:700;color:var(--sb-ink);min-height:20px;margin:0 0 10px;">
+        <p role="status" id="rh-feedback" style="text-align:center;font-size:var(--fs-lead);font-weight:700;color:var(--sb-ink);min-height:20px;margin:0 0 10px;">
           ${stageFeedback}
         </p>
 

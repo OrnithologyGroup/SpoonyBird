@@ -27,7 +27,6 @@ export interface RunState {
   readonly season: 'autumn' | 'spring';
   readonly placeId: string;
   readonly plumage: PlumageKey;
-  readonly tide: 'low' | 'high';
   readonly distanceKm: number;
   readonly identity: Identity;
   readonly activeStoryId: string | null;

@@ -1,14 +1,13 @@
 /**
  * src/game/modules/travel.ts
  * 地点导航引擎：到站短片（四镜/三镜 + 幂等热点探索）、微场景进出、
- * 站间迁徙（含顺风门控与浓雾/幼鸟偏航判定）、日常滩涂啄食/转脂与潮汐切换。
+ * 站间迁徙（含顺风门控与浓雾/幼鸟偏航判定）、日常滩涂啄食/转脂。
  */
 
 import type {
   Badge,
   Bird,
   ContentPack,
-  IntroHotspot,
   Route,
   SaveData,
   Story,
@@ -60,8 +59,6 @@ export function openIntro(
 export interface InspectHotspotResult {
   readonly ok: true;
   readonly state: SaveData;
-  readonly hotspot: IntroHotspot;
-  readonly firstInspect: boolean;
   readonly unlockedBirds: readonly Bird[];
   readonly unlockedBadges: readonly Badge[];
 }
@@ -91,8 +88,6 @@ export function inspectHotspot(
     return {
       ok: true,
       state,
-      hotspot,
-      firstInspect: false,
       unlockedBirds: [],
       unlockedBadges: [],
     };
@@ -133,8 +128,6 @@ export function inspectHotspot(
   return {
     ok: true,
     state: nextState,
-    hotspot,
-    firstInspect: true,
     unlockedBirds,
     unlockedBadges,
   };
@@ -493,10 +486,6 @@ export function forageTap(
   if (run.endingId) {
     return { ok: false, errorCode: 'RUN_ALREADY_ENDED', error: '本局迁徙已结束。' };
   }
-  if (run.tide !== 'low') {
-    return { ok: false, errorCode: 'HIGH_TIDE_NO_FORAGE', error: '涨潮淹没了浅水泥滩，退潮后再来扫食吧！' };
-  }
-
   const prev = run.stats.food ?? 0;
   const next = clampStat('food', prev + pack.balance.forageFoodPerTap, run.identity, pack.balance);
   const gainedFood = next - prev;
@@ -562,30 +551,6 @@ export function convertFoodToFat(
           food: nextFood,
           fat: nextFat,
         },
-      },
-    },
-  };
-}
-
-export function toggleTide(
-  state: SaveData,
-  now: number,
-): { readonly ok: true; readonly state: SaveData; readonly tide: 'low' | 'high' } | ModuleError {
-  const run = state.run;
-  if (!run) {
-    return { ok: false, errorCode: 'NO_ACTIVE_RUN', error: '当前没有进行中的迁徙。' };
-  }
-  const nextTide = run.tide === 'low' ? 'high' : 'low';
-  return {
-    ok: true,
-    tide: nextTide,
-    state: {
-      ...state,
-      savedAt: now,
-      run: {
-        ...run,
-        updatedAt: now,
-        tide: nextTide,
       },
     },
   };
