@@ -4,6 +4,7 @@
  */
 
 import type { GameAPI, HomeView } from '../../types/index.ts';
+import { coastalArt } from '../../assets/coast.ts';
 import { renderIcon } from '../../assets/icons.ts';
 import { renderSceneBackdropHTML } from '../../assets/chukotka-scene.ts';
 import { mapPoseToRig, renderSpoonyRigHTML } from '../../assets/spoony-rig.ts';
@@ -16,6 +17,7 @@ export function renderStoryModalOverlay(
   const story = view.activeStory;
   if (!story) return;
 
+  const art = coastalArt(story.visual.prop);
   const poseCfg = mapPoseToRig(story.visual.pose);
 
   container.innerHTML = `
@@ -51,6 +53,7 @@ export function renderStoryModalOverlay(
               scene: story.visual.scene, weather: story.visual.weather, tide: story.visual.tide,
               prop: story.visual.prop,
             })}
+            ${art ? `<div class="story-find">${art}</div>` : ''}
             <div class="story-bird">
               ${renderSpoonyRigHTML({
                 view: story.visual.prop === 'banding_tent' ? 'portrait_front' : poseCfg.view,

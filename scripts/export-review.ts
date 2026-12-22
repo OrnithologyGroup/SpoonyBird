@@ -46,6 +46,7 @@ for (const p of Object.values(pack.places)) {
   lines.push(`- 引文：${p.refs.map((r) => `\`${r.citationId}\`${r.note ? `（${r.note}）` : ''}`).join('；')}`);
   for (const frame of p.intro) {
     lines.push(`  - [${frame.theme}] **${frame.title}**：${frame.text}`);
+    for (const pin of frame.hotspots) lines.push(`    - **${pin.detailTitle}**：${pin.detailBody}`);
   }
   lines.push('');
 }

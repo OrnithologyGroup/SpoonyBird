@@ -174,7 +174,11 @@ export function validateSaveData(
 }
 
 export function migrateSave(data: SaveData): SaveData {
-  // 未来升级至 v2+ 时在此按 version 逐步迁移
+  // 原鸭绿江口试玩终点已成为第二站。保留旅程数值，从新短片接上。
+  const run = data.run;
+  if (run?.placeId === 'LOC-03' && (run.endingId === 'END-DEMO-01' || run.activeStoryId === 'st2_preview_arrival')) {
+    return { ...data, run: { ...run, activeStoryId: null, endingId: null, introFrameIndex: 0 } };
+  }
   return data.version === SAVE_VERSION ? data : { ...data, version: SAVE_VERSION };
 }
 

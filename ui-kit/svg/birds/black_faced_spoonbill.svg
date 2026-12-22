@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="260" height="220" role="img" aria-label="黑脸琵鹭非繁殖羽侧视图">
+  <title>黑脸琵鹭 · Platalea minor</title>
+  <desc>黑色裸皮连着长而扁平的黑喙，喙端膨大。白色羽衣，黑色长腿。</desc>
+  <defs>
+    <linearGradient id="snow" x2=".2" y2="1">
+      <stop stop-color="#fffdf6"/><stop offset=".65" stop-color="#f7f5ea"/><stop offset="1" stop-color="#bfcacb"/>
+    </linearGradient>
+    <linearGradient id="slate" x2="0" y2="1"><stop stop-color="#626566"/><stop offset="1" stop-color="#282526"/></linearGradient>
+  </defs>
+  <ellipse cx="100" cy="198" rx="76" ry="6" fill="#514334" opacity=".13"/>
+  <g stroke="#3b3127" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M83 124L77 161 82 194M112 130L114 163 119 194" fill="none" stroke-width="6"/>
+    <path d="M84 130L78 161 83 191M113 134L115 163 120 192" stroke="#656965" stroke-width="2" fill="none"/>
+    <path d="M74 195L82 193 99 196M82 193l10 5M111 195L119 193 135 195M119 193l11 5" stroke-width="3.5" fill="none"/>
+    <path d="M15 115Q28 110 43 98C68 80 87 78 117 84Q143 89 130 63C116 33 134 16 156 20Q177 22 179 43Q177 58 155 59C154 78 176 95 154 126C130 160 62 147 40 129Z" fill="url(#snow)" stroke-width="2.6"/>
+    <path d="M132 78Q146 113 120 128Q148 119 143 90M140 55Q123 40 144 28" stroke="#d3d7cf" stroke-width="4" fill="none"/>
+    <path d="M23 114C50 94 71 76 105 91Q126 101 106 118Q92 128 74 124L78 128Q55 129 43 121Z" fill="url(#snow)" stroke="#827869" stroke-width="1.8"/>
+    <path d="M42 112Q60 117 80 104M60 117Q82 117 96 103M84 116Q98 114 104 105" stroke="#b7bbb5" stroke-width="2" fill="none"/>
+    <path d="M179 38Q163 28 150 36Q141 44 152 51Q161 57 177 51L225 74C247 91 260 75 236 68L223 66 180 43Z" fill="url(#slate)" stroke-width="2.1"/>
+    <path d="M182 46L222 68Q228 70 236 70" stroke="#a39c8b" fill="none" stroke-width="1.4"/>
+    <circle cx="157" cy="42" r="5.3" fill="#ad653c"/><circle cx="157" cy="42" r="3.6" fill="#211e1b"/>
+    <circle cx="158" cy="40.6" r="1.6" fill="#fffdf6" stroke="none"/>
+  </g>
+</svg>

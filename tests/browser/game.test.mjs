@@ -173,7 +173,7 @@ test('首页、观察羽色、身份选择、课堂、图鉴和刷新续玩', as
   await page.reload();
   await page.click('#open-journal-seal');
   await page.click('[data-jtab="atlas"]');
-  assert.equal(await page.locator('.bird-card .ink-stamp').count(), 6);
+  assert.equal(await page.locator('.bird-card .ink-stamp').count(), 7);
   const bird = page.locator('#journal-tab-body img').first();
   await bird.evaluate((image) => image.decode());
   const save = await readSave(page);
@@ -388,7 +388,6 @@ test('桌面端宽屏可直接探索、翻阅笔记和选航线', async (t) => {
 });
 
 for (const [choice, route, finish, ending, direct] of [
-  ['opt_join_flock', 'route_chukotka_to_yalu', 'finish_demo_yalu', 'END-DEMO-01', false],
   ['opt_solo_fog_rush', 'route_chukotka_to_sakhalin', 's9_lost_in_fog', 'End 26', true],
   ['opt_solo_fog_rush', 'route_chukotka_to_sakhalin', 's9_push_through', 'END-DEMO-02', false],
 ]) {
@@ -424,3 +423,83 @@ for (const [choice, route, finish, ending, direct] of [
     assert.equal((await readSave(page)).run.endingId, ending);
   });
 }
+
+test('沿海三站 · 挑战暂退和重试、高地、救护站与雷州越冬', async (t) => {
+  const page = await newPage(t);
+  await page.clock.install();
+  await page.goto(url + '?demo=station1_post_banding');
+  const click = s => page.click(s);
+  const choice = id => click(`[data-choice="${id}"]`);
+  const go = async id => {
+    await click('#open-map-seal');
+    await click(`[data-travel="${id}"]`);
+    if (await page.isVisible('.story-sheet')) await page.locator('[data-choice]').first().click();
+    for (let i = 0; i < 4; i++) {
+      await click('[data-hs]');
+      await click('#intro-next');
+    }
+  };
+  const visit = async id => { await click('#prop-arrival-beacon'); await choice(id); };
+  const play = async (id, seconds) => {
+    await visit('play');
+    assert.equal(await page.getAttribute('.coast-sheet', 'data-game'), id);
+    if (id === 'GAME-03') {
+      await click('#coast-leave');
+      await page.reload();
+      await visit('play');
+    }
+    await click('#coast-start');
+    const box = await page.locator('.coast-sheet canvas').boundingBox();
+    const tap = (x, y) => page.mouse.click(box.x + x / 300 * box.width, box.y + y / 400 * box.height);
+    if (id === 'GAME-06') {
+      for (const i of [36, 30, 24, 25, 26, 20, 14, 8, 9, 10, 4, 5]) {
+        await tap((i % 6 + .5) * 50, (Math.floor(i / 6) + .5) * 50);
+      }
+    } else {
+      if (id === 'GAME-04') await tap(90, 33);
+      // 只加速浏览器时钟，操作和结算始终走正式入口。
+      for (let i = 0; i < (seconds + 1) * 4 && await page.isVisible('.coast-sheet'); i++) {
+        await page.clock.fastForward(250);
+      }
+    }
+    await page.waitForSelector('.coast-sheet', { state: 'detached' });
+    assert.ok((await readSave(page)).run.completedGames[id]);
+  };
+  await click('#prop-sky-flock');
+  await choice('opt_join_flock');
+  await go('route_chukotka_to_yalu');
+  await visit('sweep');
+  await play('GAME-03', 25);
+  await play('GAME-04', 30);
+  await go('yalu_south');
+  await page.setViewportSize({ width: 568, height: 320 });
+  await play('GAME-05', 25);
+  await visit('rest');
+  await visit('look');
+  await visit('leave');
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await play('GAME-06');
+  await visit('molt');
+  await play('GAME-07', 22);
+  await go('tiaozini_south');
+  await play('GAME-08', 30);
+  assert.equal((await readSave(page)).run.placeId, 'SUB-S5');
+  await visit('quiet');
+  await visit('wing');
+  await visit('wild');
+  await page.setViewportSize({ width: 568, height: 320 });
+  await click('#prop-arrival-beacon');
+  for (const button of await page.locator('.story-choices button').all()) {
+    assert.ok(await button.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.bottom - 4));
+    }));
+  }
+  await choice('different');
+  await visit('winter');
+  await page.waitForSelector('#ending-new-run');
+  const { run, meta } = await readSave(page);
+  assert.equal(run.endingId, 'End 02');
+  assert.ok(meta.birds.includes('black_faced_spoonbill'));
+  assert.equal(run.plumage, 'non_breeding');
+});

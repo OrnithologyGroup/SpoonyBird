@@ -215,5 +215,122 @@
     "title": "Evaluating the Impact of Headstarting on the Critically Endangered Spoon-Billed Sandpiper Calidris pygmaea",
     "publisher": "Diversity 15(4), 584",
     "url": "https://doi.org/10.3390/d15040584"
+  },
+  "yalu_benthos": {
+    "id": "yalu_benthos",
+    "tier": "T2",
+    "authors": "Zhang, S. et al.",
+    "year": 2018,
+    "title": "Persistent use of a shorebird staging site in the Yellow Sea despite severe declines in food resources implies a lack of alternatives",
+    "publisher": "Bird Conservation International",
+    "url": "https://doi.org/10.1017/S0959270917000430"
+  },
+  "waves": {
+    "id": "waves",
+    "tier": "T2",
+    "authors": "Davis, J. M.",
+    "year": 1980,
+    "title": "The coordinated aerobatics of dunlin flocks",
+    "publisher": "Animal Behaviour",
+    "url": "https://doi.org/10.1016/S0003-3472(80)80127-8"
+  },
+  "lights": {
+    "id": "lights",
+    "tier": "T2",
+    "authors": "Van Doren, B. M. et al.",
+    "year": 2021,
+    "title": "Drivers of fatal bird collisions in an urban center",
+    "publisher": "PNAS",
+    "url": "https://doi.org/10.1073/pnas.2101666118"
+  },
+  "roost_720": {
+    "id": "roost_720",
+    "tier": "T2",
+    "authors": "Jiahui Liang et al.",
+    "year": 2023,
+    "title": "Wise use of coastal wetlands: 10-year reclamation vs. 3-year eco-governance in the Tiaozini Wetland, Jiangsu, China",
+    "publisher": "Frontiers in Marine Science",
+    "url": "https://doi.org/10.3389/fmars.2023.1147106"
+  },
+  "net": {
+    "id": "net",
+    "tier": "T2",
+    "authors": "He‐Bo Peng et al.",
+    "year": 2017,
+    "title": "The intertidal wetlands of southern Jiangsu Province, China – globally important for Spoon-billed Sandpipers and other threatened waterbirds, but facing multiple serious threats",
+    "publisher": "Bird Conservation International",
+    "url": "https://doi.org/10.1017/s0959270917000223"
+  },
+  "grass": {
+    "id": "grass",
+    "tier": "T2",
+    "authors": "Chenxue Lyu et al.",
+    "year": 2023,
+    "title": "The effect of Spartina alterniflora eradication on waterbirds and benthic organisms",
+    "publisher": "Restoration Ecology",
+    "url": "https://doi.org/10.1111/rec.14023"
+  },
+  "falcon": {
+    "id": "falcon",
+    "tier": "T2",
+    "authors": "Dick Dekker et al.",
+    "year": 1998,
+    "title": "Over-ocean flocking by Dunlins, Calidris alpina, and the effect of raptor predation at Boundary Bay, British Columbia",
+    "publisher": "The Canadian Field-Naturalist",
+    "url": "https://doi.org/10.5962/p.358499"
+  },
+  "disturbance": {
+    "id": "disturbance",
+    "tier": "T2",
+    "authors": "Henk‐Jan van der Kolk et al.",
+    "year": 2019,
+    "title": "Cumulative energetic costs of military aircraft, recreational and natural disturbance in roosting shorebirds",
+    "publisher": "Animal Conservation",
+    "url": "https://doi.org/10.1111/acv.12546"
+  },
+  "rescue": {
+    "id": "rescue",
+    "tier": "T2",
+    "authors": "Ar Kornreich et al.",
+    "year": 2024,
+    "title": "Rehabilitation outcomes of bird-building collision victims in the Northeastern United States",
+    "publisher": "PLoS ONE",
+    "url": "https://doi.org/10.1371/journal.pone.0306362"
+  },
+  "bfs": {
+    "id": "bfs",
+    "tier": "T2",
+    "authors": "C. Swennen et al.",
+    "year": 2005,
+    "title": "Food and Feeding Behavior of the Black-faced Spoonbill",
+    "publisher": "Waterbirds",
+    "url": "https://doi.org/10.1675/1524-4695(2005)028[0019:fafbot]2.0.co;2"
+  },
+  "leizhou": {
+    "id": "leizhou",
+    "tier": "T2",
+    "authors": "Xiuyuan Lu et al.",
+    "year": 2022,
+    "title": "Food resources for Spoon-billed Sandpipers (Calidris pygmaea) in the mudflats of Leizhou Bay, southern China",
+    "publisher": "Frontiers in Marine Science",
+    "url": "https://doi.org/10.3389/fmars.2022.1005327"
+  },
+  "yang_moult": {
+    "id": "yang_moult",
+    "tier": "T2",
+    "authors": "Ziyou Yang et al.",
+    "year": 2020,
+    "title": "The southern Jiangsu coast is a critical moulting site for Spoon-billed Sandpiper Calidris pygmaea and Nordmann’s Greenshank Tringa guttifer",
+    "publisher": "Bird Conservation International",
+    "url": "https://doi.org/10.1017/s0959270920000210"
+  },
+  "bfs_status": {
+    "id": "bfs_status",
+    "tier": "T1",
+    "authors": "EAAFP",
+    "year": 2026,
+    "title": "Beyond Recovery: New 10-Year Plan Targets Emerging Threats to the Black-faced Spoonbill",
+    "publisher": "EAAFP",
+    "url": "https://eaaflyway.org/beyond-recovery-new-10-year-plan-targets-emerging-threats-to-the-black-faced-spoonbill/"
   }
 }

@@ -9,6 +9,7 @@ import '../ui-kit/tokens.css';
 import type { GameEvent, MiniGame, MiniGameResult } from './types/index.ts';
 import { createGameAPI } from './game/index.ts';
 import { renderIcon, type GameIconName } from './assets/icons.ts';
+import { launchCoast } from './minigames/coast.ts';
 import { launchForageGridPixel } from './minigames/forage-grid-pixel.ts';
 import { launchRhythmBalance } from './minigames/rhythm-balance.ts';
 import { renderEndingOverlay } from './ui/overlays/ending-card.ts';
@@ -245,11 +246,19 @@ function mountActiveMiniGame(): void {
   };
 
   const onCancel = () => {
+    void api.dispatch({ type: 'CANCEL_MINIGAME' });
     activeMiniGame = null;
     cleanupMiniGame = null;
     renderAll();
   };
 
+  const config = miniGame.config;
+  if (config.engine === 'FlightLane' ||
+      (config.engine === 'ForageGrid' && (config.steps || config.hazards.includes('walkers'))) ||
+      (config.engine === 'RhythmBalance' && config.restraint)) {
+    cleanupMiniGame = launchCoast({ container: overlayEl, miniGame, modifiers, insightActive, onFinish, onCancel });
+    return;
+  }
   if (miniGame.config.engine === 'ForageGrid') {
     cleanupMiniGame = launchForageGridPixel({
       container: overlayEl,

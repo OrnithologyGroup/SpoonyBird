@@ -23,13 +23,13 @@ export function renderIdentitySetupOverlay(container: HTMLElement, api: GameAPI,
       : age === 'juvenile'
         ? '第一次南迁，没有亲鸟带路。'
         : sex === 'female'
-          ? '雏鸟出壳约五天后，雌鸟先出发。'
-          : '雄鸟留下照顾雏鸟，比雌鸟晚出发。';
+          ? '雏鸟出壳约五天后，你先出发。'
+          : '你留下照顾雏鸟，比伴侣晚出发。';
 
     container.innerHTML = `
       <section class="identity" aria-labelledby="identity-title">
         <header class="panel-head">
-          <h2 id="identity-title">选一只小勺</h2>
+          <h2 id="identity-title">你是小勺</h2>
           <a href="./art/rig-showcase.html" target="_blank">${renderIcon('storybook_mode', 19)} 观察羽色</a>
         </header>
         <div class="identity-preview-stage">

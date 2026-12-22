@@ -118,14 +118,17 @@ describe('扩充后的课堂与旅程事件', () => {
 
     const restored = createGameAPI(options);
     await restored.init();
+    assert.equal(restored.getView('home').canReplayIntro, false);
+    assert.equal((await restored.dispatch({ type: 'OPEN_INTRO' })).ok, false);
     const task = restored.getView('home').tasks.find((t) => !t.locked && !t.completed);
     assert.equal(task?.storyId, event.id);
     await restored.dispatch({ type: 'OPEN_STORY', storyId: event.id });
     assert.equal(restored.getView('home').activeStory?.id, event.id);
     await restored.dispatch({ type: 'PICK_CHOICE', storyId: event.id, choiceId: event.choices[0].id });
-    assert.equal(restored.getView('home').activeStory?.id, 'st2_preview_arrival');
+    assert.equal(restored.getView('home').canReplayIntro, true);
+    assert.equal(restored.getView('home').activeIntro?.totalFrames, 4);
     await restored.dispatch({ type: 'CLOSE_STORY' });
-    assert.equal(restored.getView('home').tasks[0].storyId, 'st2_preview_arrival');
+    assert.equal(restored.getView('home').tasks[0].storyId, 'yalu_meal');
     assert.equal((await restored.dispatch({ type: 'OPEN_STORY', storyId: event.id })).ok, false);
   });
 

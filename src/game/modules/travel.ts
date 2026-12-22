@@ -14,7 +14,7 @@ import type {
 } from '../../types/index.ts';
 import { applyEffects, clampStat, evalCondition, getMaxFatForIdentity } from '../core/rules.ts';
 import { evaluateAutoBadges, type ModuleError } from './run.ts';
-import { recordReadCitations } from './story.ts';
+import { hasPendingTransit, recordReadCitations } from './story.ts';
 
 function appendUnique(list: readonly string[], item: string): readonly string[] {
   return list.includes(item) ? list : [...list, item];
@@ -29,6 +29,9 @@ export function openIntro(
   const run = state.run;
   if (!run) {
     return { ok: false, errorCode: 'NO_ACTIVE_RUN', error: '当前没有进行中的迁徙。' };
+  }
+  if (hasPendingTransit(run, pack)) {
+    return { ok: false, errorCode: 'TRANSIT_PENDING', error: '先继续途中的故事。' };
   }
   const targetId = placeId ?? run.placeId;
   if (targetId !== run.placeId) {
@@ -174,6 +177,7 @@ export function nextIntro(
 export function isMicroUnlocked(state: SaveData, microPlaceId: string): boolean {
   const run = state.run;
   if (!run) return false;
+  if (microPlaceId === 'SUB-S4' || microPlaceId === 'SUB-S5') return false;
   if (run.visitedPlaces.includes(microPlaceId)) return true;
   if (microPlaceId === 'SUB-S6') {
     return (
@@ -245,6 +249,9 @@ export function leaveMicro(
   const current = pack.places[run.placeId];
   if (!current || current.kind !== 'micro' || !current.parentId) {
     return { ok: false, errorCode: 'NOT_IN_MICRO', error: '当前不在站内微场景中。' };
+  }
+  if (current.id !== 'SUB-S6') {
+    return { ok: false, errorCode: 'MICRO_LOCKED', error: '先完成这里的故事。' };
   }
   const parent = pack.places[current.parentId];
   if (!parent) {
@@ -420,16 +427,16 @@ export function travelRoute(
   let openedIntroPlaceId: string | null = null;
   let openedStoryId: string | null = null;
 
-  if (destPlace.intro.length > 0 && !nextState.run.seenIntros.includes(destId)) {
+  const transit = planTransitEvent(nextState, pack, route, destId);
+  nextFlags = { ...nextFlags, ...transit.flags };
+  if (transit.storyId) {
+    openedStoryId = transit.storyId;
+  } else if (destPlace.intro.length && !nextState.run.seenIntros.includes(destId)) {
     openedIntroPlaceId = destId;
   } else {
-    const transitPlan = planTransitEvent(nextState, pack, route, destId);
-    nextFlags = { ...nextFlags, ...transitPlan.flags };
-    openedStoryId = transitPlan.storyId ?? (
-      destPlace.entryStoryId && pack.stories[destPlace.entryStoryId]
-        ? destPlace.entryStoryId
-        : null
-    );
+    const entry = pack.stories[destPlace.entryStoryId];
+    if (entry && !nextState.run.completedStories.includes(entry.id) &&
+        (!entry.when || evalCondition(entry.when, nextState))) openedStoryId = entry.id;
   }
 
   let nextMeta = {

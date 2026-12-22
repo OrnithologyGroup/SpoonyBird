@@ -92,6 +92,8 @@
   --flower-b:    #E8C86A;
   --flower-c:    #C9A7D4;
   --flower-core: #F7E2A0;
+  --coast-sill: linear-gradient(var(--st3-b), var(--nest-deep));
+  --coast-grain: color-mix(in srgb, var(--p-ink-700) 13%, transparent);
   --nest:        #D8BB8C;
   --nest-deep:   #B99A6B;
   --egg:         #F2E3C4;

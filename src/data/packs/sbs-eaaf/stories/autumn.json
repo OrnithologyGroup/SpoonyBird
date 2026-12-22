@@ -5,8 +5,8 @@
     "role": "main",
     "tone": "nature",
     "title": "浅水洼里的午餐",
-    "body": "肚子咕咕叫了。泥里藏着摇蚊幼虫和小虾，水面却只冒出一圈圈涟漪。我的勺形嘴能找到它们吗？",
-    "footnote": "小勺的喙尖对触碰很敏感。它把喙探进浅水里左右扫动，摸到虫虾就能一口叼住。",
+    "body": "肚子咕咕叫了。泥里藏着摇蚊幼虫和小虾，水面上只有一圈圈涟漪。试试用你的勺形喙扫过水面。",
+    "footnote": "勺嘴鹬的喙尖对触碰很敏感。它把喙探进浅水里左右扫动，摸到虫虾就能一口叼住。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "eat", "weather": "clear", "tide": "low" },
     "choices": [
       {
@@ -22,7 +22,7 @@
         "id": "quick_peck",
         "label": "只啄几口，体脂 +10",
         "style": "normal",
-        "outcome": "你矜持地沿着浅水边啄了十几只摇蚊幼虫，体力稍有回升。",
+        "outcome": "你在水边啄了几口摇蚊幼虫，肚子不叫了。",
         "effects": [
           { "addStat": "fat", "by": 10 },
           { "addStat": "food", "by": 4 },
@@ -34,7 +34,7 @@
     ],
     "card": {
       "conclusion": "勺嘴鹬靠喙尖触觉感受器在浅水左右横扫觅食，迁徙前须大量增脂。",
-      "action": "保护浅水湿地与泥滩底栖生物，拒绝向河口滩涂倾倒垃圾。",
+      "action": "岸边的人把垃圾带走，浅滩里的虫虾就多一份保障。",
       "hope": "楚科奇核心繁殖区近年正开展持续生态监测与社区共管。"
     },
     "refs": [
@@ -48,7 +48,7 @@
     "role": "main",
     "tone": "warm",
     "title": "一枚小小的脚旗",
-    "body": "环志网轻轻兜住了我。林博士托住我的翅膀，准备给我称重。怦、怦、怦……心跳好快！",
+    "body": "环志网兜住了你。林博士轻轻托住你，准备称重。怦、怦、怦……心跳好快！",
     "footnote": "在楚科奇，研究人员给野生勺嘴鹬戴亮绿脚旗，给人工孵育后放归的幼鸟戴白旗。观鸟者读出编号，就能认出同一只鸟。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "prop": "banding_tent" },
     "choices": [
@@ -67,20 +67,20 @@
         "label": "给林博士看白色脚旗",
         "style": "insight",
         "visibleWhen": { "identity": "flagColor", "is": "white" },
-        "outcome": "林博士惊喜地认出了你的白色脚旗编号，轻轻复测了你的体重并记录下你独立后的首次重逢！",
+        "outcome": "林博士一眼就认出了你的白旗编号，又给你称了称重。",
         "effects": [
           { "addStat": "trust", "by": 18 },
           { "addStat": "fat", "by": 8 },
           { "setFlag": "st1_m2_done", "to": true },
           { "unlock": "postcard", "id": "pc_chukotka" },
-          { "log": "林博士认出了我的白色脚旗，记下了我飞出营地后的体重。" }
+          { "log": "林博士记下了你飞出营地后的体重。" }
         ],
         "nextStoryId": null
       }
     ],
     "card": {
-      "conclusion": "在楚科奇，亮绿脚旗标记野生小勺，白旗标记人工孵育后放归的小勺。",
-      "action": "野外拍到带脚旗的水鸟，可向中国观鸟记录中心或 EAAFP 上报目击记录。",
+      "conclusion": "在楚科奇，研究人员用亮绿脚旗标记野生勺嘴鹬，用白旗标记人工孵育后放归的勺嘴鹬。",
+      "action": "观鸟人拍到带脚旗的水鸟，可向中国观鸟记录中心或 EAAFP 上报目击记录。",
       "hope": "遍布东亚海岸的志愿者目击接力，已帮科学家精准定位多处关键停歇湿地。"
     },
     "refs": [
@@ -94,8 +94,8 @@
     "role": "main",
     "tone": "nature",
     "title": "海上起雾了",
-    "body": "红颈滨鹬和黑腹滨鹬正聚在岸边，等清晨的顺风。天边已经起了雾，我要等它们一起走吗？",
-    "footnote": "顺风能让候鸟飞得更省力。第一次南迁的小勺天生就有方向感，还得在旅途中慢慢认路。",
+    "body": "红颈滨鹬和黑腹滨鹬正聚在岸边，等清晨的顺风。天边已经起了雾，你打算什么时候出发？",
+    "footnote": "顺风能让候鸟飞得更省力。第一次南迁的勺嘴鹬天生就有方向感，还得在旅途中慢慢认路。",
     "when": {
       "all": [
         { "flag": "st1_m1_done", "op": "==", "value": true },
@@ -109,7 +109,7 @@
         "label": "借高空顺风，跟紧鸟群",
         "style": "insight",
         "visibleWhen": { "insight": "insight_tailwind" },
-        "outcome": "老塍的迁徙气象课派上用场了！你精准卡在冷锋过境后的晴朗尾风带，既融入大群又稳稳锁定南向航道！",
+        "outcome": "你跟着鸟群升高。老塍说的顺风果然来了，轻轻一振翅就飞出好远。",
         "effects": [
           { "addStat": "flock", "by": 16 },
           { "addStat": "nav", "by": 14 },
@@ -117,7 +117,7 @@
           { "setFlag": "st1_m3_done", "to": true },
           { "setFlag": "rush_solo_fog", "to": false },
           { "setFlag": "used_insight_st1", "to": true },
-          { "log": "凭借鸟类学直觉抓住高空尾风窗，整装待发飞向鸭绿江口。" }
+          { "log": "你借着高空的顺风，随鸟群南飞。" }
         ],
         "nextStoryId": null
       },
@@ -125,7 +125,7 @@
         "id": "opt_join_flock",
         "label": "和鸟群一起等到清晨",
         "style": "normal",
-        "outcome": "你缩进暖融融的混群边缘和大家打了个招呼——虽然体型小了一圈，但大群让你踏实了不少。",
+        "outcome": "你挨着同伴收起翅膀。等天亮，大家就一起出发。",
         "effects": [
           { "addStat": "flock", "by": 15 },
           { "addStat": "nav", "by": 10 },
@@ -140,21 +140,21 @@
         "id": "opt_solo_fog_rush",
         "label": "独自穿雾，容易偏航",
         "style": "risky",
-        "outcome": "你鼓足勇气一头扎进清冷的白令海夜雾——自由又刺激，但海岸线很快在雾霭里变得模糊，前方似乎隐约通向萨哈林雾岸……",
+        "outcome": "你独自扎进夜雾。回头望去，岸边的鸟群已经看不见了。",
         "effects": [
           { "addStat": "curiosity", "by": 16 },
           { "addStat": "flock", "by": -10 },
           { "addStat": "nav", "by": -12 },
           { "setFlag": "st1_m3_done", "to": true },
           { "setFlag": "rush_solo_fog", "to": true },
-          { "log": "在秋雾中独自抢先起飞，开启了通往萨哈林雾岸的高风险偏航线！" }
+          { "log": "你在夜雾里独自起飞，渐渐偏离了航线。" }
         ],
         "nextStoryId": null
       }
     ],
     "card": {
       "conclusion": "等到顺风再启程，跨海时能省下体力。",
-      "action": "支持沿海迁徙通道上的连续停歇地保护，而非只守孤立一隅。",
+      "action": "沿海各地共同保护滩涂，候鸟才能一路找到歇脚处。",
       "hope": "跨国卫星追踪正持续揭示候鸟精准的起飞风场与停歇走廊。"
     },
     "refs": [
@@ -168,8 +168,8 @@
     "role": "branch",
     "tone": "mystery",
     "title": "围笼里的啾啾声",
-    "body": "白布后面探出几把小黑勺。我一歪头，它们也跟着歪头。咦，脚上怎么还有一抹白？",
-    "footnote": "白旗小勺在楚科奇的营地里长大。研究人员曾在几千公里外的越冬地认出它们。",
+    "body": "白布后面探出几把小黑勺。你一歪头，它们也跟着歪头。咦，脚上怎么还有一抹白？",
+    "footnote": "白旗勺嘴鹬在楚科奇的营地里长大。研究人员曾在几千公里外的越冬地认出它们。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "prop": "camp_cage" },
     "choices": [
       {
@@ -207,21 +207,21 @@
     "role": "branch",
     "tone": "warm",
     "title": "回望苔原",
-    "body": "风吹过矮柳。离开这片浅滩前，我还想再停一会儿。",
-    "footnote": "勺嘴鹬一窝通常有 4 枚蛋，爸妈轮流孵。雏鸟出壳约 5 天后，妈妈先南迁，爸爸再独自照顾它们 15–20 天。等小勺第一次南飞时，爸妈都已启程。",
+    "body": "风吹过矮柳。离开这片浅滩前，你还想再停一会儿。",
+    "footnote": "勺嘴鹬一窝通常有 4 枚蛋，爸妈轮流孵。雏鸟出壳约 5 天后，妈妈先南迁，爸爸再独自照顾它们 15–20 天。等幼鸟第一次南飞时，爸妈都已启程。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "roost", "weather": "clear", "tide": "low" },
     "choices": [
       {
         "id": "echo_adult_female",
-        "label": "看看跟着爸爸觅食的雏鸟",
+        "label": "回头看看雏鸟",
         "style": "normal",
         "visibleWhen": { "all": [{ "identity": "age", "is": "adult" }, { "identity": "sex", "is": "female" }] },
-        "outcome": "“把孩子们交给你啦，我要先去黄海把瘦下去的力气吃回来，明年春天再回来！”你的体能恢复意志更加坚定。",
+        "outcome": "你朝伴侣轻叫一声。小家伙们正跟着他在水边找虫吃。该动身去黄海了。",
         "effects": [
           { "addStat": "fat", "by": 6 },
           { "addStat": "nav", "by": 6 },
           { "setFlag": "female_early_departure", "to": true },
-          { "log": "【雌鸟视角】在出壳第五天忍痛托付雏鸟，率先南飞为来年孕育新生命蓄能。" }
+          { "log": "雏鸟出壳第五天，你把它们交给伴侣照顾，先行南飞。" }
         ],
         "nextStoryId": null
       },
@@ -230,12 +230,12 @@
         "label": "目送最后一只雏鸟飞远",
         "style": "normal",
         "visibleWhen": { "all": [{ "identity": "age", "is": "adult" }, { "identity": "sex", "is": "male" }] },
-        "outcome": "十五天不眠不休的奶爸值班总算圆满收官！虽然出发比伴侣晚了半个月，但看着四只小家伙全数振翅，心里满是骄傲。",
+        "outcome": "最后一只小家伙也飞起来了。你抖了抖翅膀，望向伴侣半个月前飞走的方向。",
         "effects": [
           { "addStat": "flock", "by": 8 },
           { "addStat": "health", "by": 4 },
           { "setFlag": "male_post_brood_departure", "to": true },
-          { "log": "【雄鸟视角】独自守完十五天育雏岗，目送四雏独立后踏上追赶换羽窗口的南迁路。" }
+          { "log": "你独自照顾了雏鸟半个多月，现在可以放心南飞了。" }
         ],
         "nextStoryId": null
       },
@@ -250,7 +250,7 @@
           { "addStat": "nav", "by": 8 },
           { "unlock": "bird", "id": "red_necked_stint" },
           { "unlock": "bird", "id": "long_tailed_jaeger" },
-          { "log": "【幼鸟视角】第一次独自面对漫长南迁，从苔原邻居红颈滨鹬处学到了避险第一课。" }
+          { "log": "第一次南迁，红颈滨鹬教你认出了长尾贼鸥。" }
         ],
         "nextStoryId": null
       }

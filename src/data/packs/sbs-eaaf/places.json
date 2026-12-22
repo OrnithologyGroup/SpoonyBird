@@ -73,7 +73,7 @@
       {
         "theme": "map",
         "title": "北纬 62.5° · 世界的东北尽头",
-        "text": "这里是俄罗斯楚科奇的梅内皮尔吉诺，勺嘴鹬的重要繁殖地。夏天快结束了，小勺即将踏上{{fact.sbs_oneway_km.short}}的南迁之旅。",
+        "text": "你是小勺，一只勺嘴鹬。这里是俄罗斯楚科奇的梅内皮尔吉诺。夏天快结束了，你将从这里出发，踏上{{fact.sbs_oneway_km.short}}的南迁之旅。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear", "tide": "low" },
         "hotspots": [
           {
@@ -81,15 +81,15 @@
             "x": 76,
             "y": 70,
             "label": "苔原砂嘴",
-            "detailTitle": "小勺喜欢什么样的繁殖地？",
-            "detailBody": "沿海的砂砾地和低矮的植被适合筑巢，附近的浅水洼还能让刚出壳的小勺找虫吃。"
+            "detailTitle": "勺嘴鹬喜欢什么样的繁殖地？",
+            "detailBody": "沿海的砂砾地和低矮的植被适合筑巢，附近的浅水洼还能让刚出壳的雏鸟找虫吃。"
           }
         ]
       },
       {
         "theme": "nature",
         "title": "浅水洼里的午餐",
-        "text": "融雪灌满了浅水洼。摇蚊幼虫和小小的甲壳动物藏在水底，正好让小勺饱餐一顿。",
+        "text": "融雪灌满了浅水洼。摇蚊幼虫和小小的甲壳动物藏在水底，正好让你饱餐一顿。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "eat", "weather": "clear", "tide": "low" },
         "hotspots": [
           {
@@ -97,8 +97,8 @@
             "x": 24,
             "y": 70,
             "label": "水洼涟漪",
-            "detailTitle": "小勺怎么在浑水里找虫？",
-            "detailBody": "小勺把宽扁的喙尖探进浅水，左右扫动。哪怕水很浑，也能靠触觉找到小虫。",
+            "detailTitle": "勺嘴鹬怎么在浑水里找虫？",
+            "detailBody": "勺嘴鹬把宽扁的喙尖探进浅水，左右扫动。哪怕水很浑，也能靠触觉找到小虫。",
             "effects": [{ "addStat": "curiosity", "by": 5 }]
           }
         ]
@@ -106,7 +106,7 @@
       {
         "theme": "culture",
         "title": "苔原木屋与守护者营地",
-        "text": "世代与白令海和驯鹿相伴的楚科奇原住民，如今正与国际科考队并肩守护这片繁殖地——拴好散养村犬、记录巢址、为小鸟戴上跨越国界的彩色脚旗。",
+        "text": "白色帐篷旁，村民和科研人员正一起守护这片繁殖地。他们记录巢址，给勺嘴鹬戴上彩色脚旗。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "tide": "low" },
         "hotspots": [
           {
@@ -123,7 +123,7 @@
       {
         "theme": "birds",
         "title": "北极苔原邻居谱",
-        "text": "多年调查显示，{{fact.sbs_mature_pop.short}}。仔细看看，你能在红颈滨鹬和黑腹滨鹬之间找出那把小勺子吗？",
+        "text": "多年调查显示，{{fact.sbs_mature_pop.short}}。红颈滨鹬和黑腹滨鹬就在你身边。瞧，谁的脖子还是红的？",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear", "tide": "low" },
         "hotspots": [
           {
@@ -153,7 +153,7 @@
     "parentId": "LOC-01",
     "name": "孵育营地",
     "enName": "Headstarting Camp Outskirts",
-    "subtitle": "楚科奇 · 白旗小勺的家",
+    "subtitle": "楚科奇 · 白旗幼鸟的家",
     "coord": [62.52, 177.04],
     "mapPos": [82, 13],
     "badges": ["WWT / Birds Russia 联合保育"],
@@ -175,14 +175,14 @@
       {
         "theme": "culture",
         "title": "什么时候放飞？",
-        "text": "小勺长出了飞羽，正迎着风练习扇动翅膀。等它能飞了，研究人员就会打开放飞门。",
+        "text": "营地的幼鸟正迎风练习扇动翅膀。等它们能飞了，研究人员就会打开放飞门。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "fly", "weather": "clear" },
         "hotspots": []
       },
       {
         "theme": "birds",
         "title": "白色脚旗的暗号",
-        "text": "营地放归的小勺腿上戴着白色脚旗。哪怕远隔千里，观鸟者也能从旗上的编号认出它。",
+        "text": "营地放归的勺嘴鹬戴着白色脚旗。哪怕远隔千里，观鸟者也能从编号认出它们。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear" },
         "hotspots": []
       }
@@ -199,22 +199,350 @@
     "kind": "main",
     "name": "鸭绿江口湿地",
     "enName": "Yalu Jiang Estuary",
-    "subtitle": "北纬 39.8° · 黄海停歇地",
+    "subtitle": "辽宁 · 黄海北岸",
     "coord": [39.8, 124.1],
     "mapPos": [56, 36],
-    "badges": ["国家级自然保护区", "EAAFP"],
+    "badges": ["国家级自然保护区"],
     "foods": ["bivalve", "polychaete", "crustacean"],
-    "threats": ["5.4_fishing_harvesting", "6.1_human_disturbance"],
-    "birdIds": ["sbs", "bar_tailed_godwit", "great_knot"],
-    "entryStoryId": "st2_preview_arrival",
-    "mainStoryIds": ["st2_preview_arrival"],
+    "threats": ["6.1_human_disturbance"],
+    "birdIds": ["sbs", "great_knot", "bar_tailed_godwit"],
+    "entryStoryId": "yalu_meal",
+    "mainStoryIds": ["yalu_meal", "yalu_flock", "yalu_tide"],
+    "branchStoryIds": [],
+    "routes": [
+      {
+        "id": "yalu_south",
+        "to": "LOC-06",
+        "label": "沿黄海西岸飞往条子泥",
+        "season": "autumn",
+        "style": "main",
+        "km": 930,
+        "when": {"all": [{"flag": "yalu_ready"}, {"stat": "fat", "op": ">=", "value": 18}]},
+        "costs": [{"addStat": "fat", "by": -18}, {"log": "沿黄海西岸飞往条子泥"}]
+      }
+    ],
+    "intro": [
+      {
+        "theme": "map",
+        "title": "黄海的第一口饭",
+        "text": "脚下的河水分成一棵大树，细枝一直伸进海里。滨滨落在最细的一枝上。",
+        "visual": {"mode": "storybook", "scene": "loc_yalu", "pose": "fly", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-03_pin0",
+            "x": 76,
+            "y": 70,
+            "label": "潮沟",
+            "detailTitle": "会流动的树枝",
+            "detailBody": "潮水进退，在软泥上冲出弯曲的水道。退潮后，细沟里还有浅水。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "nature",
+        "title": "泥里藏着什么",
+        "text": "大滨鹬滨滨一口吞下一只小贝。你也把喙尖探进了泥里。",
+        "visual": {"mode": "storybook", "scene": "loc_yalu", "pose": "eat", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-03_pin1",
+            "x": 24,
+            "y": 70,
+            "label": "小贝壳",
+            "detailTitle": "泥滩上的粮仓",
+            "detailBody": "鸭绿江口的大滨鹬和斑尾塍鹬会利用泥滩里的双壳贝类。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "culture",
+        "title": "岸上的脚步",
+        "text": "鞋印在这里转了个弯。一个提桶的人停下脚，绕开了歇息的鸟群。",
+        "visual": {"mode": "storybook", "scene": "loc_yalu", "pose": "idle", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-03_pin2",
+            "x": 76,
+            "y": 70,
+            "label": "脚印",
+            "detailTitle": "多飞一次，少吃一会儿",
+            "detailBody": "惊飞要消耗能量，还会打断进食。远远绕行，留给鸟群一片安静的滩。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "birds",
+        "title": "天上起了浪",
+        "text": "一大片灰翅膀突然翻成雪白，又同时变暗。老塍说，跟着大家转弯！",
+        "visual": {"mode": "storybook", "scene": "loc_yalu", "pose": "roost", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-03_pin3",
+            "x": 24,
+            "y": 70,
+            "label": "鸟浪",
+            "detailTitle": "一明一暗的秘密",
+            "detailBody": "许多滨鹬背暗腹白。整群一起转弯时，露出的羽色也跟着变了。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      }
+    ],
+    "visual": {"mode": "storybook", "scene": "loc_yalu", "pose": "idle", "weather": "clear"},
+    "refs": [
+      {"citationId": "yalu_benthos"},
+      {"citationId": "waves"},
+      {"citationId": "eaafp_sbs_plan_2025"},
+      {"citationId": "disturbance"}
+    ]
+  },
+  {
+    "id": "LOC-06",
+    "order": 3,
+    "kind": "main",
+    "name": "条子泥",
+    "enName": "Tiaozini",
+    "subtitle": "江苏 · 东台",
+    "coord": [32.7, 120.9],
+    "mapPos": [51, 47],
+    "badges": [],
+    "foods": ["polychaete", "crustacean"],
+    "threats": [],
+    "birdIds": ["sbs"],
+    "entryStoryId": "tidal_flight",
+    "mainStoryIds": ["tidal_flight", "grass_maze", "feather", "mist_net"],
+    "branchStoryIds": [],
+    "routes": [
+      {
+        "id": "tiaozini_south",
+        "to": "LOC-07",
+        "label": "沿海岸飞向雷州半岛",
+        "season": "autumn",
+        "style": "main",
+        "km": 1780,
+        "when": {"all": [{"flag": "jiangsu_ready"}, {"stat": "fat", "op": ">=", "value": 26}]},
+        "costs": [{"addStat": "fat", "by": -26}, {"log": "沿海岸飞向雷州半岛"}]
+      }
+    ],
+    "intro": [
+      {
+        "theme": "map",
+        "title": "海上的金扇子",
+        "text": "江苏东台，条子泥。潮水沿着沙脊涌来，刚刚落脚的小岛只剩一圈细边。",
+        "visual": {"mode": "storybook", "scene": "loc_tiaozini", "pose": "fly", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-06_pin0",
+            "x": 76,
+            "y": 70,
+            "label": "沙脊",
+            "detailTitle": "两张不同的地图",
+            "detailBody": "低潮露出的滩面可以找食物，高潮时还需要水面以上的地方歇脚。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "nature",
+        "title": "草丛里的小路",
+        "text": "草叶密得连翅膀也张不开。远处，一条湿亮的泥路从草丛间穿过。",
+        "visual": {"mode": "storybook", "scene": "loc_tiaozini", "pose": "eat", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-06_pin1",
+            "x": 24,
+            "y": 70,
+            "label": "互花米草",
+            "detailTitle": "留一片光滩",
+            "detailBody": "互花米草扩张会占据开阔泥滩。清除入侵植物，有助于恢复鸻鹬取食的空间。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "culture",
+        "title": "岸边的数字",
+        "text": "堤内有一片浅水小岛。木牌上写着三个数字，720。",
+        "visual": {"mode": "storybook", "scene": "loc_tiaozini", "pose": "idle", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-06_pin2",
+            "x": 76,
+            "y": 70,
+            "label": "木牌",
+            "detailTitle": "720 亩的落脚地",
+            "detailBody": "这里由鱼塘改造而来。调节水深，留下浅水和裸地，涨潮时鸟群也有地方休息。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "birds",
+        "title": "一根旧飞羽",
+        "text": "风把一根旧羽毛送到脚边。老塍说，有些伙伴要在这里停很久。",
+        "visual": {"mode": "storybook", "scene": "loc_tiaozini", "pose": "roost", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-06_pin3",
+            "x": 24,
+            "y": 70,
+            "label": "旧羽毛",
+            "detailTitle": "一片片换新",
+            "detailBody": "在江苏沿海，成年勺嘴鹬更换初级飞羽需要{{fact.sbs_tiaozini_molt_days.short}}。当年幼鸟第一次南迁时保留初级飞羽。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      }
+    ],
+    "visual": {"mode": "storybook", "scene": "loc_tiaozini", "pose": "idle", "weather": "clear"},
+    "refs": [
+      {"citationId": "roost_720"},
+      {"citationId": "chang_molt_2019"},
+      {"citationId": "grass"},
+      {"citationId": "yang_moult"}
+    ]
+  },
+  {
+    "id": "SUB-S4",
+    "order": 3.1,
+    "kind": "micro",
+    "name": "720 高地",
+    "enName": "High-tide roost",
+    "subtitle": "涨潮时的庇护岛",
+    "coord": [32.7, 120.9],
+    "mapPos": [51, 47],
+    "badges": [],
+    "foods": ["polychaete", "crustacean"],
+    "threats": [],
+    "birdIds": ["sbs"],
+    "entryStoryId": "roost_land",
+    "mainStoryIds": ["roost_land", "roost_friend", "roost_leave"],
     "branchStoryIds": [],
     "routes": [],
     "intro": [],
-    "visual": { "mode": "storybook", "scene": "loc_yalu", "pose": "fly", "weather": "clear", "tide": "low" },
+    "visual": {"mode": "storybook", "scene": "loc_roost", "pose": "idle", "weather": "clear"},
+    "refs": [{"citationId": "roost_720"}, {"citationId": "chang_molt_2019"}],
+    "parentId": "LOC-06"
+  },
+  {
+    "id": "LOC-07",
+    "order": 4,
+    "kind": "main",
+    "name": "雷州半岛",
+    "enName": "Leizhou Peninsula",
+    "subtitle": "广东 · 雷州半岛",
+    "coord": [21.2, 110.4],
+    "mapPos": [42, 61],
+    "badges": [],
+    "foods": ["polychaete", "crustacean"],
+    "threats": [],
+    "birdIds": ["sbs", "black_faced_spoonbill"],
+    "entryStoryId": "night_flight",
+    "mainStoryIds": ["night_flight", "spoon", "winter"],
+    "branchStoryIds": [],
+    "routes": [],
+    "intro": [
+      {
+        "theme": "map",
+        "title": "海岸向南拐",
+        "text": "越过一串闪亮的港湾，脚下是广东雷州半岛。天边还有更南的海。",
+        "visual": {"mode": "storybook", "scene": "loc_huanan", "pose": "fly", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-07_pin0",
+            "x": 76,
+            "y": 70,
+            "label": "雷州半岛",
+            "detailTitle": "可以留下的海湾",
+            "detailBody": "调查人员在雷州半岛的潮间带记录到越冬的勺嘴鹬。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "nature",
+        "title": "树根外的餐桌",
+        "text": "红树林边，潮水把一条小鱼送进浅沟。一把长长的黑勺从水面扫过。",
+        "visual": {"mode": "storybook", "scene": "loc_huanan", "pose": "eat", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-07_pin1",
+            "x": 24,
+            "y": 70,
+            "label": "浅水沟",
+            "detailTitle": "各有各的食谱",
+            "detailBody": "黑脸琵鹭会扫取小鱼和小虾。勺嘴鹬在旁边的泥面找小型无脊椎动物。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "culture",
+        "title": "一盏盏暗下去",
+        "text": "楼窗里的灯陆续熄了。夜空又深了一些，鸟群飞过屋顶。",
+        "visual": {"mode": "storybook", "scene": "loc_huanan", "pose": "idle", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-07_pin2",
+            "x": 76,
+            "y": 70,
+            "label": "楼窗",
+            "detailTitle": "给夜行的翅膀留路",
+            "detailBody": "夜间灯光会干扰迁徙鸟类。迁徙季关掉不必要的灯光，能降低鸟撞风险。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      },
+      {
+        "theme": "birds",
+        "title": "一大一小两把勺",
+        "text": "白色的大鸟站在浅水里，把黑脸埋进翅膀。它也长着一把勺子！",
+        "visual": {"mode": "storybook", "scene": "loc_huanan", "pose": "roost", "weather": "clear"},
+        "hotspots": [
+          {
+            "id": "LOC-07_pin3",
+            "x": 24,
+            "y": 70,
+            "label": "大勺嘴",
+            "detailTitle": "喙形相似，亲缘不同",
+            "detailBody": "黑脸琵鹭属于鹮科，勺嘴鹬属于鹬科。两种鸟都用宽扁的喙尖在浅水找食物。",
+            "effects": [{"addStat": "curiosity", "by": 1}]
+          }
+        ]
+      }
+    ],
+    "visual": {"mode": "storybook", "scene": "loc_huanan", "pose": "idle", "weather": "clear"},
     "refs": [
-      { "citationId": "gwr_btg_2022", "note": "黄海鸭绿江口与斑尾塍鹬补给" }
+      {"citationId": "leizhou"},
+      {"citationId": "bfs"},
+      {"citationId": "lights"},
+      {"citationId": "ioc_zheng_2023"}
     ]
+  },
+  {
+    "id": "SUB-S5",
+    "order": 4.1,
+    "kind": "micro",
+    "name": "救护站窗台",
+    "enName": "Rescue centre",
+    "subtitle": "专业救护中心",
+    "coord": [21.2, 110.4],
+    "mapPos": [42, 61],
+    "badges": [],
+    "foods": [],
+    "threats": [],
+    "birdIds": ["sbs"],
+    "entryStoryId": "clinic",
+    "mainStoryIds": ["clinic", "rest", "release"],
+    "branchStoryIds": [],
+    "routes": [],
+    "intro": [],
+    "visual": {"mode": "storybook", "scene": "loc_rescue", "pose": "idle", "weather": "clear"},
+    "refs": [{"citationId": "lights"}, {"citationId": "rescue"}],
+    "parentId": "LOC-07"
   },
   {
     "id": "LOC-13",

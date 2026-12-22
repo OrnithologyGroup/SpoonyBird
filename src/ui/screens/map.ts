@@ -31,10 +31,10 @@ export function renderMapOverlay(
 
   const posMap = new Map(view.nodes.map((n) => [n.id, getPos(n.id, n.mapPos)]));
 
-  // 绘制未来完整迁飞区主干走廊暗线（鸭绿江口 → 条子泥 → 华南 → 泰国湾 → 莫塔马湾）
-  const yaluPos = posMap.get('LOC-03');
+  // 绘制未来完整迁飞区主干走廊暗线（华南 → 泰国湾 → 莫塔马湾）
+  const leizhouPos = posMap.get('LOC-07');
   const futureChain = [
-    ...(yaluPos ? [yaluPos] : []),
+    ...(leizhouPos ? [leizhouPos] : []),
     ...EAAF_FUTURE_WAYPOINTS.map((w) => w.pos),
   ];
   const futureCorridorSvg =

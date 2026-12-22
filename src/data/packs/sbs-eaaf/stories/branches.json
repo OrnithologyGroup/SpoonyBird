@@ -5,7 +5,7 @@
     "role": "main",
     "tone": "warm",
     "title": "白色脚旗",
-    "body": "网那头的小勺叫阿白。它在孵育营地长大，脚上戴着白色脚旗。“秋天还能见到你吗？”",
+    "body": "一只戴白旗的勺嘴鹬凑了过来。它叫阿白，在营地里长大。阿白问你：“秋天还能再见吗？”",
     "footnote": "人工孵育的幼鸟放归后，也能和野生伙伴一起南迁。有些长大后还回到楚科奇繁殖。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear", "prop": "camp_cage" },
     "choices": [
@@ -37,7 +37,7 @@
     ],
     "card": {
       "conclusion": "在楚科奇，研究人员用白色脚旗标记人工孵育后放归的勺嘴鹬。",
-      "action": "关注并支持湿地保护公益科普，让人类善意成为极危物种的托底力量。",
+      "action": "繁殖季里，村民会协助研究人员守护巢区。",
       "hope": "已有放归的白旗勺嘴鹬平安往返楚科奇并成功在野外孵育出下一代！"
     },
     "refs": [
@@ -59,7 +59,7 @@
         "id": "graduate_to_tundra",
         "label": "飞向苔原",
         "style": "normal",
-        "outcome": "极地晴空在翼下铺开！你稳稳落到苔原浅水洼旁，准备完成启程前的全部考验。",
+        "outcome": "你迎着晨风飞出营地，稳稳落在苔原的浅水洼旁。",
         "effects": [
           { "addStat": "forageSkill", "by": 8 },
           { "setFlag": "sub_s6_graduated", "to": true },
@@ -73,41 +73,12 @@
     ]
   },
   {
-    "id": "st2_preview_arrival",
-    "placeId": "LOC-03",
-    "role": "arrival",
-    "tone": "warm",
-    "title": "抵达鸭绿江口",
-    "body": "飞了这么久，终于看见黄海的泥滩了！大滨鹬和斑尾塍鹬掀起一阵鸟浪。潮沟边，老塍正扶着眼镜等我。",
-    "footnote": "辽宁丹东鸭绿江口湿地是黄海北部核心停歇地，每年春秋支撑逾十万只斑尾塍鹬与大滨鹬补充迁徙能量。",
-    "visual": { "mode": "storybook", "scene": "loc_yalu", "pose": "idle", "weather": "clear", "tide": "low" },
-    "choices": [
-      {
-        "id": "finish_demo_yalu",
-        "label": "加入鸟群，结束本章",
-        "style": "insight",
-        "outcome": "你把楚科奇的风和脚旗记忆珍藏进小屋，准备迎接更漫长的南迁冒险！",
-        "effects": [
-          { "unlock": "bird", "id": "bar_tailed_godwit" },
-          { "unlock": "bird", "id": "great_knot" },
-          { "unlock": "postcard", "id": "pc_yalu" },
-          { "endRun": "END-DEMO-01" }
-        ],
-        "nextStoryId": null
-      }
-    ],
-    "refs": [
-      { "citationId": "gwr_btg_2022" },
-      { "citationId": "eaafp_sbs_plan_2025" }
-    ]
-  },
-  {
     "id": "st_s9_preview_arrival",
     "placeId": "LOC-13",
     "role": "arrival",
     "tone": "crisis",
     "title": "萨哈林岛的雾岸",
-    "body": "逆风把我吹离了航线。海雾里响起油气平台的轰鸣，脚下的水面泛着油光。远处，泻湖边还剩一点星光。",
+    "body": "逆风把你吹离了航线。海雾里响起油气平台的轰鸣，脚下的水面泛着油光。远处，泻湖边还剩一点星光。",
     "footnote": "卫星追踪证实，萨哈林岛东北海岸奥多普图与柴沃泻湖是勺嘴鹬与濒危小青脚鹬的重要停歇地，但毗邻近海油气开发带，存在工业干扰与海洋溢油污染风险。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "fly", "weather": "oil_haze", "tide": "low" },
     "choices": [
@@ -116,7 +87,7 @@
         "label": "绕过油膜，在泻湖结束本章",
         "style": "normal",
         "visibleWhen": { "stat": "fat", "op": ">=", "value": 25 },
-        "outcome": "你灵巧避开了泛着诡异彩光的油膜，在冷海孤岛泻湖记下了这一课！",
+        "outcome": "你绕过油膜，落在泻湖边的砂嘴上。",
         "effects": [
           { "unlock": "badge", "id": "badge_fog_runner" },
           { "endRun": "END-DEMO-02" }
@@ -125,7 +96,7 @@
       },
       {
         "id": "s9_lost_in_fog",
-        "label": "飞入浓雾，与小勺告别",
+        "label": "独自飞进浓雾",
         "style": "risky",
         "outcome": "白茫茫的鄂霍次克海雾吞没了海岸线，你和鸟群失去了联系……",
         "effects": [

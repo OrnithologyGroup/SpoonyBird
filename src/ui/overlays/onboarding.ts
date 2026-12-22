@@ -55,14 +55,17 @@ const tundra: Step[] = [
   ['#prop-forage-puddle', '在浅水洼找吃的', '跟着金色箭头去觅食。以后再点水洼，就能直接啄虫。'],
   ['#prop-banding-tent', '到帐篷报到', '找林博士称重、戴脚旗。已有白旗就只需复测。'],
   ['#prop-tutor-chen', '向老塍请教', '答题能赚食物。答对关键题，能解锁新的选择。'],
-  ['#prop-willow', '回望苔原', '点矮柳，看看这只小勺的回忆。'],
+  ['#prop-willow', '回望苔原', '点矮柳，回想你在苔原的夏天。'],
   ['#prop-camp-ridge', '去营地串门', '点远坡的白帐篷，去找戴白旗的阿白。'],
   ['#open-journal-seal', '翻开野外手账', '在「旅途」看足迹，在「图鉴」认鸟，在「小屋」看徽章和结局。'],
   ['#open-map-seal', '选一条南飞的路', '点天上的鸟群选出发时间，再开地图选航线。迷路时点左上角的地名。'],
 ];
 
 const arrival: Step[] = [
-  ['#prop-arrival-beacon', '接着飞', '点鸟群，继续刚才的故事。'],
+  ['#prop-arrival-beacon', '沿着金色箭头探索', '点箭头下的物件，继续眼前的故事。'],
+  ['#prop-tutor-chen', '听老塍讲当地的事', '答对问题，挑战时会得到帮助。'],
+  ['#prop-forage-puddle', '补给', '点浅水洼找食物，再点左上角的贝壳补充体脂。'],
+  ['#open-map-seal', '沿海岸南飞', '罗盘亮起时，打开地图选航线。'],
 ];
 
 export function renderTutorialOverlay(
@@ -73,9 +76,9 @@ export function renderTutorialOverlay(
   onFinish: () => void,
 ): () => void {
   const inCamp = document.getElementById('prop-abai');
-  const atStart = document.getElementById('prop-forage-puddle');
+  const atStart = document.getElementById('prop-banding-tent');
   const steps = inCamp ? (inCamp.classList.contains('completed') ? camp.slice(1) : camp)
-    : atStart ? tundra : arrival;
+    : atStart ? tundra : arrival.filter(([selector]) => document.querySelector(selector));
   const current = Math.min(index, steps.length - 1);
   const [selector, title, body] = steps[current];
   const target = document.querySelector<HTMLElement>(selector);

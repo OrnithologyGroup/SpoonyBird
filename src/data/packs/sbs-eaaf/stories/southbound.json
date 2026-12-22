@@ -1,0 +1,508 @@
+[
+  {
+    "id": "yalu_meal",
+    "placeId": "LOC-03",
+    "role": "main",
+    "tone": "nature",
+    "title": "潮沟里的早餐",
+    "body": "老塍从深泥里拔出长喙，滨滨在浅沟里忙着找贝。你的勺形喙该往哪儿探？",
+    "footnote": "斑尾塍鹬的长喙能探入较深的泥层，勺嘴鹬擅长在浅水里左右扫食。",
+    "visual": {"mode": "storybook", "scene": "loc_yalu", "pose": "eat", "weather": "clear", "prop": "shell"},
+    "marker": "找早餐",
+    "choices": [
+      {
+        "id": "sweep",
+        "label": "沿浅沟扫食",
+        "outcome": "喙尖碰到了小虾，滨滨也凑了过来。",
+        "effects": [
+          {"addStat": "fat", "by": 18},
+          {"addStat": "food", "by": 6},
+          {"unlock": "bird", "id": "great_knot"},
+          {"unlock": "bird", "id": "bar_tailed_godwit"},
+          {"setFlag": "fed_yalu", "to": true},
+          {"log": "和滨滨、老塍在潮沟吃早餐。"}
+        ],
+        "style": "normal"
+      },
+      {
+        "id": "follow",
+        "label": "跟着老塍探深泥",
+        "outcome": "长喙才能够到底。老塍带你换了条浅沟。",
+        "effects": [
+          {"addStat": "fat", "by": 10},
+          {"addStat": "flock", "by": 8},
+          {"unlock": "bird", "id": "great_knot"},
+          {"unlock": "bird", "id": "bar_tailed_godwit"},
+          {"setFlag": "fed_yalu", "to": true},
+          {"log": "跟着老塍找到了浅沟。"}
+        ],
+        "style": "normal"
+      }
+    ],
+    "refs": [{"citationId": "yalu_benthos"}, {"citationId": "botw_sbs_2025"}]
+  },
+  {
+    "id": "yalu_flock",
+    "placeId": "LOC-03",
+    "role": "main",
+    "tone": "nature",
+    "title": "云里有一双眼睛",
+    "body": "滨滨忽然收起声音。头顶一道镰刀似的黑影折了回来。是游隼！",
+    "footnote": "鸻鹬群同步转向，游隼就更难追踪其中的一只。",
+    "visual": {"mode": "storybook", "scene": "loc_yalu", "pose": "fly", "weather": "clear", "prop": "falcon"},
+    "marker": "跟鸟浪",
+    "choices": [
+      {
+        "id": "play",
+        "label": "跟紧滨滨",
+        "outcome": "",
+        "effects": [],
+        "style": "normal",
+        "miniGameId": "GAME-03"
+      }
+    ],
+    "refs": [{"citationId": "waves"}, {"citationId": "eaafp_sbs_plan_2025"}, {"citationId": "falcon"}],
+    "when": {"flag": "fed_yalu"}
+  },
+  {
+    "id": "yalu_tide",
+    "placeId": "LOC-03",
+    "role": "main",
+    "tone": "nature",
+    "title": "脚步追着潮水走",
+    "body": "浅滩上露出一颗颗小贝。两串脚印越走越近，你得赶在潮水回来前吃饱。",
+    "footnote": "退潮露出觅食地。人走得太近，鸟群就得停下进食，飞到别处。",
+    "visual": {"mode": "storybook", "scene": "loc_yalu", "pose": "eat", "weather": "clear", "prop": "footprints"},
+    "marker": "捡贝壳",
+    "choices": [
+      {
+        "id": "play",
+        "label": "去潮沟找贝",
+        "outcome": "",
+        "effects": [],
+        "style": "normal",
+        "miniGameId": "GAME-04"
+      }
+    ],
+    "refs": [
+      {"citationId": "yalu_benthos"},
+      {"citationId": "eaafp_sbs_plan_2025"},
+      {"citationId": "disturbance"}
+    ],
+    "when": {"flag": "evaded"}
+  },
+  {
+    "id": "tidal_flight",
+    "placeId": "LOC-06",
+    "role": "main",
+    "tone": "nature",
+    "title": "最后一块干地",
+    "body": "潮水漫过脚趾，连沙脊也不见了。风从侧面推来，堤内的浅水岛还露在水上。",
+    "footnote": "涨潮时，开阔、少干扰的高潮位栖息地能让水鸟休息。",
+    "visual": {"mode": "storybook", "scene": "loc_tiaozini", "pose": "fly", "weather": "clear", "prop": "island"},
+    "marker": "飞往高地",
+    "choices": [
+      {
+        "id": "play",
+        "label": "迎风起飞",
+        "outcome": "",
+        "effects": [],
+        "style": "normal",
+        "miniGameId": "GAME-05"
+      }
+    ],
+    "refs": [{"citationId": "roost_720"}]
+  },
+  {
+    "id": "roost_land",
+    "placeId": "SUB-S4",
+    "role": "main",
+    "tone": "nature",
+    "title": "收起翅膀",
+    "body": "刚落地，身后的水就漫过了滩面。岛上有一条安静的浅水边。",
+    "footnote": "720 高地通过调节水深，为不同体型的水鸟保留落脚处。",
+    "visual": {
+      "mode": "storybook",
+      "scene": "loc_roost",
+      "pose": "idle",
+      "weather": "clear",
+      "prop": "island"
+    },
+    "marker": "找落脚点",
+    "choices": [
+      {
+        "id": "rest",
+        "label": "在浅水边歇脚",
+        "outcome": "脚下的水只没过脚趾。",
+        "effects": [{"addStat": "health", "by": 8}, {"setFlag": "rested", "to": true}],
+        "style": "normal"
+      },
+      {
+        "id": "flock",
+        "label": "靠到鸟群中间",
+        "outcome": "鸟群挪开一点，给你留了位置。",
+        "effects": [{"addStat": "flock", "by": 8}, {"setFlag": "rested", "to": true}],
+        "style": "normal"
+      }
+    ],
+    "refs": [{"citationId": "roost_720"}]
+  },
+  {
+    "id": "roost_friend",
+    "placeId": "SUB-S4",
+    "role": "main",
+    "tone": "nature",
+    "title": "认一认脚旗",
+    "body": "鸟群中闪过一抹白。远处的观鸟人举起望远镜，悄悄记下脚旗上的字。",
+    "footnote": "观鸟人可以从远处读出旗号，认出曾在别处见过的个体。",
+    "visual": {"mode": "storybook", "scene": "loc_roost", "pose": "idle", "weather": "clear", "prop": "flag"},
+    "marker": "认脚旗",
+    "choices": [
+      {
+        "id": "abai",
+        "label": "喊一声阿白",
+        "outcome": "阿白应了一声，朝你拍了拍翅膀。楚科奇的约定成真了！",
+        "effects": [
+          {"setFlag": "flag_bonded_abai", "to": true},
+          {"setFlag": "met_roost", "to": true},
+          {"addStat": "flock", "by": 12},
+          {"log": "在条子泥和阿白重逢。"}
+        ],
+        "style": "normal",
+        "visibleWhen": {"flag": "quest_abai"}
+      },
+      {
+        "id": "look",
+        "label": "看看白旗上的字",
+        "outcome": "白旗让你想起楚科奇的孵育营地。",
+        "effects": [{"setFlag": "met_roost", "to": true}, {"addStat": "curiosity", "by": 5}],
+        "style": "normal"
+      }
+    ],
+    "refs": [{"citationId": "eaafp_flag_protocol"}, {"citationId": "chang_molt_2019"}],
+    "when": {"flag": "rested"}
+  },
+  {
+    "id": "roost_leave",
+    "placeId": "SUB-S4",
+    "role": "main",
+    "tone": "nature",
+    "title": "泥滩又露出来了",
+    "body": "水线一点点退到远处。浅沟里有东西在动。",
+    "footnote": "潮间带的觅食地和高潮位的休息地，缺一不可。",
+    "visual": {"mode": "storybook", "scene": "loc_roost", "pose": "idle", "weather": "clear", "prop": "shell"},
+    "marker": "回到泥滩",
+    "choices": [
+      {
+        "id": "leave",
+        "label": "落回条子泥",
+        "outcome": "湿泥里留下了一行新脚印。",
+        "effects": [{"setFlag": "landed", "to": true}, {"moveTo": "LOC-06"}, {"log": "在 720 高地等到潮退。"}],
+        "style": "normal"
+      }
+    ],
+    "refs": [{"citationId": "roost_720"}],
+    "when": {"flag": "met_roost"}
+  },
+  {
+    "id": "grass_maze",
+    "placeId": "LOC-06",
+    "role": "main",
+    "tone": "nature",
+    "title": "草墙里的缺口",
+    "body": "互花米草挡住了去路。清滩车驶过，草墙上露出一道缺口，泥面上有沙蚕在蠕动。",
+    "footnote": "开阔的光滩是鸻鹬的重要觅食地。清除扩张的互花米草能帮助恢复这些生境。",
+    "visual": {"mode": "storybook", "scene": "loc_tiaozini", "pose": "eat", "weather": "clear", "prop": "grass"},
+    "marker": "穿过草丛",
+    "choices": [
+      {
+        "id": "play",
+        "label": "沿光滩找沙蚕",
+        "outcome": "",
+        "effects": [],
+        "style": "normal",
+        "miniGameId": "GAME-06"
+      }
+    ],
+    "refs": [{"citationId": "grass"}],
+    "when": {"flag": "landed"}
+  },
+  {
+    "id": "feather",
+    "placeId": "LOC-06",
+    "role": "main",
+    "tone": "nature",
+    "title": "风穿过翅膀",
+    "body": "潮来潮去，邻居们一批批换了模样。老塍问你：“现在就走，还是再住一阵？”",
+    "footnote": "江苏沿海成鸟更换初级飞羽需要{{fact.sbs_tiaozini_molt_days.short}}。当年幼鸟首秋保留初级飞羽。",
+    "visual": {
+      "mode": "storybook",
+      "scene": "loc_tiaozini",
+      "pose": "roost",
+      "weather": "clear",
+      "prop": "feather"
+    },
+    "marker": "理羽",
+    "choices": [
+      {
+        "id": "molt",
+        "label": "等新飞羽长齐",
+        "outcome": "新飞羽长齐了，胸前的锈红也渐渐褪去。",
+        "effects": [
+          {"setStat": "molt", "to": 100},
+          {"setPlumage": "non_breeding"},
+          {"addStat": "fat", "by": 16},
+          {"setFlag": "feather_ready", "to": true},
+          {"log": "在江苏沿海完成换羽，披上银灰冬羽。"}
+        ],
+        "style": "normal",
+        "visibleWhen": {"not": {"identity": "age", "is": "juvenile"}}
+      },
+      {
+        "id": "practice",
+        "label": "跟着老塍练扫食",
+        "outcome": "第一次南迁，你用原来的飞羽赶路，也学会了沿着水线扫食。",
+        "effects": [
+          {"addStat": "forageSkill", "by": 20},
+          {"addStat": "fat", "by": 16},
+          {"setFlag": "feather_ready", "to": true},
+          {"log": "在条子泥学会顺着水线找食物。"}
+        ],
+        "style": "normal",
+        "visibleWhen": {"identity": "age", "is": "juvenile"}
+      },
+      {
+        "id": "rush",
+        "label": "飞羽还没长齐，冒险强飞",
+        "outcome": "",
+        "effects": [{"endRun": "End 18"}],
+        "style": "risky",
+        "visibleWhen": {
+          "all": [{"not": {"identity": "age", "is": "juvenile"}}, {"stat": "molt", "op": "<", "value": 80}]
+        }
+      }
+    ],
+    "refs": [{"citationId": "chang_molt_2019"}, {"citationId": "botw_sbs_2025"}, {"citationId": "yang_moult"}],
+    "when": {"flag": "maze_done"}
+  },
+  {
+    "id": "mist_net",
+    "placeId": "LOC-06",
+    "role": "main",
+    "tone": "nature",
+    "title": "晨雾里的细线",
+    "body": "雾里竖着几根细杆，杆子之间似乎有网线。巡护员老周打着手电，沿着堤岸走来。",
+    "footnote": "路人发现捕鸟网，应远离网具并向当地主管部门报告。",
+    "visual": {"mode": "storybook", "scene": "loc_tiaozini", "pose": "fly", "weather": "mist", "prop": "net"},
+    "marker": "穿过晨雾",
+    "choices": [
+      {
+        "id": "avoid",
+        "label": "看见网线，提前绕飞",
+        "outcome": "你从网边绕了过去。老周在下面收起了网。",
+        "effects": [{"setFlag": "jiangsu_ready", "to": true}, {"unlock": "postcard", "id": "pc_tiaozini"}],
+        "style": "insight",
+        "visibleWhen": {"insight": "insight_net"}
+      },
+      {
+        "id": "play",
+        "label": "贴着滩面低飞探路",
+        "outcome": "",
+        "effects": [],
+        "style": "normal",
+        "miniGameId": "GAME-07"
+      }
+    ],
+    "refs": [{"citationId": "eaafp_sbs_plan_2025"}, {"citationId": "net"}],
+    "when": {"flag": "feather_ready"}
+  },
+  {
+    "id": "night_flight",
+    "placeId": "LOC-07",
+    "role": "main",
+    "tone": "nature",
+    "title": "窗里还有一片天",
+    "body": "海风穿过转动的叶片。远处的楼窗亮起来，映出另一片天空。",
+    "footnote": "迁徙季减少不必要的夜间照明，有助于降低候鸟撞上建筑的风险。",
+    "visual": {
+      "mode": "storybook",
+      "scene": "loc_huanan",
+      "pose": "fly",
+      "weather": "neon_rain",
+      "prop": "tower"
+    },
+    "marker": "夜航",
+    "choices": [
+      {
+        "id": "play",
+        "label": "飞过海岸线",
+        "outcome": "",
+        "effects": [],
+        "style": "normal",
+        "miniGameId": "GAME-08"
+      }
+    ],
+    "refs": [{"citationId": "lights"}]
+  },
+  {
+    "id": "clinic",
+    "placeId": "SUB-S5",
+    "role": "main",
+    "tone": "nature",
+    "title": "纸箱上的小孔",
+    "body": "你醒来时，四周又黑又静。纸箱外传来说话声，有人正在给救护站打电话。",
+    "footnote": "发现受伤野鸟的人应联系当地野生动物救护机构，避免自行喂食喂水。",
+    "visual": {"mode": "storybook", "scene": "loc_rescue", "pose": "idle", "weather": "clear", "prop": "box"},
+    "marker": "听声音",
+    "choices": [
+      {
+        "id": "quiet",
+        "label": "安静等候",
+        "outcome": "救护员赶来，带你回了救护站。",
+        "effects": [{"setFlag": "examined", "to": true}, {"addStat": "trust", "by": 8}],
+        "style": "normal"
+      }
+    ],
+    "refs": [{"citationId": "rescue"}]
+  },
+  {
+    "id": "rest",
+    "placeId": "SUB-S5",
+    "role": "main",
+    "tone": "nature",
+    "title": "窗台上的光",
+    "body": "经过检查和治疗，你又能站稳了。窗外，一群白鸟正在经过。",
+    "footnote": "野鸟恢复飞行能力后，还要由救护人员评估能否放归。",
+    "visual": {"mode": "storybook", "scene": "loc_rescue", "pose": "idle", "weather": "clear", "prop": "feather"},
+    "marker": "康复练习",
+    "choices": [
+      {
+        "id": "wing",
+        "label": "在康复笼里试翼",
+        "outcome": "你从浅水边飞到了笼子的另一头。",
+        "effects": [{"addStat": "health", "by": 15}, {"setFlag": "healed", "to": true}],
+        "style": "normal"
+      }
+    ],
+    "refs": [{"citationId": "rescue"}],
+    "when": {"flag": "examined"}
+  },
+  {
+    "id": "release",
+    "placeId": "SUB-S5",
+    "role": "main",
+    "tone": "nature",
+    "title": "打开的箱门",
+    "body": "救护员带你来到一片安静的水边。风从箱口吹进来。",
+    "footnote": "放归前的康复训练和评估由专业救护机构完成。",
+    "visual": {"mode": "storybook", "scene": "loc_rescue", "pose": "idle", "weather": "clear", "prop": "island"},
+    "marker": "回到海湾",
+    "choices": [
+      {
+        "id": "wild",
+        "label": "迎风飞回浅滩",
+        "outcome": "潮沟就在脚下。",
+        "effects": [
+          {"moveTo": "LOC-07"},
+          {"setFlag": "night_done", "to": true},
+          {"log": "康复后重返雷州半岛。"},
+          {"unlock": "badge", "id": "released"}
+        ],
+        "style": "normal"
+      },
+      {
+        "id": "stay",
+        "label": "留在救护站过冬",
+        "outcome": "",
+        "effects": [{"endRun": "End 11"}],
+        "style": "normal"
+      },
+      {
+        "id": "box",
+        "label": "向阳台告别，结束旅程",
+        "outcome": "",
+        "effects": [{"endRun": "End 12"}],
+        "style": "normal",
+        "visibleWhen": {"flag": "balcony"}
+      }
+    ],
+    "refs": [{"citationId": "rescue"}],
+    "when": {"flag": "healed"}
+  },
+  {
+    "id": "spoon",
+    "placeId": "LOC-07",
+    "role": "main",
+    "tone": "nature",
+    "title": "谁的勺子更大",
+    "body": "一只黑脸琵鹭在水里左右扫动长喙。它瞧了瞧你的喙尖，笑着问：“两把勺子，猜猜是不是同一科？”",
+    "footnote": "黑脸琵鹭有长长的黑色扁喙，眼周也是黑色。勺嘴鹬的喙短得多，只有尖端明显变宽。",
+    "visual": {
+      "mode": "storybook",
+      "scene": "loc_huanan",
+      "pose": "eat",
+      "weather": "clear",
+      "prop": "spoonbill"
+    },
+    "marker": "认大勺",
+    "choices": [
+      {
+        "id": "different",
+        "label": "喙尖相似，分属两科",
+        "outcome": "猜对了！它属于鹮科，你属于鹬科。",
+        "effects": [
+          {"unlock": "bird", "id": "black_faced_spoonbill"},
+          {"unlock": "badge", "id": "big_spoon"},
+          {"setFlag": "spoon_met", "to": true},
+          {"unlock": "postcard", "id": "pc_huanan"},
+          {"addStat": "fat", "by": 14},
+          {"log": "在红树林边遇见黑脸琵鹭。"}
+        ],
+        "style": "normal"
+      },
+      {
+        "id": "same",
+        "label": "都长着勺嘴，应该同科",
+        "outcome": "它摇摇头。它属于鹮科，你属于鹬科。",
+        "effects": [
+          {"unlock": "bird", "id": "black_faced_spoonbill"},
+          {"setFlag": "spoon_met", "to": true},
+          {"unlock": "postcard", "id": "pc_huanan"},
+          {"addStat": "fat", "by": 14}
+        ],
+        "style": "normal"
+      }
+    ],
+    "refs": [{"citationId": "bfs"}, {"citationId": "ioc_zheng_2023"}],
+    "when": {"flag": "night_done"}
+  },
+  {
+    "id": "winter",
+    "placeId": "LOC-07",
+    "role": "main",
+    "tone": "nature",
+    "title": "风还在往南吹",
+    "body": "伙伴们在海面上盘旋。有的要去更南的海湾，有的已经在潮沟边挑好了过冬的地方。",
+    "footnote": "雷州半岛是勺嘴鹬的越冬地之一。沿迁飞区继续南行，还有东南亚的海岸湿地。",
+    "visual": {"mode": "storybook", "scene": "loc_huanan", "pose": "roost", "weather": "clear", "prop": "island"},
+    "marker": "选越冬地",
+    "choices": [
+      {
+        "id": "winter",
+        "label": "留在雷州半岛越冬",
+        "outcome": "",
+        "effects": [{"endRun": "End 02"}],
+        "style": "normal"
+      },
+      {
+        "id": "south",
+        "label": "随鸟群南飞，结束本章",
+        "outcome": "",
+        "effects": [{"endRun": "CH-04"}],
+        "style": "normal"
+      }
+    ],
+    "refs": [{"citationId": "leizhou"}],
+    "when": {"flag": "spoon_met"}
+  }
+]

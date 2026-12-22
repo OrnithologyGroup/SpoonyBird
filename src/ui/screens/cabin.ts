@@ -6,10 +6,14 @@
 import type { CabinView } from '../../types/index.ts';
 import { renderIcon } from '../../assets/icons.ts';
 import pcChukotka from '../../../ui-kit/postcards/01-chukotka.jpg';
+import pcTiaozini from '../../../ui-kit/postcards/03-tiaozini.jpg';
+import pcHuanan from '../../../ui-kit/postcards/04-huanan.jpg';
 import pcYalu from '../../../ui-kit/postcards/02-yalu.jpg';
 
 const POSTCARD_IMG: Readonly<Record<string, string>> = {
   pc_chukotka: pcChukotka,
+  pc_tiaozini: pcTiaozini,
+  pc_huanan: pcHuanan,
   pc_yalu: pcYalu,
 };
 

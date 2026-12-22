@@ -38,6 +38,7 @@ export type Action =
   | { readonly type: 'OPEN_STORY';      readonly storyId: string }
   | { readonly type: 'PICK_CHOICE';     readonly storyId: string; readonly choiceId: string }
   | { readonly type: 'CLOSE_STORY' }
+  | { readonly type: 'CANCEL_MINIGAME' }
   | { readonly type: 'START_MINIGAME';  readonly miniGameId: string }
   | { readonly type: 'FINISH_MINIGAME'; readonly result: MiniGameResult }
   | { readonly type: 'FORAGE_TAP';      readonly spotId?: string }
@@ -88,6 +89,8 @@ export interface ActiveStoryView {
 }
 
 export interface TaskPinView {
+  readonly marker?: string;
+  readonly prop?: string;
   readonly storyId: string;
   readonly title: string;
   readonly role: 'main' | 'branch';
@@ -121,6 +124,7 @@ export interface HomeView {
   readonly tasks: readonly TaskPinView[];
   readonly microEntries: readonly { readonly id: string; readonly name: string; readonly unlocked: boolean }[];
   readonly canReturnFromMicro: boolean;
+  readonly canReplayIntro: boolean;
   readonly canDepart: boolean;
   readonly departHint: string;
   readonly resolvedEnding: Ending | null;

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "q_coast_flock",
+    "topic": "coast.flock",
+    "topicLabel": "鸟浪合群",
+    "placeIds": ["LOC-03"],
+    "difficulty": 1,
+    "grantsInsight": "insight_flock",
+    "insightLabel": "鸟浪合群",
+    "stem": "遇到游隼，跟紧大群能让单只鸟更难被锁定吗？",
+    "format": {"kind": "boolean", "answer": true},
+    "explain": "鸟群一起转向，会干扰猛禽追踪单个目标。",
+    "refs": [{"citationId": "falcon"}]
+  },
+  {
+    "id": "q_coast_refuge",
+    "topic": "coast.refuge",
+    "topicLabel": "安静觅食",
+    "placeIds": ["LOC-03"],
+    "difficulty": 1,
+    "grantsInsight": "insight_refuge",
+    "insightLabel": "安静觅食",
+    "stem": "摄影者把鸟群惊飞再拍照，对鸟群觅食没有影响吗？",
+    "format": {"kind": "boolean", "answer": false},
+    "explain": "惊飞会打断进食，还要额外消耗能量。",
+    "refs": [{"citationId": "disturbance"}]
+  },
+  {
+    "id": "q_coast_roost",
+    "topic": "coast.roost",
+    "topicLabel": "高地航标",
+    "placeIds": ["LOC-06"],
+    "difficulty": 1,
+    "grantsInsight": "insight_roost",
+    "insightLabel": "高地航标",
+    "stem": "高潮淹没泥滩时，浅水小岛能让鸻鹬落脚休息吗？",
+    "format": {"kind": "boolean", "answer": true},
+    "explain": "涨潮时，鸟群可以到水面以上的开阔地休息，等潮退再觅食。",
+    "refs": [{"citationId": "roost_720"}]
+  },
+  {
+    "id": "q_coast_mud",
+    "topic": "coast.mud",
+    "topicLabel": "光滩线索",
+    "placeIds": ["LOC-06"],
+    "difficulty": 1,
+    "grantsInsight": "insight_mud",
+    "insightLabel": "光滩线索",
+    "stem": "互花米草扩张会挤占开阔的泥滩吗？",
+    "format": {"kind": "boolean", "answer": true},
+    "explain": "恢复开阔的泥滩，能让鸻鹬有地方觅食。",
+    "refs": [{"citationId": "grass"}]
+  },
+  {
+    "id": "q_coast_net",
+    "topic": "coast.net",
+    "topicLabel": "防网巡护",
+    "placeIds": ["LOC-06"],
+    "difficulty": 1,
+    "grantsInsight": "insight_net",
+    "insightLabel": "防网巡护",
+    "stem": "赶海人发现捕鸟网，应该远离并报告吗？",
+    "format": {"kind": "boolean", "answer": true},
+    "explain": "网线不易看清，交给专业人员处理。",
+    "refs": [{"citationId": "net"}]
+  },
+  {
+    "id": "q_coast_dark",
+    "topic": "coast.dark",
+    "topicLabel": "熄灯暗道",
+    "placeIds": ["LOC-07"],
+    "difficulty": 1,
+    "grantsInsight": "insight_dark",
+    "insightLabel": "熄灯暗道",
+    "stem": "夜间把楼窗照得更亮，能保护迁徙的鸟吗？",
+    "format": {"kind": "boolean", "answer": false},
+    "explain": "减少不必要的照明有助于降低鸟撞风险。",
+    "refs": [{"citationId": "lights"}]
+  },
+  {
+    "id": "q_coast_rescue",
+    "topic": "coast.rescue",
+    "topicLabel": "科学救护",
+    "placeIds": ["LOC-07"],
+    "difficulty": 1,
+    "grantsInsight": "insight_rescue",
+    "insightLabel": "科学救护",
+    "stem": "居民发现撞窗受伤的鸟，应尽快联系野生动物救护机构吗？",
+    "format": {"kind": "boolean", "answer": true},
+    "explain": "专业人员可以评估伤情并提供治疗。",
+    "refs": [{"citationId": "rescue"}]
+  }
+]

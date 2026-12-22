@@ -6,6 +6,14 @@
 
 ---
 
+## 南迁上篇接口补充
+
+[content.ts](../../../src/types/content.ts) 的 `Story.marker` 是短签名，`Visual.prop` 是道具图形键。两者由 [bridge.ts](../../../src/types/bridge.ts) 的 `TaskPinView.marker / prop` 投影。`HomeView.canReplayIntro` 控制手账重看，途中事件尚未处理时关闭。`HomeView.canReturnFromMicro` 只在可以自由返回的营地为真。`ForageGrid.steps` 存在时按步限移动，时间设为零。
+
+`CANCEL_MINIGAME` 清除活动挑战，不消耗奖励或标记完成。开始与完成均核对地点、故事和选项条件。`FINISH_MINIGAME` 按有序的同评级条件结算。新站点复用原有存档、状态和效果类型。
+
+---
+
 ## 一、业内同类游戏调研结论：为什么把类型大幅瘦身？
 
 调研开源 TypeScript 网页叙事游戏引擎及经典同类作品——包括 ***80 Days*（旅途资源与分支节点）、*Reigns*（数值驱动事件卡）、*Fallen London / Storylets*（条件触发剧情库）** 以及现代独立网页游戏通用的 **CSAE（Content / State / Action / Event）** 架构后，总结出三条行业黄金实践：

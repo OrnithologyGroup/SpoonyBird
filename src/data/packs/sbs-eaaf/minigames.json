@@ -141,5 +141,410 @@
     "refs": [
       { "citationId": "eaafp_flag_protocol", "note": "EAAFP 楚科奇亮绿两位码脚旗规范" }
     ]
+  },
+  {
+    "id": "GAME-03",
+    "placeId": "LOC-03",
+    "title": "鸟浪合群闪避",
+    "tip": "左右拖动，紧跟鸟群中间的金圈。",
+    "config": {
+      "engine": "FlightLane",
+      "lanes": 3,
+      "sec": 25,
+      "drift": 0,
+      "hazards": ["falcon"],
+      "targetScore": [85, 20, 0]
+    },
+    "refs": [{"citationId": "waves"}, {"citationId": "falcon"}],
+    "insightId": "insight_flock",
+    "insightHint": "合群范围扩大两成。",
+    "visual": {"mode": "storybook", "scene": "loc_yalu", "pose": "fly", "weather": "clear"},
+    "outcomes": [
+      {
+        "grade": "S",
+        "feedback": "每一次转弯都和滨滨合拍！",
+        "effects": [
+          {"addStat": "flock", "by": 20},
+          {"addStat": "fat", "by": -5},
+          {"unlock": "badge", "id": "wave"},
+          {"unlock": "badge", "id": "shield"},
+          {"setFlag": "evaded", "to": true}
+        ],
+        "when": {"meta": "ending", "has": "End 23"}
+      },
+      {
+        "grade": "S",
+        "feedback": "跟上了每一次转弯！",
+        "effects": [
+          {"addStat": "flock", "by": 20},
+          {"addStat": "fat", "by": -5},
+          {"unlock": "badge", "id": "wave"},
+          {"setFlag": "evaded", "to": true}
+        ]
+      },
+      {
+        "grade": "A",
+        "feedback": "一个急转弯，甩掉了游隼。",
+        "effects": [
+          {"addStat": "flock", "by": 12},
+          {"addStat": "fat", "by": -8},
+          {"setFlag": "evaded", "to": true}
+        ]
+      },
+      {
+        "grade": "B",
+        "feedback": "擦着翅尖飞回了队伍。",
+        "effects": [
+          {"addStat": "flock", "by": 4},
+          {"addStat": "fat", "by": -14},
+          {"addStat": "health", "by": -8},
+          {"setFlag": "evaded", "to": true}
+        ]
+      },
+      {
+        "grade": "F",
+        "feedback": "鸟群越飞越远。",
+        "effects": [{"endRun": "End 23"}],
+        "when": {"any": [{"identity": "age", "is": "juvenile"}, {"stat": "health", "op": "<=", "value": 25}]}
+      },
+      {
+        "grade": "F",
+        "feedback": "钻进芦苇，翅膀擦伤了。",
+        "effects": [
+          {"addStat": "health", "by": -22},
+          {"addStat": "fat", "by": -18},
+          {"setFlag": "evaded", "to": true}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GAME-04",
+    "placeId": "LOC-03",
+    "title": "赶海潮隙觅食",
+    "tip": "点贝壳啄食。红圈靠近时，点空地躲开。",
+    "config": {
+      "engine": "ForageGrid",
+      "cols": 5,
+      "rows": 6,
+      "sec": 30,
+      "hazards": ["walkers"],
+      "targetScore": [18, 12, 6]
+    },
+    "refs": [{"citationId": "yalu_benthos"}, {"citationId": "disturbance"}],
+    "insightId": "insight_refuge",
+    "insightHint": "首次遇到赶海人会自动避让。",
+    "visual": {"mode": "pixel", "scene": "loc_yalu", "pose": "eat", "weather": "clear"},
+    "outcomes": [
+      {
+        "grade": "S",
+        "feedback": "满载而归，一次也没惊飞！",
+        "effects": [
+          {"addStat": "fat", "by": 25},
+          {"addStat": "forageSkill", "by": 12},
+          {"addStat": "trust", "by": 5},
+          {"unlock": "badge", "id": "stealth"},
+          {"setFlag": "yalu_ready", "to": true},
+          {"unlock": "postcard", "id": "pc_yalu"}
+        ]
+      },
+      {
+        "grade": "A",
+        "feedback": "赶在涨潮前吃饱了。",
+        "effects": [
+          {"addStat": "fat", "by": 16},
+          {"addStat": "forageSkill", "by": 8},
+          {"setFlag": "yalu_ready", "to": true},
+          {"unlock": "postcard", "id": "pc_yalu"}
+        ]
+      },
+      {
+        "grade": "B",
+        "feedback": "飞飞停停，只吃了半饱。",
+        "effects": [
+          {"addStat": "fat", "by": 5},
+          {"addStat": "health", "by": -8},
+          {"setFlag": "yalu_ready", "to": true},
+          {"unlock": "postcard", "id": "pc_yalu"}
+        ]
+      },
+      {
+        "grade": "F",
+        "feedback": "潮水回来了，先去浅水洼补给吧。",
+        "effects": [
+          {"addStat": "fat", "by": -8},
+          {"addStat": "health", "by": -12},
+          {"setFlag": "yalu_ready", "to": true},
+          {"unlock": "postcard", "id": "pc_yalu"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GAME-05",
+    "placeId": "LOC-06",
+    "title": "大潮高地抢滩",
+    "tip": "左右拖动，穿过缺口，落上绿岛。",
+    "config": {
+      "engine": "FlightLane",
+      "lanes": 3,
+      "sec": 25,
+      "drift": 32,
+      "hazards": ["seawall", "kite"],
+      "targetScore": [0, 1, 3]
+    },
+    "refs": [{"citationId": "roost_720"}],
+    "insightId": "insight_roost",
+    "insightHint": "金色航标指向落脚点。",
+    "visual": {"mode": "storybook", "scene": "loc_tiaozini", "pose": "fly", "weather": "clear"},
+    "outcomes": [
+      {
+        "grade": "S",
+        "feedback": "稳稳落在浅水岛上！",
+        "effects": [{"addStat": "trust", "by": 15}, {"moveTo": "SUB-S4"}]
+      },
+      {
+        "grade": "A",
+        "feedback": "顶着风降落了。",
+        "effects": [{"addStat": "trust", "by": 15}, {"moveTo": "SUB-S4"}]
+      },
+      {
+        "grade": "B",
+        "feedback": "擦着浪尖落到岛上。",
+        "effects": [{"addStat": "fat", "by": -18}, {"addStat": "health", "by": -10}, {"moveTo": "SUB-S4"}]
+      },
+      {
+        "grade": "F",
+        "feedback": "潮水漫过了最后一片干地。",
+        "effects": [{"endRun": "End 17"}],
+        "when": {"stat": "fat", "op": "<=", "value": 15}
+      },
+      {
+        "grade": "F",
+        "feedback": "扑上堤岸，歇了一阵才飞到高地。",
+        "effects": [{"setStat": "fat", "to": 10}, {"addStat": "health", "by": -20}, {"moveTo": "SUB-S4"}]
+      }
+    ]
+  },
+  {
+    "id": "GAME-06",
+    "placeId": "LOC-06",
+    "title": "互花米草寻滩",
+    "tip": "点金边泥格吃沙蚕，每三步清草。走到红旗。",
+    "config": {
+      "engine": "ForageGrid",
+      "cols": 6,
+      "rows": 8,
+      "steps": 14,
+      "sec": 0,
+      "hazards": ["spartina"],
+      "targetScore": [16, 10, 1]
+    },
+    "refs": [{"citationId": "grass"}, {"citationId": "net"}],
+    "insightId": "insight_mud",
+    "insightHint": "提前看见下一片将要清理的草丛。",
+    "visual": {"mode": "pixel", "scene": "loc_tiaozini", "pose": "eat", "weather": "clear"},
+    "outcomes": [
+      {
+        "grade": "S",
+        "feedback": "穿过草墙，吃饱了！扫食越来越熟练。",
+        "effects": [
+          {"addStat": "forageSkill", "by": 30},
+          {"addStat": "fat", "by": 18},
+          {"setFlag": "maze_done", "to": true}
+        ],
+        "when": {"identity": "age", "is": "juvenile"}
+      },
+      {
+        "grade": "S",
+        "feedback": "穿过草墙，吃饱了！新飞羽开始长了。",
+        "effects": [
+          {"addStat": "molt", "by": 45},
+          {"setPlumage": "molting"},
+          {"addStat": "fat", "by": 18},
+          {"setFlag": "maze_done", "to": true}
+        ]
+      },
+      {
+        "grade": "A",
+        "feedback": "沿着清出的泥路走了出来。扫食越来越熟练。",
+        "effects": [
+          {"addStat": "forageSkill", "by": 20},
+          {"addStat": "fat", "by": 10},
+          {"setFlag": "maze_done", "to": true}
+        ],
+        "when": {"identity": "age", "is": "juvenile"}
+      },
+      {
+        "grade": "A",
+        "feedback": "沿着清出的泥路走了出来。新飞羽开始长了。",
+        "effects": [
+          {"addStat": "molt", "by": 30},
+          {"setPlumage": "molting"},
+          {"addStat": "fat", "by": 10},
+          {"setFlag": "maze_done", "to": true}
+        ]
+      },
+      {
+        "grade": "B",
+        "feedback": "挤出了草丛，得多歇一阵。扫食越来越熟练。",
+        "effects": [
+          {"addStat": "forageSkill", "by": 12},
+          {"addStat": "health", "by": -10},
+          {"setFlag": "maze_done", "to": true}
+        ],
+        "when": {"identity": "age", "is": "juvenile"}
+      },
+      {
+        "grade": "B",
+        "feedback": "挤出了草丛，得多歇一阵。新飞羽开始长了。",
+        "effects": [
+          {"addStat": "molt", "by": 12},
+          {"setPlumage": "molting"},
+          {"addStat": "health", "by": -10},
+          {"setFlag": "maze_done", "to": true}
+        ]
+      },
+      {
+        "grade": "F",
+        "feedback": "绕了远路，在草丛边歇了好久。扫食越来越熟练。",
+        "effects": [
+          {"addStat": "forageSkill", "by": 12},
+          {"addStat": "health", "by": -10},
+          {"setFlag": "maze_done", "to": true}
+        ],
+        "when": {"identity": "age", "is": "juvenile"}
+      },
+      {
+        "grade": "F",
+        "feedback": "绕了远路，在草丛边歇了好久。新飞羽开始长了。",
+        "effects": [
+          {"addStat": "molt", "by": 12},
+          {"setPlumage": "molting"},
+          {"addStat": "health", "by": -10},
+          {"setFlag": "maze_done", "to": true}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GAME-07",
+    "placeId": "LOC-06",
+    "title": "雾网静默稳心",
+    "tip": "别挣扎。金圈亮起时，轻点鸣叫。",
+    "config": {
+      "engine": "RhythmBalance",
+      "sec": 22,
+      "targets": 3,
+      "restraint": true,
+      "targetScore": [0, 60, 100]
+    },
+    "refs": [{"citationId": "net"}],
+    "insightId": "insight_net",
+    "insightHint": "可以提前绕飞，避开雾网。",
+    "visual": {"mode": "storybook", "scene": "loc_tiaozini", "pose": "trapped", "weather": "clear"},
+    "outcomes": [
+      {
+        "grade": "S",
+        "feedback": "老周听到了三声呼唤，剪开网线。",
+        "effects": [
+          {"addStat": "trust", "by": 20},
+          {"unlock": "badge", "id": "quiet"},
+          {"setFlag": "jiangsu_ready", "to": true},
+          {"unlock": "postcard", "id": "pc_tiaozini"}
+        ]
+      },
+      {
+        "grade": "A",
+        "feedback": "老周剪开网线，翅膀有点擦伤。",
+        "effects": [
+          {"addStat": "health", "by": -8},
+          {"addStat": "trust", "by": 12},
+          {"setFlag": "jiangsu_ready", "to": true},
+          {"unlock": "postcard", "id": "pc_tiaozini"}
+        ]
+      },
+      {
+        "grade": "B",
+        "feedback": "好在老周巡查到了这里。",
+        "effects": [
+          {"addStat": "health", "by": -15},
+          {"setFlag": "jiangsu_ready", "to": true},
+          {"unlock": "postcard", "id": "pc_tiaozini"}
+        ]
+      },
+      {
+        "grade": "F",
+        "feedback": "雾里只剩下风声。",
+        "effects": [{"addStat": "health", "by": -30}, {"endRun": "End 20"}],
+        "when": {"stat": "health", "op": "<=", "value": 30}
+      },
+      {
+        "grade": "F",
+        "feedback": "网线缠得很紧，老周终于赶到。",
+        "effects": [
+          {"addStat": "health", "by": -30},
+          {"setFlag": "jiangsu_ready", "to": true},
+          {"unlock": "postcard", "id": "pc_tiaozini"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GAME-08",
+    "placeId": "LOC-07",
+    "title": "霓虹夜航穿行",
+    "tip": "左右拖动，避开风机，从亮窗之间的暗处穿过。",
+    "config": {
+      "engine": "FlightLane",
+      "lanes": 3,
+      "sec": 30,
+      "drift": 50,
+      "hazards": ["turbines", "glass"],
+      "targetScore": [0, 1, 2]
+    },
+    "refs": [{"citationId": "lights"}, {"citationId": "net"}],
+    "insightId": "insight_dark",
+    "insightHint": "金色虚线标出暗处的通道。",
+    "visual": {"mode": "pixel", "scene": "loc_huanan", "pose": "fly", "weather": "clear"},
+    "outcomes": [
+      {
+        "grade": "S",
+        "feedback": "一路星光，安然抵达！",
+        "effects": [
+          {"addStat": "trust", "by": 10},
+          {"unlock": "badge", "id": "neon"},
+          {"setFlag": "night_done", "to": true}
+        ]
+      },
+      {
+        "grade": "A",
+        "feedback": "翅尖擦了一下，终于看见海湾了。",
+        "effects": [
+          {"addStat": "fat", "by": -15},
+          {"addStat": "health", "by": -10},
+          {"setFlag": "night_done", "to": true}
+        ]
+      },
+      {
+        "grade": "F",
+        "feedback": "眼前一黑。巡护员在草坪上找到了你。",
+        "effects": [{"moveTo": "SUB-S5"}],
+        "when": {"stat": "trust", "op": ">=", "value": 30}
+      },
+      {
+        "grade": "F",
+        "feedback": "阳台上，有人给救护站打了电话。",
+        "effects": [{"setFlag": "balcony", "to": true}, {"moveTo": "SUB-S5"}],
+        "when": {"all": [{"stat": "trust", "op": ">=", "value": 15}, {"insight": "insight_rescue"}]}
+      },
+      {
+        "grade": "F",
+        "feedback": "远处的灯光渐渐暗了。",
+        "effects": [{"endRun": "End 19"}],
+        "when": {"stat": "health", "op": "<=", "value": 35}
+      },
+      {"grade": "F", "feedback": "你落在路边。有人停下了脚步。", "effects": [{"moveTo": "SUB-S5"}]}
+    ]
   }
 ]

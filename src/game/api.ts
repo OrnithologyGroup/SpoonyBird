@@ -193,6 +193,11 @@ export class LocalGameAPI implements GameAPI {
         return { ok: true };
       }
 
+      case 'CANCEL_MINIGAME': {
+        this.store.setActiveMiniGameId(null);
+        return { ok: true };
+      }
+
       case 'START_MINIGAME': {
         const res = startMiniGame(state, this.pack, action.miniGameId);
         if (!res.ok) return { ok: false, errorCode: res.errorCode, error: res.error };

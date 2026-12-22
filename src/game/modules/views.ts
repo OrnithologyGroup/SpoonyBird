@@ -24,11 +24,14 @@ import type {
 } from '../../types/index.ts';
 import { evalCondition, getMaxFatForIdentity } from '../core/rules.ts';
 import { selectNextQuiz, syncDailyQuizDate } from './quiz.ts';
+import { hasPendingTransit } from './story.ts';
 import { isMicroUnlocked } from './travel.ts';
 
 const POSTCARD_CATALOG: readonly { readonly id: string; readonly placeName: string }[] = [
   { id: 'pc_chukotka', placeName: '楚科奇苔原 · 梅内皮尔吉诺砂嘴' },
   { id: 'pc_yalu', placeName: '辽宁鸭绿江口 · 黄海鸟浪' },
+  { id: 'pc_tiaozini', placeName: '江苏条子泥 · 高潮位栖息地' },
+  { id: 'pc_huanan', placeName: '广东雷州半岛 · 越冬海湾' },
 ];
 
 function resolveCitations(refs: readonly Ref[], pack: ContentPack): readonly Citation[] {
@@ -86,10 +89,10 @@ function buildDepartHint(state: SaveData, place: Place): { readonly canDepart: b
   if (!run) return { canDepart: false, hint: '尚未开启迁徙' };
   if (run.endingId) return { canDepart: false, hint: '本局迁徙已归档' };
   if (place.kind === 'micro') {
-    return { canDepart: false, hint: '先飞回苔原，再启程南下。' };
+    return { canDepart: false, hint: place.id === 'SUB-S6' ? '先飞回苔原，再启程南下。' : '先完成这里的故事。' };
   }
   if (place.routes.length === 0) {
-    return { canDepart: false, hint: '当前站点无继续启程航线。' };
+    return { canDepart: false, hint: '跟着金色箭头继续旅程。' };
   }
 
   const seasonRoutes = place.routes.filter((r) => r.season === 'both' || r.season === run.season);
@@ -101,6 +104,10 @@ function buildDepartHint(state: SaveData, place: Place): { readonly canDepart: b
     };
   }
 
+  if (place.id !== 'LOC-01') {
+    const pending = place.mainStoryIds.some((id) => !run.completedStories.includes(id));
+    return { canDepart: false, hint: pending ? '跟着金色箭头完成本站的探索。' : '点浅水洼觅食，再点左上角贝壳补充体脂。' };
+  }
   const missing: string[] = [];
   if (!run.flags.st1_m1_done) missing.push('觅食');
   if (!run.flags.st1_m2_done) missing.push(run.identity.flagColor === 'white' ? '复测体重' : '环志');
@@ -142,6 +149,7 @@ export function buildHomeView(state: SaveData, pack: ContentPack): HomeView {
       activeStory: null,
       tasks: [],
       microEntries: [],
+      canReplayIntro: false,
       canReturnFromMicro: false,
       canDepart: false,
       departHint: '请选择性别、年龄与出身开启南迁之旅。',
@@ -168,7 +176,7 @@ export function buildHomeView(state: SaveData, pack: ContentPack): HomeView {
 
   const tasks: TaskPinView[] = [];
   if (place && !run.endingId) {
-    // 暂退的途中事件优先于到站剧情，沿用“继续本章剧情”入口。
+    // 暂退的途中事件优先于到站剧情，沿用“继续旅程”入口。
     const pausedId = run.flags.paused_transit_story;
     const paused = typeof pausedId === 'string' ? pack.stories[pausedId] : undefined;
     if (paused?.role === 'transit' && paused.placeId === place.id) {
@@ -182,11 +190,13 @@ export function buildHomeView(state: SaveData, pack: ContentPack): HomeView {
       const story = pack.stories[item.id];
       if (!story) continue;
       const completed = !story.repeatable && run.completedStories.includes(story.id);
-      const locked = Boolean(story.when && !evalCondition(story.when, state));
+      const locked = Boolean(paused || (story.when && !evalCondition(story.when, state)));
       const mgChoice = story.choices.find((c) => Boolean(c.miniGameId));
       const mg = mgChoice?.miniGameId ? pack.minigames[mgChoice.miniGameId] : undefined;
       tasks.push({
         storyId: story.id,
+        marker: story.marker,
+        prop: story.visual.prop,
         title: story.title,
         role: item.role,
         completed,
@@ -198,7 +208,7 @@ export function buildHomeView(state: SaveData, pack: ContentPack): HomeView {
 
   const microEntries = place
     ? Object.values(pack.places)
-        .filter((p) => p.kind === 'micro' && p.parentId === place.id)
+        .filter((p) => p.id === 'SUB-S6' && p.parentId === place.id)
         .map((m) => ({
           id: m.id,
           name: m.name,
@@ -248,7 +258,8 @@ export function buildHomeView(state: SaveData, pack: ContentPack): HomeView {
     activeStory,
     tasks,
     microEntries,
-    canReturnFromMicro: Boolean(place && place.kind === 'micro' && place.parentId),
+    canReplayIntro: Boolean(place?.intro.length) && !hasPendingTransit(run, pack),
+    canReturnFromMicro: place?.id === 'SUB-S6',
     canDepart: depart.canDepart,
     departHint: depart.hint,
     resolvedEnding,
@@ -291,7 +302,7 @@ export function buildMapView(state: SaveData, pack: ContentPack): MapView {
 
   const nodes: MapNodeView[] = sortedPlaces.map((p) => {
     let nodeState: MapNodeView['state'] = 'locked';
-    if (run && run.placeId === p.id) {
+    if (run && (run.placeId === p.id || currentPlace?.parentId === p.id)) {
       nodeState = 'current';
     } else if (run && run.visitedPlaces.includes(p.id)) {
       nodeState = 'done';

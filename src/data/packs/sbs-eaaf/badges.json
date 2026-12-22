@@ -46,7 +46,16 @@
     "title": "潮水记得你",
     "desc": "首次经历离别结局，在小屋点亮第一枚银色羽毛纪念印记。",
     "secret": true,
-    "when": { "meta": "ending", "has": "End 26" }
+    "when": {
+      "any": [
+        { "meta": "ending", "has": "End 17" },
+        { "meta": "ending", "has": "End 18" },
+        { "meta": "ending", "has": "End 19" },
+        { "meta": "ending", "has": "End 20" },
+        { "meta": "ending", "has": "End 23" },
+        { "meta": "ending", "has": "End 26" }
+      ]
+    }
   },
   {
     "id": "badge_insight_scholar",
@@ -55,5 +64,12 @@
     "desc": "跟老塍学会辨认顺风，借风跟紧鸟群。",
     "secret": true,
     "when": { "flag": "used_insight_st1", "op": "==", "value": true }
-  }
+  },
+  {"id": "wave", "category": "challenge", "title": "鸟浪舞者", "desc": "跟着鸟群转向，获得 S。"},
+  {"id": "shield", "secret": true, "category": "challenge", "title": "大群是弱者的盾", "desc": "经历天空的法则后，在鸟浪中获得 S。"},
+  {"id": "stealth", "category": "challenge", "title": "零惊飞潜行", "desc": "赶海时收集至少 18 只贝壳，全程没有惊飞。"},
+  {"id": "quiet", "category": "challenge", "title": "雾中静默", "desc": "没有挣扎，成功呼唤巡护员三次。"},
+  {"id": "neon", "category": "challenge", "title": "零伤霓虹", "desc": "毫发无伤地飞过夜色中的海岸。"},
+  {"id": "big_spoon", "category": "explore", "title": "大勺遇小勺", "desc": "认出两把勺嘴分属不同的科。"},
+  {"id": "released", "secret": true, "category": "explore", "title": "窗台重生", "desc": "从救护站重返海湾。"}
 ]
