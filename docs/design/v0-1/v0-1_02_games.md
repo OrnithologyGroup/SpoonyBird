@@ -454,7 +454,9 @@ graph LR
 
 ---
 
-### 4.2 前后端统一接口协议（`shared/types/minigame.ts`）
+### 4.2 前后端统一接口协议
+
+以下是扩展设计。当前 `MiniGame` 配置见 [content.ts](../../../src/types/content.ts)，结算协议 `MiniGameResult` 见 [bridge.ts](../../../src/types/bridge.ts)。
 
 严格遵守 `ui-kit/CONTRACT.md` 前后端隔离原则：**前端负责流畅运行小挑战的 60fps 表现层，后端负责下发初始修正配置与最终数值/分支/结局裁决！**
 

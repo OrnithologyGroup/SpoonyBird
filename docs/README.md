@@ -23,4 +23,10 @@
 
 ## 历史原件
 
-[4c0b96b 归档](archive/4c0b96b/)保留了目录调整前的六份设计文档、审查表、文案索引和两份协作约定。原文中的路径和链接对应当时的仓库结构。Word 原件、[素材台账](../ui-kit/ASSETS.md)与[组件契约](../ui-kit/CONTRACT.md)保持原内容，直接从上面的链接查看。
+[重构前的仓库](https://github.com/OrnithologyGroup/SpoonyBird/tree/4c0b96bf9d85ccb33dd4c8cc96b526a0a471ed1b)保留了全部 16 份原件及当时的目录结构，包括[六份设计文档与科学审查表](https://github.com/OrnithologyGroup/SpoonyBird/tree/4c0b96bf9d85ccb33dd4c8cc96b526a0a471ed1b/_outlines)。Word 原件、[素材台账](../ui-kit/ASSETS.md)和[组件契约](../ui-kit/CONTRACT.md)在当前版本中也保持原样。
+
+在包含该提交的仓库根目录运行以下命令，可一次导出全部原件。
+
+```sh
+git archive --format=zip -o ../SpoonyBird-docs-4c0b96b.zip 4c0b96bf9d85ccb33dd4c8cc96b526a0a471ed1b -- "*.md" "*.docx"
+```

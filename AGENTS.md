@@ -7,7 +7,7 @@
 
 ---
 
-当前设计文档位于 [docs/design](docs/design/)。[重构前的原件](docs/archive/4c0b96b/)仅作历史存档，后续改动请更新当前文档。
+当前设计文档位于 [docs/design](docs/design/)。[文档索引](docs/README.md)提供重构前的原件和导出方式，后续改动请更新当前文档。
 
 ## 1. 六份核心设计文档的强关联架构
 
@@ -46,7 +46,7 @@ graph TD
 
 | 实体 / 概念类别 | 唯一真源（SSOT 主控文档） | 统一 ID 命名规范 | 下游强引用文档 |
 | :--- | :--- | :--- | :--- |
-| 目录结构、前后端分离边界、科学审校防线 | `docs/design/v0-0_overall_functions.md` | 目录规范、`facts.registry`、`citations` | `v0-1`, `v0-2`, `v0-3`, `v0-4` |
+| 目录结构、前后端分离边界、科学审校防线 | `docs/design/v0-0_overall_functions.md` | 目录规范、`src/data/global/facts.json`、`src/data/global/citations.json` | `v0-1`, `v0-2`, `v0-3`, `v0-4` |
 | 后端精简类型体系（`rules / content / state / bridge`）与 `Visual` / `GameAPI` 协议 | `docs/design/v0-1/v0-1_04_type_system.md` | `src/types/{rules,content,state,bridge}.ts`（4 个核心文件） | `v0-0`, `v0-1`, `v0-2`, `v0-3`, `ui-kit/CONTRACT.md` |
 | 角色身份分殊（雌/雄/成/幼）、主/支线剧情、隐藏任务、结局与成就 | `docs/design/v0-1/v0-1_01_plots.md` | `End 01` ~ `End 26`；成就 `①` ~ `㊵`；`【主/支/支站/微景 X-X】` | `v0-2`（结算跳转结局与成就）, `v0-3`（站点映射） |
 | 全局参数字典、子任务局部参数、21 个小挑战与 5 套微引擎协议 | `docs/design/v0-1/v0-1_02_games.md` | `GAME-01` ~ `GAME-21`；`RunGlobalParams` 字段名（如 `fatReserve`, `moltProgress`, `springDaysLeft`） | `v0-1`（剧情内嵌 `[小挑战：GAME-XX]`）, `v0-3`（地点关联挑战）, `v0-0`（类型同步） |
@@ -68,7 +68,7 @@ graph TD
 | **4** | **新增 / 修改结局（`End XX`）或隐藏成就** | `v0-1_01_plots.md` | `v0-1_02_games.md`<br>`v0-0_overall_functions.md`<br>`v0-1_03_scenarios.md` | ① `v0-1` 更新独立结局总表（保证单局唯一编码）与成就列表；<br>② `v0-2` 更新触发该结局/成就的小挑战结算规则；<br>③ `v0-0` 同步 `EndingDef` / 结局计数描述；<br>④ 如为某海域离别结局，确认 `v0-3` 地图银色羽毛印记覆盖该海域。 |
 | **5** | **调整主角性别（雌/雄）或年龄段（成/幼）设定** | `v0-1_01_plots.md` | `v0-1_02_games.md`<br>`v0-0_overall_functions.md` | ① `v0-1` 核对性别/年龄分殊表与各站差异剧情；<br>② `v0-2` 核对开局初值与各小挑战中的 `actorIdentity` 修正器；<br>③ `v0-0` 核对 `SpeciesProfile` / `RunState` 身份字段。 |
 | **6** | **新增当地代表鸟种 / 修改图鉴物种** | `v0-1_03_scenarios.md` | `v0-1_01_plots.md`<br>`v0-0_overall_functions.md`<br>`ui-kit/ASSETS.md` | ① `v0-3` 在对应 `LOC-XX` 鸟类群落谱补齐拉丁学名、IUCN 等级与种群意义；<br>② `v0-1` 安排该鸟种在剧情或微场景中的自然解锁点；<br>③ 核验学名符合 IOC 与《中国鸟类分类与分布名录》第四版。 |
-| **7** | **发现并修正一条鸟类学科学事实 / 统计口径** | `v0-0_overall_functions.md`（及未来 `facts.registry.json`） | **`v0-1`, `v0-2`, `v0-3` 全量核查** | 全文检索旧数字或旧表述并同步刷新，确保 4 份文档不存在任何口径打架。 |
+| **7** | **发现并修正一条鸟类学科学事实 / 统计口径** | `v0-0_overall_functions.md`（及 `src/data/global/facts.json`） | **`v0-1`, `v0-2`, `v0-3` 全量核查** | 全文检索旧数字或旧表述并同步刷新，确保 4 份文档不存在任何口径打架。 |
 | **8** | **调整后端类型或前后端协议（`Visual` / `Action` / `GameEvent` / `GameAPI`）** | `v0-1_04_type_system.md` & `ui-kit/CONTRACT.md` | `v0-0_overall_functions.md`<br>`v0-1`, `v0-2`, `v0-3`, `v0-5` | 保持 4 文件精简结构，禁止新增冗余顶层类型或把业务细节写死进状态接口。 |
 | **9** | **调整空间布局、资产管线、图标清单或地图渲染工艺** | `v0-1_05_aesthetics.md` | `ui-kit/tokens.css`<br>`ui-kit/ASSETS.md`<br>`src/ui/` | 严守全屏情景交互、全站零 Emoji、无国界无损矢量地图与受控生图 6 道防线，并在 `ASSETS.md` 同步登记新入仓位图。 |
 
@@ -118,7 +118,7 @@ graph TD
 
 | 成员 | 角色 | 主责目录 / 文档 |
 | :---: | :--- | :--- |
-| **A** | 后端架构与引擎 | `src/types/`、`src/game/`、`scripts/`、`tests/`、`docs/design/v0-0`、`v0-2`、`v0-4` |
+| **A** | 后端架构与引擎 | `src/types/`、`src/game/`、`scripts/`、`tests/`、[架构](docs/design/v0-0_overall_functions.md)、[玩法](docs/design/v0-1/v0-1_02_games.md)、[类型](docs/design/v0-1/v0-1_04_type_system.md) |
 | **B** | 前端交互与视觉 | `src/main.ts`、`src/ui/`、`src/minigames/`、`src/assets/`、`ui-kit/`、`docs/design/v0-1/v0-1_05_aesthetics.md`、`ui-kit/AGENTS.md`、`ui-kit/CONTRACT.md` |
-| **C** | 内容策划与科普审校 | `src/data/packs/`、`src/data/global/citations.json`、`docs/design/v0-1`、`v0-3` |
+| **C** | 内容策划与科普审校 | `src/data/packs/`、`src/data/global/citations.json`、[剧情](docs/design/v0-1/v0-1_01_plots.md)、[场景](docs/design/v0-1/v0-1_03_scenarios.md) |
 | **D** | 数值测试与 PM | `src/data/global/balance.json`、数值模拟测试、版权台账与课程展示材料 |

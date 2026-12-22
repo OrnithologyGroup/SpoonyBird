@@ -364,7 +364,7 @@ graph LR
 
 ## 六、地理与短片数据契约（对接 `v0-0_overall_functions.md`）
 
-为保持 100% 数据驱动与科学可校验，在 `shared/types/scenario.ts` 中定义以下接口（数据存放于 `data/packs/<pack_id>/scenarios.json`）：
+当前站点使用 [content.ts](../../../src/types/content.ts) 中的 `Place` 类型，数据见 [places.json](../../../src/data/packs/sbs-eaaf/places.json)。以下接口是场景扩展设计。
 
 ```ts
 export type LocationId = `LOC-${'01'|'02'|'03'|'04'|'05'|'06'|'07'|'08'|'09'|'10'|'11'|'12'|'13'}` | `SUB-${'S4'|'S5'|'S6'}`;
@@ -372,7 +372,7 @@ export type LocationId = `LOC-${'01'|'02'|'03'|'04'|'05'|'06'|'07'|'08'|'09'|'10
 export interface LocalBirdPopulationNote {
   speciesId: SpeciesId;
   localRole: 'breeding_core' | 'molt_hub' | 'major_stopover' | 'wintering_stronghold' | 'vagrant_record' | 'predator';
-  populationSummary: string;    // 引用 facts.registry 占位符，避免手写数字打架
+  populationSummary: string;    // 引用 facts.json 对应的占位符，避免手写数字打架
   highlightTrait: string;
 }
 

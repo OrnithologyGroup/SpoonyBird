@@ -693,12 +693,14 @@ export interface IGameGateway {
 
 ### 4.9 可扩展性检验矩阵
 
+下表是扩展目标。当前内容包位于 [src/data/packs/sbs-eaaf/](../../src/data/packs/sbs-eaaf/)，表内的文件名相对此目录。独立任务表、插件注册和远程服务属于后续规划。
+
 | 扩展需求 | 需要修改的文件 | 引擎代码改动量 |
 | :--- | :--- | :---: |
-| 新增一条隐藏任务与对应隐藏结局 | `data/packs/.../story/*.json` + `quests.json` + `endings.json` | **0 行** |
-| 新增 100 道题并绑定剧情【鸟类学直觉】 | `data/packs/.../questions/*.json` + `citations.json` | **0 行** |
-| 新增一个可分岔支站与伴生鸟类 | `stations.json` + `birds.json` + 对应剧情文件与场景图 | **0 行** |
-| 开启二周目「春季北归」或第二季「斑尾塍鹬篇」 | 新增 `data/packs/<new_pack>/` 数据包 | **极少或 0 行** |
+| 新增一条隐藏任务与对应隐藏结局 | `stories/*.json` + 规划中的 `quests.json` + `endings.json` | **0 行** |
+| 新增 100 道题并绑定剧情【鸟类学直觉】 | `quizzes/*.json` + [全局引文表](../../src/data/global/citations.json) | **0 行** |
+| 新增一个可分岔支站与伴生鸟类 | `places.json` + `birds.json` + 对应剧情文件与场景图 | **0 行** |
+| 开启二周目「春季北归」或第二季「斑尾塍鹬篇」 | 新增 `src/data/packs/<new_pack>/` 数据包 | **极少或 0 行** |
 | 引入全新条件/机制（如天气风寒指数） | 往 `RuleRegistry` 注册插件函数 + 写入 `extensions` | **仅增独立插件** |
 | 未来接入真实云端服务端与全服结局比例统计 | 实现 `RemoteHttpGateway` 替换注入的 `LocalEngineGateway` | **前端与数据 0 改动** |
 
@@ -717,25 +719,29 @@ export interface IGameGateway {
 | **T3（官方机构）** | 国家林草局（《湿地保护法》2022、《互花米草防治专项行动计划 2022–2025》、国家重点保护名录）、UNESCO 世界自然遗产档案、Ramsar 湿地名录、WWT、香港观鸟会、中国观鸟记录中心（BirdReport） | 720 高地修复史、国内法规与保护区数据、鸟撞防治参数（如 5×5cm 防撞点阵间距）、地区实测分布 |
 | **T4（严格禁区）** | 无来源自媒体、陈旧百科词条、**AI 未经核验自行生成的数字或习性描述** | **严禁入库**；所有文案数据必须人工回溯 T1–T3 并登记 `citationId` |
 
-### 5.2 科学事实单一真源注册表（`facts.registry.json`）
+### 5.2 科学事实单一真源注册表（`facts.json`）
 
-所有高频数字与专有名词统一保存在 `data/global/facts.registry.json`（如 `{{fact.sbs_mature_pop}}`、`{{fact.sbs_oneway_km}}`、`{{fact.tiaozini_molt_days}}`、`{{fact.btg_record}}`），任何剧情、结局、题目都通过占位符引用，根除“A 处写往返 8000 公里、B 处写单程 8000 公里”的内部矛盾。
+所有高频数字与专有名词统一保存在 [src/data/global/facts.json](../../src/data/global/facts.json)（如 `{{fact.sbs_mature_pop}}`、`{{fact.sbs_oneway_km}}`、`{{fact.tiaozini_molt_days}}`、`{{fact.btg_record}}`），任何剧情、结局、题目都通过占位符引用，根除“A 处写往返 8000 公里、B 处写单程 8000 公里”的内部矛盾。
 
-### 5.3 三大自动化校验脚本（让代码帮人类抓科学错误与剧情 Bug）
+### 5.3 三大自动化校验脚本
 
-1. **`tools/validate-data.ts`（引文与规范校验）**：
+`npm run check` 检查内容与引文引用、剧情可达性、物种分类和禁用表述。以下列出各脚本的完整设计目标，部分规则尚未实现。
+
+1. **[check-data.ts](../../scripts/check-data.ts)（引文与规范校验）**：
    - 强制所有 `StoryNode`、`EndingDef`、`Question`、`BirdSpeciesEntry` 必须带有非空 `scientific.citations`，且引文 ID 在 `citations.json` 存在；
    - 检查知识卡正面结论 ≤ 40 字、危机节点必须绑定 `IUCNThreatCode` 与现实希望进展。
-2. **`tools/lint-ornithology.ts`（生态一致性 Linter）**：
-   - 自动比对所有拉丁学名与中文标准名是否匹配 `taxonomy.china-ioc.json`（统一使用 ***Calidris pygmaea***，旧异名 *Eurynorhynchus pygmeus* 仅作备注）；
+2. **[check-science.ts](../../scripts/check-science.ts)（生态一致性 Linter）**：
+   - 自动比对所有拉丁学名与中文标准名是否匹配 `src/data/global/taxonomy.json`（统一使用 ***Calidris pygmaea***，旧异名 *Eurynorhynchus pygmeus* 仅作备注）；
    - 校验剧情节点提及的食物/威胁是否落在该站 `nativeFoods` / `realThreats` 及主角 `allowedDiet` 白名单内（自动拦截“勺嘴鹬吃落果”类硬伤）；
    - 扫描“全世界唯一”“绝对”“100%”等高危绝对化措辞并告警。
-3. **`tools/validate-story-graph.ts`（多分支剧情图论校验）**：
+3. **[check-story.ts](../../scripts/check-story.ts)（多分支剧情图论校验）**：
    - 从 `entryNodeId` 做全图搜索（BFS/DFS），检查**是否存在死链、不可达结局、死循环、只写不读或只读不写的悬空 `StoryFlag`**，确保 12 个结局和所有隐藏任务条条大路都能真正打出来！
 
 ### 5.4 专家前置审校 & 游戏内透明溯源
 
-- **一键导出教师审校单（`tools/export-review-doc.ts`）**：自动把全部剧情科学注脚、12 个结局的生态设定、题库答案解析与参考文献表打包成一份 2–3 页的《科学事实审校清单》，在结课展示前主动请**鸟类学任课教师/助教把关**（通过后标注 `verified`）。
+运行 `npm run export:review`，由 [export-review.ts](../../scripts/export-review.ts) 从当前数据生成[科学内容审查总表](scientific_review_sheet.md)。以下为完整审校方案。
+
+- **一键导出教师审校单**：自动把全部剧情科学注脚、12 个结局的生态设定、题库答案解析与参考文献表打包成一份 2–3 页的《科学事实审校清单》，在结课展示前主动请**鸟类学任课教师/助教把关**（通过后标注 `verified`）。
 - **游戏内完全透明**：设置页内置《参考文献与科学致谢》，所有剧情与图鉴卡片支持翻转查看背面学术批注；凡 Q 版立绘做了视觉简化之处（如老塍正面形象未画侧向超长喙），均通过 `artSimplificationNote` 坦诚注明真实形态特征。
 
 ### 5.5 鸟类学高危踩坑红线速查（内容编写必看）
@@ -754,17 +760,19 @@ export interface IGameGateway {
 
 ### 6.1 分阶段里程碑
 
+以下保留最初的分期目标和验收标准。当前实现见第三章，后端指浏览器内的游戏逻辑。
+
 | 阶段 | 目标 | 核心交付物 | 验收标准 |
 | :--- | :--- | :--- | :--- |
-| **Phase 1：剧情引擎与前后端骨架** | 搭建 `shared/`、`backend/`、`data/`，跑通核心剧情状态机与双层存档，并接通现有 `ui-kit` 五屏 | `StoryGraphEngine`、`ConditionEvaluator`、`EndingResolver`、双层存档、前三站分支剧本（含 3~4 个可玩结局，含至少 1 个离别结局） | 浏览器打开即可在 5 分钟内走通一条完整分支并触发结局、写入小屋纪念馆、再开新一局走另一条分支；`validate-story-graph` 与 `validate-data` 全绿 |
-| **Phase 2：全线分支、隐藏任务与题库联动** | 补全 6 主站 + 隐藏分岔支站、隐藏任务链与【鸟类学直觉】联动 | 12 种结局全部可达成、3~5 条跨站隐藏任务、60+ 多题型题库、25+ 伴生鸟种图鉴、`lint-ornithology` 零警告 | 自动化测试能跑通全部 12 种结局；在课堂答对对应题库确实能点亮剧情中的金色直觉选项 |
+| **Phase 1：剧情引擎与前后端骨架** | 搭建 `src/types/`、`src/game/`、`src/data/`，跑通核心剧情状态机与双层存档，并接通现有 `ui-kit` 五屏 | `StoryGraphEngine`、`ConditionEvaluator`、`EndingResolver`、双层存档、前三站分支剧本（含 3~4 个可玩结局，含至少 1 个离别结局） | 浏览器打开即可在 5 分钟内走通一条完整分支并触发结局、写入小屋纪念馆、再开新一局走另一条分支；`npm run check:story` 与 `npm run check:data` 全绿 |
+| **Phase 2：全线分支、隐藏任务与题库联动** | 补全 6 主站 + 隐藏分岔支站、隐藏任务链与【鸟类学直觉】联动 | 12 种结局全部可达成、3~5 条跨站隐藏任务、60+ 多题型题库、25+ 伴生鸟种图鉴、`npm run check:science` 零警告 | 自动化测试能跑通全部 12 种结局；在课堂答对对应题库确实能点亮剧情中的金色直觉选项 |
 | **Phase 3：视觉精修与课程答辩包** | 补齐 4–6 站背景图、结局纪念卡与分支脉络图，完成科学审校 | 完整竖屏+PC 适配、预设演示存档（一键直达关键分岔/满结局纪念馆）、导出《科学事实审校清单》给老师把关 | 课堂 5 分钟演示丝滑流畅；所有科学条目 100% 附权威引文 |
-| **Phase 4：课后长期 Scaling** | 验证架构长期扩展能力 | 二周目「春季北归繁殖」包、第二季「斑尾塍鹬」包、可选 `RemoteHttpGateway`（含全服结局统计） | 仅新增 `data/packs/` 即可扩展全新主角与迁徙线 |
+| **Phase 4：课后长期 Scaling** | 验证架构长期扩展能力 | 二周目「春季北归繁殖」包、第二季「斑尾塍鹬」包、可选 `RemoteHttpGateway`（含全服结局统计） | 仅新增 `src/data/packs/` 即可扩展全新主角与迁徙线 |
 
-### 6.2 后端（A 同学）立即可开工的 5 项任务
+### 6.2 后端（A 同学）首批任务规划
 
-1. **定稿共享契约（`shared/types/`）**：按第四章落地 `story.ts`、`rules.ts`、`persistence.ts`、`protocol.ts`，并与 B 同学对齐 `StoryModal`（多选项+金色直觉项+背面批注）和 `EndingOverlay` 的组件契约。
-2. **搭建数据校验与剧情图检验器（`tools/`）**：先写出 `validate-data.ts`、`validate-story-graph.ts` 和 `lint-ornithology.ts`，让 C 同学每写完一站剧情和一批题目就能立刻自检“有没有死链、有没有科学硬伤”。
-3. **实现核心剧情与生态后端（`backend/`）**：优先实现 `RuleRegistry + ConditionEvaluator + EffectExecutor` → `StoryGraphEngine + QuestTracker + EndingResolver` → `QuizService`（含点亮 `InsightTag`）→ `RunState / MetaSaveState` 双层存档。
-4. **编写真实前三站分支试跑剧本（`data/packs/sbs-eaaf-south/`）**：用可运行的 3 站分岔 + 1 条隐藏任务 + 4 个结局（含 2 个平安/特殊结局、2 个感人离别结局）打通端到端测试。
-5. **对接现有 `ui-kit` 五屏（`frontend/`）**：以轻量 SPA 接管 `ui-kit/screens/_app.js`，让整个多分支、多结局的故事在网页里真正流动起来。
+1. **定稿共享契约（`src/types/`）**：按第四章将剧情、规则、存档、协议分别落到 `content.ts`、`rules.ts`、`state.ts`、`bridge.ts`，并与 B 同学对齐 `StoryModal`（多选项+金色直觉项+背面批注）和 `EndingOverlay` 的组件契约。
+2. **搭建数据校验与剧情图检验器（`scripts/`）**：先写出 `check-data.ts`、`check-story.ts` 和 `check-science.ts`，让 C 同学每写完一站剧情和一批题目就能立刻自检“有没有死链、有没有科学硬伤”。
+3. **实现核心剧情与生态后端（`src/game/`）**：优先实现 `RuleRegistry + ConditionEvaluator + EffectExecutor` → `StoryGraphEngine + QuestTracker + EndingResolver` → `QuizService`（含点亮 `InsightTag`）→ `RunState / MetaSaveState` 双层存档。
+4. **编写真实前三站分支试跑剧本（`src/data/packs/sbs-eaaf/`）**：用可运行的 3 站分岔 + 1 条隐藏任务 + 4 个结局（含 2 个平安/特殊结局、2 个感人离别结局）打通端到端测试。
+5. **对接五屏界面（`src/ui/`）**：由 `src/main.ts` 启动单页应用，复用 `ui-kit/` 的样式和素材，让整个多分支、多结局的故事在网页里真正流动起来。
