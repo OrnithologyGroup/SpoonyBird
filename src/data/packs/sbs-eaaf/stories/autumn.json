@@ -13,7 +13,7 @@
         "id": "launch_game01",
         "label": "扫水觅食",
         "style": "normal",
-        "outcome": "小勺扎进浅水洼，准备像迷你扫地机器人一样横扫水底！",
+        "outcome": "连续捉到虫虾有加分",
         "effects": [],
         "miniGameId": "GAME-01",
         "nextStoryId": null
@@ -57,7 +57,7 @@
         "label": "稳住心跳，选脚旗",
         "style": "normal",
         "visibleWhen": { "not": { "identity": "flagColor", "is": "white" } },
-        "outcome": "你收拢翅膀深呼吸，准备配合林博士完成这趟跨国“办证”仪式。",
+        "outcome": "完成测量后，挑一枚自己的脚旗。",
         "effects": [],
         "miniGameId": "GAME-02",
         "nextStoryId": null
@@ -244,7 +244,7 @@
         "label": "向红颈滨鹬问路",
         "style": "normal",
         "visibleWhen": { "identity": "age", "is": "juvenile" },
-        "outcome": "红颈滨鹬姐姐笑着给你指了指西南方的云带，还教你辨认盘旋在空中的长尾贼鸥——虽然前路未知，你却多了一份勇气！",
+        "outcome": "红颈滨鹬指向西南方的云带，又教你认出了空中盘旋的长尾贼鸥。",
         "effects": [
           { "addStat": "forageSkill", "by": 10 },
           { "addStat": "nav", "by": 8 },

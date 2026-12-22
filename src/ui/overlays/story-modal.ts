@@ -96,8 +96,10 @@ export function renderStoryModalOverlay(
     `;
 
     container.querySelector('#story-flip')?.addEventListener('click', () => {
+      const feedback = container.querySelector('.whisper-group');
       showFootnote = !showFootnote;
       draw();
+      if (feedback) container.querySelector('.panel-head')?.after(feedback);
     });
 
     container.querySelector('#story-close')?.addEventListener('click', async () => {

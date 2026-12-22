@@ -58,6 +58,10 @@ test('首页、标本台、身份选择、课堂、图鉴和刷新续玩', async
   assert.match(await page.innerText('.quiz-reward'), /食物/);
   await page.click('.sources summary');
   await page.waitForSelector('.sources p');
+  const insight = await page.innerText('.quiz-sheet > .quiz-insight');
+  await page.click('#quiz-next-btn');
+  await page.click('.quiz-insights summary');
+  assert.equal(await page.innerText('.quiz-insights p'), insight);
   await page.click('#quiz-close');
   await page.reload();
   await page.click('#open-journal-seal');
@@ -79,6 +83,7 @@ test('从新存档完成觅食和环志，保留所选脚旗', async (t) => {
   await page.click('#prop-forage-puddle');
   await page.click('[data-choice="launch_game01"]');
   await page.waitForSelector('#px-time');
+  assert.match(await page.innerText('.pixel-targets'), /S ≥ 34.*A ≥ 22.*B ≥ 12/);
   await page.clock.runFor(23_000);
   await page.waitForSelector('#prop-banding-tent.next-target');
   await page.click('#prop-banding-tent');
@@ -95,6 +100,57 @@ test('从新存档完成觅食和环志，保留所选脚旗', async (t) => {
   await page.click('#prop-sky-flock');
   await page.click('[data-choice="opt_join_flock"]');
   assert.match(await page.innerText('.trip-tip'), /地图/);
+});
+
+test('手机横屏的物件与标签均可点击，回望保留剧情和两条图鉴消息', async (t) => {
+  const page = await newPage(t);
+  await page.goto(url);
+  await page.click('#welcome-skip');
+  await page.click('[data-age="juvenile"]');
+  await page.click('#start-run-btn');
+  await page.click('#intro-skip');
+  for (const [width, height] of [[844, 390], [667, 375]]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForFunction((w) => window.innerWidth === w, width);
+    const missed = await page.locator('button.world-prop, button.world-prop .prop-whisper-tag').evaluateAll((targets) =>
+      targets.filter((el) => {
+        const box = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+        return hit?.closest('button') !== el.closest('button');
+      }).map((el) => el.closest('button').id));
+    assert.deepEqual(missed, []);
+  }
+  await page.click('#prop-willow .prop-whisper-tag');
+  await page.click('[data-choice="echo_juvenile"]');
+  const feedback = await page.locator('#toast-stack .whisper-toast').allTextContents();
+  assert.match(feedback[0], /西南方/);
+  assert.match(feedback[1], /红颈滨鹬/);
+  assert.match(feedback[2], /长尾贼鸥/);
+  await page.click('#prop-forage-puddle .prop-whisper-tag');
+  await page.click('[data-choice="launch_game01"]');
+  await page.waitForSelector('.pixel-targets');
+  assert.ok(await page.locator('.pixel-modal').evaluate((panel) => panel.scrollHeight <= panel.clientHeight));
+});
+
+test('首局直接重选身份，第二局刷新前后都不再显示引导', async (t) => {
+  const page = await newPage(t);
+  await page.goto(url);
+  await page.click('#welcome-skip');
+  await page.click('#start-run-btn');
+  await page.click('#intro-skip');
+  await page.waitForSelector('.trip-tip');
+  await page.click('#open-journal-seal');
+  await page.click('#j-toggle-tide');
+  await page.waitForSelector('.field-book .whisper-group');
+  await page.click('[data-jtab="archive"]');
+  await page.click('details:has(#reset-current) summary');
+  await page.click('#reset-current');
+  await page.click('#start-run-btn');
+  await page.click('#intro-skip');
+  assert.equal(await page.locator('.trip-tip').count(), 0);
+  await page.reload();
+  await page.waitForSelector('#prop-forage-puddle');
+  assert.equal(await page.locator('.trip-tip').count(), 0);
 });
 
 test('窄屏白旗开局可跳过指引，手账可重看', async (t) => {
@@ -156,11 +212,19 @@ for (const [choice, route, finish, ending, direct] of [
     await page.click(`[data-choice="${choice}"]`);
     await page.click('#open-map-seal');
     await page.click(`[data-travel="${route}"]`);
+    await page.waitForSelector('.story-sheet .whisper-group');
+    if (direct) {
+      await page.click('#story-flip');
+      await page.click('#story-flip');
+      assert.ok(await page.isVisible('.story-sheet .whisper-group'));
+    }
     const storyTitle = page.locator('#overlay-root .sheet-title');
     const beforeClose = await storyTitle.innerText();
     await page.click('#story-close');
     // Use the normal URL so a reload does not re-apply the demo preset.
     await page.goto(url);
+    await page.click('#place-guide-btn');
+    assert.match(await page.innerText('.bottom-whisper'), /继续旅程/);
     await page.click('#prop-arrival-beacon');
     assert.equal(await storyTitle.innerText(), beforeClose);
     const finishButton = page.locator(`[data-choice="${finish}"]`);

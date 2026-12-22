@@ -305,6 +305,7 @@ export function renderHomeScreen(
     // 到达锚点（LOC-03 鸭绿江口 / LOC-13 萨哈林雾岸）若弹窗被关闭，留一个温柔的探索信标
     const firstOpen = view.tasks.find((t) => !t.completed && !t.locked);
     if (firstOpen) {
+      tip = '点鸟群，继续旅程。';
       diegeticObjectsHtml = `
         <button class="world-prop actionable next-target" id="prop-arrival-beacon" style="left:50%;top:36%;">
           ${renderDiegeticFlockSvg(true)}
@@ -416,7 +417,7 @@ export function renderHomeScreen(
   // 地点印章：轻点柔和提示场上可交互景物
   container.querySelector('#place-guide-btn')?.addEventListener('click', () => {
     guideFlashUntil = Date.now() + 2400;
-    bottomWhisperText = view.canDepart ? '打开地图，选择航线。' : view.departHint;
+    bottomWhisperText = tip || view.departHint;
     renderHomeScreen(container, api, view, callbacks, hasUnownedInsight);
   });
 

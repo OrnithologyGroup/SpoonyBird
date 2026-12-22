@@ -1366,6 +1366,15 @@ button:focus-visible, a:focus-visible {
 .pixel-modal .panel-action, #px-combo, #px-score { color: var(--t-gold-hi); }
 .pixel-modal p { font-size: var(--fs-lead); margin: 12px 0 0; }
 .pixel-modal > span { font-size: var(--fs-body); color: var(--t-gold-hi); }
+.pixel-targets { display: block; margin-top: 4px; }
+.pixel-modal .whisper-group {
+  padding: 4px 0 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+}
+.pixel-modal .whisper-toast { justify-content: center; }
 .pixel-hud {
   display: flex;
   justify-content: space-between;
@@ -1529,23 +1538,32 @@ button:focus-visible, a:focus-visible {
   pointer-events: none;
 }
 
-.whisper-toast {
-  padding: 7px 13px;
-  border-radius: 999px;
+.whisper-group {
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
   background: rgba(255, 253, 246, 0.94);
   border: 1.4px solid var(--sb-line);
   box-shadow: var(--sh-2);
-  font-size: 12px;
+  font-size: var(--fs-body);
   font-weight: 700;
   color: var(--sb-ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  transition: opacity 0.25s ease;
   animation: pop-in 0.22s var(--ease-pop);
 }
-
-.whisper-toast.warn { background: #FDF0EC; border-color: var(--sb-rust); color: #8A2F22; }
-.whisper-toast.insight { background: #FFF8E6; border-color: var(--sb-gold); color: #7C510C; }
+.paper-sheet .whisper-group, .field-book .whisper-group {
+  margin-bottom: 10px;
+  box-shadow: none;
+  background: var(--sb-paper-hi);
+}
+.whisper-toast {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.whisper-toast svg { flex-shrink: 0; }
+.whisper-toast + .whisper-toast { margin-top: 4px; }
+.whisper-toast.warn { color: #8A2F22; }
+.whisper-toast.insight { color: #7C510C; }
 
 
 .cover {
@@ -1791,11 +1809,45 @@ button:focus-visible, a:focus-visible {
 @media (max-width: 380px) {
   .place-stamp-coord { display: none; }
 }
-@media (min-width: 720px) and (max-height: 620px) {
+@media (orientation: landscape) and (max-height: 620px) {
+  /* 限时挑战把计分栏放在画布旁，保持 180 × 220 的完整操作范围。 */
+  .pixel-modal {
+    display: grid;
+    grid-template-columns: min(43%, 76dvh - 50px) 1fr;
+    align-items: center;
+    column-gap: 14px;
+    width: min(100%, 76dvh + 248px);
+    padding: 8px;
+  }
+  .pixel-modal > * { grid-column: 2; }
+  .pixel-canvas-wrap { grid-area: 1 / 1 / span 8; max-height: none; }
+  .pixel-hud { margin: 0; flex-wrap: wrap; gap: 4px; }
+  .pixel-modal p { margin: 0; font-size: var(--fs-body); }
   .world-prop { scale: 1; }
   .identity { padding: 2% 4%; }
   .trip-tip { bottom: 2%; }
-  #prop-forage-puddle { left: 29%; }
+  #prop-willow { left: 12%; top: 40%; }
+  #prop-camp-ridge { left: 72%; top: 36%; }
+  #prop-banding-tent { left: 88%; top: 57%; }
+  #prop-tutor-chen { left: 13%; top: 68%; }
+  #prop-forage-puddle { left: 31%; top: 71%; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .corner-hud-left { top: 8px; left: 10px; }
+  .corner-hud-right { top: 8px; right: 10px; }
+  .seal-btn { width: 50px; height: 60px; }
+  .world-prop > svg:not(.game-ico) { max-height: 38px; }
+  #prop-willow, #prop-camp-ridge { top: 44%; }
+  #prop-tutor-chen { top: 78%; }
+  #prop-banding-tent { top: 66%; }
+  #prop-forage-puddle { top: 68%; }
+  .trip-tip { font-size: var(--fs-body); }
+  .living-world:has(#prop-abai) .trip-tip {
+    inset: auto 12px 2% auto;
+    transform: none;
+    max-width: calc(100% - 180px);
+  }
+  #prop-abai { top: 56%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .next-target::before,

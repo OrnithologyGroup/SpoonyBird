@@ -181,8 +181,7 @@ export function renderMapOverlay(
 
   container.querySelectorAll<HTMLButtonElement>('[data-travel]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const res = await api.dispatch({ type: 'TRAVEL', routeId: btn.dataset.travel! });
-      if (res.ok) onClose();
+      await api.dispatch({ type: 'TRAVEL', routeId: btn.dataset.travel! });
     });
   });
 }

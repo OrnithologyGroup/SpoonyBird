@@ -130,7 +130,6 @@ export function renderJournalOverlay(
       });
       bodyEl.querySelector('#j-toggle-tide')?.addEventListener('click', async () => {
         await api.dispatch({ type: 'TOGGLE_TIDE' });
-        draw();
       });
       bodyEl.querySelector('#j-replay-guide')?.addEventListener('click', onReplayGuide);
     } else if (currentTab === 'atlas') {

@@ -68,7 +68,8 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
           <canvas class="pixel-canvas" id="px-canvas" width="${W}" height="${H}"></canvas>
         </div>
 
-        <p>拖动小勺追涟漪，避开石头</p>
+        <p>点按或拖动小勺追涟漪，避开石头</p>
+        <span class="pixel-targets">S ≥ ${targetsThresh[0]}　A ≥ ${targetsThresh[1]}　B ≥ ${targetsThresh[2]}</span>
         ${insightActive ? '<span>金色涟漪停留更久</span>' : ''}
         ${fatiguePenalty ? '<span>体脂偏低，游速减慢</span>' : ''}
       </div>

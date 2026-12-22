@@ -48,16 +48,39 @@ let tutorialIndex = 0;
 const worldEl = document.getElementById('world-viewport')!;
 const overlayEl = document.getElementById('overlay-root')!;
 const toastEl = document.getElementById('toast-stack')!;
+const pendingWhispers: HTMLElement[] = [];
 
 function pushWhisper(tone: 'info' | 'warm' | 'warn' | 'insight', text: string, icon: GameIconName = 'storybook_mode'): void {
   const el = document.createElement('div');
   el.className = `whisper-toast ${tone}`;
-  el.innerHTML = `${renderIcon(icon, 15)}<span>${text}</span>`;
-  toastEl.replaceChildren(el);
+  el.innerHTML = renderIcon(icon, 15);
+  el.append(text);
+  pendingWhispers.push(el);
+}
+
+// 一次操作的剧情回应和解锁消息在 UPDATED 到齐。连锁剧情中让反馈随纸页保留。
+function showWhispers(): void {
+  const messages = pendingWhispers.splice(0);
+  toastEl.replaceChildren();
+  if (!messages.length) return;
+  const group = document.createElement('div');
+  group.className = 'whisper-group';
+  group.append(...messages);
+  if (activeMiniGame) {
+    // 开场旁白放在操作区之后，避免计时开始时挤动控件。
+    overlayEl.querySelector('.pixel-modal, .paper-sheet')?.append(group);
+    return;
+  }
+  const anchor = overlayEl.querySelector('.paper-sheet .panel-head, .ending-sheet .sheet-title, .journal-card:has(#j-toggle-tide)');
+  if (anchor) {
+    group.setAttribute('role', 'status');
+    anchor.after(group);
+    return;
+  }
+  toastEl.append(group);
   window.setTimeout(() => {
-    el.style.opacity = '0';
-    el.style.transition = 'opacity 0.25s ease';
-    window.setTimeout(() => el.remove(), 260);
+    group.style.opacity = '0';
+    window.setTimeout(() => group.remove(), 260);
   }, 3400);
 }
 
@@ -91,9 +114,13 @@ function renderWorld(): void {
   );
 }
 
-function finishOnboarding(): void {
+function markOnboardingSeen(): void {
   firstTrip = false;
   setOnboardingState('seen');
+}
+
+function finishOnboarding(): void {
+  markOnboardingSeen();
   tutorialPending = false;
   clearTutorialHighlight();
   renderAll();
@@ -241,7 +268,9 @@ function renderAll(): void {
 api.onEvent((ev: GameEvent) => {
   switch (ev.type) {
     case 'UPDATED':
+      if (firstTrip && api.getView('cabin').totalRuns > 1) markOnboardingSeen();
       renderAll();
+      showWhispers();
       break;
     case 'OPEN_MINIGAME':
       activePanel = null;
@@ -258,7 +287,8 @@ api.onEvent((ev: GameEvent) => {
       pushWhisper('warm', `${ev.grade} · ${ev.feedback}`, 'badge_medal');
       break;
     case 'TRAVEL_STARTED':
-      if (firstTrip) finishOnboarding();
+      activePanel = null;
+      if (firstTrip) markOnboardingSeen();
       pushWhisper(
         ev.drifted ? 'warn' : 'warm',
         ev.drifted
@@ -278,7 +308,6 @@ api.onEvent((ev: GameEvent) => {
       break;
     case 'RUN_ENDED':
       activePanel = null;
-      renderAll();
       break;
     case 'TOAST':
       if (activePanel === 'quiz') attachQuizReward(ev.text);

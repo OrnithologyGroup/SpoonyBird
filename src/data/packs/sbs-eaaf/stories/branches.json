@@ -84,7 +84,7 @@
     "choices": [
       {
         "id": "finish_demo_yalu",
-        "label": "加入鸟群",
+        "label": "加入鸟群，结束本章",
         "style": "insight",
         "outcome": "你把楚科奇的风和脚旗记忆珍藏进小屋，准备迎接更漫长的南迁冒险！",
         "effects": [
@@ -113,7 +113,7 @@
     "choices": [
       {
         "id": "s9_push_through",
-        "label": "绕过油膜，在泻湖歇脚",
+        "label": "绕过油膜，在泻湖结束本章",
         "style": "normal",
         "visibleWhen": { "stat": "fat", "op": ">=", "value": 25 },
         "outcome": "你灵巧避开了泛着诡异彩光的油膜，在冷海孤岛泻湖记下了这一课！",
@@ -125,9 +125,9 @@
       },
       {
         "id": "s9_lost_in_fog",
-        "label": "继续飞进浓雾，可能丧生",
+        "label": "继续飞进浓雾（离别结局）",
         "style": "risky",
-        "outcome": "白茫茫的鄂霍次克海雾吞没了海岸线，亮绿脚旗的信号在这里永远停驻……",
+        "outcome": "白茫茫的鄂霍次克海雾吞没了海岸线，你和鸟群失去了联系……",
         "effects": [
           { "endRun": "End 26" }
         ],
