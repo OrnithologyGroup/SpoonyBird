@@ -23,7 +23,7 @@ export function renderEndingOverlay(
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
           <span class="tag-pill ${isMortality ? 'cr' : 'gold'}">
             ${renderIcon(isMortality ? 'silver_feather' : 'badge_medal', 14)}
-            <span>${ending.code} · ${isMortality ? '离别归档' : '阶段结局'}</span>
+            <span>${isMortality ? '离别' : '第一章完'}</span>
           </span>
           ${view.identity?.flagCode ? `
             <span class="flag-charm ${view.identity.flagColor === 'white' ? 'white' : ''}">
@@ -57,18 +57,18 @@ export function renderEndingOverlay(
         ` : ''}
 
         <div style="background:#ECF4EC;border:1px solid rgba(78,96,57,0.22);border-radius:12px;padding:10px 12px;font-size:12.5px;color:#2E4F34;line-height:1.58;margin-bottom:12px;">
-          <strong>现实的微光：</strong>${ending.hope}
+          ${ending.hope}
         </div>
 
         <details style="margin-bottom:14px;font-size:12px;color:var(--sb-muted);">
-          <summary style="cursor:pointer;font-weight:700;">展开本局迁徙回忆录（${view.memories.length} 条）</summary>
+          <summary style="cursor:pointer;font-weight:700;">旅途记录（${view.memories.length} 条）</summary>
           <ul style="margin:6px 0 0;padding-left:16px;line-height:1.58;">
             ${view.memories.map((m) => `<li>${m.text}</li>`).join('')}
           </ul>
         </details>
 
         <button class="btn btn-primary" id="ending-new-run" style="width:100%;padding:11px;">
-          ${renderIcon('wind_depart', 17)} 开启新一趟迁徙（永久保留小屋档案）
+          ${renderIcon('wind_depart', 17)} 再次迁徙
         </button>
       </div>
     </div>

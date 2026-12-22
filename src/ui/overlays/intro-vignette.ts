@@ -8,13 +8,6 @@ import { renderSceneBackdropHTML } from '../../assets/chukotka-scene.ts';
 import { renderIcon } from '../../assets/icons.ts';
 import { mapPoseToRig, renderSpoonyRigHTML } from '../../assets/spoony-rig.ts';
 
-const THEME_LABELS: Readonly<Record<string, string>> = {
-  map: '镜 1 · 地理坐标',
-  nature: '镜 2 · 自然生境',
-  culture: '镜 3 · 人文守护',
-  birds: '镜 4 · 鸟类邻居',
-};
-
 export function renderIntroVignetteOverlay(
   container: HTMLElement,
   api: GameAPI,
@@ -31,11 +24,11 @@ export function renderIntroVignetteOverlay(
 
   container.innerHTML = `
     <div class="overlay-backdrop">
-      <div class="paper-sheet">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <span class="tag-pill">${placeName} · ${THEME_LABELS[frame.theme] ?? frame.theme}</span>
-          <button class="btn btn-soft" id="intro-skip" style="min-height:32px;padding:4px 10px;font-size:11.5px;">跳过</button>
-        </div>
+      <div class="paper-sheet intro-sheet">
+        <header class="panel-head">
+          <strong>${placeName}</strong>
+          <button class="panel-action" id="intro-skip">跳过</button>
+        </header>
 
         <div class="vignette-stage">
           ${renderSceneBackdropHTML({
@@ -68,7 +61,7 @@ export function renderIntroVignetteOverlay(
         </div>
 
         <h3 class="sheet-title">${frame.title}</h3>
-        <p style="margin:0 0 10px;font-size:13px;line-height:1.68;color:var(--sb-body);">${frame.text}</p>
+        <p style="margin:0 0 10px;font-size:var(--fs-body);line-height:1.68;color:var(--sb-body);">${frame.text}</p>
 
         ${activeHotspot ? `
           <div class="grid-notebook-panel" style="padding:10px 12px;margin-bottom:10px;">
@@ -77,10 +70,6 @@ export function renderIntroVignetteOverlay(
             </strong>
             <div style="margin-top:4px;">${activeHotspot.detailBody}</div>
           </div>
-        ` : frame.hotspots.length > 0 ? `
-          <div style="font-size:11.5px;color:var(--sb-muted);margin-bottom:10px;">
-            轻点画面中的标注点，展开风物笔记并解锁图鉴线索。
-          </div>
         ` : ''}
 
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;">
@@ -88,7 +77,7 @@ export function renderIntroVignetteOverlay(
             ${frameIndex + 1} / ${totalFrames}
           </span>
           <button class="btn btn-primary" id="intro-next" style="flex:1;">
-            ${isLast ? '步入湿地世界 →' : '下一镜 →'}
+            ${isLast ? '开始探索' : '继续 →'}
           </button>
         </div>
       </div>

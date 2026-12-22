@@ -34,8 +34,8 @@
       <stop offset="1"   style="stop-color:var(--map-paper-deep,#EBD9B6); stop-opacity:.75"/>
     </radialGradient>
     <radialGradient id="mp-halo" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0"   style="stop-color:var(--accent,#D2553E); stop-opacity:.32"/>
-      <stop offset="1"   style="stop-color:var(--accent,#D2553E); stop-opacity:0"/>
+      <stop offset="0"   style="stop-color:var(--accent,#C4553B); stop-opacity:.32"/>
+      <stop offset="1"   style="stop-color:var(--accent,#C4553B); stop-opacity:0"/>
     </radialGradient>
     <pattern id="mp-grain" width="18" height="18" patternUnits="userSpaceOnUse">
       <circle cx="3"  cy="5"  r="0.8" style="fill:var(--map-ink,#8A7350)" opacity=".08"/>
@@ -65,14 +65,14 @@
                   stroke-linecap: round; stroke-linejoin: round; }
     .stn-halo   { fill: url(#mp-halo); opacity: 0; }
 
-    .st-done .stn-ring { fill: var(--accent,#D2553E); stroke: var(--accent-deep,#A8412C); }
+    .st-done .stn-ring { fill: var(--accent,#C4553B); stroke: var(--accent-deep,#A8412C); }
     .st-done .stn-core { opacity: 0; }
     .st-done .stn-num  { display: none; }
     .st-done .stn-check{ display: block; }
 
-    .st-now .stn-ring  { fill: var(--map-paper,#F6E9CE); stroke: var(--accent,#D2553E);
+    .st-now .stn-ring  { fill: var(--map-paper,#F6E9CE); stroke: var(--accent,#C4553B);
                          stroke-width: 3.4; }
-    .st-now .stn-core  { fill: var(--accent,#D2553E); opacity: 1; }
+    .st-now .stn-core  { fill: var(--accent,#C4553B); opacity: 1; }
     .st-now .stn-halo  { opacity: 1; }
     .st-now            { transform-box: fill-box; transform-origin: center; }
 
@@ -131,7 +131,7 @@
     <!-- 指北针 -->
     <g transform="translate(330,72)" opacity=".5">
       <circle r="17" fill="none" stroke="var(--map-ink,#8A7350)" stroke-width="1.5"/>
-      <path d="M0,-11 L4,3 L0,1 L-4,3 Z" fill="var(--accent,#D2553E)"/>
+      <path d="M0,-11 L4,3 L0,1 L-4,3 Z" fill="var(--accent,#C4553B)"/>
       <path d="M0,11 L4,3 L0,5 L-4,3 Z" fill="var(--map-ink,#8A7350)" opacity=".5"/>
     </g>
   </g>

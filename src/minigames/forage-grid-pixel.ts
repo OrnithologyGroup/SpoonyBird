@@ -54,39 +54,24 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
 
   container.innerHTML = `
     <div class="overlay-backdrop">
-      <div class="modal-sheet pixel-modal">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <div>
-            <span class="tag-pill pixel">STYLE D · PIXEL CHALLENGE</span>
-            <h3 style="margin:6px 0 2px;font-size:16px;color:#FFE79B;">${miniGame.title}</h3>
-          </div>
-          <button class="btn btn-soft" id="px-cancel" style="padding:6px 10px;font-size:11px;">暂离</button>
-        </div>
-
-        <p style="margin:0 0 8px;font-size:11.5px;color:#C8D7E4;line-height:1.45;">
-          ${miniGame.tip}
-        </p>
-
-        ${insightActive && miniGame.insightHint ? `
-          <div style="margin-bottom:8px;padding:6px 9px;border-radius:8px;background:#3A2F15;border:1px solid #E5B94C;font-size:11px;color:#FFE48A;">
-            [直觉激活] ${miniGame.insightHint}
-          </div>
-        ` : ''}
-
+      <div class="pixel-modal">
+        <header class="panel-head">
+          <h3>浅滩觅食</h3>
+          <button class="panel-action" id="px-cancel">暂离</button>
+        </header>
         <div class="pixel-hud">
-          <span>TIME <strong id="px-time">${durationSec.toFixed(1)}s</strong></span>
-          <span>SCORE <strong id="px-score" style="color:#7AF263;">0</strong></span>
-          <span>COMBO <strong id="px-combo" style="color:#FFCB57;">x0</strong></span>
+          <span id="px-time">${durationSec.toFixed(1)}s</span>
+          <span>得分 <strong id="px-score">0</strong></span>
+          <span>连击 <strong id="px-combo">×0</strong></span>
         </div>
-
         <div class="pixel-canvas-wrap">
           <canvas class="pixel-canvas" id="px-canvas" width="${W}" height="${H}"></canvas>
         </div>
 
-        <div style="margin-top:8px;display:flex;justify-content:space-between;font-size:11px;color:#A8BDD0;">
-          <span>目标：S >= ${targetsThresh[0]} · A >= ${targetsThresh[1]} · B >= ${targetsThresh[2]}</span>
-          <span>${fatiguePenalty ? '[低体脂：移速略降]' : '在浅水里拖动/轻点横扫'}</span>
-        </div>
+        <p>点按或拖动小勺追涟漪，避开石头</p>
+        <span class="pixel-targets">S ≥ ${targetsThresh[0]}　A ≥ ${targetsThresh[1]}　B ≥ ${targetsThresh[2]}</span>
+        ${insightActive ? '<span>金色涟漪停留更久</span>' : ''}
+        ${fatiguePenalty ? '<span>体脂偏低，游速减慢</span>' : ''}
       </div>
     </div>
   `;
@@ -327,7 +312,7 @@ export function launchForageGridPixel(params: LaunchForagePixelParams): () => vo
 
     timeEl.textContent = `${remaining.toFixed(1)}s`;
     scoreEl.textContent = String(score);
-    comboEl.textContent = `x${combo}`;
+    comboEl.textContent = `×${combo}`;
 
     if (remaining <= 0) {
       const grade: ChallengeGrade =

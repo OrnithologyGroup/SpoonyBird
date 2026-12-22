@@ -17,15 +17,15 @@ import { renderIntroVignetteOverlay } from './ui/overlays/intro-vignette.ts';
 import { renderJournalOverlay } from './ui/overlays/journal-drawer.ts';
 import {
   clearTutorialHighlight,
-  hasSeenOnboarding,
-  markOnboardingSeen,
+  onboardingState,
+  setOnboardingState,
   renderTutorialOverlay,
   renderWelcomeOverlay,
 } from './ui/overlays/onboarding.ts';
 import { renderStoryModalOverlay } from './ui/overlays/story-modal.ts';
 import { renderHomeScreen } from './ui/screens/home.ts';
 import { renderMapOverlay } from './ui/screens/map.ts';
-import { renderQuizOverlay } from './ui/screens/quiz.ts';
+import { attachQuizReward, renderQuizOverlay } from './ui/screens/quiz.ts';
 
 type ActivePanel = 'map' | 'journal' | 'quiz' | null;
 
@@ -41,22 +41,46 @@ let activeMiniGame: {
 } | null = null;
 let cleanupMiniGame: (() => void) | null = null;
 let welcomeOpen = false;
+let firstTrip = false;
 let tutorialPending = false;
 let tutorialIndex = 0;
 
 const worldEl = document.getElementById('world-viewport')!;
 const overlayEl = document.getElementById('overlay-root')!;
 const toastEl = document.getElementById('toast-stack')!;
+const pendingWhispers: HTMLElement[] = [];
 
 function pushWhisper(tone: 'info' | 'warm' | 'warn' | 'insight', text: string, icon: GameIconName = 'storybook_mode'): void {
   const el = document.createElement('div');
   el.className = `whisper-toast ${tone}`;
-  el.innerHTML = `${renderIcon(icon, 15)}<span>${text}</span>`;
-  toastEl.appendChild(el);
+  el.innerHTML = renderIcon(icon, 15);
+  el.append(text);
+  pendingWhispers.push(el);
+}
+
+// 一次操作的剧情回应和解锁消息在 UPDATED 到齐。连锁剧情中让反馈随纸页保留。
+function showWhispers(): void {
+  const messages = pendingWhispers.splice(0);
+  toastEl.replaceChildren();
+  if (!messages.length) return;
+  const group = document.createElement('div');
+  group.className = 'whisper-group';
+  group.append(...messages);
+  if (activeMiniGame) {
+    // 开场旁白放在操作区之后，避免计时开始时挤动控件。
+    overlayEl.querySelector('.pixel-modal, .paper-sheet')?.append(group);
+    return;
+  }
+  const anchor = overlayEl.querySelector('.paper-sheet .panel-head, .ending-sheet .sheet-title, .journal-card:has(#j-toggle-tide)');
+  if (anchor) {
+    group.setAttribute('role', 'status');
+    anchor.after(group);
+    return;
+  }
+  toastEl.append(group);
   window.setTimeout(() => {
-    el.style.opacity = '0';
-    el.style.transition = 'opacity 0.25s ease';
-    window.setTimeout(() => el.remove(), 260);
+    group.style.opacity = '0';
+    window.setTimeout(() => group.remove(), 260);
   }, 3400);
 }
 
@@ -72,6 +96,7 @@ function renderWorld(): void {
     api,
     home,
     {
+      dismissTip: firstTrip && !tutorialPending ? finishOnboarding : undefined,
       onOpenMap: () => {
         activePanel = 'map';
         renderOverlays();
@@ -89,9 +114,13 @@ function renderWorld(): void {
   );
 }
 
+function markOnboardingSeen(): void {
+  firstTrip = false;
+  setOnboardingState('seen');
+}
+
 function finishOnboarding(): void {
   markOnboardingSeen();
-  welcomeOpen = false;
   tutorialPending = false;
   clearTutorialHighlight();
   renderAll();
@@ -99,7 +128,6 @@ function finishOnboarding(): void {
 
 function replayOnboarding(): void {
   activePanel = null;
-  welcomeOpen = true;
   tutorialPending = true;
   tutorialIndex = 0;
   renderAll();
@@ -109,15 +137,14 @@ function renderOverlays(): void {
   if (activeMiniGame) return;
 
   const home = api.getView('home');
+  worldEl.inert = Boolean(welcomeOpen || home.needsIdentitySetup || home.resolvedEnding ||
+    home.activeIntro || home.activeStory || tutorialPending || activePanel);
 
   if (welcomeOpen) {
-    renderWelcomeOverlay(overlayEl, {
-      onContinue: () => {
-        welcomeOpen = false;
-        tutorialPending = true;
-        renderAll();
-      },
-      onSkip: finishOnboarding,
+    renderWelcomeOverlay(overlayEl, () => {
+      setOnboardingState('guiding');
+      welcomeOpen = false;
+      renderAll();
     });
     return;
   }
@@ -241,7 +268,9 @@ function renderAll(): void {
 api.onEvent((ev: GameEvent) => {
   switch (ev.type) {
     case 'UPDATED':
+      if (firstTrip && api.getView('cabin').totalRuns > 1) markOnboardingSeen();
       renderAll();
+      showWhispers();
       break;
     case 'OPEN_MINIGAME':
       activePanel = null;
@@ -251,12 +280,15 @@ api.onEvent((ev: GameEvent) => {
         insightActive: ev.insightActive,
         flagCodePool: ev.flagCodePool,
       };
+      worldEl.inert = true;
       mountActiveMiniGame();
       break;
     case 'GAME_SETTLED':
-      pushWhisper('warm', `${ev.grade} 级结算：${ev.feedback}`, 'badge_medal');
+      pushWhisper('warm', `${ev.grade} · ${ev.feedback}`, 'badge_medal');
       break;
     case 'TRAVEL_STARTED':
+      activePanel = null;
+      if (firstTrip) markOnboardingSeen();
       pushWhisper(
         ev.drifted ? 'warn' : 'warm',
         ev.drifted
@@ -272,14 +304,14 @@ api.onEvent((ev: GameEvent) => {
       pushWhisper('info', `图鉴新收录：${ev.bird.cnName}`, 'atlas_bird');
       break;
     case 'INSIGHT_GAINED':
-      pushWhisper('insight', `点亮鸟类学直觉：${ev.label}`, 'insight');
+      if (activePanel !== 'quiz') pushWhisper('insight', ev.label, 'insight');
       break;
     case 'RUN_ENDED':
       activePanel = null;
-      renderAll();
       break;
     case 'TOAST':
-      pushWhisper(ev.tone, ev.text, ev.tone === 'insight' ? 'insight' : 'storybook_mode');
+      if (activePanel === 'quiz') attachQuizReward(ev.text);
+      else pushWhisper(ev.tone, ev.text, ev.tone === 'insight' ? 'insight' : 'storybook_mode');
       break;
     default:
       break;
@@ -293,9 +325,11 @@ void api.init().then(async () => {
     await api.dispatch({ type: 'LOAD_DEMO', preset: demo });
   } else if (demo === 'setup') {
     await api.dispatch({ type: 'RESET_RUN' });
-  } else if (!api.getView('home').hasActiveRun && api.getView('cabin').totalRuns === 0 && !hasSeenOnboarding()) {
-    // 在读取存档之后判断，旧版玩家仍可从手账主动重看。
-    welcomeOpen = true;
+  } else {
+    const totalRuns = api.getView('cabin').totalRuns;
+    const stage = onboardingState();
+    welcomeOpen = !stage && !api.getView('home').hasActiveRun && totalRuns === 0;
+    firstTrip = welcomeOpen || (stage === 'guiding' && totalRuns <= 1);
   }
   renderAll();
 });

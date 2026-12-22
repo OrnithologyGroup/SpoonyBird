@@ -4,16 +4,16 @@
     "placeId": "SUB-S6",
     "role": "main",
     "tone": "warm",
-    "title": "【微景 S6-1】隔网相望的白色脚旗",
-    "body": "防风网内，一只眼神清亮、脚戴白色脚旗的小勺正凑到网边歪着脑袋看你！它叫“阿白”，是在恒温育雏箱里平安躲过北极狐和贼鸥长大的 Headstarting 伙伴，过两天也要放飞南迁啦。",
+    "title": "白色脚旗",
+    "body": "网那头的小勺叫阿白。它在孵育营地长大，脚上戴着白色脚旗。“秋天还能见到你吗？”",
     "footnote": "人工孵育放归（Headstarting）通过提高卵和早成雏期的存活率来为极危种群“输血”。野外观察证实，白旗人工孵育个体能够顺利融入野生种群、一起南迁越冬并在成年后配对繁殖。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear", "prop": "camp_cage" },
     "choices": [
       {
         "id": "promise_abai",
-        "label": "轻轻隔网碰一下小黑勺：约定秋天在江苏条子泥再见！",
+        "label": "约好在条子泥再见",
         "style": "normal",
-        "outcome": "阿白开心地拍拍翅膀，把一颗鲜嫩的水生小虫从网缝边推给你——隐藏任务《两面旗帜的约定》已开启（Stage 1/3）！",
+        "outcome": "阿白开心地拍拍翅膀，把一颗鲜嫩的水生小虫从网缝边推给你。",
         "effects": [
           { "setFlag": "quest_abai", "to": 1 },
           { "setFlag": "flag_met_abai_camp", "to": true },
@@ -25,7 +25,7 @@
       },
       {
         "id": "return_tundra_now",
-        "label": "点点头打个招呼，先飞回苔原主滩涂",
+        "label": "挥挥翅膀，回到苔原",
         "style": "normal",
         "outcome": "你记住这枚特别的白色脚旗，转身飞回开阔的楚科奇苔原。",
         "effects": [
@@ -50,14 +50,14 @@
     "placeId": "SUB-S6",
     "role": "main",
     "tone": "nature",
-    "title": "【微景 S6-2】17 日龄：推开面向极昼天空的网门",
-    "body": "营地清晨阳光正好。科研人员轻轻拉开了防风网的放飞门——按照长期跟踪测算，满约 17 日龄正是最贴近自然离巢的放飞黄金窗，白旗小勺们抖抖羽翼，第一次跃进宽阔的楚科奇苔原！",
+    "title": "放飞日",
+    "body": "满 17 日龄了。清早，科研人员拉开放飞门。防风网外，整片苔原都在风里摇晃。",
     "footnote": "Clark et al. (2022) 对 Headstarting 放归存活率的评估表明，接近自然离巢日龄（约 17 天）放归的幼鸟在野外觅食适应与首年存活表现显著优于延迟放归个体。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "fly", "weather": "clear", "prop": "camp_cage" },
     "choices": [
       {
         "id": "graduate_to_tundra",
-        "label": "迎着海风振翅滑出营地，正式踏上楚科奇大苔原！",
+        "label": "飞向苔原",
         "style": "normal",
         "outcome": "极地晴空在翼下铺开！你稳稳落到苔原浅水洼旁，准备完成启程前的全部考验。",
         "effects": [
@@ -77,16 +77,16 @@
     "placeId": "LOC-03",
     "role": "arrival",
     "tone": "warm",
-    "title": "已平安飞抵第 2 站 · 辽宁鸭绿江口（第一站试玩通关！）",
-    "body": "跨越 3,200 公里海天，脚下终于出现树枝状延伸的黄海大泥滩！远方数万只大滨鹬和斑尾塍鹬掀起遮天蔽日的“鸟浪”，导师老塍正推着眼镜在潮沟边等你——恭喜你完整走通了第一站楚科奇苔原的全部逻辑与分支！",
-    "footnote": "辽宁丹东鸭绿江口湿地是黄海北部核心停歇地，每年春秋支撑逾十万只斑尾塍鹬与大滨鹬补充迁徙能量（后续章节将在此展开鸟浪闪避 GAME-03、赶海潮隙 GAME-04 与黄海多向分岔）。",
+    "title": "抵达鸭绿江口",
+    "body": "飞过 3,200 公里，终于看见黄海的泥滩了！大滨鹬和斑尾塍鹬掀起一阵鸟浪。潮沟边，老塍正扶着眼镜等我。",
+    "footnote": "辽宁丹东鸭绿江口湿地是黄海北部核心停歇地，每年春秋支撑逾十万只斑尾塍鹬与大滨鹬补充迁徙能量。",
     "visual": { "mode": "storybook", "scene": "loc_yalu", "pose": "idle", "weather": "clear", "tide": "low" },
     "choices": [
       {
         "id": "finish_demo_yalu",
-        "label": "铭记此刻：收入第一阶段纪念结局《初见黄海鸟浪》",
+        "label": "加入鸟群，结束本章",
         "style": "insight",
-        "outcome": "你把楚科奇的风和亮绿/白旗记忆珍藏进小屋，准备迎接更漫长的南迁冒险！",
+        "outcome": "你把楚科奇的风和脚旗记忆珍藏进小屋，准备迎接更漫长的南迁冒险！",
         "effects": [
           { "unlock": "bird", "id": "bar_tailed_godwit" },
           { "unlock": "bird", "id": "great_knot" },
@@ -106,14 +106,14 @@
     "placeId": "LOC-13",
     "role": "arrival",
     "tone": "crisis",
-    "title": "浓雾偏航：落入支线 S9 · 俄罗斯萨哈林岛雾岸！",
-    "body": "因为独自在秋雾中抢跑（或幼鸟导航经验尚浅），逆风把你吹偏了主干道！海雾里若隐若现传来海上油气平台的低沉轰鸣，水面隐约飘过一丝暗沉油光……你成功触发了高风险隐藏地理分支「萨哈林雾岸」！",
+    "title": "萨哈林岛的雾岸",
+    "body": "逆风把我吹离了航线。海雾里响起油气平台的轰鸣，脚下的水面泛着油光。远处，泻湖边还剩一点星光。",
     "footnote": "卫星追踪证实，萨哈林岛东北海岸奥多普图与柴沃泻湖是勺嘴鹬与濒危小青脚鹬的重要停歇地，但毗邻近海油气开发带，存在工业干扰与海洋溢油污染风险（IUCN 9.2）。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "fly", "weather": "oil_haze", "tide": "low" },
     "choices": [
       {
         "id": "s9_push_through",
-        "label": "凭微弱星光绕开油污带、暂歇泻湖（触发偏航探索纪念结局）",
+        "label": "绕过油膜，在泻湖结束本章",
         "style": "normal",
         "visibleWhen": { "stat": "fat", "op": ">=", "value": 25 },
         "outcome": "你灵巧避开了泛着诡异彩光的油膜，在冷海孤岛泻湖记下了这一课！",
@@ -125,9 +125,9 @@
       },
       {
         "id": "s9_lost_in_fog",
-        "label": "体能告急、浓雾遮天蔽日……（触发真实离别结局 End 26《白茫茫的坐标》）",
+        "label": "继续飞进浓雾（离别结局）",
         "style": "risky",
-        "outcome": "白茫茫的鄂霍次克海雾吞没了海岸线，亮绿脚旗的信号在这里永远停驻……",
+        "outcome": "白茫茫的鄂霍次克海雾吞没了海岸线，你和鸟群失去了联系……",
         "effects": [
           { "endRun": "End 26" }
         ],

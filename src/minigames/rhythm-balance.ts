@@ -11,10 +11,10 @@ import { renderIcon } from '../assets/icons.ts';
 import { renderSpoonyRigHTML } from '../assets/spoony-rig.ts';
 
 const MEASURE_STAGES = [
-  '第 1 步：轻测翼长与飞羽状态',
-  '第 2 步：放入软布袋轻测体重',
-  '第 3 步：核对换羽与体况档案',
-  '第 4 步：上胫部佩戴轻盈塑料脚旗',
+  '量翼长',
+  '称体重',
+  '检查羽毛',
+  '戴脚旗',
 ] as const;
 
 export interface LaunchRhythmParams {
@@ -46,7 +46,7 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
   let phase = 0;
   let rafId = 0;
   let running = true;
-  let stageFeedback = '吸气……等待光环缩进绿色舒缓环再轻按！';
+  let stageFeedback = '两圈重合时按下按钮';
 
   const renderFlagPickStep = () => {
     running = false;
@@ -66,11 +66,10 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
       container.innerHTML = `
         <div class="overlay-backdrop">
           <div class="paper-sheet">
-            <span class="tag-pill">${renderIcon('banding_flag', 14)} EAAFP 楚科奇亮绿脚旗</span>
-            <h3 class="sheet-title" style="margin-top:8px;">测量完成 · 挑选专属两位脚旗码</h3>
-            <p style="margin:0 0 10px;font-size:12.5px;color:#566B77;line-height:1.5;">
-              本次稳态评分 <strong>${avgScore} 分（${grade} 级）</strong>。挑一枚两位字母数字编号戴在左/右上胫部，从此全球观鸟人都能在望远镜里认出你！
-            </p>
+            <header class="panel-head">
+              <h3 class="sheet-title">选一枚脚旗</h3>
+              <strong>${avgScore} 分 · ${grade}</strong>
+            </header>
             <div style="height:176px;display:flex;align-items:center;justify-content:center;background:#EEF5F7;border-radius:16px;margin-bottom:10px;">
               <div style="width:166px;height:162px;">
                 ${renderSpoonyRigHTML({
@@ -92,7 +91,7 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
                 .join('')}
             </div>
             <button class="btn btn-primary" id="rh-confirm-flag" style="width:100%;">
-              戴上亮绿脚旗「${chosenCode}」并飞回苔原！
+              戴上 ${chosenCode}
             </button>
           </div>
         </div>
@@ -127,21 +126,11 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
   container.innerHTML = `
     <div class="overlay-backdrop">
       <div class="paper-sheet">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <span class="tag-pill">${renderIcon('storybook_mode', 14)} 绘本稳态呼吸</span>
-            <h3 class="sheet-title" style="margin-top:6px;">${miniGame.title}</h3>
-          </div>
-          <button class="btn btn-soft" id="rh-cancel" style="min-height:34px;padding:4px 10px;font-size:11.5px;">暂离</button>
-        </div>
-
-        <p style="margin:4px 0 8px;font-size:12px;color:var(--sb-muted);line-height:1.45;">${miniGame.tip}</p>
-
-        ${insightActive && miniGame.insightHint ? `
-          <div style="margin-bottom:8px;padding:7px 10px;border-radius:10px;background:#FDF4DD;border:1px solid #D9A13B;font-size:11.5px;color:#7B4E0C;display:flex;align-items:center;gap:6px;">
-            ${renderIcon('insight', 15)} <span>${miniGame.insightHint}</span>
-          </div>
-        ` : ''}
+        <header class="panel-head">
+          <h3 class="sheet-title">${miniGame.title}</h3>
+          ${insightActive ? `<span>${renderIcon('insight', 17)} 绿环加宽</span>` : ''}
+          <button class="panel-action" id="rh-cancel">暂离</button>
+        </header>
 
         <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--sb-teal);">
           <span id="rh-stage-label">${MEASURE_STAGES[0]}</span>
@@ -162,12 +151,12 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
           </div>
         </div>
 
-        <p id="rh-feedback" style="text-align:center;font-size:12.5px;font-weight:700;color:var(--sb-ink);min-height:20px;margin:0 0 10px;">
+        <p id="rh-feedback" style="text-align:center;font-size:var(--fs-lead);font-weight:700;color:var(--sb-ink);min-height:20px;margin:0 0 10px;">
           ${stageFeedback}
         </p>
 
         <button class="btn btn-primary" id="rh-tap" style="width:100%;padding:12px;font-size:14px;">
-          ${renderIcon('health', 17)} 轻按稳住心跳（配合测量）
+          ${renderIcon('health', 17)} 稳住心跳
         </button>
       </div>
     </div>
@@ -209,13 +198,13 @@ export function launchRhythmBalance(params: LaunchRhythmParams): () => void {
     let roundPts = 42;
     if (err <= perfectTol) {
       roundPts = 100;
-      stageFeedback = '完美稳态：呼吸平稳如湖面（+100）';
+      stageFeedback = '正好！ +100';
     } else if (err <= goodTol) {
       roundPts = 78;
-      stageFeedback = '表现很稳：稍微紧张但很快镇定下来（+78）';
+      stageFeedback = '很稳 +78';
     } else {
       roundPts = 48;
-      stageFeedback = '轻扑了一下翅膀，深呼吸稳住下一轮（+48）';
+      stageFeedback = '差一点 +48';
     }
 
     totalScore += roundPts;

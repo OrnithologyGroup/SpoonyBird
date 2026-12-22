@@ -4,15 +4,9 @@
  */
 
 import type { GameAPI, HomeView } from '../../types/index.ts';
-import { renderIcon, type GameIconName } from '../../assets/icons.ts';
+import { renderIcon } from '../../assets/icons.ts';
+import { renderSceneBackdropHTML } from '../../assets/chukotka-scene.ts';
 import { mapPoseToRig, renderSpoonyRigHTML } from '../../assets/spoony-rig.ts';
-
-const TONE_META: Readonly<Record<string, { readonly ico: GameIconName; readonly label: string }>> = {
-  nature: { ico: 'storybook_mode', label: '自然观察' },
-  warm: { ico: 'trust', label: '保育温情' },
-  mystery: { ico: 'curiosity', label: '隐藏线索' },
-  crisis: { ico: 'threat_fog', label: '迁徙危机' },
-};
 
 export function renderStoryModalOverlay(
   container: HTMLElement,
@@ -26,31 +20,17 @@ export function renderStoryModalOverlay(
 
   const draw = () => {
     const poseCfg = mapPoseToRig(story.visual.pose);
-    const meta = TONE_META[story.tone] ?? TONE_META.nature;
 
     container.innerHTML = `
       <div class="overlay-backdrop">
-        <div class="paper-sheet has-tape">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;">
-            <span class="tag-pill">${renderIcon(meta.ico, 14)} ${meta.label}</span>
-            <div style="display:flex;gap:6px;">
-              ${story.footnote || story.citations.length > 0 ? `
-                <button class="btn btn-soft" id="story-flip" style="min-height:34px;padding:4px 10px;font-size:11.5px;">
-                  ${renderIcon('citation', 14)}
-                  <span>${showFootnote ? '返回剧情' : '翻面学术脚注'}</span>
-                </button>
-              ` : ''}
-              <button class="btn btn-soft" id="story-close" style="min-width:34px;min-height:34px;padding:5px;" aria-label="暂退">
-                ${renderIcon('close_ink', 15)}
-              </button>
-            </div>
-          </div>
-
-          <h3 class="sheet-title">${story.title}</h3>
-
+        <div class="paper-sheet story-sheet">
+          <header class="panel-head">
+            <h3 class="sheet-title">${story.title}</h3>
+            <button class="panel-action" id="story-close" aria-label="暂退">${renderIcon('close_ink', 19)}</button>
+          </header>
           ${showFootnote ? `
             <div class="grid-notebook-panel">
-              ${story.footnote ? `<p style="margin:0 0 10px;"><strong>鸟类学依据：</strong>${story.footnote}</p>` : ''}
+              ${story.footnote ? `<p style="margin:0 0 10px;">${story.footnote}</p>` : ''}
               ${story.card ? `
                 <div style="background:rgba(255,253,246,0.92);border-radius:10px;padding:10px;margin-bottom:10px;border:1px solid rgba(59,50,42,0.16);">
                   <div><strong>科学结论：</strong>${story.card.conclusion}</div>
@@ -59,7 +39,7 @@ export function renderStoryModalOverlay(
                 </div>
               ` : ''}
               <div style="font-size:11.5px;color:var(--sb-muted);">
-                <strong>权威参考文献：</strong>
+                <strong>参考资料</strong>
                 <ul style="margin:5px 0 0;padding-left:16px;">
                   ${story.citations
                     .map((c) => `<li style="margin-bottom:4px;">[${c.tier}] ${c.authors} (${c.year}). <i>${c.title}</i>. ${c.publisher}.</li>`)
@@ -68,8 +48,12 @@ export function renderStoryModalOverlay(
               </div>
             </div>
           ` : `
-            <div style="display:flex;gap:11px;align-items:center;background:var(--sb-paper-mid);border:1.2px solid rgba(59,50,42,0.16);border-radius:14px;padding:10px;margin-bottom:10px;">
-              <div style="width:92px;height:88px;flex-shrink:0;">
+            <div class="story-scene">
+              ${renderSceneBackdropHTML({
+                scene: story.visual.scene, weather: story.visual.weather, tide: story.visual.tide ?? view.tide,
+                prop: story.visual.prop,
+              })}
+              <div class="story-bird">
                 ${renderSpoonyRigHTML({
                   view: story.visual.prop === 'banding_tent' ? 'portrait_front' : poseCfg.view,
                   motion: poseCfg.motion,
@@ -79,30 +63,18 @@ export function renderStoryModalOverlay(
                   flagCode: view.identity?.flagCode ?? null,
                 })}
               </div>
-              <p style="margin:0;font-size:13px;line-height:1.65;color:var(--sb-body);">${story.body}</p>
             </div>
+            <p class="story-text">${story.body}</p>
 
             <div class="story-choices">
               ${story.choices
                 .map((c) => {
-                  const prefixIcon =
-                    c.style === 'insight'
-                      ? renderIcon('insight', 15)
-                      : c.launchesMiniGame?.mode === 'pixel'
-                        ? renderIcon('pixel_mode', 15)
-                        : c.launchesMiniGame
-                          ? renderIcon('storybook_mode', 15)
-                          : '';
-                  const mgBadge = c.launchesMiniGame
-                    ? `<span class="tag-pill ${c.launchesMiniGame.mode === 'pixel' ? 'pixel' : ''}" style="margin-left:6px;">${c.launchesMiniGame.mode === 'pixel' ? '像素挑战' : '绘本挑战'}</span>`
-                    : '';
+                  const primary = c.launchesMiniGame || story.choices.length === 1;
                   return `
-                    <button class="choice-btn style-${c.style}" data-choice="${c.id}" ${c.enabled ? '' : 'disabled'}>
-                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                        ${prefixIcon}
-                        <span>${c.label}</span>
-                        ${mgBadge}
-                      </div>
+                    <button class="${primary ? 'btn btn-primary' : 'choice-btn'} style-${c.style}"
+                            data-choice="${c.id}" ${c.enabled ? '' : 'disabled'}>
+                      ${c.style === 'insight' ? renderIcon('insight', 18) : ''}
+                      ${c.label}
                       ${!c.enabled && c.lockHint ? `
                         <div style="font-size:11px;color:#8B3124;margin-top:4px;display:flex;align-items:center;gap:4px;">
                           ${renderIcon('lock_wax', 13)} ${c.lockHint}
@@ -114,13 +86,20 @@ export function renderStoryModalOverlay(
                 .join('')}
             </div>
           `}
+          ${story.footnote || story.card || story.citations.length ? `
+            <button class="panel-action" id="story-flip">
+              ${renderIcon('citation', 17)} ${showFootnote ? '回到故事' : '野外笔记'}
+            </button>
+          ` : ''}
         </div>
       </div>
     `;
 
     container.querySelector('#story-flip')?.addEventListener('click', () => {
+      const feedback = container.querySelector('.whisper-group');
       showFootnote = !showFootnote;
       draw();
+      if (feedback) container.querySelector('.panel-head')?.after(feedback);
     });
 
     container.querySelector('#story-close')?.addEventListener('click', async () => {
