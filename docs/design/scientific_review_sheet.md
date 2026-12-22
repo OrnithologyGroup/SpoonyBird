@@ -11,6 +11,7 @@
 | `sbs_female_mass` | 雌鸟平均约 34 克，略重于雄鸟的约 29.5 克（反向体型二态） | 2025 | `botw_sbs_2025` |
 | `sbs_tiaozini_molt_days` | 江苏沿海的成年勺嘴鹬更换初级飞羽约需 72 天 | 2020 | `yang_moult` |
 | `sbs_headstart_release_age` | 研究人员追踪了一群在 18–30 日龄放归的幼鸟。较早放归的幼鸟中，活到一岁的比例更高。 | 2022 | `clark_headstart_2022` |
+| `sbs_mottama` | 莫塔马湾是勺嘴鹬的重要越冬地，2017 年列入国际重要湿地名录 | 2017 | `mottama` |
 | `btg_nonstop_record` | 13,560 公里、约 11 天 1 小时（2022 年 10 月，编号 234684，阿拉斯加至塔斯马尼亚） | 2022 | `gwr_btg_2022` |
 
 ## 2. 物种分类与生态档案（`birds.json` × `taxonomy.json`）
@@ -24,6 +25,9 @@
 | No.05 | 斑尾塍鹬 | *Limosa lapponica* | NT | polychaete, bivalve, crustacean | 老塍的原型是斑尾塍鹬。2022 年 10 月，编号 234684 的幼鸟从阿拉斯加直飞塔斯马尼亚，连续飞行13,560 公里，用时约 11 天 1 小时。 | `gwr_btg_2022`, `ioc_zheng_2023` |
 | No.06 | 大滨鹬 | *Calidris tenuirostris* | EN | bivalve, polychaete | 大滨鹬喜欢把整颗小贝壳吞下，靠极其发达的肌胃把贝壳碾碎消化！ | `ioc_zheng_2023`, `sakhalin_wader_2020` |
 | No.07 | 黑脸琵鹭 | *Platalea minor* | VU | small_fish, crustacean | 两把勺子分属不同的科。黑脸琵鹭是鹮科的大个子，勺嘴鹬是鹬科的小个子。 | `bfs`, `bfs_status`, `ioc_zheng_2023` |
+| No.08 | 半蹼鹬 | *Limnodromus semipalmatus* | NT | marine_invertebrates | 半蹼鹬把长喙反复插进泥里，像一台忙个不停的缝纫机。 | `ioc_zheng_2023`, `hk_dowitcher`, `thai_salt` |
+| No.09 | 弯嘴滨鹬 | *Calidris ferruginea* | VU | marine_invertebrates | 弯嘴滨鹬飞起来时，白腰在灰色的背和尾巴之间闪了一下。 | `ioc_zheng_2023`, `hk_curlew`, `thai_salt` |
+| No.10 | 铁嘴沙鸻 | *Anarhynchus leschenaultii* | LC | marine_invertebrates | 铁嘴沙鸻会突然停下来盯住泥面，再向前啄一口。 | `ioc_zheng_2023`, `hk_plover`, `thai_salt` |
 
 ## 3. 站点风物与交互短片（`places.json`）
 
@@ -48,7 +52,7 @@
 
 ### LOC-03 · 鸭绿江口湿地（Yalu Jiang Estuary）
 - 定位：辽宁 · 黄海北岸（坐标 39.8°N, 124.1°E）
-- 引文：`yalu_benthos`；`waves`；`eaafp_sbs_plan_2025`；`disturbance`
+- 引文：`lime01`；`yalu_benthos`；`waves`；`eaafp_sbs_plan_2025`；`disturbance`
   - [map] **黄海的第一口饭**：脚下的河水分成一棵大树，细枝一直伸进海里。滨滨落在最细的一枝上。
     - **会流动的树枝**：潮水进退，在软泥上冲出弯曲的水道。退潮后，细沟里还有浅水。
   - [nature] **泥里藏着什么**：大滨鹬滨滨一口吞下一只小贝。你也把喙尖探进了泥里。
@@ -56,11 +60,11 @@
   - [culture] **岸上的脚步**：鞋印在这里转了个弯。一个提桶的人停下脚，绕开了歇息的鸟群。
     - **多飞一次，少吃一会儿**：惊飞要消耗能量，还会打断进食。远远绕行，留给鸟群一片安静的滩。
   - [birds] **天上起了浪**：一大片灰翅膀突然翻成雪白，又同时变暗。老塍说，跟着大家转弯！
-    - **一明一暗的秘密**：许多滨鹬背暗腹白。整群一起转弯时，露出的羽色也跟着变了。
+    - **一明一暗的秘密**：许多滨鹬背暗腹白。整群一起转弯时，露出的羽色也跟着变了。老塍还记得，南边有人年年找一面亮绿的「01」。
 
 ### LOC-06 · 条子泥（Tiaozini）
 - 定位：江苏 · 东台（坐标 32.7°N, 120.9°E）
-- 引文：`roost_720`；`chang_molt_2019`；`grass`；`yang_moult`
+- 引文：`lime01`；`roost_720`；`chang_molt_2019`；`grass`；`yang_moult`
   - [map] **海上的金扇子**：江苏东台，条子泥。潮水沿着沙脊涌来，刚刚落脚的小岛只剩一圈细边。
     - **两张不同的地图**：低潮露出的滩面可以找食物，高潮时还需要水面以上的地方歇脚。
   - [nature] **草丛里的小路**：草叶密得连翅膀也张不开。远处，一条湿亮的泥路从草丛间穿过。
@@ -68,7 +72,7 @@
   - [culture] **岸边的数字**：堤内有一片浅水小岛。木牌上写着三个数字，720。
     - **720 亩的落脚地**：这里由鱼塘改造而来。调节水深，留下浅水和裸地，涨潮时鸟群也有地方休息。
   - [birds] **一根旧飞羽**：风把一根旧羽毛送到脚边。老塍说，有些伙伴要在这里停很久。
-    - **一片片换新**：在江苏沿海，成年勺嘴鹬更换初级飞羽需要约 72 天。当年幼鸟第一次南迁时保留初级飞羽。
+    - **一片片换新**：在江苏沿海，成年勺嘴鹬更换初级飞羽需要约 72 天。当年幼鸟首秋保留初级飞羽。亮绿「01」曾在江苏如东换羽。
 
 ### SUB-S4 · 720 高地（High-tide roost）
 - 定位：涨潮时的庇护岛（坐标 32.7°N, 120.9°E）
@@ -93,6 +97,30 @@
 ### LOC-13 · 萨哈林岛雾岸（Sakhalin Lagoons）
 - 定位：北纬 52.9° · 雾中的油气海岸（坐标 52.9°N, 143.2°E）
 - 引文：`sakhalin_wader_2020`（萨哈林奥多普图/柴沃泻湖停歇与油气威胁）
+
+### LOC-08 · 泰国湾盐田（Pak Thale）
+- 定位：泰国 · 佩差汶里（坐标 13.1°N, 100.1°E）
+- 引文：`thai_salt`；`pak_thale`
+  - [map] **海水被分成小格**：你飞到泰国湾内湾。海岸边，一条条窄堤把天空切成了碎片。
+    - **海水怎么上了岸？**：盐农把海水引进一格格池塘，等阳光和风带走水分。
+  - [nature] **浅浅一层水**：你的脚刚踩到泥底，水面就荡起一圈红点。
+    - **短腿也能站稳**：水深不同，能来觅食的鸟也不同。浅池给短腿的小型鸻鹬留出了落脚处。
+  - [culture] **堤上的白山**：木耙推过池底，亮晶晶的盐粒在堤上堆成一座座小山。
+    - **盐田也是湿地**：泰国湾的传统盐田为迁徙水鸟提供了觅食和休息的地方。
+  - [birds] **三种吃法**：长嘴的低头探泥，弯嘴的沿水边走，还有一只跑跑停停。
+    - **跟着谁找吃的？**：半蹼鹬把长喙探进泥里，弯嘴滨鹬的喙尖朝下，铁嘴沙鸻快跑几步就停下来啄食。
+
+### LOC-09 · 莫塔马湾（Gulf of Mottama）
+- 定位：缅甸 · 潮汐河口（坐标 16.9°N, 97°E）
+- 引文：`mudflats`；`mottama`；`patrol`；`lime01`
+  - [map] **海水变成了茶色**：绕过最后一道山脊，河流在你脚下摊开。远处有人划着一条小船。
+    - **莫塔马湾**：莫塔马湾是勺嘴鹬的重要越冬地，2017 年列入国际重要湿地名录。
+  - [nature] **会搬家的沙洲**：浪头滚过来，刚才那条小路没了。退潮时，另一片新泥滩露出了水面。
+    - **谁在搬运泥沙？**：强劲的潮流不断搬运泥沙，潮沟和沙洲的位置也随之改变。
+  - [culture] **船头的望远镜**：阿敏把船靠到滩边。他举起望远镜，一寸寸看过芦苇旁的泥滩。
+    - **岸边的守望者**：当地社区参与巡护和水鸟调查。熟悉潮沟的人知道该去哪里找鸟。
+  - [birds] **一片小勺子**：你叫了一声。泥滩上十几颗小脑袋同时抬了起来。
+    - **又见同伴**：潮水退去，泥里的小型无脊椎动物吸引了成群的水鸟。
 
 ## 4. 剧情科普脚注与知识卡片（`stories`）
 
@@ -199,6 +227,30 @@
 ### winter · 风还在往南吹
 - **学术脚注**：雷州半岛是勺嘴鹬的越冬地之一。沿迁飞区继续南行，还有东南亚的海岸湿地。
 - **引文**：`leizhou`
+
+### salt_flat · 风从哪边来
+- **学术脚注**：传统盐田里的浅水池能为小型水鸟提供觅食地。
+- **引文**：`thai_salt`
+
+### orange_flag · 橙旗下的脚印
+- **学术脚注**：在勺嘴鹬的环志记录里，旗色和编号一起帮助人们辨认个体。阿泰的橙旗来自越冬地。
+- **引文**：`eaafp_colour_protocol_2025`, `hk_dowitcher`, `hk_curlew`, `hk_plover`, `lime01`
+
+### monsoon · 吹向西边的风
+- **学术脚注**：沿途的浅池和泥滩让迁徙的水鸟有机会补充能量。
+- **引文**：`thai_salt`
+
+### mud_feast · 潮沟边的晚餐
+- **学术脚注**：莫塔马湾潮沟边的浅水和软泥，是勺嘴鹬觅食的好地方。
+- **引文**：`mudflats`, `lime01`
+
+### alarm · 雾里有一张网
+- **学术脚注**：潮滩上的捕鸟网会缠住水鸟。当地巡护员会沿着河口寻找并清理这些网。
+- **引文**：`patrol`, `net`
+
+### winter_home · 潮声里的最后一页
+- **学术脚注**：一些年轻的勺嘴鹬会在南方度过第一个夏天。
+- **引文**：`eaafp_sbs_plan_2025`, `patrol`, `lime01`
 
 ### tr_yalu_nature_birdwave · 途中日志 · 云下忽然开出一朵花
 - **学术脚注**：鸻鹬类集群飞行时的同步转向会形成鸟浪。鸭绿江口等黄海潮间带湿地为长途迁徙的斑尾塍鹬、大滨鹬等提供关键补给。
@@ -439,6 +491,18 @@
 - **q_coast_rescue（科学救护）**：居民发现撞窗受伤的鸟，应尽快联系野生动物救护机构吗？
   - 正确答案：**正确**；解析：专业人员可以评估伤情并提供治疗。
   - 引文：`rescue`
+- **q_coast_salt（盐池深浅）**：盐池越深，短腿的水鸟就越容易走进去找食物吗？
+  - 正确答案：**错误**；解析：水太深，短腿的小鸟就够不着池底了。
+  - 引文：`thai_salt`
+- **q_coast_bill（盐田旅伴）**：喙细长、明显向下弯的那一只，是弯嘴滨鹬吗？
+  - 正确答案：**正确**；解析：弯嘴滨鹬的黑喙细长下弯，半蹼鹬的长喙更直。
+  - 引文：`hk_curlew`, `hk_dowitcher`
+- **q_coast_tide（流动的泥滩）**：莫塔马湾的沙洲每年都在原来的位置吗？
+  - 正确答案：**错误**；解析：潮水反复搬运泥沙，沙洲也会改变形状和位置。
+  - 引文：`mottama`
+- **q_coast_boat（社区巡护）**：熟悉潮沟的当地居民也能参与水鸟调查吗？
+  - 正确答案：**正确**；解析：莫塔马湾的社区保护小组会巡滩、监测水鸟。
+  - 引文：`patrol`
 
 ## 6. 参考文献清单（`citations.json`）
 
@@ -481,3 +545,12 @@
 - `[T2] leizhou`：Xiuyuan Lu et al. (2022). *Food resources for Spoon-billed Sandpipers (Calidris pygmaea) in the mudflats of Leizhou Bay, southern China*. Frontiers in Marine Science. https://doi.org/10.3389/fmars.2022.1005327
 - `[T2] yang_moult`：Ziyou Yang et al. (2020). *The southern Jiangsu coast is a critical moulting site for Spoon-billed Sandpiper Calidris pygmaea and Nordmann’s Greenshank Tringa guttifer*. Bird Conservation International. https://doi.org/10.1017/s0959270920000210
 - `[T1] bfs_status`：EAAFP (2026). *Beyond Recovery: New 10-Year Plan Targets Emerging Threats to the Black-faced Spoonbill*. EAAFP. https://eaaflyway.org/beyond-recovery-new-10-year-plan-targets-emerging-threats-to-the-black-faced-spoonbill/
+- `[T2] thai_salt`：Jonathan Green et al. (2015). *The ecology and economics of shorebird conservation in a tropical human-modified landscape*. Journal of Applied Ecology. https://doi.org/10.1111/1365-2664.12508
+- `[T3] mottama`：Convention on Wetlands (2017). *Myanmar designates the Gulf of Mottama as a Ramsar Site*. Convention on Wetlands. https://www.ramsar.org/news/myanmar-designates-gulf-mottama-ramsar-site
+- `[T2] mudflats`：Pyae Phyo Aung et al. (2022). *Foraging microhabitat selection of Spoon-billed Sandpiper in the Upper Gulf of Mottama, Myanmar*. Global Ecology and Conservation. https://doi.org/10.1016/j.gecco.2022.e02077
+- `[T1] patrol`：EAAFP (2025). *Conservation on Gulf of Mottama and the Role of Local People*. EAAFP. https://eaaflyway.org/conservation-on-gulf-of-mottama-and-the-role-of-local-people/
+- `[T1] lime01`：EAAFP (2014). *The ‘Monument’ Spoon-billed Sandpiper ‘01’ returns to Rudong*. EAAFP. https://eaaflyway.org/the-monument-spoon-billed-sandpiper-01-returns-to-rudong/
+- `[T3] hk_dowitcher`：G. J. Carey and C. C. Pang (2023). *The Avifauna of Hong Kong — Asian Dowitcher*. HKBWS. https://avifauna.hkbws.org.hk/species/0100/013700
+- `[T3] hk_curlew`：G. J. Carey and C. C. Pang (2023). *The Avifauna of Hong Kong — Curlew Sandpiper*. HKBWS. https://avifauna.hkbws.org.hk/species/0090/012700
+- `[T3] hk_plover`：G. J. Carey and C. C. Pang (2023). *The Avifauna of Hong Kong — Greater Sand Plover*. HKBWS. https://avifauna.hkbws.org.hk/species/0080/011100
+- `[T1] pak_thale`：Bird Conservation Society of Thailand (2023). *Young Shorebird Ambassador Course at Pak Thale-Laem Phak Bia Flyway Network Site, Thailand 2021–2022*. EAAFP. https://eaaflyway.org/young-shorebird-ambassador-thailand/

@@ -15,6 +15,8 @@
 
 [南迁上篇](../src/ui/screens/home.ts)用 `TaskPinView.marker` 和 `prop` 显示短签与道具。手账按 `HomeView.canReplayIntro` 显示重看入口。场景按 `canReturnFromMicro` 显示自由返回入口。沿海挑战先展示预览，按“开始挑战”启动，暂离派发 `CANCEL_MINIGAME`，结算只派发一次 `FINISH_MINIGAME`。赶海支持方向键选格，空格或回车与点按共用落脚判定。`ForageGrid.steps` 指定步数上限。`Visual.mode` 选择绘本或像素绘制。玩家是小勺，界面叙事使用“你”，按钮采用简短动作。
 
+盐田 `ForageGrid` 的 `storm` 模式保留方向键选格和点按。气压计不接受落脚。盐田失败时上报 `MiniGameResult.failure`，游戏层按实际失误和全局状态结算。巡护船 `RhythmBalance.patrol` 支持指针、空格、回车的按住与松开。取消手势不计鸣叫。两项挑战沿用预览、暂离与单次结算协议。
+
 以下保留早期五屏原型的接口记录。正式游戏按 [GameAPI](../src/types/bridge.ts) 接收视图、发送动作，使用场景入口，无常驻底栏。
 
 ## 1. 根级结构

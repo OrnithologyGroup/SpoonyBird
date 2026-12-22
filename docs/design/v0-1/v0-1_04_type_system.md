@@ -12,6 +12,8 @@
 
 `CANCEL_MINIGAME` 清除活动挑战，不消耗奖励或标记完成。开始与完成均核对地点、故事和选项条件。`FINISH_MINIGAME` 按有序的同评级条件结算。新站点复用原有存档、状态和效果类型。
 
+`ForageGrid.hazards` 包含 `storm` 时使用盐田。`MiniGameOutcome.failure` 与 `MiniGameResult.failure` 区分 `exhausted` 和 `disoriented`。游戏层根据结算条件在开始时下发风险，结束时重新检查失败原因与门槛。`RhythmBalance.patrol` 启用按住升高、松开鸣警，`targetScore` 依次为目标、每次增量和信任奖励。存档与引导使用第 3 版。
+
 ---
 
 ## 一、业内同类游戏调研结论：为什么把类型大幅瘦身？
@@ -193,7 +195,7 @@ export interface Story {
 export type MiniGameConfig =
   | { engine: 'ForageGrid';    cols: number; rows: number; sec?: number; steps?: number; hazards: string[] }
   | { engine: 'FlightLane';    lanes: number; sec: number; drift: number; hazards: string[] }
-  | { engine: 'RhythmBalance'; sec: number; targets: number; restraint?: boolean }
+  | { engine: 'RhythmBalance'; sec: number; targets: number; restraint?: boolean; patrol?: boolean; targetScore: [number, number, number] }
   | { engine: 'DualMeter';     sec: number; axes: [string, string]; safeMin: number; safeMax: number }
   | { engine: 'CompassPuzzle'; rings: number; toleranceDeg: number; holdSec: number };
 
@@ -331,7 +333,7 @@ export interface MetaState {
 
 /** 3. 存档外壳（SaveData）：直接落盘 localStorage 或导入导出 */
 export interface SaveData {
-  version: number;                           // 当前为 2，加载和导入只接受同版本存档
+  version: number;                           // 当前为 3，加载和导入只接受同版本存档
   meta: MetaState;
   run: RunState | null;
 }
@@ -351,6 +353,7 @@ export interface MiniGameResult {
   miniGameId: string;
   grade: 'S' | 'A' | 'B' | 'F';
   score: number;
+  failure?: 'exhausted' | 'disoriented';
   perfectTags?: string[];                    // 如 ['zero_struggle', 'no_rock_miss']
 }
 
