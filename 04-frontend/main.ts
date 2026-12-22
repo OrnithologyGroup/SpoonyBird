@@ -40,8 +40,8 @@ let activeMiniGame: {
   readonly flagCodePool: readonly string[];
 } | null = null;
 let cleanupMiniGame: (() => void) | null = null;
-let welcomeOpen = !hasSeenOnboarding();
-let tutorialPending = !hasSeenOnboarding();
+let welcomeOpen = false;
+let tutorialPending = false;
 let tutorialIndex = 0;
 
 const worldEl = document.getElementById('world-viewport')!;
@@ -293,6 +293,9 @@ void api.init().then(async () => {
     await api.dispatch({ type: 'LOAD_DEMO', preset: demo });
   } else if (demo === 'setup') {
     await api.dispatch({ type: 'RESET_RUN' });
+  } else if (!api.getView('home').hasActiveRun && api.getView('cabin').totalRuns === 0 && !hasSeenOnboarding()) {
+    // 在读取存档之后判断，旧版玩家仍可从手账主动重看。
+    welcomeOpen = true;
   }
   renderAll();
 });

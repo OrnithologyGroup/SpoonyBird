@@ -140,7 +140,7 @@ function escapeXml(str: string): string {
 }
 
 /** 绘制真实上胫部 EAAFP 塑料脚旗（跗跖关节上方） */
-function renderLegFlag(
+export function renderLegFlag(
   x: number,
   y: number,
   flagColor: SpoonyFlagColor,

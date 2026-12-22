@@ -552,6 +552,19 @@ html, body {
   pointer-events: none;
 }
 
+/* 仅调整共用立绘的羽色，保留脚旗原色。 */
+.hero-actor-art[data-plumage="juvenile"] image {
+  filter: grayscale(1) sepia(0.28) brightness(1.16);
+}
+
+.hero-actor-art[data-plumage="non_breeding"] image {
+  filter: grayscale(1) brightness(1.28);
+}
+
+.hero-actor-art[data-plumage="molting"] image {
+  filter: saturate(0.45) brightness(1.08);
+}
+
 .hero-actor-art.motion-happy {
   animation: hero-art-happy 0.6s ease-in-out 2;
 }
@@ -1284,12 +1297,13 @@ html, body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 14px 14px calc(18px + var(--safe-b));
+  padding: calc(14px + var(--safe-t)) 14px calc(18px + var(--safe-b));
   background: rgba(43, 34, 24, 0.14);
 }
 
 .tour-card {
   width: min(100%, 424px);
+  overflow-y: auto;
   padding: 15px 17px;
   border-radius: 18px 18px 28px 18px;
   border: 1.8px solid var(--sb-line);
@@ -1343,7 +1357,6 @@ html, body {
 }
 
 .tour-highlight {
-  position: absolute;
   z-index: 61 !important;
   outline: 3px solid rgba(240, 200, 119, 0.96);
   outline-offset: 5px;
@@ -1371,7 +1384,7 @@ html, body {
 
 @media (prefers-reduced-motion: reduce) {
   .tour-highlight,
-  .hero-actor-art,
+  .hero-actor-anchor .hero-actor-art,
   .scene-mist-band,
   .tide-foam,
   .scene-foreground-grass .grass-sway,

@@ -26,13 +26,13 @@ npm run dev
 | `scenes/*.jpg` | 主场景背景 |
 | `postcards/*.jpg` | 小屋收藏 |
 
-更换主场景勺嘴鹬时，只需替换 `svg/birds/sbs.svg`，并保持相同尺寸比例；不要在前端另复制一份图片。
+更换主场景勺嘴鹬时，只需替换 `svg/birds/sbs.svg`，并保持 260×220 视框，核对 `01-home.ts` 中眉纹与脚旗的位置；不要在前端另复制一份图片。
 
 ## 维护规则
 
 1. 开工前阅读 `AGENTS.md` 和 `CONTRACT.md`。
 2. 素材来源、授权、参考照片和艺术简化说明登记在 `ASSETS.md`。
-3. 图鉴鸟由 `_dev/make_eaaf_bird_art.py` 参数化生成时，不直接手改生成后的 SVG；应修改生成器并重跑。
+3. 五种新图鉴鸟的生成脚本尚未入库。以 `ASSETS.md` 登记的 SVG 为准，避免用历史脚本覆盖。
 4. 修改 `tokens.css` 后运行：
 
    ```bash
