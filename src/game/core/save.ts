@@ -166,10 +166,10 @@ export function validateSaveData(
     return { ok: false, error: '存档缺少有效的 savedAt 时间戳。' };
   }
   if (!validateMeta(raw.meta)) {
-    return { ok: false, error: '存档的跨局永久档案（meta）字段损坏或不完整。' };
+    return { ok: false, error: '存档中的跨局档案损坏或不完整。' };
   }
   if (raw.run !== null && !validateRun(raw.run)) {
-    return { ok: false, error: '存档的单局运行状态（run）字段损坏或不完整。' };
+    return { ok: false, error: '存档中的本局进度损坏或不完整。' };
   }
   return { ok: true, data: raw as unknown as SaveData };
 }

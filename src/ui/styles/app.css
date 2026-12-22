@@ -337,7 +337,7 @@ html, body {
 .vital-track {
   width: 34px;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--r-xs);
   background: var(--surface-sunk);
   overflow: hidden;
   box-shadow: var(--sh-inset-sunk);
@@ -345,7 +345,7 @@ html, body {
 
 .vital-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--r-xs);
   transition: width 0.35s ease;
 }
 
@@ -558,28 +558,6 @@ html, body {
   clip-path: polygon(0 0, 50% 25%, 100% 0, 50% 100%);
 }
 .seal-btn.ready-glow::after { bottom: -28px; rotate: 180deg; }
-.trip-tip {
-  position: absolute;
-  z-index: 16;
-  bottom: calc(10px + var(--safe-b));
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 94%;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 4px 0 14px;
-  background: var(--grad-paper);
-  border: 1px solid var(--line-mid);
-  border-radius: var(--r-sm);
-  box-shadow: var(--paper-stack);
-  font-size: var(--fs-body);
-  color: var(--sb-ink);
-}
-.trip-tip .panel-action { font-size: var(--fs-body); }
-.living-world:has(#prop-abai) .trip-tip { top: 20%; bottom: auto; }
-.living-world:has(.bottom-whisper) .trip-tip { display: none; }
 @keyframes marker-bob {
   50% { transform: translateY(-6px); }
 }
@@ -734,8 +712,8 @@ html, body {
   align-items: center;
   gap: 6px;
   padding: 5px 13px;
-  border-radius: 999px;
-  background: rgba(38, 61, 65, 0.84);
+  border-radius: var(--r-xs);
+  background: var(--key-teal);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 253, 246, 0.46);
   color: #FFFDF6;
@@ -753,7 +731,7 @@ html, body {
   z-index: 18;
   padding: 7px 13px;
   min-height: 36px;
-  border-radius: 999px;
+  border-radius: var(--r-xs);
   background: var(--grad-paper);
   border: 1.5px solid var(--sb-line);
   box-shadow: var(--sh-2);
@@ -766,7 +744,7 @@ html, body {
 }
 
 /* ======================== 纸艺手账浮层与模态框 ======================== */
-.app-shell:has(.overlay-root:not(:empty)) :is(.trip-tip, .whisper-stack) { display: none; }
+.app-shell:has(.overlay-root:not(:empty)) .whisper-stack { display: none; }
 .overlay-root:empty { display: none; }
 
 .overlay-backdrop {
@@ -843,7 +821,7 @@ html, body {
 }
 
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn:not(:disabled):active, .choice-btn:not(:disabled):active, #welcome-skip:active {
+.btn:not(:disabled):active, .choice-btn:not(:disabled):active, #welcome-start:active {
   transform: translateY(2px);
   box-shadow: var(--key-pressed);
 }
@@ -874,24 +852,30 @@ html, body {
   border-color: rgba(168, 65, 44, 0.38);
 }
 
-.tag-pill {
+.ink-stamp {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2.5px 9px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  background: rgba(44, 92, 104, 0.11);
-  color: var(--sb-teal);
-  border: 1px solid rgba(44, 92, 104, 0.18);
+  padding: 3px 8px;
+  color: var(--t-teal-lo);
+  border: var(--stroke) solid currentColor;
+  outline: var(--stroke-thin) solid currentColor;
+  outline-offset: -4px;
+  font: 800 var(--fs-cap)/1.55 var(--font-serif);
+  letter-spacing: .06em;
+  background: var(--noise);
+  background-blend-mode: soft-light;
 }
-
-.tag-pill.gold { background: rgba(217, 169, 78, 0.22); color: #8A5D12; border-color: rgba(174, 130, 50, 0.35); }
-.tag-pill.cr { background: #FAE5E0; color: #962E20; border-color: rgba(150, 46, 32, 0.25); }
-.tag-pill.en { background: #FBF0DC; color: #965414; border-color: rgba(150, 84, 20, 0.25); }
-.tag-pill.nt { background: #ECF2DE; color: #4A6420; border-color: rgba(74, 100, 32, 0.25); }
-.tag-pill.lc { background: #E6F2EB; color: #2B6646; border-color: rgba(43, 102, 70, 0.25); }
+.ink-stamp.gold, .ink-stamp.en { color: var(--leather); }
+.ink-stamp.cr { color: var(--t-rust-lo); }
+.ink-stamp.nt { color: var(--t-moss-lo); }
+.ink-stamp.lc { color: var(--t-teal); }
+.bird-card .ink-stamp {
+  transform: rotate(4deg);
+  font-family: var(--font-sans);
+  margin: 0 2px 3px;
+}
+.bird-card:nth-child(even) .ink-stamp { transform: rotate(-4deg); }
 
 /* 故事选项与野外方格脚注页 */
 .story-choices {
@@ -1296,10 +1280,9 @@ button:focus-visible, a:focus-visible {
 }
 #toggle-headstart[aria-checked=true] span { background: var(--sb-teal); }
 #toggle-headstart[aria-checked=true] span::before { transform: translateX(19px); }
-#start-run-btn, #welcome-skip {
+#start-run-btn, #welcome-start {
   min-height: 54px;
   font-size: var(--fs-lead);
-  gap: 16px;
 }
 
 .vignette-stage {
@@ -1329,9 +1312,9 @@ button:focus-visible, a:focus-visible {
   z-index: 6;
   transform: translate(-50%, -50%);
   border: 1.6px solid #FFFDF6;
-  background: rgba(196, 85, 59, 0.92);
+  background: var(--grad-accent);
   color: #FFFDF6;
-  border-radius: 999px;
+  border-radius: var(--r-xs);
   padding: 4px 10px;
   min-height: 44px;
   font-size: var(--fs-cap);
@@ -1592,8 +1575,10 @@ button:focus-visible, a:focus-visible {
   padding: 4px 6px;
   font: 700 var(--fs-cap) var(--font-serif);
   color: var(--sb-paper-hi);
+  text-shadow: none;
   background: var(--accent-lo);
-  border-radius: var(--r-xs);
+  border: var(--stroke) solid var(--accent-lo);
+  box-shadow: inset 0 0 0 var(--stroke-thin) var(--sb-paper-mid);
   transform: translateY(-6px) rotate(9deg);
 }
 
@@ -1609,7 +1594,7 @@ button:focus-visible, a:focus-visible {
   bottom: 24%;
   animation: hero-art-breathe 4s ease-in-out infinite;
 }
-#welcome-skip {
+#welcome-start {
   position: absolute;
   bottom: max(10%, calc(12px + var(--safe-b)));
   width: 62%;
@@ -1619,108 +1604,64 @@ button:focus-visible, a:focus-visible {
   font-size: var(--fs-title);
 }
 
-.welcome-kicker {
-  display: inline-flex;
-  align-items: center;
-  color: var(--sb-teal);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.7px;
-}
-
-.onboarding-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.onboarding-actions .btn {
-  flex: 1;
-}
-
 .tour-backdrop {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 60;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: calc(14px + var(--safe-t)) 14px calc(18px + var(--safe-b));
-  background: rgba(43, 34, 24, 0.14);
-}
-
-.tour-card {
-  width: min(100%, 424px);
-  overflow-y: auto;
-  padding: 15px 17px;
-  border-radius: 18px 18px 28px 18px;
-  border: 1.8px solid var(--sb-line);
-  background: var(--grad-paper);
-  box-shadow: var(--sh-inset-top), var(--sh-3);
-  outline: none;
-}
-
-.tour-card .sheet-title {
-  margin: 7px 0 5px;
-  font-size: 17px;
-}
-
-.tour-copy {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
   margin: 0;
-  color: var(--sb-body);
-  font-size: 12.5px;
-  line-height: 1.65;
-}
-
-.tour-skip {
-  min-width: 44px;
-  min-height: 44px;
-  margin: -9px -9px -9px 0;
+  padding: 0;
+  overflow: hidden;
   border: 0;
   background: transparent;
-  color: var(--sb-muted);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
+  color: var(--sb-ink);
 }
-
-.tour-progress {
+.tour-backdrop::backdrop { background: transparent; }
+.tour-light {
+  position: absolute;
+  border: var(--stroke-bold) solid var(--t-gold-hi);
+  border-radius: var(--r-md);
+  box-shadow: 0 0 0 100vmax var(--tour-shade), 0 0 0 4px var(--t-gold-lo);
+}
+.tour-card {
+  position: absolute;
+  overflow-y: auto;
+  padding: 14px 18px 18px;
+  background: var(--noise), var(--grad-paper);
+  background-blend-mode: soft-light, normal;
+  border: var(--stroke) solid var(--line-mid);
+  border-radius: var(--r-sm);
+  box-shadow: var(--paper-stack), var(--sh-3);
+}
+.tour-card header, .tour-card footer {
   display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 11px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
-
-.tour-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(59, 50, 42, 0.2);
+.tour-card header {
+  color: var(--leather);
+  font: 700 var(--fs-body) var(--font-serif);
+  border-bottom: var(--stroke-thin) dashed var(--p-ink-150);
+  padding-bottom: 6px;
 }
-
-.tour-dot.active {
-  width: 18px;
-  border-radius: 999px;
-  background: var(--sb-teal);
+.tour-card h3 {
+  margin: 12px 0 4px;
+  color: var(--t-teal-lo);
+  font: 800 var(--fs-title) var(--font-serif);
 }
-
-.tour-highlight {
-  z-index: 61 !important;
-  outline: 3px solid rgba(240, 200, 119, 0.96);
-  outline-offset: 5px;
-  border-radius: 16px;
-  filter: drop-shadow(0 0 13px rgba(255, 253, 246, 0.96));
-  animation: tour-target-pulse 1.8s ease-in-out infinite;
+.tour-card p {
+  margin: 0 0 16px;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
 }
-
-.corner-hud-left.tour-highlight {
-  padding: 5px;
-  margin: -5px;
-  background: rgba(255, 253, 246, 0.18);
-}
-
-@keyframes tour-target-pulse {
-  0%, 100% { outline-color: rgba(240, 200, 119, 0.72); }
-  50% { outline-color: rgba(255, 253, 246, 1); }
+.tour-card .btn { flex: 1; padding-inline: 6px; white-space: nowrap; }
+@media (max-height: 480px) {
+  .tour-card { padding: 8px 12px 12px; }
+  .tour-card h3 { margin-top: 6px; }
+  .tour-card p { margin-bottom: 8px; font-size: var(--fs-body); }
 }
 
 /* 横向舞台 */
@@ -1750,7 +1691,7 @@ button:focus-visible, a:focus-visible {
   }
   .world-viewport .scene-bg-img { object-position: center 49%; }
   .cover-bird { right: 6%; bottom: 14%; width: 44%; height: 48%; }
-  #welcome-skip { left: 14%; width: 27%; bottom: 21%; }
+  #welcome-start { left: 14%; width: 27%; bottom: 21%; }
   .identity {
     display: grid;
     grid-template-columns: 1fr min(43%, 410px);
@@ -1765,7 +1706,6 @@ button:focus-visible, a:focus-visible {
   .seal-btn { width: 60px; height: 70px; font-size: var(--fs-body); }
   .hero-actor-anchor { width: 32dvh; height: 32%; }
   .world-prop { scale: 1.25; transform-origin: top left; }
-  .trip-tip { bottom: 4%; font-size: var(--fs-lead); }
   .paper-sheet { width: min(90%, 550px); padding: 22px; }
   .intro-sheet .vignette-stage, .story-scene { height: min(32dvh, 280px); }
   .field-book { width: min(90%, 760px); height: min(100%, 650px); }
@@ -1825,7 +1765,6 @@ button:focus-visible, a:focus-visible {
   .pixel-modal p { margin: 0; font-size: var(--fs-body); }
   .world-prop { scale: 1; }
   .identity { padding: 2% 4%; }
-  .trip-tip { bottom: 2%; }
   #prop-willow { left: 12%; top: 40%; }
   #prop-camp-ridge { left: 72%; top: 36%; }
   #prop-banding-tent { left: 88%; top: 57%; }
@@ -1841,19 +1780,12 @@ button:focus-visible, a:focus-visible {
   #prop-tutor-chen { top: 78%; }
   #prop-banding-tent { top: 66%; }
   #prop-forage-puddle { top: 68%; }
-  .trip-tip { font-size: var(--fs-body); }
-  .living-world:has(#prop-abai) .trip-tip {
-    inset: auto 12px 2% auto;
-    transform: none;
-    max-width: calc(100% - 180px);
-  }
   #prop-abai { top: 56%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .next-target::before,
   .seal-btn.ready-glow::after,
   .cover-bird,
-  .tour-highlight,
   .hero-actor-anchor .hero-actor-art,
   .scene-mist-band,
   .tide-foam,

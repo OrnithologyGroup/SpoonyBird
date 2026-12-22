@@ -52,7 +52,7 @@
       {
         "id": "route_chukotka_to_sakhalin",
         "to": "LOC-13",
-        "label": "趁冷锋夜雾独自抢跑 · 切往萨哈林雾岸（高风险支线）",
+        "label": "独自穿雾飞往萨哈林岛",
         "season": "autumn",
         "style": "branch",
         "km": 2100,
@@ -73,7 +73,7 @@
       {
         "theme": "map",
         "title": "北纬 62.5° · 世界的东北尽头",
-        "text": "这里是俄罗斯楚科奇半岛梅内皮尔吉诺沿岸苔原，全球已知最集中的勺嘴鹬野生繁殖区。极昼正在退去，一场{{fact.sbs_oneway_km}}的漫长远行即将从这里起飞。",
+        "text": "这里是俄罗斯楚科奇半岛梅内皮尔吉诺沿岸苔原，全球已知最集中的勺嘴鹬野生繁殖区。极昼正在退去，一场{{fact.sbs_oneway_km.short}}的漫长远行即将从这里起飞。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear", "tide": "low" },
         "hotspots": [
           {
@@ -98,7 +98,7 @@
             "y": 64,
             "label": "浅水洼涟漪",
             "detailTitle": "勺子嘴里的黑科技",
-            "detailBody": "勺嘴鹬宽扁的喙尖密布赫布斯特小体（Herbst corpuscles）机械感受器，在浑浊浅水中左右横扫就能“摸”出泥下的小虫和生物膜。",
+            "detailBody": "勺嘴鹬宽扁的喙尖密布能感知细微振动的赫布斯特小体，在浑浊浅水中左右横扫就能“摸”出泥下的小虫和生物膜。",
             "effects": [{ "addStat": "curiosity", "by": 5 }]
           }
         ]
@@ -115,7 +115,7 @@
             "y": 54,
             "label": "白布科研围笼",
             "detailTitle": "Headstarting 人工孵育计划",
-            "detailBody": "科学家会在安全评估后收集高危窝卵人工恒温孵育，待约{{fact.sbs_headstart_fledge_days}}放归，戴上白色脚旗，同时刺激亲鸟自然补窝，大幅提升成活率。",
+            "detailBody": "科学家会在安全评估后收集高危窝卵人工恒温孵育，早期收卵可促使亲鸟补窝。幼鸟长到{{fact.sbs_headstart_fledge_days.short}}时，戴上白色脚旗放归野外。",
             "effects": [{ "setFlag": "noticed_camp_in_intro", "to": true }, { "addStat": "trust", "by": 4 }]
           }
         ]
@@ -123,7 +123,7 @@
       {
         "theme": "birds",
         "title": "北极苔原邻居谱",
-        "text": "全球勺嘴鹬仅存{{fact.sbs_mature_pop}}。启程之前，你的身边还聚着红颈滨鹬、黑腹滨鹬等极地邻居，以及盘旋高空的掠食者长尾贼鸥。",
+        "text": "据 2024 年通报，全球勺嘴鹬有{{fact.sbs_mature_pop.short}}。启程之前，你的身边还聚着红颈滨鹬、黑腹滨鹬等极地邻居，以及盘旋高空的掠食者长尾贼鸥。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear", "tide": "low" },
         "hotspots": [
           {
@@ -132,7 +132,7 @@
             "y": 58,
             "label": "红颈滨鹬",
             "detailTitle": "最容易混淆的苔原近亲",
-            "detailBody": "红颈滨鹬（Calidris ruficollis）繁殖期同样长着锈红头颈，但它的喙尖细直尖锐，没有勺嘴鹬独一无二的铲状宽喙尖！",
+            "detailBody": "红颈滨鹬繁殖期同样长着锈红头颈，但它的喙尖细直尖锐，没有勺嘴鹬独一无二的铲状宽喙尖！",
             "effects": [{ "unlock": "bird", "id": "red_necked_stint" }]
           }
         ]
@@ -174,7 +174,7 @@
       {
         "theme": "culture",
         "title": "17 日龄的科学放飞窗口",
-        "text": "研究发现，在约{{fact.sbs_headstart_fledge_days}}（恰逢自然离巢学飞日龄）打开网笼放飞的幼鸟，比圈养过久的个体拥有更高的首年野外存活率。",
+        "text": "研究发现，在{{fact.sbs_headstart_fledge_days.short}}时打开网笼放飞的幼鸟，比圈养过久的个体拥有更高的首年野外存活率。",
         "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "fly", "weather": "clear" },
         "hotspots": []
       },
@@ -198,7 +198,7 @@
     "kind": "main",
     "name": "鸭绿江口湿地",
     "enName": "Yalu Jiang Estuary",
-    "subtitle": "北纬 39.8° · 下一站（黄海鸟浪加油站）",
+    "subtitle": "北纬 39.8° · 黄海停歇地",
     "coord": [39.8, 124.1],
     "mapPos": [56, 36],
     "badges": ["国家级自然保护区", "EAAFP"],
@@ -221,7 +221,7 @@
     "kind": "branch",
     "name": "萨哈林岛雾岸",
     "enName": "Sakhalin Lagoons",
-    "subtitle": "北纬 52.9° · 高纬偏航支线（油气海岸雾海）",
+    "subtitle": "北纬 52.9° · 雾中的油气海岸",
     "coord": [52.9, 143.2],
     "mapPos": [66, 22],
     "badges": ["俄远东关键泻湖", "溢油警戒区"],

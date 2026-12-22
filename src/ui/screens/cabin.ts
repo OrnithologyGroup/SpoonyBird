@@ -20,7 +20,7 @@ export function renderCabinContentHTML(view: CabinView): string {
         <strong style="font-size:13.5px;display:inline-flex;align-items:center;gap:6px;">
           ${renderIcon('cabin_nest', 18)} 迁徙纪念馆
         </strong>
-        <span class="tag-pill">累计 ${view.totalRuns} 次</span>
+        <span class="ink-stamp">累计 ${view.totalRuns} 次</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
         <div style="background:var(--sb-paper-mid);border-radius:11px;padding:8px 4px;">
@@ -49,7 +49,7 @@ export function renderCabinContentHTML(view: CabinView): string {
           <div style="border:1px solid rgba(59,50,42,0.18);border-radius:12px;padding:9px 10px;background:${e.unlocked ? 'var(--sb-paper-hi)' : '#F2EFE6'};opacity:${e.unlocked ? 1 : 0.72};">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
               <strong style="font-size:12.5px;">${e.unlocked ? e.title : '未发现的结局'}</strong>
-              <span class="tag-pill ${e.tone === 'mortality' ? 'cr' : 'gold'}">
+              <span class="ink-stamp ${e.tone === 'mortality' ? 'cr' : 'gold'}">
                 ${e.unlocked ? `×${e.count}` : '未解锁'}
               </span>
             </div>
@@ -107,7 +107,7 @@ export function renderCabinContentHTML(view: CabinView): string {
     <div class="journal-card" style="margin-bottom:0;">
       <details>
         <summary style="cursor:pointer;font-size:12.5px;font-weight:800;color:var(--sb-teal);display:flex;align-items:center;gap:5px;">
-          ${renderIcon('citation', 16)} 参考资料（${view.citations.length} 篇）
+          ${renderIcon('citation', 16)} 参考资料 · ${view.citations.length} 篇
         </summary>
         <ul style="margin:9px 0 0;padding-left:16px;font-size:11.5px;line-height:1.6;color:var(--sb-body);">
           ${view.citations

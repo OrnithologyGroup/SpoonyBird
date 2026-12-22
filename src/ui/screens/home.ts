@@ -21,7 +21,6 @@ export interface WorldCallbacks {
   readonly onOpenMap: () => void;
   readonly onOpenJournal: () => void;
   readonly onOpenQuiz: () => void;
-  readonly dismissTip?: () => void;
 }
 
 let foodPopOpen = false;
@@ -365,7 +364,7 @@ export function renderHomeScreen(
         <button class="seal-btn ${view.canDepart ? 'ready-glow' : ''}" id="open-map-seal" title="东亚—澳大利西亚迁飞海图" aria-label="打开迁飞海图">
           <span class="compass-dial" aria-hidden="true"></span>地图
         </button>
-        <button class="seal-btn" id="open-journal-seal" title="野外手账（图鉴 / 小屋 / 旅途 / 设置）" aria-label="打开野外手账">
+        <button class="seal-btn" id="open-journal-seal" title="野外手账" aria-label="打开野外手账">
           ${renderIcon('journal_seal', 30)}手账
           ${view.unlockedInsights.length > 0 ? '<span class="seal-dot" title="已点亮知识直觉"></span>' : ''}
         </button>
@@ -378,7 +377,7 @@ export function renderHomeScreen(
 
       <!-- 主角与图鉴共用同一幅侧视简笔立绘，避免两套画风造成割裂 -->
       <div class="actor-reflection" aria-hidden="true"></div>
-      <button class="hero-actor-anchor" id="hero-actor-btn" aria-label="与小勺互动（${PLUMAGE_LABEL[view.plumage]}）">
+      <button class="hero-actor-anchor" id="hero-actor-btn" aria-label="与小勺互动 · ${PLUMAGE_LABEL[view.plumage]}">
         <svg class="hero-actor-art motion-${rigMotion}" data-view="${rigView}"
              data-plumage="${view.plumage}" viewBox="0 0 260 220" aria-hidden="true">
           <image href="${sbsSvg}" width="260" height="220"/>
@@ -389,12 +388,6 @@ export function renderHomeScreen(
         </svg>
       </button>
 
-      ${callbacks.dismissTip && tip ? `
-        <aside class="trip-tip" role="status">
-          <span>${tip}</span>
-          <button class="panel-action" id="skip-tip" aria-label="跳过新手引导">跳过</button>
-        </aside>
-      ` : ''}
       ${view.canReturnFromMicro ? `
         <button class="micro-return-pill" id="leave-micro-pill">
           ${renderIcon('wind_depart', 15)}
@@ -408,7 +401,6 @@ export function renderHomeScreen(
     </div>
   `;
 
-  if (callbacks.dismissTip) container.querySelector('#skip-tip')?.addEventListener('click', callbacks.dismissTip);
   bottomWhisperText = '';
   window.clearTimeout(whisperTimer);
   const whisper = container.querySelector('.bottom-whisper');

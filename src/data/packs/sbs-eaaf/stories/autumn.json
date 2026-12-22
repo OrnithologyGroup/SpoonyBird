@@ -6,7 +6,7 @@
     "tone": "nature",
     "title": "浅水洼里的午餐",
     "body": "肚子咕咕叫了。泥里藏着摇蚊幼虫和小虾，水面却只冒出一圈圈涟漪。我的勺形嘴能找到它们吗？",
-    "footnote": "勺嘴鹬成鸟体重仅约 29.5–34 克（{{fact.sbs_female_mass}}），长途跨海前必须依赖苔原与潮间带无脊椎动物及泥表生物膜迅速增脂。其铲状喙尖密集分布赫布斯特小体（Herbst corpuscles），能在浑水中靠触觉横扫探测猎物。",
+    "footnote": "成鸟体重很轻，{{fact.sbs_female_mass.short}}。跨海前，它们要靠滩涂上的小虫和生物膜攒足体脂。喙尖密布的赫布斯特小体让它们在浑水里也能摸到猎物。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "eat", "weather": "clear", "tide": "low" },
     "choices": [
       {
@@ -49,7 +49,7 @@
     "tone": "warm",
     "title": "一枚小小的脚旗",
     "body": "环志网轻轻兜住了我。林博士托住我的翅膀，准备给我称重。怦、怦、怦……心跳好快！",
-    "footnote": "遵循 EAAFP 勺嘴鹬色标协议：亮绿色刻字两位码脚旗专用于楚科奇繁殖地野生个体（如传奇雄鸟 Lime 01），白色脚旗专用于 Headstarting 人工孵育放归个体。环志几乎不增加飞行负担，却是拼出全球种群估算（{{fact.sbs_mature_pop}}）与保护区规划的关键依据。",
+    "footnote": "在楚科奇，野生勺嘴鹬戴亮绿脚旗，人工孵育放归的幼鸟戴白色脚旗。两位编号让观察者认出同一只鸟，帮助研究人员估算种群数量。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "prop": "banding_tent" },
     "choices": [
       {
@@ -95,7 +95,7 @@
     "tone": "nature",
     "title": "海上起雾了",
     "body": "红颈滨鹬和黑腹滨鹬正聚在岸边，等清晨的顺风。天边已经起了雾，我要等它们一起走吗？",
-    "footnote": "候鸟迁徙高度依赖天气系统与顺风（tailwind）节能。成鸟凭地理记忆与经验选择最佳起飞窗口；当年幼鸟缺乏老鸟带路，仅凭先天矢量导航（clock-and-compass）启程，遇逆风或海雾时极易偏航至萨哈林岛或日本外围海岸。",
+    "footnote": "顺风能让候鸟少消耗体脂。成鸟凭经验选择起飞时机，初次南迁的幼鸟靠本能辨别方向，遇到逆风或海雾容易偏航。",
     "when": {
       "all": [
         { "flag": "st1_m1_done", "op": "==", "value": true },
@@ -169,7 +169,7 @@
     "tone": "mystery",
     "title": "围笼里的啾啾声",
     "body": "白布后面探出几把小黑勺。我一歪头，它们也跟着歪头。咦，脚上怎么还有一抹白？",
-    "footnote": "在楚科奇梅内皮尔吉诺，由 WWT 与 Birds Russia 等机构联合开展的 Headstarting（人工孵育放归）项目已成功放归逾百只佩戴白色脚旗的勺嘴鹬幼鸟，并多次在条子泥、泰国湾与莫塔马湾被重新目击甚至返回楚科奇成功繁殖。",
+    "footnote": "在楚科奇梅内皮尔吉诺，由 WWT 与 Birds Russia 等机构联合开展的人工孵育放归项目已成功放归逾百只佩戴白色脚旗的勺嘴鹬幼鸟，并多次在条子泥、泰国湾与莫塔马湾被重新目击甚至返回楚科奇成功繁殖。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "mist", "prop": "camp_cage" },
     "choices": [
       {

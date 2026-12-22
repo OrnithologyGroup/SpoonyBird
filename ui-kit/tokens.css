@@ -166,6 +166,7 @@
   --mist:           var(--t-mist);
   --feedback-ok:    var(--t-moss);
   --feedback-bad:   var(--t-rust);
+  --tour-shade: rgba(30, 25, 20, 0.70);
   --mask:           rgba(43, 34, 24, 0.52);
 
   /* 站点高亮（换站只改这一个变量，五屏通用） */

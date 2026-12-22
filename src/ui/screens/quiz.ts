@@ -65,7 +65,7 @@ export function renderQuizOverlay(
               <summary>参考资料</summary>
               ${activeQ.citations.map((c) => `<p>${c.authors} (${c.year}). <i>${c.title}</i></p>`).join('')}
             </details>
-            <button class="btn btn-primary" id="quiz-next-btn">下一题 →</button>
+            <button class="btn btn-primary" id="quiz-next-btn">下一题</button>
           ` : `
             <div class="story-choices">
               ${options.map((o) => `

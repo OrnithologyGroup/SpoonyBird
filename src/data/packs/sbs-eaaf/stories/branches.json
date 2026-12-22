@@ -6,7 +6,7 @@
     "tone": "warm",
     "title": "白色脚旗",
     "body": "网那头的小勺叫阿白。它在孵育营地长大，脚上戴着白色脚旗。“秋天还能见到你吗？”",
-    "footnote": "人工孵育放归（Headstarting）通过提高卵和早成雏期的存活率来为极危种群“输血”。野外观察证实，白旗人工孵育个体能够顺利融入野生种群、一起南迁越冬并在成年后配对繁殖。",
+    "footnote": "人工孵育能帮助更多雏鸟度过出壳后的危险期。野外观察证实，白旗人工孵育个体能够顺利融入野生种群、一起南迁越冬并在成年后配对繁殖。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "idle", "weather": "clear", "prop": "camp_cage" },
     "choices": [
       {
@@ -52,7 +52,7 @@
     "tone": "nature",
     "title": "放飞日",
     "body": "满 17 日龄了。清早，科研人员拉开放飞门。防风网外，整片苔原都在风里摇晃。",
-    "footnote": "Clark et al. (2022) 对 Headstarting 放归存活率的评估表明，接近自然离巢日龄（约 17 天）放归的幼鸟在野外觅食适应与首年存活表现显著优于延迟放归个体。",
+    "footnote": "2022 年的研究发现，幼鸟在{{fact.sbs_headstart_fledge_days.short}}时放归，比推迟放归更容易适应野外觅食，首年存活率也更高。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "fly", "weather": "clear", "prop": "camp_cage" },
     "choices": [
       {
@@ -108,7 +108,7 @@
     "tone": "crisis",
     "title": "萨哈林岛的雾岸",
     "body": "逆风把我吹离了航线。海雾里响起油气平台的轰鸣，脚下的水面泛着油光。远处，泻湖边还剩一点星光。",
-    "footnote": "卫星追踪证实，萨哈林岛东北海岸奥多普图与柴沃泻湖是勺嘴鹬与濒危小青脚鹬的重要停歇地，但毗邻近海油气开发带，存在工业干扰与海洋溢油污染风险（IUCN 9.2）。",
+    "footnote": "卫星追踪证实，萨哈林岛东北海岸奥多普图与柴沃泻湖是勺嘴鹬与濒危小青脚鹬的重要停歇地，但毗邻近海油气开发带，存在工业干扰与海洋溢油污染风险。",
     "visual": { "mode": "storybook", "scene": "loc_chukotka", "pose": "fly", "weather": "oil_haze", "tide": "low" },
     "choices": [
       {
@@ -125,7 +125,7 @@
       },
       {
         "id": "s9_lost_in_fog",
-        "label": "继续飞进浓雾（离别结局）",
+        "label": "飞入浓雾，与小勺告别",
         "style": "risky",
         "outcome": "白茫茫的鄂霍次克海雾吞没了海岸线，你和鸟群失去了联系……",
         "effects": [

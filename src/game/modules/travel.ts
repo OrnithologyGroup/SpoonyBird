@@ -213,7 +213,7 @@ export function enterMicro(
     return { ok: false, errorCode: 'WRONG_PARENT_PLACE', error: '只能从所属主站进入该微场景。' };
   }
   if (!isMicroUnlocked(state, microPlaceId)) {
-    return { ok: false, errorCode: 'MICRO_LOCKED', error: '尚未发现该微场景入口（可在短片或支线剧情中探索发现）。' };
+    return { ok: false, errorCode: 'MICRO_LOCKED', error: '入口还没找到，去短片或支线里看看吧。' };
   }
 
   const openIntroNow = micro.intro.length > 0 && !run.seenIntros.includes(microPlaceId);
@@ -399,7 +399,7 @@ export function travelRoute(
     return { ok: false, errorCode: 'WRONG_SEASON', error: '该航线与当前迁徙季节不符。' };
   }
   if (route.when && !evalCondition(route.when, state)) {
-    return { ok: false, errorCode: 'ROUTE_LOCKED', error: '尚未满足该航线的起飞条件（请先完成本站主线与体脂储备）。' };
+    return { ok: false, errorCode: 'ROUTE_LOCKED', error: '先完成本站主线，攒足体脂再出发。' };
   }
 
   const drifted = Boolean(route.driftWhen && route.driftTo && evalCondition(route.driftWhen, state));
@@ -535,12 +535,12 @@ export function convertFoodToFat(
   }
   const currentFood = run.stats.food ?? 0;
   if (currentFood < amount) {
-    return { ok: false, errorCode: 'NOT_ENOUGH_FOOD', error: `食物不足（当前 ${currentFood}，需要 ${amount}）。` };
+    return { ok: false, errorCode: 'NOT_ENOUGH_FOOD', error: `只有 ${currentFood} 份食物，需要 ${amount} 份。` };
   }
   const currentFat = run.stats.fat ?? 0;
   const maxFat = getMaxFatForIdentity(run.identity, pack.balance);
   if (currentFat >= maxFat) {
-    return { ok: false, errorCode: 'FAT_ALREADY_FULL', error: `体脂已达到当前身份上限（${maxFat}），无需继续转化！` };
+    return { ok: false, errorCode: 'FAT_ALREADY_FULL', error: `体脂已满，达到上限 ${maxFat}。` };
   }
 
   const rawGain = Math.max(1, Math.round(amount * pack.balance.foodToFatRatio));

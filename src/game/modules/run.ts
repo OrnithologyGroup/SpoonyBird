@@ -71,7 +71,7 @@ export function startRun(
     return {
       ok: false,
       errorCode: 'HEADSTART_REQUIRES_JUVENILE',
-      error: '科学约束：Headstarting 人工孵育白旗放归仅适用于当年幼鸟（1CY），成鸟无法选择人工孵育开局。',
+      error: '只有当年幼鸟可以从人工孵育营地出发。',
     };
   }
 

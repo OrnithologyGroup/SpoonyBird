@@ -40,17 +40,51 @@ function readSave(page) {
   return page.evaluate(() => JSON.parse(localStorage.getItem('spoony_bird_save_v1')));
 }
 
-test('首页、标本台、身份选择、课堂、图鉴和刷新续玩', async (t) => {
+async function finishTour(page, count = 6) {
+  const save = await readSave(page);
+  for (let i = 0; i < count; i++) {
+    await page.waitForSelector('dialog[open] #tour-title');
+    assert.equal(await page.locator('#tour-close, #tour-skip').count(), 0);
+    assert.equal(await page.locator('#tour-next').innerText(), i === count - 1 ? '开始探索' : '下一步');
+    if (i > 0) assert.equal(await page.innerText('#tour-prev'), '上一步');
+    const card = await page.locator('.tour-card').boundingBox();
+    const light = await page.locator('.tour-light').boundingBox();
+    assert.ok(light.width > 10 && light.height > 10);
+    assert.ok(card.x + card.width <= light.x || light.x + light.width <= card.x ||
+      card.y + card.height <= light.y || light.y + light.height <= card.y);
+    assert.ok(await page.locator('#world-viewport').evaluate(el => el.inert));
+    await page.click('#tour-next');
+  }
+  assert.equal(await page.locator('dialog[open]').count(), 0);
+  assert.deepEqual(await readSave(page), save);
+}
+
+test('首页、观察羽色、身份选择、课堂、图鉴和刷新续玩', async (t) => {
   const page = await newPage(t);
   await page.goto(url);
-  await page.click('#welcome-skip');
+  assert.equal(await page.locator('.cover small').evaluate(el => getComputedStyle(el).textShadow), 'none');
+  await page.click('#welcome-start');
   const link = await page.getAttribute('a[href*="rig-showcase"]', 'href');
   await page.goto(new URL(link, url).href);
   await page.waitForSelector('#rig-studio .studio-grid');
+  await page.click('[data-val="juvenile"]');
+  await page.click('[data-pick-view="portrait_front"]');
+  await page.click('#toggle-flip');
+  await page.fill('#flag-code-input', '');
+  await page.keyboard.type('c3');
+  assert.equal(await page.inputValue('#flag-code-input'), 'C3');
+  assert.equal(await page.textContent('.main-stage [data-part="leg-flag"] text'), 'C3');
+  await page.fill('#flag-code-input', 'A');
+  await page.locator('#flag-code-input').blur();
+  assert.equal(await page.inputValue('#flag-code-input'), 'C3');
+  await page.click('[data-key="flagColor"][data-val=""]');
+  assert.equal(await page.locator('.main-stage [data-part="leg-flag"]').count(), 0);
+  assert.doesNotMatch(await page.innerText('.main-stage'), /脚旗/);
   await page.click('.back-link');
   await page.click('[data-age="juvenile"]');
   await page.click('#start-run-btn');
   await page.click('#intro-skip');
+  await finishTour(page);
   await page.waitForSelector('[data-plumage="juvenile"]');
   await page.click('#prop-tutor-chen');
   await page.click('[data-opt="A"]');
@@ -66,6 +100,7 @@ test('首页、标本台、身份选择、课堂、图鉴和刷新续玩', async
   await page.reload();
   await page.click('#open-journal-seal');
   await page.click('[data-jtab="atlas"]');
+  assert.equal(await page.locator('.bird-card .ink-stamp').count(), 6);
   const bird = page.locator('#journal-tab-body img').first();
   await bird.evaluate((image) => image.decode());
   const save = await readSave(page);
@@ -77,9 +112,10 @@ test('从新存档完成觅食和环志，保留所选脚旗', async (t) => {
   const page = await newPage(t);
   await page.clock.install();
   await page.goto(url);
-  await page.click('#welcome-skip');
+  await page.click('#welcome-start');
   await page.click('#start-run-btn');
   await page.click('#intro-skip');
+  await finishTour(page);
   await page.click('#prop-forage-puddle');
   await page.click('[data-choice="launch_game01"]');
   await page.waitForSelector('#px-time');
@@ -99,16 +135,17 @@ test('从新存档完成觅食和环志，保留所选脚旗', async (t) => {
   await page.waitForSelector('#prop-sky-flock.next-target');
   await page.click('#prop-sky-flock');
   await page.click('[data-choice="opt_join_flock"]');
-  assert.match(await page.innerText('.trip-tip'), /地图/);
+  await page.waitForSelector('#open-map-seal.ready-glow');
 });
 
 test('手机横屏的物件与标签均可点击，回望保留剧情和两条图鉴消息', async (t) => {
   const page = await newPage(t);
   await page.goto(url);
-  await page.click('#welcome-skip');
+  await page.click('#welcome-start');
   await page.click('[data-age="juvenile"]');
   await page.click('#start-run-btn');
   await page.click('#intro-skip');
+  await finishTour(page);
   for (const [width, height] of [[844, 390], [667, 375]]) {
     await page.setViewportSize({ width, height });
     await page.waitForFunction((w) => window.innerWidth === w, width);
@@ -132,13 +169,13 @@ test('手机横屏的物件与标签均可点击，回望保留剧情和两条�
   assert.ok(await page.locator('.pixel-modal').evaluate((panel) => panel.scrollHeight <= panel.clientHeight));
 });
 
-test('首局直接重选身份，第二局刷新前后都不再显示引导', async (t) => {
+test('每次新建都要完成引导，刷新续看，完成后不重复弹出', async (t) => {
   const page = await newPage(t);
   await page.goto(url);
-  await page.click('#welcome-skip');
+  await page.click('#welcome-start');
   await page.click('#start-run-btn');
   await page.click('#intro-skip');
-  await page.waitForSelector('.trip-tip');
+  await finishTour(page);
   await page.click('#open-journal-seal');
   await page.click('#j-toggle-tide');
   await page.waitForSelector('.field-book .whisper-group');
@@ -146,51 +183,74 @@ test('首局直接重选身份，第二局刷新前后都不再显示引导', as
   await page.click('details:has(#reset-current) summary');
   await page.click('#reset-current');
   await page.click('#start-run-btn');
-  await page.click('#intro-skip');
-  assert.equal(await page.locator('.trip-tip').count(), 0);
+  for (let i = 0; i < 4; i++) await page.click('#intro-next');
+  await page.waitForSelector('#tour-title');
+  await page.keyboard.press('Escape');
+  await page.mouse.click(8, 8);
+  assert.equal(await page.locator('dialog[open]').count(), 1);
+  for (const [width, height] of [[768, 1024], [1024, 768], [320, 568]]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForFunction(() => {
+      const light = document.querySelector('.tour-light').getBoundingClientRect();
+      const stats = document.querySelector('.vital-strip').getBoundingClientRect();
+      return Math.abs(light.left - stats.left + 5) < 1 && Math.abs(light.top - stats.top + 5) < 1;
+    });
+  }
+  await page.click('#tour-next');
+  await page.reload();
+  assert.match(await page.innerText('#tour-title'), /浅水洼/);
+  await page.click('#tour-prev');
+  await finishTour(page);
   await page.reload();
   await page.waitForSelector('#prop-forage-puddle');
-  assert.equal(await page.locator('.trip-tip').count(), 0);
+  assert.equal(await page.locator('dialog[open]').count(), 0);
 });
 
-test('窄屏白旗开局可跳过指引，手账可重看', async (t) => {
+test('窄屏白旗开局分营地和苔原两段引导，手账可随时重看', async (t) => {
   const page = await newPage(t);
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto(url);
-  await page.click('#welcome-skip');
+  await page.click('#welcome-start');
   await page.click('[data-age="juvenile"]');
   await page.click('#toggle-headstart');
   await page.click('#start-run-btn');
   await page.click('#intro-skip');
-  assert.match(await page.innerText('.trip-tip'), /阿白/);
-  await page.click('#skip-tip');
+  assert.match(await page.innerText('#tour-title'), /阿白/);
+  await finishTour(page, 2);
   await page.reload();
-  await page.waitForSelector('#prop-abai');
-  assert.equal(await page.locator('.trip-tip').count(), 0);
   await page.click('#open-journal-seal');
   await page.click('#j-replay-guide');
   await page.click('#tour-next');
-  assert.match(await page.innerText('#tour-title'), /阿白/);
-  await page.click('#tour-skip');
+  assert.match(await page.innerText('#tour-title'), /飞出营地/);
+  await page.click('#tour-prev');
+  await page.click('#tour-close');
   await page.click('#prop-abai');
-  await page.waitForSelector('[data-choice="promise_abai"]');
+  await page.click('[data-choice="promise_abai"]');
+  await page.click('[data-choice="graduate_to_tundra"]');
+  await page.click('#intro-skip');
+  await finishTour(page);
+  await page.click('#prop-forage-puddle');
+  await page.waitForSelector('[data-choice="launch_game01"]');
 });
 
 test('桌面端宽屏可直接探索、翻阅笔记和选航线', async (t) => {
   const page = await newPage(t);
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto(url);
-  await page.click('#welcome-skip');
+  await page.click('#welcome-start');
   await page.click('#start-run-btn');
   await page.click('#intro-skip');
+  await finishTour(page);
   assert.ok((await page.locator('#living-world').boundingBox()).width > 960);
-  assert.match(await page.innerText('.trip-tip'), /浅水洼/);
+  await page.click('#place-guide-btn');
+  assert.match(await page.innerText('.bottom-whisper'), /浅水洼/);
   await page.click('#prop-forage-puddle.next-target');
   await page.click('#story-flip');
   await page.waitForSelector('.grid-notebook-panel li');
   await page.click('#story-flip');
   await page.click('[data-choice="quick_peck"]');
-  assert.match(await page.innerText('.trip-tip'), /环志/);
+  await page.click('#place-guide-btn');
+  assert.match(await page.innerText('.bottom-whisper'), /环志/);
   await page.click('#open-map-seal');
   const map = await page.locator('.eaaf-map-frame').boundingBox();
   const routes = await page.locator('.map-routes').boundingBox();
