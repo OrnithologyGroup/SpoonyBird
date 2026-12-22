@@ -21,7 +21,7 @@
 | LOC-08 泰国湾 | 盐田、浅池、木耙、三双脚 | GAME-09 |
 | LOC-09 莫塔马湾 | 河口、潮头、巡护船、勺形喙 | GAME-10 |
 
-[泰国湾盐田](https://eaaflyway.org/young-shorebird-ambassador-thailand/)以 Pak Thale 为原型。[莫塔马湾湿地](https://www.ramsar.org/news/myanmar-designates-gulf-mottama-ramsar-site)的潮沟、浅泥和[当地社区巡护](https://eaaflyway.org/conservation-on-gulf-of-mottama-and-the-role-of-local-people/)构成越冬故事的背景。[亮绿 01 和 EA](https://eaaflyway.org/the-monument-spoon-billed-sandpiper-01-returns-to-rudong/)通过历史记录相连。
+[泰国湾盐田](https://eaaflyway.org/young-shorebird-ambassador-thailand/)以 Pak Thale 为原型。[莫塔马湾湿地](https://eaaflyway.org/conserving-wetlands-in-myanmar-gulf-of-mottama-is-myanmars-fourth-ramsar-site/)的潮沟、浅泥和[当地社区巡护](https://eaaflyway.org/conservation-on-gulf-of-mottama-and-the-role-of-local-people/)构成越冬故事的背景。[亮绿 01 和 EA](https://eaaflyway.org/the-monument-spoon-billed-sandpiper-01-returns-to-rudong/)通过历史记录相连。
 
 每镜带一处可调查的红签。`SUB-S4` 设在堤内的 720 亩高潮位栖息地，潮退后回到原站。`SUB-S5` 是撞窗后的救护场景。这两处均沿用主站的地图位置。所有航线只作迁飞示意。黑脸琵鹭的保护等级依据 [EAAFP 的行动计划说明](https://eaaflyway.org/beyond-recovery-new-10-year-plan-targets-emerging-threats-to-the-black-faced-spoonbill/) 更新。
 
@@ -268,7 +268,7 @@ graph LR
 
 ### `LOC-09` · 缅甸 · 莫塔马湾河口湿地（Gulf of Mottama, Myanmar）
 
-- **地理与季节**：缅甸锡当河口一带的漏斗形海湾，2017 年列入国际重要湿地名录。强潮搬运泥沙，泥滩和潮沟的位置不断变化。
+- **地理与季节**：缅甸锡当河口一带的漏斗形海湾，北部湿地于 2017 年列入国际重要湿地名录。强潮搬运泥沙，泥滩和潮沟的位置不断变化。
 - **人鸟关系**：沿岸居民参与巡滩、清理捕鸟网和水鸟监测。阿敏是根据社区保护工作创作的巡护员角色。
 - **当地鸟类物种与种群档案**：
 

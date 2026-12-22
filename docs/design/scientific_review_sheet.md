@@ -11,7 +11,7 @@
 | `sbs_female_mass` | 雌鸟平均约 34 克，略重于雄鸟的约 29.5 克（反向体型二态） | 2025 | `botw_sbs_2025` |
 | `sbs_tiaozini_molt_days` | 江苏沿海的成年勺嘴鹬更换初级飞羽约需 72 天 | 2020 | `yang_moult` |
 | `sbs_headstart_release_age` | 研究人员追踪了一群在 18–30 日龄放归的幼鸟。较早放归的幼鸟中，活到一岁的比例更高。 | 2022 | `clark_headstart_2022` |
-| `sbs_mottama` | 莫塔马湾是勺嘴鹬的重要越冬地，2017 年列入国际重要湿地名录 | 2017 | `mottama` |
+| `sbs_mottama` | 莫塔马湾是勺嘴鹬的重要越冬地，北部湿地于 2017 年列入国际重要湿地名录 | 2017 | `mottama` |
 | `btg_nonstop_record` | 13,560 公里、约 11 天 1 小时（2022 年 10 月，编号 234684，阿拉斯加至塔斯马尼亚） | 2022 | `gwr_btg_2022` |
 
 ## 2. 物种分类与生态档案（`birds.json` × `taxonomy.json`）
@@ -114,7 +114,7 @@
 - 定位：缅甸 · 潮汐河口（坐标 16.9°N, 97°E）
 - 引文：`mudflats`；`mottama`；`patrol`；`lime01`
   - [map] **海水变成了茶色**：绕过最后一道山脊，河流在你脚下摊开。远处有人划着一条小船。
-    - **莫塔马湾**：莫塔马湾是勺嘴鹬的重要越冬地，2017 年列入国际重要湿地名录。
+    - **莫塔马湾**：莫塔马湾是勺嘴鹬的重要越冬地，北部湿地于 2017 年列入国际重要湿地名录。
   - [nature] **会搬家的沙洲**：浪头滚过来，刚才那条小路没了。退潮时，另一片新泥滩露出了水面。
     - **谁在搬运泥沙？**：强劲的潮流不断搬运泥沙，潮沟和沙洲的位置也随之改变。
   - [culture] **船头的望远镜**：阿敏把船靠到滩边。他举起望远镜，一寸寸看过芦苇旁的泥滩。
@@ -546,9 +546,9 @@
 - `[T2] yang_moult`：Ziyou Yang et al. (2020). *The southern Jiangsu coast is a critical moulting site for Spoon-billed Sandpiper Calidris pygmaea and Nordmann’s Greenshank Tringa guttifer*. Bird Conservation International. https://doi.org/10.1017/s0959270920000210
 - `[T1] bfs_status`：EAAFP (2026). *Beyond Recovery: New 10-Year Plan Targets Emerging Threats to the Black-faced Spoonbill*. EAAFP. https://eaaflyway.org/beyond-recovery-new-10-year-plan-targets-emerging-threats-to-the-black-faced-spoonbill/
 - `[T2] thai_salt`：Jonathan Green et al. (2015). *The ecology and economics of shorebird conservation in a tropical human-modified landscape*. Journal of Applied Ecology. https://doi.org/10.1111/1365-2664.12508
-- `[T3] mottama`：Convention on Wetlands (2017). *Myanmar designates the Gulf of Mottama as a Ramsar Site*. Convention on Wetlands. https://www.ramsar.org/news/myanmar-designates-gulf-mottama-ramsar-site
+- `[T1] mottama`：EAAFP (2017). *Conserving wetlands in Myanmar: Gulf of Mottama is Myanmar’s fourth Ramsar site*. EAAFP. https://eaaflyway.org/conserving-wetlands-in-myanmar-gulf-of-mottama-is-myanmars-fourth-ramsar-site/
 - `[T2] mudflats`：Pyae Phyo Aung et al. (2022). *Foraging microhabitat selection of Spoon-billed Sandpiper in the Upper Gulf of Mottama, Myanmar*. Global Ecology and Conservation. https://doi.org/10.1016/j.gecco.2022.e02077
-- `[T1] patrol`：EAAFP (2025). *Conservation on Gulf of Mottama and the Role of Local People*. EAAFP. https://eaaflyway.org/conservation-on-gulf-of-mottama-and-the-role-of-local-people/
+- `[T1] patrol`：Thaw Phyoe Shwe (2025). *Conservation on Gulf of Mottama and the Role of Local People*. EAAFP. https://eaaflyway.org/conservation-on-gulf-of-mottama-and-the-role-of-local-people/
 - `[T1] lime01`：EAAFP (2014). *The ‘Monument’ Spoon-billed Sandpiper ‘01’ returns to Rudong*. EAAFP. https://eaaflyway.org/the-monument-spoon-billed-sandpiper-01-returns-to-rudong/
 - `[T3] hk_dowitcher`：G. J. Carey and C. C. Pang (2023). *The Avifauna of Hong Kong — Asian Dowitcher*. HKBWS. https://avifauna.hkbws.org.hk/species/0100/013700
 - `[T3] hk_curlew`：G. J. Carey and C. C. Pang (2023). *The Avifauna of Hong Kong — Curlew Sandpiper*. HKBWS. https://avifauna.hkbws.org.hk/species/0090/012700

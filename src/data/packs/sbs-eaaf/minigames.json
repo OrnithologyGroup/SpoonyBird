@@ -637,7 +637,7 @@
     "id": "GAME-10",
     "placeId": "LOC-09",
     "title": "黎明鸣警",
-    "tip": "按住升高，金圈亮起就松开鸣叫。",
+    "tip": "按住升高，金圈亮时松开。",
     "config": {"engine": "RhythmBalance", "sec": 25, "targets": 3, "patrol": true, "targetScore": [100, 35, 30]},
     "refs": [{"citationId": "patrol"}, {"citationId": "net"}],
     "visual": {"mode": "storybook", "scene": "loc_mottama", "pose": "idle", "weather": "clear"},

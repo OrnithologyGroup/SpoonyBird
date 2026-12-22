@@ -344,12 +344,12 @@
   },
   "mottama": {
     "id": "mottama",
-    "tier": "T3",
-    "authors": "Convention on Wetlands",
+    "tier": "T1",
+    "authors": "EAAFP",
     "year": 2017,
-    "title": "Myanmar designates the Gulf of Mottama as a Ramsar Site",
-    "publisher": "Convention on Wetlands",
-    "url": "https://www.ramsar.org/news/myanmar-designates-gulf-mottama-ramsar-site"
+    "title": "Conserving wetlands in Myanmar: Gulf of Mottama is Myanmar’s fourth Ramsar site",
+    "publisher": "EAAFP",
+    "url": "https://eaaflyway.org/conserving-wetlands-in-myanmar-gulf-of-mottama-is-myanmars-fourth-ramsar-site/"
   },
   "mudflats": {
     "id": "mudflats",
@@ -363,7 +363,7 @@
   "patrol": {
     "id": "patrol",
     "tier": "T1",
-    "authors": "EAAFP",
+    "authors": "Thaw Phyoe Shwe",
     "year": 2025,
     "title": "Conservation on Gulf of Mottama and the Role of Local People",
     "publisher": "EAAFP",
